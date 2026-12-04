@@ -1,0 +1,204 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { ArrowUpRight, BookOpen, ChevronRight, Menu, Moon, Search, Sun, X, Zap } from 'lucide-react'
+import { Explore, Home, MissingPage } from './Home'
+import { categories, categoryUrl, getCategoryTopic, lessonUrl } from './catalog'
+import { useStoredState } from './storage'
+import RouteError from './RouteError'
+
+const Lesson = lazy(() => import('./Lesson'))
+const Calculators = lazy(() => import('./Calculators'))
+const Modules = lazy(() => import('./Learning').then((module) => ({ default: module.Modules })))
+const Quiz = lazy(() => import('./Learning').then((module) => ({ default: module.Quiz })))
+const Dashboard = lazy(() => import('./Learning').then((module) => ({ default: module.Dashboard })))
+const Circuit = lazy(() => import('./Learning').then((module) => ({ default: module.Circuit })))
+const About = lazy(() => import('./Community').then((module) => ({ default: module.About })))
+const Support = lazy(() => import('./Community').then((module) => ({ default: module.Support })))
+const Feedback = lazy(() => import('./Community').then((module) => ({ default: module.Feedback })))
+
+const navigation = [
+  ['Home', '/'],
+  ['Explore', '/explore'],
+  ['Learning Modules', '/modules'],
+  ['EE Calculators', '/calculators'],
+  ['About', '/about'],
+]
+
+const searchable = [
+  { title: 'Three-Phase Induction Motor', description: 'Interactive 3D lesson', keywords: 'stator rotor slip motor machine', url: lessonUrl },
+  { title: 'DC Circuit Activity', description: 'Interactive activity', keywords: 'electric circuit resistor current voltage simulation', url: '/activities/circuit' },
+  { title: 'Electrical Engineering Calculators', description: 'Academic tools', keywords: 'ohm power energy resistance capacitance inductance transformer wavelength conversion', url: '/calculators' },
+  { title: 'Induction Motor Knowledge Check', description: 'Assessment', keywords: 'quiz identify components', url: '/quiz' },
+  ...categories.map((category) => ({
+    title: category.title,
+    description: getCategoryTopic(category.id) ? 'Category · Available now' : 'Category · Coming soon',
+    keywords: category.topics,
+    url: categoryUrl(category.id),
+  })),
+]
+
+const repo = 'https://github.com/CZKDYN/IMMERS-EE'
+
+function Logo() {
+  return (
+    <Link className="brand" to="/" aria-label="ImmersEE home">
+      <span className="brand-mark"><Zap size={20} strokeWidth={2.3} /></span>
+      <span>Immers<span>EE</span></span>
+    </Link>
+  )
+}
+
+function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const searchInput = useRef<HTMLInputElement>(null)
+  const [query, setQuery] = useState('')
+  const location = useLocation()
+  const results = searchable.filter((item) => (item.title + ' ' + item.keywords).toLowerCase().includes(query.trim().toLowerCase()))
+
+  function showSearch() {
+    setQuery('')
+    dialog.current?.showModal()
+    searchInput.current?.focus()
+  }
+
+  useEffect(() => {
+    function handleShortcut(event: KeyboardEvent) {
+      if (event.key !== '/' || event.ctrlKey || event.altKey || event.metaKey || dialog.current?.open ||
+          (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable="true"]'))) return
+      event.preventDefault()
+      showSearch()
+    }
+    window.addEventListener('keydown', handleShortcut)
+    return () => window.removeEventListener('keydown', handleShortcut)
+  }, [])
+
+  return (
+    <header className="site-header">
+      <div className="container nav-shell">
+        <Logo />
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {navigation.map(([name, path]) => (
+            <NavLink key={path} to={path} end={path === '/'}>{name}</NavLink>
+          ))}
+        </nav>
+        <div className="nav-actions">
+          <button className="icon-button" type="button" aria-label="Search" onClick={showSearch} title="Search (/)"><Search size={19} /></button>
+          <button className="icon-button" type="button" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>
+            {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
+          </button>
+          <NavLink className="my-learning" to="/my-learning"><BookOpen size={16} /><span>My Learning</span></NavLink>
+          <button className="icon-button menu-button" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="mobile-nav" onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? <X size={21} /> : <Menu size={21} />}
+          </button>
+        </div>
+        {menuOpen && (
+          <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+            {[...navigation, ['My Learning', '/my-learning']].map(([name, path]) => (
+              <NavLink key={path} to={path} end={path === '/'} onClick={() => setMenuOpen(false)}>{name}</NavLink>
+            ))}
+          </nav>
+        )}
+      </div>
+      <dialog className="search-dialog" ref={dialog} aria-labelledby="search-title">
+        <div className="search-heading">
+          <h2 id="search-title">Search ImmersEE</h2>
+          <button className="icon-button" type="button" aria-label="Close search" onClick={() => dialog.current?.close()}><X size={20} /></button>
+        </div>
+        <label className="search-field">
+          <Search size={20} />
+          <input ref={searchInput} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search topics, lessons, or tools…" aria-label="Search topics, lessons, or tools" />
+        </label>
+        <div className="search-results">
+          {results.length ? results.map((result) => (
+            <Link to={result.url} key={result.url} onClick={() => {
+              dialog.current?.close()
+              setMenuOpen(false)
+              if (location.pathname === result.url) document.getElementById('main-content')?.focus()
+            }}>
+              <span><strong>{result.title}</strong><small>{result.description}</small></span><ChevronRight size={17} />
+            </Link>
+          )) : <p role="status">No results. Try a topic like motors or circuits.</p>}
+        </div>
+      </dialog>
+    </header>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container footer-content">
+        <div><Logo /><p>Experience Electrical Engineering.</p></div>
+        <nav aria-label="Footer">
+          <Link to="/about">About</Link>
+          <Link to="/support">Support ImmersEE</Link>
+          <Link to="/feedback">Feedback</Link>
+          <a href={repo}>GitHub <ArrowUpRight size={14} /></a>
+        </nav>
+      </div>
+    </footer>
+  )
+}
+
+function CategoryPage() {
+  const { category } = useParams()
+  return <Explore category={category} />
+}
+
+function App() {
+  const [theme, setTheme] = useStoredState<'dark' | 'light'>('immersee.theme', 'dark')
+  const [visited, setVisited] = useStoredState('immersee.motor.visited', false)
+  const [bookmarked, setBookmarked] = useStoredState('immersee.motor.bookmarked', false)
+  const [result, setResult] = useStoredState<{ score: number; total: number } | null>('immersee.motor.quiz', null)
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const previousPath = useRef(pathname)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f8fafc' : '#0b1726')
+  }, [theme])
+
+  useEffect(() => {
+    const pageName = [...navigation, ['My Learning', '/my-learning'], ['Induction Motor', lessonUrl], ['Knowledge Check', '/quiz'], ['DC Circuit Activity', '/activities/circuit'], ['Support', '/support'], ['Feedback', '/feedback']]
+      .find(([, path]) => path === pathname)?.[0]
+    document.title = pathname === '/' ? 'ImmersEE | Experience Electrical Engineering' : (pageName || 'Explore') + ' | ImmersEE'
+    if (previousPath.current !== pathname) {
+      previousPath.current = pathname
+      window.scrollTo(0, 0)
+      document.getElementById('main-content')?.focus({ preventScroll: true })
+    }
+  }, [pathname])
+
+  return (
+    <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Header key={pathname} theme={theme} toggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
+      <main id="main-content" tabIndex={-1}>
+        <RouteError key={pathname}>
+          <Suspense fallback={<div className="container route-loading" role="status">Loading…</div>}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/explore" element={<Explore />} />
+              <Route path="/explore/:category" element={<CategoryPage />} />
+              <Route path="/modules" element={<Modules />} />
+              <Route path={lessonUrl} element={<Lesson onVisit={() => { if (!visited) setVisited(true) }} onQuiz={() => navigate('/quiz')} bookmarked={bookmarked} onBookmark={() => setBookmarked(!bookmarked)} />} />
+              <Route path="/calculators" element={<Calculators />} />
+              <Route path="/quiz" element={<Quiz onComplete={(score, total) => setResult({ score, total })} />} />
+              <Route path="/activities/circuit" element={<Circuit />} />
+              <Route path="/my-learning" element={<Dashboard visited={visited} bookmarked={bookmarked} result={result} />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/support" element={<Support />} />
+              <Route path="/feedback" element={<Feedback />} />
+              <Route path="*" element={<MissingPage />} />
+            </Routes>
+          </Suspense>
+        </RouteError>
+      </main>
+      <Footer />
+    </>
+  )
+}
+
+export default App
