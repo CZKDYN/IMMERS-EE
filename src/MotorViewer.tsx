@@ -84,7 +84,7 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
   useEffect(() => {
     selectRef.current = onSelect
     viewRef.current = { selected, cutaway, exploded, labels, playing, pan, grid }
-  }, [onSelect, selected, cutaway, exploded, labels, playing, pan, grid])
+  }, [onSelect, selected, cutaway, exploded, labels, playing, pan, grid, ready])
 
   useEffect(() => {
     const container = sceneRef.current
@@ -146,6 +146,11 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
     controls.maxPolarAngle = Math.PI * 0.87
     controls.zoomSpeed = 0.9
 
+    let needsRender = true
+    function invalidate() {
+      needsRender = true
+    }
+    controls.addEventListener('change', invalidate)
     const offset = new THREE.Vector3()
     const orbit = new THREE.Spherical()
     const homeDistance = () => {
@@ -188,6 +193,7 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
       camera.aspect = width / height
       camera.updateProjectionMatrix()
       renderer.setSize(width, height, false)
+      invalidate()
       if (!sizeInitialized) {
         sizeInitialized = true
         reset()
@@ -233,8 +239,8 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
     let frame = 0
     let lastTime = 0
     let phase = 0
-    let previousExploded = false
-    let rendered = false
+    let previousView: ViewState | null = null
+    let modelMoving = false
     function showFallback() {
       cancelAnimationFrame(frame)
       renderer.domElement.style.visibility = 'hidden'
@@ -250,19 +256,22 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
       if (view.playing && lastTime) phase += Math.min((time - lastTime) / 1000, 0.05) * 2.3
       lastTime = time
 
-      if (view.exploded && !previousExploded) {
+      if (view.exploded && !previousView?.exploded) {
         const distance = camera.position.distanceTo(controls.target)
         if (distance < homeDistance()) zoom(homeDistance() / distance)
       }
-      previousExploded = view.exploded
       controls.mouseButtons.LEFT = view.pan ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE
       controls.touches.ONE = view.pan ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE
       controls.update()
-      motor.updateView({ ...view, phase })
+      if (!needsRender && !modelMoving && !view.playing && view === previousView) return
+
+      needsRender = false
+      const firstFrame = previousView === null
+      previousView = view
+      modelMoving = motor.updateView({ ...view, phase })
       grid.visible = view.grid
       renderer.render(scene, camera)
-      if (!rendered) {
-        rendered = true
+      if (firstFrame) {
         setStatus('ready')
       }
 
@@ -289,6 +298,7 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
       renderer.domElement.removeEventListener('pointerup', pointerUp)
       renderer.domElement.removeEventListener('keydown', keyboardRotate)
       renderer.domElement.removeEventListener('webglcontextlost', showFallback)
+      controls.removeEventListener('change', invalidate)
       controls.dispose()
       motor.dispose()
       grid.geometry.dispose()

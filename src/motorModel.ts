@@ -400,19 +400,28 @@ export function createMotor() {
     fanInsert.visible = !cutaway
     rotor.rotation.x = phase
     fanBlades.rotation.x = phase
+    let moving = false
     for (const id of partIds) {
       const target = exploded ? explodedPositions[id] : 0
-      parts[id].position.x = THREE.MathUtils.lerp(parts[id].position.x, target, 0.13)
-    }
-    if (selected === lastSelected) return
-    for (const id of partIds) {
-      outlines[id].visible = id === selected
-      for (const material of materials[id]) {
-        material.emissive.setHex(id === selected ? 0x195c62 : 0x000000)
-        material.emissiveIntensity = 0.48
+      const current = parts[id].position.x
+      if (Math.abs(target - current) < 0.002) {
+        parts[id].position.x = target
+      } else {
+        parts[id].position.x = THREE.MathUtils.lerp(current, target, 0.13)
+        moving = true
       }
     }
-    lastSelected = selected
+    if (selected !== lastSelected) {
+      for (const id of partIds) {
+        outlines[id].visible = id === selected
+        for (const material of materials[id]) {
+          material.emissive.setHex(id === selected ? 0x195c62 : 0x000000)
+          material.emissiveIntensity = 0.48
+        }
+      }
+      lastSelected = selected
+    }
+    return moving
   }
 
   function dispose() {
