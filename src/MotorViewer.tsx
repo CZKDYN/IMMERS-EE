@@ -185,19 +185,20 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
     }
     actionRef.current = { reset, zoom }
 
-    let sizeInitialized = false
+    let viewportWidth = 0
+    let viewportHeight = 0
     const observer = new ResizeObserver(() => {
       const width = container.clientWidth
       const height = container.clientHeight
       if (!width || !height) return
+      const firstSize = viewportWidth === 0
+      viewportWidth = width
+      viewportHeight = height
       camera.aspect = width / height
       camera.updateProjectionMatrix()
       renderer.setSize(width, height, false)
       invalidate()
-      if (!sizeInitialized) {
-        sizeInitialized = true
-        reset()
-      }
+      if (firstSize) reset()
     })
     observer.observe(container)
     reset()
@@ -276,17 +277,31 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
       }
 
       if (!view.labels) return
-      for (const id of partIds) {
+      const placedLabels: { x: number; y: number; halfWidth: number; halfHeight: number }[] = []
+      for (const id of [view.selected, ...partIds.filter((part) => part !== view.selected)]) {
         const button = labelRefs.current[id]
         if (!button) continue
         projected.copy(motor.labels[id])
         motor.parts[id].localToWorld(projected)
         projected.project(camera)
-        const hidden = Math.abs(projected.x) > 0.96 || Math.abs(projected.y) > 0.92 || projected.z > 1
+        const x = (projected.x + 1) * viewportWidth / 2
+        const y = (1 - projected.y) * viewportHeight / 2
+        const halfWidth = button.offsetWidth / 2
+        const halfHeight = button.offsetHeight / 2
+        const overlaps = placedLabels.some((label) => (
+          Math.abs(x - label.x) < halfWidth + label.halfWidth + 2 &&
+          Math.abs(y - label.y) < halfHeight + label.halfHeight + 2
+        ))
+        const outside = x < halfWidth || x > viewportWidth - halfWidth
+          || y - halfHeight < 33 || y + halfHeight > viewportHeight - 22
+        const hitsControls = x + halfWidth > viewportWidth - 49 && y - halfHeight < 237
+        const hidden = outside || overlaps || hitsControls || projected.z > 1
           || (!view.cutaway && !view.exploded && (id === 'stator' || id === 'rotor'))
         button.style.visibility = hidden ? 'hidden' : 'visible'
-        button.style.left = `${(projected.x + 1) * 50}%`
-        button.style.top = `${(1 - projected.y) * 50}%`
+        if (hidden) continue
+        placedLabels.push({ x, y, halfWidth, halfHeight })
+        button.style.left = `${x}px`
+        button.style.top = `${y}px`
       }
     }
     frame = requestAnimationFrame(animate)
