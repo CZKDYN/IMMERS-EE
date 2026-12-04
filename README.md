@@ -22,7 +22,7 @@ The module, simulation, and calculators are teaching tools. Use qualified engine
 
 ## Local development
 
-Use Node.js 24 and npm. The Node major version is recorded in `.node-version` for development, CI, and Cloudflare Pages.
+Use Node.js 24 and npm. The Node major version is recorded in `.node-version` for development, CI, and Cloudflare Workers Builds.
 
 ```sh
 git clone https://github.com/CZKDYN/IMMERS-EE.git
@@ -79,15 +79,28 @@ git push -u origin feature/lesson-topic
 
 Open a pull request on GitHub and review the **Validate** checks before merging. The first MVP review can use `develop/immersee-mvp` as the source and `main` as the target once both branches exist on GitHub. Use a GitHub account with access to the existing repository and keep credentials in your Git credential manager. [ImmersEE on GitHub](https://github.com/CZKDYN/IMMERS-EE)
 
-## Cloudflare Pages deployment
+## Cloudflare Workers deployment
 
-1. In Cloudflare, create a **Pages** project connected to `CZKDYN/IMMERS-EE`.
-2. Select `main` as the production branch. It must contain the application before the first build.
-3. Set the framework preset to **Vite**, the build command to `npm run build`, and the build output directory to `dist`. Leave the project root at the repository root.
-4. Let Pages read the Node version from `.node-version`. If you configure the version explicitly, set `NODE_VERSION` to `24`. The app requires no runtime secrets.
-5. Use the assigned `pages.dev` URL to open the homepage. Open `/learn/induction-motor` and `/calculators` directly, and reload each route to confirm deep links work.
+In the Cloudflare dashboard, connect the existing **immers-ee** Worker to the `CZKDYN/IMMERS-EE` GitHub repository through Workers Builds. Use these build settings.
 
-Vite uses the default base path `/`, which suits a Pages subdomain or a custom domain serving the app at its root. Vite copies `public/_redirects` to `dist/`. Its `/* /index.html 200` rule serves the entry point for direct visits to client-side React Router routes on Cloudflare Pages. [Cloudflare Pages serving behavior](https://developers.cloudflare.com/pages/configuration/serving-pages/)
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Root directory | Repository root |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler@4 deploy` |
+
+The root `wrangler.jsonc` sets the Worker name to `immers-ee` and serves the Vite output from `./dist/`. Workers serves `index.html` for unmatched browser navigations, so React Router can render direct visits and refreshes on routes such as `/learn/induction-motor` and `/calculators`. The app requires no runtime secrets. [Cloudflare Workers SPA routing](https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/)
+
+To test the production build with the Workers runtime locally, run these commands from the repository root.
+
+```sh
+npm ci
+npm run build
+npx wrangler@4 dev
+```
+
+Open the address Wrangler prints. Navigate directly to a lesson or calculator URL and reload it to confirm routing. To deploy manually, authenticate with `npx wrangler@4 login` and run `npx wrangler@4 deploy` after building. After deployment, repeat the route checks at the Worker's URL.
 
 ## Troubleshooting
 
