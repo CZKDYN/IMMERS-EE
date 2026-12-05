@@ -236,3 +236,13 @@ All lessons are pending expert review. Focused Chromium course-flow checks passe
 | `/learn/sensors` | 3D · `sensors-lab` | Stimulus, sensor concept, part selection and camera | Three conceptual sensor forms and live response indicator |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. PLC and sensor passed software WebGL input-state pixel changes, part selection, camera controls, reset, and mobile fallbacks. Changed files are recorded in this checkpoint commit. Checkpoint 22 follows.
+
+## 22 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/actuators` | 3D · `actuators-lab` | Position request, part selection, camera and playback | Linear shaft motion and virtual displacement readout |
+| `/learn/relays-and-contactors` | 3D · `relays-and-contactors-lab` | Observed contact state, device comparison, part selection, camera and playback | Generic magnetic control and moving contacts with continuity animation |
+| `/learn/variable-frequency-drives` | 3D · `variable-frequency-drives-lab` | Model frequency, block selection, camera and playback | Functional blocks, qualitative rotating marker and ideal normalized sine |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. All three passed software WebGL for camera and part selection, input-driven model pixel changes, animation and reset. The diagrams passed mobile fallback checks. Changed files are recorded in this checkpoint commit. Checkpoint 23 follows.
