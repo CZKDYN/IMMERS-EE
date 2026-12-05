@@ -207,3 +207,13 @@ All lessons are pending expert review. Focused Chromium course-flow checks passe
 | `/learn/wind-energy-systems` | 3D · `wind-energy-systems-lab` | Relative wind, part selection, camera and playback | Rotating blades, glowing nacelle marker and relative cubic output |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL passed rotating blades and photovoltaic marker animation, model updates, camera and part selection. All three diagram fallbacks passed at 390 px. Removed the two stale upcoming cards from the module page because both lesson topics are available in the registry. Changed files are recorded in this checkpoint commit. Checkpoint 19 follows.
+
+## 19 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/hydroelectric-energy` | 3D · `hydroelectric-energy-lab` | Relative water flow, part selection, camera and playback | Water markers, rotating runner and normalized electrical output |
+| `/learn/geothermal-energy` | VIS · `geothermal-energy-lab` | Geothermal stage and playback | Highlighted thermal stage and heat-flow marker |
+| `/learn/battery-energy-storage-concepts` | 3D · `battery-energy-storage-concepts-lab` | Fictional balance, part selection, camera and playback | Abstract cell layers and a changing normalized stored-energy gauge |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Hydro and storage passed software WebGL selection, orbit, zoom, pan, model-state pixel changes, animation, reset, and mobile fallbacks. The geothermal lesson reuses the three-stage flow diagram. Changed files are recorded in this checkpoint commit. Checkpoint 20 follows.
