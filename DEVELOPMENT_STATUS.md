@@ -295,3 +295,13 @@ All lessons are pending expert review. Focused Chromium course-flow checks passe
 | `/learn/measurement-accuracy-and-uncertainty` | VIS · `measurement-accuracy-and-uncertainty-lab` | Noise scale, sample count and added offset | Synthetic scatter, reference, mean and uncertainty band |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. The wattmeter passed software WebGL display pixel changes, part selection, camera and reset, plus its mobile fallback. The uncertainty scatter uses a deterministic, repeatable sequence and an illustrative standard error. Changed files are recorded in this checkpoint commit. Checkpoint 27 follows.
+
+## 27 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/electric-fields` | 3D · `electric-fields-lab` | Distance, bearing, source sign, selection and camera | Movable positive test marker, directed arrow and inverse-square strength |
+| `/learn/magnetic-fields` | 3D · `magnetic-fields-lab` | Overlay density, direction indicators, selection and camera | Additional exterior field curves and optional arrows from N to S |
+| `/learn/electromagnetic-induction` | 3D · `electromagnetic-induction-lab` | Motion amplitude, part selection, camera and playback | Moving magnet, fixed coil, and synchronized signed response |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL passed geometry changes, part selection, camera controls, magnet playback and reset. All three mobile references rendered with WebGL disabled. Changed files are recorded in this checkpoint commit. Checkpoint 28 follows.
