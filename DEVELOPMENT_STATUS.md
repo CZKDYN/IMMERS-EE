@@ -156,3 +156,24 @@ All three are pending expert review. The focused course-flow checks passed navig
 | `/learn/protection-coordination-fundamentals` | VIS · `protection-coordination-fundamentals-lab` | Fictional outcome | Branch-only gap or common-path gap, with status labels for both branches. |
 
 Both lessons are pending expert review. The diagrams use qualitative indicators and fictional outcomes. Focused Chromium course-flow checks passed state changes, reset, navigation, five explained questions and quiz and bookmark persistence. Changes add `block14*` and register both routes. Checkpoint 15 follows.
+
+## 15 — Electronics verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/resistors` | 3D · `resistors-lab` | Cross-section, modeled resistance, part selection and camera | Generic shell and exposed resistive material, with a live I–V line and current at the marked voltage. |
+| `/learn/capacitors` | 3D · `capacitors-lab` | Target voltage, layer selection, camera and playback | Selectable plate and dielectric geometry, visibly changing opposite charges and an ideal charging curve. |
+| `/learn/inductors` | 3D · `inductors-lab` | Final current, coil/core selection, camera and playback | Magnetic field overlay changes with the ideal current rise. A marker tracks the same response on the graph. |
+
+All three are pending expert review. Focused Chromium checks passed input response, reset, applicable playback, navigation, five-question feedback and quiz and bookmark persistence. Software WebGL passed part selection, camera controls, resistor cutaway pixels, plate charge and field animation, numeric checks, and mobile diagram fallbacks. Changes add `block15*`, `PassiveComponentViewer.tsx`, and shared step-response math. They extend category types, the registry and machine-flow tests, and exclude invisible geometry from equipment picking.
+
+## Prompt 2 completion
+
+Checkpoints 08–15 are complete for all 21 scoped lessons. Each checkpoint has a development commit. Earlier commits in this phase are `74c62d5` (08), `183bd6a` (09), `ac3e3be` (10), `ec4f7c3` (11), `2ffb616` (12), `d8f76f0` (13), and `c0bc2f6` (14). Checkpoint 15 and this phase record share the final commit.
+
+- `npm run lint`, `npm run typecheck`, and `npm run build` passed.
+- The production preview passed direct loads and mobile-width checks for all 21 new routes, the four affected category lists, global search, and reload. The directory contained 41 lessons plus the existing DC practice activity.
+- The 12 new 3D lessons were exercised in Chromium software WebGL and with WebGL disabled for fallback checks. GPU coverage describes this software renderer, and the models remain conceptual.
+- Live verification of the 13 external reference URLs was blocked by the cloud network proxy. Educational review remains pending across the phase.
+
+The next work is Checkpoint 16 in Prompt 3 after owner approval.

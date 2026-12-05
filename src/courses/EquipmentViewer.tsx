@@ -82,7 +82,7 @@ export default function EquipmentViewer<Kind, State>({
       if(Math.hypot(e.clientX-down[0],e.clientY-down[1])>5) return
       const rect=canvas.getBoundingClientRect()
       ray.setFromCamera(new THREE.Vector2(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height),camera)
-      const hit = ray.intersectObject(model, true).find(entry => typeof entry.object.userData.part === 'string')
+      const hit = ray.intersectObject(model, true).find(entry => entry.object.visible && typeof entry.object.userData.part === 'string')
       const part = hit?.object.userData.part
       if (typeof part === 'string') select(part)
     }

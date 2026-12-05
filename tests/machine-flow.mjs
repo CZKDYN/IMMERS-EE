@@ -6,6 +6,9 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:5173'
 const settings = {executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
 const ids=process.argv.slice(2)
 const equipmentParts = {
+  'resistors': ['Resistive element', 'Leads'],
+  'capacitors': ['Dielectric', 'Plates'],
+  'inductors': ['Core', 'Coil'],
   'protective-relays': ['Decision', 'Response signal'],
   'surge-protection-devices': ['Path symbol', 'Housing'],
   'circuit-breakers': ['Fixed contact', 'Support'],
@@ -45,7 +48,20 @@ try {
       await page.getByLabel('Component',{exact:true}).selectOption(part)
       await page.getByText('Selected · ' + part,{exact:true}).waitFor()
       await button('Reset camera').click()
-      if (id === 'protective-relays') {
+      if (id === 'resistors') {
+        before = await snap()
+        await region.locator('.lab-controls select').selectOption('1')
+        await region.getByText('Cross-section · resistive element',{exact:true}).waitFor()
+        assert.ok(!before.equals(await snap()),'resistor cross-section must change WebGL pixels')
+        await region.getByRole('slider',{name:/Model resistance/}).fill('6')
+        await region.getByText(/6 Ω element carries 0.5 A/).waitFor()
+      } else if (id === 'capacitors') {
+        await region.getByRole('slider',{name:/Target voltage/}).fill('3')
+        await region.getByText('Plate charge · ±3.304 normalized units',{exact:true}).waitFor()
+      } else if (id === 'inductors') {
+        await region.getByRole('slider',{name:/Final current/}).fill('3')
+        await region.getByText('Illustrative field · current 1.652 pu',{exact:true}).waitFor()
+      } else if (id === 'protective-relays') {
         await region.locator('.lab-controls select').selectOption('1')
         await region.getByText('Abnormal event recognized',{exact:true}).waitFor()
       } else if (id === 'surge-protection-devices') {
