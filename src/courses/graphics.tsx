@@ -6,8 +6,8 @@ export function Frame({label,summary,children}:{label:string;summary:string;chil
 export function Carriers({speed,time,count=10}:{speed:number;time:number;count?:number}) {
   return <g><rect x="40" y="86" width="440" height="44" rx="18" fill="var(--surface)" stroke="var(--accent)"/>{Array.from({length:count},(_,i)=><circle key={i} cy="108" cx={50+((i*420/count+time*speed)%420+420)%420} r="5" fill="var(--teal)"/>)}</g>
 }
-type PlotProps={label:string;summary:string;xLabel:string;yLabel:string;xMax:number;yMax:number;yMin?:number;fn:(x:number)=>number;marker?:number;area?:boolean;second?:(x:number)=>number}
-export function Plot({label,summary,xLabel,yLabel,xMax,yMax,yMin=0,fn,marker,area,second}:PlotProps) {
+type PlotProps={label:string;summary:string;xLabel:string;yLabel:string;xMax:number;yMax:number;yMin?:number;fn:(x:number)=>number;marker?:number;area?:boolean;second?:(x:number)=>number;third?:(x:number)=>number}
+export function Plot({label,summary,xLabel,yLabel,xMax,yMax,yMin=0,fn,marker,area,second,third}:PlotProps) {
   const x=(v:number)=>55+435*v/xMax
   const y=(v:number)=>174-126*(v-yMin)/(yMax-yMin)
   const path=(f:(v:number)=>number,limit=xMax)=>Array.from({length:181},(_,i)=>{const v=limit*i/180;return (i?'L':'M')+fmt(x(v))+' '+fmt(y(f(v)))}).join(' ')
@@ -18,6 +18,7 @@ export function Plot({label,summary,xLabel,yLabel,xMax,yMax,yMin=0,fn,marker,are
     {area && <path d={path(fn,marker)+' L'+x(marker??xMax)+' '+y(0)+' H55Z'} fill="var(--accent)" opacity=".24"/>}
     <path d={path(fn)} stroke="var(--accent)" strokeWidth="3" fill="none"/>
     {second && <path d={path(second)} stroke="var(--teal)" strokeWidth="2" strokeDasharray="6 4" fill="none"/>}
+    {third && <path d={path(third)} stroke="#ef9b5c" strokeWidth="2" strokeDasharray="2 4" fill="none"/>}
     {marker!==undefined && <circle cx={x(marker)} cy={y(fn(marker))} r="6" fill="var(--teal)" stroke="currentColor"/>}
   </Frame>
 }

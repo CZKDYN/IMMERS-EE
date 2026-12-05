@@ -33,6 +33,25 @@ try {
       await page.getByLabel('Component',{exact:true}).selectOption('Stator')
       await page.getByText('Selected · Stator',{exact:true}).waitFor()
       await button('Reset camera').click()
+      if (id === 'synchronous-motor') {
+        await region.getByRole('slider',{name:/Rotor lag/}).press('Home')
+        await region.getByText(/trails by 0°.*sin δ = 0/).waitFor()
+        await page.getByLabel('Component',{exact:true}).selectOption('Phase B')
+        await region.getByText(/Teal winding group/).waitFor()
+      } else if (id === 'electrical-generator') {
+        await region.getByRole('slider',{name:/Initial loop angle/}).fill('90')
+        await region.getByText(/induces 2 V.*zero load power/).waitFor()
+        await region.locator('.lab-controls select').selectOption('1')
+        await region.getByText(/absorbs 2 W.*1 N·m/).waitFor()
+        await region.getByRole('img',{name:'Mechanical input and load power'}).waitFor()
+      } else if (id === 'alternator') {
+        await region.getByRole('slider',{name:/Initial rotor angle/}).fill('90')
+        await region.getByText(/A = 2 V, B = -1 V, C = -1 V/).waitFor()
+        await page.getByLabel('Component',{exact:true}).selectOption('Phase C')
+        await region.getByText(/Amber winding group/).waitFor()
+        const plot = region.getByRole('img',{name:'Three phase-displaced output voltages'})
+        assert.equal(await plot.locator('path[stroke-width]').count(),3)
+      }
     }else{
       await page.locator('.lesson-directory').getByRole('button',{name:'Squirrel-cage rotor'}).click()
       await page.getByRole('heading',{name:'Squirrel-cage rotor',exact:true}).waitFor()

@@ -66,3 +66,21 @@ Changed files are recorded by this checkpoint commit (git show --stat); see src/
 
 Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons. The existing induction-motor activity retains its specialized viewer at /learn/induction-motor and /quiz. All three passed software WebGL selection, camera, play/pause/reset, assessment, persistence and mobile diagram fallback. Changed legacy Lesson, MotorViewer, motorModel, shared machine viewer and tests.
 Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block06* and registry.ts. Next checkpoint: 07.
+
+## 07 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/synchronous-motor` | 3D · `synchronous-motor-lab` | Rotor lag, component selection and playback | Coupled field and rotor vectors turn at equal speed with a fixed offset. The diagram and readout show the chosen load angle and normalized torque. |
+| `/learn/electrical-generator` | 3D · `electrical-generator-lab` | Starting angle, angular speed, ideal output circuit, component selection and playback | A rotating loop with flux and emf readouts, a synchronized voltage trace and a power plot. The fictitious load draws power equal to the mechanical input in the lossless model. |
+| `/learn/alternator` | 3D · `alternator-lab` | Starting angle, angular speed, component selection and playback | A two-pole rotor and three selectable phase windings, with phase emf readouts and three plotted waveforms displaced by 120 electrical degrees. |
+
+All three lessons have objectives, a worked example, a guided investigation, a reference, and five explained assessment questions. They are pending expert review. The references point to MIT OpenCourseWare and OpenStax. Live link checks from the cloud workspace were blocked by the network proxy.
+
+Changed files include `src/courses/block07.tsx`, `src/courses/block07Content.ts`, `src/courses/MachineLab.tsx`, `src/courses/graphics.tsx`, `src/courses/registry.ts`, `tests/machine-flow.mjs`, and this status log.
+
+- `node tests/course-flow.mjs synchronous-motor electrical-generator alternator` passed input-driven diagram updates, reset, five-question scoring and feedback, saved bookmarks and quiz results, and navigation.
+- `node tests/machine-flow.mjs induction-motor single-phase-induction-motor dc-motor synchronous-motor electrical-generator alternator` passed Chromium software WebGL and mobile fallback checks on all six machine routes. It exercised selection, orbit, zoom, pan on the shared viewer, the original motor's exploded view, and playback and reset. The new model checks confirmed zero torque at zero synchronous load angle, 2 W of generator power at 90° with the ideal load, and balanced alternator voltages of +2 V, −1 V and −1 V.
+- `npm run lint`, `npm run typecheck`, and `npm run build` passed. The local production preview listed all six machine routes and 21 directory entries (20 scoped lessons and the existing DC practice activity). The alternator opened from search and rendered after a direct reload.
+
+Prompt 1 is complete through Checkpoint 07. Checkpoint 08 is the next task for Prompt 2 after approval. The production branch and deployment are outside this checkpoint.
