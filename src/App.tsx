@@ -5,7 +5,7 @@ import { Explore, Home, MissingPage } from './Home'
 import { categories, categoryUrl, getCategoryTopic, lessonUrl } from './catalog'
 import { useStoredState } from './storage'
 import { courses, pathFor } from './courses/registry'
-import type {Progress} from './courses/types'
+import { useProgress } from './progress'
 const CoursePage = lazy(() => import('./courses/CoursePage'))
 import RouteError from './RouteError'
 
@@ -13,7 +13,7 @@ const Lesson = lazy(() => import('./Lesson'))
 const Calculators = lazy(() => import('./Calculators'))
 const Modules = lazy(() => import('./Learning').then((module) => ({ default: module.Modules })))
 const Quiz = lazy(() => import('./Learning').then((module) => ({ default: module.Quiz })))
-const Dashboard = lazy(() => import('./Learning').then((module) => ({ default: module.Dashboard })))
+const Dashboard = lazy(() => import('./Dashboard'))
 const Circuit = lazy(() => import('./Learning').then((module) => ({ default: module.Circuit })))
 const About = lazy(() => import('./Community').then((module) => ({ default: module.About })))
 const Support = lazy(() => import('./Community').then((module) => ({ default: module.Support })))
@@ -152,11 +152,9 @@ function CategoryPage() {
 
 function App() {
   const [theme, setTheme] = useStoredState<'dark' | 'light'>('immersee.theme', 'dark')
-  const [progress, saveProgress] = useStoredState<Progress>('immersee.courses.v1', {})
-  const update = (id: string, patch: Progress[string]) => saveProgress({...progress, [id]: {...progress[id], ...patch}})
-  const [visited, setVisited] = useStoredState('immersee.motor.visited', false)
-  const [bookmarked, setBookmarked] = useStoredState('immersee.motor.bookmarked', false)
-  const [result, setResult] = useStoredState<{ score: number; total: number } | null>('immersee.motor.quiz', null)
+  const { snapshot, setSnapshot, update, saveMotorSections } = useProgress()
+  const progress = snapshot.lessons
+  const motor = progress['induction-motor']
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const previousPath = useRef(pathname)
@@ -189,13 +187,15 @@ function App() {
               <Route path="/explore" element={<Explore />} />
               <Route path="/explore/:category" element={<CategoryPage />} />
               <Route path="/modules" element={<Modules />} />
-              <Route path={lessonUrl} element={<Lesson onVisit={() => { if (!visited) setVisited(true) }} onQuiz={() => navigate('/quiz')} bookmarked={bookmarked} onBookmark={() => setBookmarked(!bookmarked)} />} />
+              <Route path={lessonUrl} element={<Lesson progress={snapshot.motorSections} saveProgress={saveMotorSections}
+                onVisit={() => update('induction-motor', { visited: true })} onQuiz={() => navigate('/quiz')}
+                bookmarked={!!motor?.bookmarked} onBookmark={() => update('induction-motor', { bookmarked: !motor?.bookmarked })} />} />
               <Route path="/learn/:id" element={<CoursePage progress={progress} update={update}/>} />
               <Route path="/learn/:id/quiz" element={<CoursePage progress={progress} update={update} quiz/>} />
               <Route path="/calculators" element={<Calculators />} />
-              <Route path="/quiz" element={<Quiz onComplete={(score, total) => setResult({ score, total })} />} />
+              <Route path="/quiz" element={<Quiz onComplete={(score, total) => update('induction-motor', { visited: true, result: { score, total } })} />} />
               <Route path="/activities/circuit" element={<Circuit />} />
-              <Route path="/my-learning" element={<Dashboard progress={progress} visited={visited} bookmarked={bookmarked} result={result} />} />
+              <Route path="/my-learning" element={<Dashboard snapshot={snapshot} saveProgress={setSnapshot} update={update} />} />
               <Route path="/about" element={<About />} />
               <Route path="/support" element={<Support />} />
               <Route path="/feedback" element={<Feedback />} />

@@ -19,4 +19,11 @@ export type Course = {
 export const slider = (label: string, unit: string, min: number, max: number, initial: number, step = 1): Control => ({label, unit, min, max, initial, step})
 export const select = (label: string, choices: string[], initial = 0): Control => ({label, unit: '', min: 0, max: choices.length-1, initial, step: 1, choices})
 export type Score = {score: number; total: number}
-export type Progress = Record<string, { visited?: boolean; bookmarked?: boolean; result?: Score }>
+export type QuizAttempt = Score & { at?: number }
+export type Progress = Record<string, {
+  visited?: boolean
+  visitedAt?: number
+  bookmarked?: boolean
+  result?: Score
+  attempts?: QuizAttempt[]
+}>

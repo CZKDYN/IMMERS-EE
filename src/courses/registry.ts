@@ -42,3 +42,4 @@ export const library = [
   ...courses.map(({id, category, title, activity}) => ({id, category, title, path: pathFor(id), level: activity.mode + ' lesson'})),
 ]
 export const categoryTopics = (category: string) => library.filter(topic => topic.category === category)
+export const curriculum = library.filter(item => item.id !== 'dc-circuit')

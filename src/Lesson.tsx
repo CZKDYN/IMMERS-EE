@@ -6,9 +6,11 @@ import {
 } from 'lucide-react'
 import MotorViewer from './MotorViewer'
 import type { MotorPartId } from './motorModel'
-import { useStoredState } from './storage'
+import type { MotorSections } from './progress'
 
 type LessonProps = {
+  progress: MotorSections
+  saveProgress: (value: MotorSections) => void
   onQuiz: () => void
   onVisit: () => void
   bookmarked: boolean
@@ -133,8 +135,7 @@ function QuickCheck() {
   )
 }
 
-export default function Lesson({ onQuiz, onVisit, bookmarked, onBookmark }: LessonProps) {
-  const [progress, saveProgress] = useStoredState('immersee.motor.progress', { step: 0, viewed: [0] })
+export default function Lesson({ onQuiz, onVisit, bookmarked, onBookmark, progress, saveProgress }: LessonProps) {
   const step = stages[progress.step] ? progress.step : 0
   const [selected, setSelected] = useState<MotorPartId>(() => step === 0 ? 'stator' : stages[step].selected)
   const onVisitRef = useRef(onVisit)

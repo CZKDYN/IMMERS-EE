@@ -1,11 +1,11 @@
-import { courses, library, pathFor } from './courses/registry'
+import { curriculum, library, pathFor } from './courses/registry'
 import { CourseLinks } from './courses/CourseLinks'
-import type {Course, Progress} from './courses/types'
+import type {Course} from './courses/types'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Activity, ArrowLeft, ArrowRight, Bookmark, BookOpen, Check, CircleHelp,
-  Clock3, GraduationCap, History, Layers3, RotateCcw, Target, Trophy, X, Zap,
+  Activity, ArrowLeft, ArrowRight, BookOpen, Check, CircleHelp,
+  Clock3, Layers3, RotateCcw, Target, Trophy, X, Zap,
 } from 'lucide-react'
 import './learning.css'
 
@@ -34,7 +34,7 @@ export function Modules() {
         </div>
         <img src="/images/motor-hero.webp" alt="Cutaway of an electric motor showing its copper windings" />
       </article>
-      <section className="learning-section"><h2>Learning library · {library.length} topics</h2><CourseLinks topics={library}/></section>
+      <section className="learning-section"><h2>Learning library · {curriculum.length} lessons</h2><CourseLinks topics={library}/></section>
       <section className="learning-section" aria-labelledby="practiceActivities">
         <h2 id="practiceActivities">Practice activities</h2>
         <div className="learning-activity-list">
@@ -327,71 +327,6 @@ export function Quiz({ onComplete, course }: { course?: Course; onComplete: (sco
           </form>
         </section>
       )}
-    </div>
-  )
-}
-
-export function Dashboard({ visited, bookmarked, result, progress }: {
-  progress: Progress
-  visited: boolean
-  bookmarked: boolean
-  result: { score: number; total: number } | null
-}) {
-  const all: Progress = {...progress, 'induction-motor': {visited, bookmarked, result: result ?? undefined}}
-  const completed = Object.values(all).filter(entry=>entry.result).length
-  const total = courses.length + 1
-  const stats = [
-    { name: 'Modules explored', value: Object.values(all).filter(entry=>entry.visited).length, icon: BookOpen },
-    { name: 'Completed modules', value: completed + ' / ' + total, icon: Check },
-  ]
-
-  return (
-    <div className="learning-shell">
-      <header className="learning-heading">
-        <p className="learning-eyebrow"><GraduationCap size={17} /> Student dashboard</p>
-        <h1>My Learning</h1>
-        <p>Welcome to your learning space. Pick up a module, review your quiz results, or revisit a saved topic.</p>
-      </header>
-      <div className="learning-stat-grid">
-        {stats.map(({ name, value, icon: Icon }) => (
-          <section className="learning-card learning-stat" key={name}>
-            <span className="learning-icon"><Icon size={21} /></span>
-            <div><strong>{value}</strong><p>{name}</p></div>
-          </section>
-        ))}
-      </div>
-      <div className="learning-dashboard-grid">
-        <section className="learning-card learning-dashboard-main">
-          <h2>{visited && !result ? 'Continue Learning' : 'Recommended Module'}</h2>
-          <div className="learning-dashboard-motor">
-            <img src="/images/motor-hero.webp" alt="" />
-            <div>
-              <p className="learning-tag">Electrical Machines</p>
-              <h3>{motorTitle}</h3>
-              <p>{result ? 'Revisit the motor and review its working principle.' : 'Explore how three-phase electricity creates rotation.'}</p>
-              <Link to={motorPath} className="learning-inline-link">{result ? 'Review module' : visited ? 'Resume module' : 'Start module'} <ArrowRight size={16} /></Link>
-            </div>
-          </div>
-          <div className="learning-dashboard-progress">
-            <p><strong>Learning progress</strong><span>{completed} of {total} completed</span></p>
-            <progress aria-label="Available modules completed" max={total} value={completed} />
-          </div>
-        </section>
-        <section className="learning-card learning-dashboard-side">
-          {([
-            ['Bookmarked topics', 'bookmarked', Bookmark],
-            ['Recently viewed', 'visited', History],
-            ['Completed modules', 'result', Check],
-            ['Quiz results', 'result', Target],
-          ] as const).map(([heading, field, Icon]) => {
-            const rows = library.filter(item => all[item.id]?.[field])
-            return <section key={heading}><h2><Icon size={19}/>{heading}</h2>
-              {rows.length ? rows.map(item=><Link className="learning-dashboard-row" key={item.id} to={item.path}>
-                {item.title}{heading === 'Quiz results' && <strong>{all[item.id].result?.score}/{all[item.id].result?.total}</strong>}
-              </Link>) : <p>No entries yet.</p>}</section>
-          })}
-        </section>
-      </div>
     </div>
   )
 }

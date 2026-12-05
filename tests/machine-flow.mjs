@@ -145,8 +145,8 @@ try {
       }
       await page.getByRole('heading',{name:'Assessment complete'}).waitFor()
       await page.reload()
-      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('immersee.motor.quiz')).total),5)
-      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('immersee.motor.bookmarked'))),true)
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('immersee.progress.v2')).lessons['induction-motor'].result.total),5)
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('immersee.progress.v2')).lessons['induction-motor'].bookmarked),true)
     }
     console.log(id,'passed WebGL selection, camera, interaction and reset')
   }
