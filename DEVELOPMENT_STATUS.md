@@ -355,3 +355,12 @@ Checkpoints 24–31 are complete for all 22 scoped lessons. The earlier checkpoi
 - The cloud network proxy blocked live checks of all 14 distinct external reference URLs. Educational expert review remains pending. The WebGL checks cover Chromium software rendering.
 
 Prompt 5 begins at Checkpoint 32 after owner approval. Its final eight checkpoints cover the remaining ten lesson topics from the 95-topic plan.
+
+## 32 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/engineering-design-documentation` | VIS · `engineering-design-documentation-lab` | Document section | Highlighted section and its purpose |
+| `/learn/electrical-safety-and-design-principles` | VIS · `electrical-safety-and-design-principles-lab` | Fictional situation and response | Safer or unresolved outcome and explanation |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Changed files are recorded in this checkpoint commit. Checkpoint 33 follows.
