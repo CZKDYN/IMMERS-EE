@@ -305,3 +305,13 @@ All lessons are pending expert review. Focused Chromium course-flow checks passe
 | `/learn/electromagnetic-induction` | 3D · `electromagnetic-induction-lab` | Motion amplitude, part selection, camera and playback | Moving magnet, fixed coil, and synchronized signed response |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL passed geometry changes, part selection, camera controls, magnet playback and reset. All three mobile references rendered with WebGL disabled. Changed files are recorded in this checkpoint commit. Checkpoint 28 follows.
+
+## 28 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/faradays-law` | VIS · `faradays-law-lab` | Flux amplitude, frequency and synchronized playback | Side-by-side flux and negative-derivative traces |
+| `/learn/lenzs-law` | VIS · `lenzs-law-lab` | Growth or shrinkage of inward or outward flux | Opposing directed arrows with an explicit outward reference |
+| `/learn/magnetic-flux` | 3D · `magnetic-flux-lab` | Surface angle, field magnitude, part selection and camera | Rotated surface, field and normal arrows, projected area and signed flux |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. The flux model passed software WebGL rotation, camera controls, state change, reset and the mobile diagram fallback. The Faraday graphs share their playback clock. Changed files are recorded in this checkpoint commit. Checkpoint 29 follows.
