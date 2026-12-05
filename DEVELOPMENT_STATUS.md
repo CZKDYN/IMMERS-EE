@@ -35,3 +35,11 @@ Changed files are recorded by this checkpoint commit (git show --stat); see src/
 
 Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons.
 Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block02* and registry.ts. Next checkpoint: 03.
+
+## 03 — verified
+- `/learn/series-circuits` · VIS · `series-circuits-lab` · two resistances → shared current and drops
+- `/learn/parallel-circuits` · VIS · `parallel-circuits-lab` · two branch resistances and time → current division and carrier markers
+- `/learn/series-parallel-circuits` · VIS · `series-parallel-circuits-lab` · network topology values → terminal equivalent, lead and branch quantities
+
+Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons.
+Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block03* and registry.ts. Next checkpoint: 04.
