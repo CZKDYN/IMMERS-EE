@@ -286,3 +286,12 @@ All lessons are pending expert review. Focused Chromium course-flow checks passe
 | `/learn/oscilloscope` | 3D · `oscilloscope-lab` | Mathematical amplitude and frequency, part selection, camera and playback | Animated 3D screen trace and labeled time-domain fallback |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL passed part and camera controls, pixel changes for both meter displays and the scope waveform, scope playback, and mobile fallbacks. Changed files are recorded in this checkpoint commit. Checkpoint 26 follows.
+
+## 26 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/wattmeter` | 3D · `wattmeter-lab` | Synthetic RMS dataset, part selection and camera | Updating watt readout and explanation of power factor |
+| `/learn/measurement-accuracy-and-uncertainty` | VIS · `measurement-accuracy-and-uncertainty-lab` | Noise scale, sample count and added offset | Synthetic scatter, reference, mean and uncertainty band |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. The wattmeter passed software WebGL display pixel changes, part selection, camera and reset, plus its mobile fallback. The uncertainty scatter uses a deterministic, repeatable sequence and an illustrative standard error. Changed files are recorded in this checkpoint commit. Checkpoint 27 follows.
