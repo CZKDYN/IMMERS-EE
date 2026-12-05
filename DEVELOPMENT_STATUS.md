@@ -364,3 +364,13 @@ Prompt 5 begins at Checkpoint 32 after owner approval. Its final eight checkpoin
 | `/learn/electrical-safety-and-design-principles` | VIS · `electrical-safety-and-design-principles-lab` | Fictional situation and response | Safer or unresolved outcome and explanation |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Changed files are recorded in this checkpoint commit. Checkpoint 33 follows.
+
+## 33 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/introduction-to-control-systems` | VIS · `introduction-to-control-systems-lab` | Abstract input and playback | Animated block path and a first-order response |
+| `/learn/open-loop-control` | VIS · `open-loop-control-lab` | Fixed command, disturbance and playback | Time trace and unchanged command reference |
+| `/learn/closed-loop-control` | VIS · `closed-loop-control-lab` | Feedback state, signed disturbance and playback | Comparison traces, error readout and measurement-return arrow |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Changed files are recorded in this checkpoint commit. Checkpoint 34 follows.
