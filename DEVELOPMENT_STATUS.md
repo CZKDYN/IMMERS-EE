@@ -43,3 +43,11 @@ Changed files are recorded by this checkpoint commit (git show --stat); see src/
 
 Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons.
 Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block03* and registry.ts. Next checkpoint: 04.
+
+## 04 — verified
+- `/learn/kirchhoffs-current-law` · VIS · `kirchhoffs-current-law-lab` · feed and share → branch flow arrows and conservation residual
+- `/learn/kirchhoffs-voltage-law` · VIS · `kirchhoffs-voltage-law-lab` · rise and drop fraction → signed node potentials and closure
+- `/learn/rc-rl-circuits` · VIS · `rc-rl-circuits-lab` · storage state and normalized τ → capacitor voltage or inductor current rise
+
+Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons.
+Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block04* and registry.ts. Next checkpoint: 05.
