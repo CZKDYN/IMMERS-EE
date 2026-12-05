@@ -27,3 +27,11 @@ Checkpoint 00 verified: TypeScript and the focused legacy route and missing-less
 
 Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons. All three passed input, reset, bookmark, five-question scoring, reload and dashboard checks. Timed drift also passed play/pause. Shared graphics, question authoring and browser test updated.
 Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block01* and registry.ts. Next checkpoint: 02.
+
+## 02 — verified
+- `/learn/power-and-energy` · VIS · `power-and-energy-lab` · power and duration → shaded energy rectangle
+- `/learn/ac-and-dc` · VIS · `ac-and-dc-lab` · frequency, amplitude, time → AC/DC traces
+- `/learn/material-carriers` · VIS · `material-carriers-lab` · material and time → representative population and speed
+
+Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons.
+Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block02* and registry.ts. Next checkpoint: 03.

@@ -1,6 +1,7 @@
+import { block02 } from './block02Content'
 import { block01 } from './block01Content'
 import type { Course } from './types'
-export const courses: Course[] = [...block01]
+export const courses: Course[] = [...block01, ...block02]
 export const pathFor = (id: string) => '/learn/' + id
 export const library = [
   {id: 'induction-motor', category: 'machines', title: 'Three-Phase Induction Motor', path: pathFor('induction-motor'), level: '3D lesson'},
