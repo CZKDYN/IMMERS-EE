@@ -1,0 +1,9 @@
+import type { Course } from './types'
+export const courses: Course[] = []
+export const pathFor = (id: string) => '/learn/' + id
+export const library = [
+  {id: 'induction-motor', category: 'machines', title: 'Three-Phase Induction Motor', path: pathFor('induction-motor'), level: '3D lesson'},
+  {id: 'dc-circuit', category: 'circuits', title: 'Interactive DC Circuit', path: '/activities/circuit', level: 'Practice activity'},
+  ...courses.map(({id, category, title, activity}) => ({id, category, title, path: pathFor(id), level: activity.mode + ' lesson'})),
+]
+export const categoryTopics = (category: string) => library.filter(topic => topic.category === category)
