@@ -324,3 +324,13 @@ All lessons are pending expert review. Focused Chromium course-flow checks passe
 | `/learn/magnetic-circuits` | VIS · `magnetic-circuits-lab` | Normalized magnetic drive and reluctance | Flux-path width, numeric comparison and live linear relationship plot |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. The force scene passed camera and part controls, software WebGL vector changes, reset and mobile fallback. The circuit has normalized academic parameters. Changed files are recorded in this checkpoint commit. Checkpoint 30 follows.
+
+## 30 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/electrical-engineering-symbols` | VIS · `electrical-engineering-symbols-lab` | Symbol shape | Instant match highlight and meaning |
+| `/learn/schematic-diagram-interpretation` | VIS · `schematic-diagram-interpretation-lab` | Selected function | Highlighted relationships beside a fictional schematic symbol |
+| `/learn/single-line-diagrams` | VIS · `single-line-diagrams-lab` | Grouped stage and playback | Highlighted functional group and animated high-level energy path |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. The three diagram activities use a fictional glossary and abstract links. The single-line path also passed the playback check. Changed files are recorded in this checkpoint commit. Checkpoint 31 follows.
