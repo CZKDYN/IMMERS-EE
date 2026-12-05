@@ -108,3 +108,13 @@ The change adds `block08*`, transformer geometry and views, and a shared equipme
 | `/learn/electrical-transmission` | VIS · `electrical-transmission-lab` | Normalized sending voltage and playback | Animated conceptual transfer, current readout, delivered power and resistive loss. |
 
 All three lessons are pending expert review. Each has a guided observation, worked example, five explained assessment questions and a reading reference. The focused Chromium course-flow suite passed input-driven visualization, animation, reset, navigation, explanations, bookmarks, and saved quiz results for all three. Changes add `block09*` and register the power category in the course types and registry. Checkpoint 10 follows.
+
+## 10 — Power Systems verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/electrical-distribution` | VIS · `electrical-distribution-lab` | Study branch and playback | A marker traces a selected branch, with individual fictional demands and a conserved total. |
+| `/learn/electrical-substations` | 3D · `electrical-substations-lab` | Energy path segment, part selection, camera and playback | Selectable generic objects with an animated marker and diagram at each abstract transfer stage. |
+| `/learn/transmission-towers-and-insulators` | 3D · `transmission-towers-and-insulators-lab` | Overlay selection, part selection and camera | Rotatable tower, conductors, and insulator discs with an optional qualitative field overlay and matching diagram. |
+
+All three are pending expert review. Chromium course-flow checks passed for controls, reset, relevant playback, navigation, five explained quiz questions and persisted bookmarks and results. Software WebGL checks passed for both 3D scenes, including camera movement, selection, substation playback and an observed change in the tower overlay pixels. Both diagram fallbacks fit the 390-pixel viewport. Changes add `block10*` and `GridViewer.tsx`, and update the registry and machine-flow tests. Checkpoint 11 follows.

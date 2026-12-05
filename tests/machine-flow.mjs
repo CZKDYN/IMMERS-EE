@@ -6,6 +6,8 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:5173'
 const settings = {executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
 const ids=process.argv.slice(2)
 const equipmentParts = {
+  'electrical-substations': ['Bus', 'Support'],
+  'transmission-towers-and-insulators': ['Tower', 'Conductors'],
   'single-phase-transformer': ['Primary', 'Secondary'],
   'three-phase-transformer': ['Phase B', 'Phase C'],
 }
@@ -38,7 +40,15 @@ try {
       await page.getByLabel('Component',{exact:true}).selectOption(part)
       await page.getByText('Selected · ' + part,{exact:true}).waitFor()
       await button('Reset camera').click()
-      if (id === 'single-phase-transformer') {
+      if (id === 'transmission-towers-and-insulators') {
+        before = await snap()
+        await region.locator('.lab-controls select').selectOption('1')
+        await region.getByText('Conceptual field / insulation overlay',{exact:true}).waitFor()
+        assert.ok(!before.equals(await snap()),'tower overlay must change WebGL pixels')
+      } else if (id === 'electrical-substations') {
+        await region.locator('.lab-controls select').selectOption('1')
+        await region.getByText(/marker passes the transformer/).waitFor()
+      } else if (id === 'single-phase-transformer') {
         await region.getByRole('slider',{name:/Initial phase/}).fill('90')
         await region.getByRole('slider',{name:/turns ratio/}).fill('2')
         await region.getByText(/Input 1 pu, output 2 pu/).waitFor()
@@ -73,11 +83,13 @@ try {
       await button('Exploded').click()
       assert.ok(!before.equals(await snap()),'exploded geometry')
     }
-    await button(legacy?'Animate':'Play').click()
-    before=await snap()
-    await page.waitForTimeout(210)
-    assert.ok(!before.equals(await snap()),id+' motion should alter rendered WebGL pixels')
-    await button('Pause').click()
+    if (await button(legacy?'Animate':'Play').count()) {
+      await button(legacy?'Animate':'Play').click()
+      before=await snap()
+      await page.waitForTimeout(210)
+      assert.ok(!before.equals(await snap()),id+' motion should alter rendered WebGL pixels')
+      await button('Pause').click()
+    }
     await button(legacy?'Reset model controls and camera':'Reset activity').click()
     if(legacy){
       assert.equal(await button('Exploded').getAttribute('aria-pressed'),'false')
@@ -97,7 +109,7 @@ try {
       assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('immersee.motor.quiz')).total),5)
       assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('immersee.motor.bookmarked'))),true)
     }
-    console.log(id,'passed WebGL selection, camera, animation and reset')
+    console.log(id,'passed WebGL selection, camera, interaction and reset')
   }
   assert.deepEqual(errors,[])
 }finally {await browser.close()}
