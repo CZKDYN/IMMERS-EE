@@ -246,3 +246,23 @@ All lessons are pending expert review. Focused Chromium course-flow checks passe
 | `/learn/variable-frequency-drives` | 3D · `variable-frequency-drives-lab` | Model frequency, block selection, camera and playback | Functional blocks, qualitative rotating marker and ideal normalized sine |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. All three passed software WebGL for camera and part selection, input-driven model pixel changes, animation and reset. The diagrams passed mobile fallback checks. Changed files are recorded in this checkpoint commit. Checkpoint 23 follows.
+
+## 23 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/human-machine-interfaces` | VIS · `human-machine-interfaces-lab` | Synthetic baseline, comparison target and playback | Fictional display, moving value bar and labeled status indicator |
+| `/learn/automated-control-concepts` | VIS · `automated-control-concepts-lab` | Feedback case, fictional target and playback | Process/target plot and animated measurement return |
+
+The two lessons are pending expert review. Focused Chromium checks passed input response, playback, reset, navigation, five explained questions and quiz and bookmark persistence for both. Changes add `block23*` and register the two lessons.
+
+## Prompt 3 completion
+
+Checkpoints 16–23 are complete for all 22 scoped lessons. The checkpoint commits are `fa11b0b` (16), `27e446e` (17), `01a9a02` (18), `08ffe5c` (19), `168e220` (20), `5a81265` (21), and `8006d7b` (22). Checkpoint 23 and this phase record share the final commit.
+
+- `npm run lint`, `npm run typecheck`, and `npm run build` passed.
+- Twenty-two new routes passed focused lesson exercises. The 13 new 3D lessons also passed Chromium software WebGL tests for camera, part selection, visual state change, applicable playback and reset. The fallback diagrams loaded at 390 pixels with WebGL disabled.
+- The production preview passed direct visits to all 22 new routes, the three category lists, global search and reload, mobile layout, and numeric checks for amplifier clipping, XOR, normalized wind power, and the simulated PLC output. The directory showed 63 lessons and the existing DC practice activity.
+- The cloud network proxy blocked live checks of all 17 external reference URLs. All content remains pending educational expert review. WebGL results describe Chromium software rendering.
+
+Checkpoint 24 is the first task of Prompt 4 after owner approval.
