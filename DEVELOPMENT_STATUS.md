@@ -276,3 +276,13 @@ Checkpoint 24 is the first task of Prompt 4 after owner approval.
 | `/learn/ammeter` | 3D · `ammeter-lab` | Synthetic sample, part selection and camera | 3D number updates with current in amperes |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL passed input-driven digit changes, part selection, camera and reset for both meters. Their text and diagram fallbacks passed at mobile width. Changed files are recorded in this checkpoint commit. Checkpoint 25 follows.
+
+## 25 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/ohmmeter` | 3D · `ohmmeter-lab` | Synthetic resistance sample, part selection and camera | 3D digits and an equivalent reading in ohms |
+| `/learn/digital-multimeter` | 3D · `digital-multimeter-lab` | Simulated display example, part selection and camera | Shared instrument display with distinct values and units in the fallback |
+| `/learn/oscilloscope` | 3D · `oscilloscope-lab` | Mathematical amplitude and frequency, part selection, camera and playback | Animated 3D screen trace and labeled time-domain fallback |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL passed part and camera controls, pixel changes for both meter displays and the scope waveform, scope playback, and mobile fallbacks. Changed files are recorded in this checkpoint commit. Checkpoint 26 follows.
