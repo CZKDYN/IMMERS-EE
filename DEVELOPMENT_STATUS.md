@@ -415,3 +415,9 @@ Focused Chromium progress-flow passed legacy migration, category totals, restore
 - Changed files: `src/App.tsx` restores single-Escape keyboard dismissal of search, `tests/curriculum-flow.mjs` audits the published library, `tests/{course-flow,equipment-flow,machine-flow}.mjs` extend browser coverage, and this log. Next: checkpoint 39.
 
 Local Wrangler generates a `.wrangler/` cache. Git and ESLint now ignore that generated directory. Lint and type checking passed with the local Worker running.
+
+## 39 — release review ready
+
+Wrangler 4.171.0 dry-run accepted the production `dist/` directory (72 files). Local Wrangler browser tests passed library/search, category routes, keyboard and mobile behavior, direct navigation and refresh on deep lesson and quiz URLs, calculators, local progress, feedback and the induction motor’s mobile fallback. The existing `wrangler.jsonc` is unchanged from the start of this phase and `public/_redirects` is absent. The remote account’s `workers.dev` setting was unavailable for inspection. The live endpoint request stopped at a proxy CONNECT HTTP 403.
+
+Updated `README.md`, `RELEASE_NOTES.md` and this log. The development branch is ready for a pull request targeting `main`. Remaining after Prompt 5: expert content review, owner approval for merge and deployment, then live verification of the released routes where accessible.
