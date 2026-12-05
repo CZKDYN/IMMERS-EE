@@ -11,7 +11,7 @@ export type Activity = {
 }
 export type Assessment = { kind: 'choice'; format: string; prompt: string; options: string[]; answer: number; explanation: string }
 export type Course = {
-  id: string; title: string; category: 'fundamentals' | 'circuits' | 'machines'
+  id: string; title: string; category: 'fundamentals' | 'circuits' | 'machines' | 'power'
   objectives: string[]; concept: string; application: string; example: string
   investigation: string; reference: { title: string; url: string }
   activity: Activity; questions: Assessment[]

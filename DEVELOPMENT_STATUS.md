@@ -98,3 +98,13 @@ Both lessons are pending expert review and use ideal core models and relative ge
 - Type-checking and the Chromium software WebGL suite passed for both transformers and the existing single-phase induction motor. Checks included component selection, orbit, zoom, pan, play/pause/reset and mobile diagram fallback. The transformer checks verified 1 pu in → 2 pu out at ratio 2 and fluxes +1, −0.5, −0.5 pu at phase 0°.
 
 The change adds `block08*`, transformer geometry and views, and a shared equipment viewer extracted from the machine viewer. The registry and WebGL tests include both routes. Checkpoint 09 follows.
+
+## 09 — Power Systems verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/introduction-to-power-systems` | VIS · `introduction-to-power-systems-lab` | System stage and playback | Highlighted stage and an animated marker on the selected transfer path. |
+| `/learn/power-generation` | VIS · `power-generation-lab` | Energy source and playback | Four distinct conversion paths and a conserved energy split using fictional values. |
+| `/learn/electrical-transmission` | VIS · `electrical-transmission-lab` | Normalized sending voltage and playback | Animated conceptual transfer, current readout, delivered power and resistive loss. |
+
+All three lessons are pending expert review. Each has a guided observation, worked example, five explained assessment questions and a reading reference. The focused Chromium course-flow suite passed input-driven visualization, animation, reset, navigation, explanations, bookmarks, and saved quiz results for all three. Changes add `block09*` and register the power category in the course types and registry. Checkpoint 10 follows.
