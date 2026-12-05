@@ -127,3 +127,13 @@ All three are pending expert review. Chromium course-flow checks passed for cont
 | `/learn/introduction-to-power-quality` | VIS · `introduction-to-power-quality-lab` | Waveform example and cursor playback | Comparison of an ideal reference against a dip, third harmonic, or interruption, with explanatory text. |
 
 Both lessons are pending expert review. Focused Chromium course-flow tests passed controls, animation, reset, navigation, five-question feedback, bookmarks and quiz persistence. Software WebGL passed enclosure pixel changes, component selection, camera, playback and reset. The transformer fallback passed with WebGL disabled at mobile width. Changes add `block11*` and `DistributionTransformerViewer.tsx` and update the registry and machine-flow tests. Checkpoint 12 follows.
+
+## 12 — Electrical Protection verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/fundamentals-of-electrical-protection` | VIS · `fundamentals-of-electrical-protection-lab` | Fictional scenario | Before-and-after interruption on an upper, lower, or shared path. |
+| `/learn/circuit-breakers` | 3D · `circuit-breakers-lab` | Observed state, camera, part selection and playback | Selectable contacts and housing, contact separation, and a flow marker that stops before the gap in the protective state. |
+| `/learn/fuses` | 3D · `fuses-lab` | Observed element state, camera and part selection | Selectable cutaway with an intact link or visible gap. |
+
+All three lessons are pending expert review. Focused course-flow checks passed navigation, input-driven diagram changes, reset, applicable playback, five explained questions and quiz and bookmark persistence. The initial fuse WebGL test exposed a cutaway facing away from the camera. The rerun verified canvas changes for both interruptions, component selection, camera controls, applicable playback, reset, and mobile fallbacks. Changes add `block12*` and `ProtectionViewer.tsx`, extend the registry and category type, and update machine-flow tests. Checkpoint 13 follows.

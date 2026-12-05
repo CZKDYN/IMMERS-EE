@@ -6,6 +6,8 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:5173'
 const settings = {executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
 const ids=process.argv.slice(2)
 const equipmentParts = {
+  'circuit-breakers': ['Fixed contact', 'Support'],
+  'fuses': ['End caps', 'Housing'],
   'distribution-transformers': ['Core', 'Housing'],
   'electrical-substations': ['Bus', 'Support'],
   'transmission-towers-and-insulators': ['Tower', 'Conductors'],
@@ -41,7 +43,12 @@ try {
       await page.getByLabel('Component',{exact:true}).selectOption(part)
       await page.getByText('Selected · ' + part,{exact:true}).waitFor()
       await button('Reset camera').click()
-      if (id === 'distribution-transformers') {
+      if (id === 'circuit-breakers' || id === 'fuses') {
+        before = await snap()
+        await region.locator('.lab-controls select').selectOption('1')
+        await region.getByText('Interrupted path',{exact:true}).waitFor()
+        assert.ok(!before.equals(await snap()),id+' interruption must change WebGL pixels')
+      } else if (id === 'distribution-transformers') {
         before = await snap()
         await region.locator('.lab-controls select').selectOption('1')
         await region.getByText(/enclosure groups and protects/).waitFor()
