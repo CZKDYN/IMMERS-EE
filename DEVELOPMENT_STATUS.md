@@ -217,3 +217,12 @@ All lessons are pending expert review. Focused Chromium course-flow checks passe
 | `/learn/battery-energy-storage-concepts` | 3D · `battery-energy-storage-concepts-lab` | Fictional balance, part selection, camera and playback | Abstract cell layers and a changing normalized stored-energy gauge |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Hydro and storage passed software WebGL selection, orbit, zoom, pan, model-state pixel changes, animation, reset, and mobile fallbacks. The geothermal lesson reuses the three-stage flow diagram. Changed files are recorded in this checkpoint commit. Checkpoint 20 follows.
+
+## 20 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/renewable-energy-conversion` | VIS · `renewable-energy-conversion-lab` | Source scenario, fictional input energy and playback | Animated conversion paths, normalized output fraction and conserved energy readouts |
+| `/learn/introduction-to-inverters` | VIS · `introduction-to-inverters-lab` | Waveform view and playback | Steady DC reference, alternating sine trace and moving sample marker |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Both animated VIS activities keep normalized or fictional scales. Changed files are recorded in this checkpoint commit. Checkpoint 21 follows.
