@@ -177,3 +177,13 @@ Checkpoints 08–15 are complete for all 21 scoped lessons. Each checkpoint has 
 - Live verification of the 13 external reference URLs was blocked by the cloud network proxy. Educational review remains pending across the phase.
 
 The next work is Checkpoint 16 in Prompt 3 after owner approval.
+
+## 16 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/diodes` | 3D · `diodes-lab` | Normalized bias, part selection and camera | Junction barrier geometry and a live current characteristic |
+| `/learn/transistors` | 3D · `transistors-lab` | Abstract input, part selection and camera | Emitter, base and collector cross-section with a bounded response plot |
+| `/learn/leds` | 3D · `leds-lab` | Normalized input, part selection, camera and playback | Animated outward markers and labeled emitting layers |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL pixel checks passed orbit, zoom, pan and input-driven geometry for all three, with LED animation and mobile fallbacks. The chart primitive now supports signed horizontal axes. Changed files are recorded in this checkpoint commit. Checkpoint 17 follows.
