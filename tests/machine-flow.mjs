@@ -6,6 +6,8 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:5173'
 const settings = {executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
 const ids=process.argv.slice(2)
 const equipmentParts = {
+  'protective-relays': ['Decision', 'Response signal'],
+  'surge-protection-devices': ['Path symbol', 'Housing'],
   'circuit-breakers': ['Fixed contact', 'Support'],
   'fuses': ['End caps', 'Housing'],
   'distribution-transformers': ['Core', 'Housing'],
@@ -43,7 +45,15 @@ try {
       await page.getByLabel('Component',{exact:true}).selectOption(part)
       await page.getByText('Selected · ' + part,{exact:true}).waitFor()
       await button('Reset camera').click()
-      if (id === 'circuit-breakers' || id === 'fuses') {
+      if (id === 'protective-relays') {
+        await region.locator('.lab-controls select').selectOption('1')
+        await region.getByText('Abnormal event recognized',{exact:true}).waitFor()
+      } else if (id === 'surge-protection-devices') {
+        before = await snap()
+        await region.locator('.lab-controls select').selectOption('1')
+        await region.getByText('Transient comparison',{exact:true}).last().waitFor()
+        assert.ok(!before.equals(await snap()),'transient must change WebGL pixels')
+      } else if (id === 'circuit-breakers' || id === 'fuses') {
         before = await snap()
         await region.locator('.lab-controls select').selectOption('1')
         await region.getByText('Interrupted path',{exact:true}).waitFor()

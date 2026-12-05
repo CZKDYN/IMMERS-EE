@@ -137,3 +137,13 @@ Both lessons are pending expert review. Focused Chromium course-flow tests passe
 | `/learn/fuses` | 3D · `fuses-lab` | Observed element state, camera and part selection | Selectable cutaway with an intact link or visible gap. |
 
 All three lessons are pending expert review. Focused course-flow checks passed navigation, input-driven diagram changes, reset, applicable playback, five explained questions and quiz and bookmark persistence. The initial fuse WebGL test exposed a cutaway facing away from the camera. The rerun verified canvas changes for both interruptions, component selection, camera controls, applicable playback, reset, and mobile fallbacks. Changes add `block12*` and `ProtectionViewer.tsx`, extend the registry and category type, and update machine-flow tests. Checkpoint 13 follows.
+
+## 13 — Electrical Protection verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/protective-relays` | 3D · `protective-relays-lab` | Fictional signal case, component selection, camera and playback | Selectable enclosure and sensing, decision and response blocks, with an animated signal path and matching diagram. |
+| `/learn/surge-protection-devices` | 3D · `surge-protection-devices-lab` | Steady or transient case, component selection and camera | Selectable conceptual limiter and transient highlight, with normalized input and reduced-peak traces. |
+| `/learn/grounding-and-bonding-concepts` | VIS · `grounding-and-bonding-concepts-lab` | Purpose overlay | Shared potential band or conceptual earth reference plane, with distinct explanations. |
+
+All three are pending expert review. The focused course-flow checks passed navigation, input response, applicable playback, reset, five-question feedback and local persistence. The relay and surge model passed software WebGL selection, camera, their respective signal animation or transient pixel change, reset and mobile fallback. Changes add `block13*` and `SignalProtectionViewer.tsx`, and update the registry and machine-flow tests. Checkpoint 14 follows.
