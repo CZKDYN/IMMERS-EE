@@ -118,3 +118,12 @@ All three lessons are pending expert review. Each has a guided observation, work
 | `/learn/transmission-towers-and-insulators` | 3D · `transmission-towers-and-insulators-lab` | Overlay selection, part selection and camera | Rotatable tower, conductors, and insulator discs with an optional qualitative field overlay and matching diagram. |
 
 All three are pending expert review. Chromium course-flow checks passed for controls, reset, relevant playback, navigation, five explained quiz questions and persisted bookmarks and results. Software WebGL checks passed for both 3D scenes, including camera movement, selection, substation playback and an observed change in the tower overlay pixels. Both diagram fallbacks fit the 390-pixel viewport. Changes add `block10*` and `GridViewer.tsx`, and update the registry and machine-flow tests. Checkpoint 11 follows.
+
+## 11 — Power Systems verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/distribution-transformers` | 3D · `distribution-transformers-lab` | Cutaway or enclosed view, part selection, camera and playback | Selectable housing, core and winding groups, with animated flux and energy-transfer markers and a matching diagram. |
+| `/learn/introduction-to-power-quality` | VIS · `introduction-to-power-quality-lab` | Waveform example and cursor playback | Comparison of an ideal reference against a dip, third harmonic, or interruption, with explanatory text. |
+
+Both lessons are pending expert review. Focused Chromium course-flow tests passed controls, animation, reset, navigation, five-question feedback, bookmarks and quiz persistence. Software WebGL passed enclosure pixel changes, component selection, camera, playback and reset. The transformer fallback passed with WebGL disabled at mobile width. Changes add `block11*` and `DistributionTransformerViewer.tsx` and update the registry and machine-flow tests. Checkpoint 12 follows.

@@ -6,6 +6,7 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:5173'
 const settings = {executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
 const ids=process.argv.slice(2)
 const equipmentParts = {
+  'distribution-transformers': ['Core', 'Housing'],
   'electrical-substations': ['Bus', 'Support'],
   'transmission-towers-and-insulators': ['Tower', 'Conductors'],
   'single-phase-transformer': ['Primary', 'Secondary'],
@@ -40,7 +41,12 @@ try {
       await page.getByLabel('Component',{exact:true}).selectOption(part)
       await page.getByText('Selected · ' + part,{exact:true}).waitFor()
       await button('Reset camera').click()
-      if (id === 'transmission-towers-and-insulators') {
+      if (id === 'distribution-transformers') {
+        before = await snap()
+        await region.locator('.lab-controls select').selectOption('1')
+        await region.getByText(/enclosure groups and protects/).waitFor()
+        assert.ok(!before.equals(await snap()),'enclosure must change WebGL pixels')
+      } else if (id === 'transmission-towers-and-insulators') {
         before = await snap()
         await region.locator('.lab-controls select').selectOption('1')
         await region.getByText('Conceptual field / insulation overlay',{exact:true}).waitFor()
