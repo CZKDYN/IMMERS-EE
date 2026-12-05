@@ -197,3 +197,13 @@ All lessons are pending expert review. Focused Chromium course-flow checks passe
 | `/learn/digital-logic-fundamentals` | VIS · `digital-logic-fundamentals-lab` | Gate and two binary inputs | Live gate symbol, output and highlighted truth-table row |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. The logic activity highlights the active truth-table row and the two waveform activities describe their ideal math. Changed files are recorded in this checkpoint commit. Checkpoint 18 follows.
+
+## 18 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/solar-photovoltaic-systems` | 3D · `solar-photovoltaic-systems-lab` | Illustrative light, layer selection, camera and playback | Panel stack, falling light markers and relative output |
+| `/learn/solar-cell-operating-principles` | 3D · `solar-cell-operating-principles-lab` | Incident light, layer selection, camera and playback | Photon markers, separated carrier markers and normalized output |
+| `/learn/wind-energy-systems` | 3D · `wind-energy-systems-lab` | Relative wind, part selection, camera and playback | Rotating blades, glowing nacelle marker and relative cubic output |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL passed rotating blades and photovoltaic marker animation, model updates, camera and part selection. All three diagram fallbacks passed at 390 px. Removed the two stale upcoming cards from the module page because both lesson topics are available in the registry. Changed files are recorded in this checkpoint commit. Checkpoint 19 follows.

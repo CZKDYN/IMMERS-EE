@@ -12,11 +12,6 @@ import './learning.css'
 const motorTitle = 'Three-Phase Induction Motor'
 const motorPath = '/learn/induction-motor'
 
-const upcomingModules = [
-  { title: 'Single-Phase Transformers', topic: 'Electrical Machines', description: 'Explore how magnetic flux couples two windings.', icon: Layers3 },
-  { title: 'Solar Photovoltaic Systems', topic: 'Renewable Energy', description: 'Trace how solar cells convert light into electrical energy.', icon: Activity },
-]
-
 export function Modules() {
   return (
     <div className="learning-shell">
@@ -53,20 +48,6 @@ export function Modules() {
             <div><h3>Induction motor assessment</h3><p>Identify components and explain how the motor works.</p></div>
             <ArrowRight size={19} />
           </Link>
-        </div>
-      </section>
-      <section className="learning-section" aria-labelledby="upcomingModules">
-        <h2 id="upcomingModules">Upcoming modules</h2>
-        <div className="learning-upcoming-grid">
-          {upcomingModules.map(({ title, topic, description, icon: Icon }) => (
-            <article className="learning-card learning-upcoming" key={title}>
-              <span className="learning-coming">Coming Soon</span>
-              <div className="learning-icon"><Icon size={20} /></div>
-              <p className="learning-tag">{topic}</p>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
-          ))}
         </div>
       </section>
     </div>
