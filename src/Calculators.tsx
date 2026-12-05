@@ -15,9 +15,10 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react'
+import { academicCalculators } from './academicCalculators'
 import './calculators.css'
 
-type Field = {
+export type Field = {
   label: string
   unit: string
   example: string
@@ -32,7 +33,7 @@ type Calculation = {
   steps: string[]
 }
 
-type Method = {
+export type Method = {
   label: string
   formula: string
   fields: Field[]
@@ -40,7 +41,7 @@ type Method = {
   calculate: (values: number[]) => Calculation
 }
 
-type CalculatorTool = {
+export type CalculatorTool = {
   name: string
   description: string
   icon: LucideIcon
@@ -647,11 +648,12 @@ function UnitConverter() {
   )
 }
 
-const calculatorMenu = [...tools, { name: 'Electrical Unit Conversion', icon: ArrowDownUp }]
+const calculators: (CalculatorTool | null)[] = [...tools, null, ...academicCalculators(format)]
+const calculatorMenu = calculators.map((tool) => tool ?? { name: 'Electrical Unit Conversion', icon: ArrowDownUp })
 
 export default function Calculators() {
   const [selected, setSelected] = useState(0)
-  const tool = tools[selected]
+  const tool = calculators[selected]
 
   return (
     <section className="ee-calculators" aria-labelledby="ee-calculators-title">

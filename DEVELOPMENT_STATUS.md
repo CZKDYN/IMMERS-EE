@@ -393,3 +393,9 @@ Focused Chromium course-flow checks passed input, reset, playback, quizzes, prog
 | `/learn/pid-controller-fundamentals` | VIS · `pid-controller-fundamentals-lab` | Unitless P, I and D coefficients | Numerical output trace, peak and reference |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Changed files are recorded in this checkpoint commit. Checkpoint 36 follows.
+
+## 36 — verified
+
+Added 12 academic tools to the existing calculator workbench. The first six cover capacitive and inductive reactance, series impedance, ideal resonant frequency, and RC and RL time constants. The second six cover synchronous speed, motoring slip, efficiency, single-phase apparent power, reactive-power magnitude and pure-sine RMS/peak conversion.
+
+Chromium calculator-flow passed reference examples for all 24 tools, changed-input calculations and reset for the 12 new tools, both RMS directions, alternate legacy methods and conversion, numeric and domain validation, and 390 px layout. Models are ideal academic examples. Changed files: `src/Calculators.tsx`, `src/academicCalculators.ts`, `tests/calculator-flow.mjs` and this log. This checkpoint also normalizes checkpoint 35 controls through the shared typed constructors. Next: checkpoint 37.
