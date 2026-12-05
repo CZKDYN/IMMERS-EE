@@ -384,3 +384,12 @@ All lessons are pending expert review. Focused Chromium course-flow checks passe
 | `/learn/system-response` | VIS · `system-response-lab` | Damping, relative natural frequency and playback | Time response, peak-time indicator and overshoot readout |
 
 Focused Chromium course-flow checks passed input, reset, playback, quizzes, progress and navigation for all three lessons. Educational review is pending. Next: checkpoint 35.
+
+## 35 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/stability-concepts` | VIS · `stability-concepts-lab` | Response preset and initial displacement | Response curve, playback marker and signed rate |
+| `/learn/pid-controller-fundamentals` | VIS · `pid-controller-fundamentals-lab` | Unitless P, I and D coefficients | Numerical output trace, peak and reference |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Changed files are recorded in this checkpoint commit. Checkpoint 36 follows.
