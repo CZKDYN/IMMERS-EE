@@ -19,7 +19,7 @@ try {
   for (const id of process.argv.slice(2)) {
     const url = base+'/learn/'+id
     await page.goto(base+'/modules')
-    await page.locator('a[href="/learn/'+id+'"]').first().click()
+    await page.locator('main a[href="/learn/'+id+'"]').first().click()
     const lab = page.locator('[data-activity]')
     const figure = lab.locator('figure').first()
     const graphic = figure.locator('svg').first()
@@ -54,7 +54,7 @@ try {
     await page.getByRole('heading',{name:'Assessment complete'}).waitFor()
     await page.getByRole('link',{name:'View My Learning'}).click()
     await page.reload()
-    await page.locator('a[href="/learn/'+id+'"]').first().waitFor()
+    await page.locator('main a[href="/learn/'+id+'"]').first().waitFor()
     const state=await page.evaluate(id=>JSON.parse(localStorage.getItem('immersee.courses.v1'))[id],id)
     assert.deepEqual(state,{visited:true,bookmarked:true,result:{score,total:5}})
     await page.goto(url)

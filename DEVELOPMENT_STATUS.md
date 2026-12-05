@@ -19,3 +19,11 @@ The existing motor workspace, five-question assessment, motor progress keys, DC 
 Changed files: src/courses/{types,registry,CourseLinks,CoursePage,courses.css}, src/{App,Home,Learning,catalog}, package manifests, tests/course-flow.mjs and this log. Run the browser suite against Vite with `node tests/course-flow.mjs [lesson IDs...]`. Set BASE_URL and CHROMIUM_PATH to override the local defaults. New modules are checked for input-driven graphic changes, playback where applicable, reset, assessment feedback, persistence and navigation. Physical equipment validation is outside these conceptual activities.
 
 Checkpoint 00 verified: TypeScript and the focused legacy route and missing-lesson browser checks passed. Next: 01.
+
+## 01 — verified
+- `/learn/introduction-to-electricity` · VIS · `introduction-to-electricity-lab` · field direction → carrier drift
+- `/learn/voltage-current-resistance` · VIS · `voltage-current-resistance-lab` · V and R → current in diagram
+- `/learn/ohms-law` · VIS · `ohms-law-lab` · V and R → slope and operating point
+
+Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons. All three passed input, reset, bookmark, five-question scoring, reload and dashboard checks. Timed drift also passed play/pause. Shared graphics, question authoring and browser test updated.
+Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block01* and registry.ts. Next checkpoint: 02.
