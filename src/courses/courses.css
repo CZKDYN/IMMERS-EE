@@ -26,3 +26,5 @@
 .lesson-truth tr[aria-current="true"] {background:var(--surface);color:var(--accent)}
 .lesson-plot-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:660px){.lesson-plot-pair{grid-template-columns:minmax(0,1fr)}}
+
+.equipment-studio { background: radial-gradient(ellipse at 48% 63%, #456074 0%, #263a50 45%, #121f32 84%); }

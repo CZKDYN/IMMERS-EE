@@ -9,15 +9,15 @@ export default function TransformerViewer({ kind, flux, summary }: {
 }) {
   const descriptions = kind === 'single' ? {
     Core: 'The iron core gives alternating magnetic flux a common path through both winding groups.',
-    Primary: 'The blue winding is the input. Its changing flux passes through the core.',
-    Secondary: 'The copper winding links the same core flux. Its induced voltage scales with its relative turn count.',
+    Primary: 'The copper winding with blue insulation represents the input. Its changing flux passes through the core.',
+    Secondary: 'The upper winding links the same core flux. Its induced voltage scales with its relative turn count.',
   } : {
     Core: 'Three limbs share the return paths. In this ideal balanced model, their instantaneous fluxes sum to zero.',
-    'Phase A': 'Blue input and copper output form the first winding group.',
-    'Phase B': 'Teal input and copper output link flux one third of a cycle behind Phase A.',
-    'Phase C': 'Amber input and copper output link flux two thirds of a cycle behind Phase A.',
+    'Phase A': 'The blue-marked input and output form the first winding group.',
+    'Phase B': 'The teal-marked input and output link flux one third of a cycle behind Phase A.',
+    'Phase C': 'The amber-marked input and output link flux two thirds of a cycle behind Phase A.',
   }
-  return <EquipmentViewer kind={kind} build={buildTransformer} state={flux}
+  return <EquipmentViewer studio kind={kind} build={buildTransformer} state={flux}
     title="Selectable transformer core and windings" descriptions={descriptions} initialPart="Core"
     diagram={selected => <Frame label="Transformer flux in the core limbs" summary={summary}>
       <rect x="84" y="57" width="352" height="101" rx="3" fill="none" stroke="var(--muted)" strokeWidth="11"/>

@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { bevelBox, decal, disposeMaterials, surfaceTexture } from './modelDetails'
 
 export type MotorPartId = 'housing' | 'stator' | 'rotor' | 'shaft' | 'fan'
 
@@ -30,7 +31,7 @@ function mesh(parent: THREE.Group, geometry: THREE.BufferGeometry, material: THR
 }
 
 function block(parent: THREE.Group, material: THREE.Material, size: [number, number, number], position: [number, number, number]) {
-  return mesh(parent, new THREE.BoxGeometry(...size), material, new THREE.Vector3(...position))
+  return mesh(parent, bevelBox(size, 0.026), material, new THREE.Vector3(...position))
 }
 
 function cylinder(parent: THREE.Group, material: THREE.Material, radius: number, from: number, to: number, segments = 48, endRadius = radius) {
@@ -167,8 +168,22 @@ export function createMotor() {
   const housing = parts.housing
   const housingInsert = new THREE.Group()
   housing.add(housingInsert)
-  const frame = surface('#1d548b', 0.4, 0.39)
-  const fin = surface('#2b6fac', 0.39, 0.36)
+  const frame = surface('#215483', 0.14, 0.52)
+  const fin = surface('#28618e', 0.13, 0.46)
+  const finish = surfaceTexture(64, 64, context => {
+    const data = context.createImageData(64, 64)
+    let noise = 8103
+    for (let i = 0; i < data.data.length; i += 4) {
+      noise = (Math.imul(1664525, noise) + 1013904223) >>> 0
+      const grain = 178 + (noise >>> 27)
+      data.data.set([grain, grain, grain, 255], i)
+    }
+    context.putImageData(data, 0, 0)
+  })
+  finish.colorSpace = THREE.NoColorSpace
+  finish.wrapS = finish.wrapT = THREE.RepeatWrapping
+  finish.repeat.set(4, 3)
+  frame.roughnessMap = fin.roughnessMap = finish
   const frameDark = surface('#112d49', 0.35, 0.46)
   const frameSection = surface('#a0beda', 0.57, 0.32)
   const hardware = surface('#7c91a1', 0.52, 0.32)
@@ -181,7 +196,7 @@ export function createMotor() {
   for (let index = 0; index < 38; index++) {
     const angle = (index + 0.5) * TAU / 38
     const owner = inCut(angle) ? housingInsert : housing
-    const rib = mesh(owner, new THREE.BoxGeometry(1.99, 0.135, 0.038), fin, radialPoint(0, 1.193, angle))
+    const rib = mesh(owner, bevelBox([1.99, 0.135, 0.038], 0.013), fin, radialPoint(0, 1.193, angle))
     rib.rotation.x = angle
     for (const x of [-0.79, 0.79]) {
       const ribBrace = mesh(owner, new THREE.BoxGeometry(0.095, 0.147, 0.064), frame, radialPoint(x, 1.192, angle))
@@ -226,10 +241,21 @@ export function createMotor() {
   block(housing, frame, [0.79, 0.36, 0.62], [-0.47, 1.38, -0.45])
   block(housing, engraved, [0.815, 0.036, 0.648], [-0.47, 1.578, -0.45])
   block(housing, fin, [0.845, 0.078, 0.675], [-0.47, 1.635, -0.45])
-  block(housing, frameDark, [0.42, 0.012, 0.23], [-0.43, 1.679, -0.45])
-  for (let line = 0; line < 3; line++) {
-    block(housing, hardware, [0.24 - line * 0.025, 0.007, 0.009], [-0.465, 1.688, -0.485 + line * 0.036])
-  }
+  const plate = surfaceTexture(256, 128, context => {
+    context.fillStyle = '#9eabb6'
+    context.fillRect(0, 0, 256, 128)
+    context.strokeStyle = '#3e505f'
+    context.lineWidth = 4
+    context.strokeRect(7, 7, 242, 114)
+    context.fillStyle = '#172b3b'
+    context.font = 'bold 26px sans-serif'
+    context.fillText('INDUCTION', 21, 47)
+    context.font = '20px sans-serif'
+    context.fillText('3-PHASE  •  MODEL', 21, 77)
+    context.fillRect(21, 92, 153, 3)
+  })
+  const nameplate = decal(housing, [0.51, 0.29], [-0.47, 1.679, -0.45], plate)
+  nameplate.rotation.x = -Math.PI / 2
   for (const x of [-0.796, -0.146]) {
     for (const z of [-0.7, -0.2]) {
       const bolt = mesh(housing, new THREE.CylinderGeometry(0.035, 0.041, 0.027, 6), hardware)
@@ -246,8 +272,8 @@ export function createMotor() {
   const laminations = surface('#394651', 0.7, 0.39)
   const laminationLines = surface('#55646f', 0.55, 0.41)
   const brightSection = surface('#a09a90', 0.68, 0.38)
-  const winding = surface('#bb6538', 0.62, 0.26)
-  const windingLight = surface('#da8a4a', 0.58, 0.27)
+  const winding = surface('#be6233', 0.77, 0.28)
+  const windingLight = surface('#e08b50', 0.72, 0.27)
   const slotInsulation = surface('#382d2d', 0.29, 0.54)
 
   splitRing(stator, statorInsert, laminations, brightSection, -0.99, 0.99, 0.816, 0.998)
@@ -350,6 +376,11 @@ export function createMotor() {
     ring(fanInsert, fanGuard, -2.14, -2.101, radius, radius + 0.026)
   }
 
+  for (const angle of [0.55, 2.12, 3.69, 5.26]) {
+    const screw = cylinder(fanInsert, hardware, 0.041, -2.166, -2.127, 6)
+    screw.position.copy(radialPoint(screw.position.x, 1.024, angle))
+  }
+
   cylinder(fanBlades, fanHub, 0.306, -2.018, -1.644)
   cylinder(fanBlades, fanMetal, 0.204, -2.064, -1.608)
   for (let index = 0; index < 8; index++) {
@@ -444,9 +475,9 @@ export function createMotor() {
       object.geometry.dispose()
       const material = object.material as THREE.Material
       if (disposedMaterials.has(material)) return
-      material.dispose()
       disposedMaterials.add(material)
     })
+    disposeMaterials(disposedMaterials)
   }
 
   return { model, parts, rotor, labels, updateView, dispose }

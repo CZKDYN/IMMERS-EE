@@ -1,5 +1,6 @@
 import EquipmentViewer, {type EquipmentScene} from './EquipmentViewer'
 import { solids } from './solidGeometry'
+import { buildHandheldMeter } from './instrumentDetails'
 import { Frame } from './graphics'
 import { meterNames, meterSample, type MeterKind } from './instrumentData'
 import type { ActivityProps } from './types'
@@ -9,9 +10,10 @@ const segments=[
   ['a',0,0.23],['b',0.145,0.12],['c',0.145,-0.12],['d',0,-0.23],
   ['e',-0.145,-0.12],['f',-0.145,0.12],['g',0,0],
 ] as const
-const colors={voltmeter:0x4775a7,ammeter:0x567f86,ohmmeter:0x625889,multimeter:0xba8041,wattmeter:0x4d6889}
+const colors={voltmeter:0x4775a7,ammeter:0x567f86,ohmmeter:0x625889,wattmeter:0x4d6889}
 
 function buildMeter(kind:MeterKind):EquipmentScene<ActivityProps>{
+  if (kind === 'multimeter') return buildHandheldMeter()
   const {model,box,cylinder}=solids()
   box('Housing',colors[kind],[2.58,1.76,0.6])
   box('Display',0x122535,[1.99,0.64,0.075],0,0.46,0.326)
@@ -40,7 +42,7 @@ const descriptions={
 
 export default function MeterViewer({kind,...state}:ActivityProps&{kind:MeterKind}){
   const sample=meterSample(kind,state.values[0])
-  return <EquipmentViewer kind={kind} build={buildMeter} state={state}
+  return <EquipmentViewer studio={kind === 'multimeter'} kind={kind} build={buildMeter} state={state}
     title={'Selectable '+meterNames[kind].toLowerCase()} initialPart="Display" descriptions={descriptions}
     diagram={selected=><Frame label={meterNames[kind]+' synthetic reading'} summary={sample.detail}>
       <rect x="44" y="34" width="432" height="139" rx="11" fill="var(--surface)" stroke="var(--accent)" strokeWidth="2"/>

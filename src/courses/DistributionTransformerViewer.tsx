@@ -1,25 +1,37 @@
 import * as THREE from 'three'
 import EquipmentViewer, { type EquipmentScene } from './EquipmentViewer'
 import { buildTransformer } from './TransformerGeometry'
-import { partMesh } from './equipmentGeometry'
+import { detailKit } from '../modelDetails'
 import { Frame } from './graphics'
 import type { ActivityProps } from './types'
 
 function buildDistributionTransformer(): EquipmentScene<ActivityProps> {
   const transformer = buildTransformer('single')
   const { model } = transformer
-  const housing = 0x426789
-  const box = (size: [number,number,number], x: number, y: number, z: number) =>
-    partMesh(model,'Housing',new THREE.BoxGeometry(...size),housing,x,y,z)
-  box([2.9,2.18,0.10],0,0,-0.71)
-  box([2.9,0.13,1.44],0,-1.07,0)
-  for (const x of [-1.43,1.43]) box([0.12,2.24,1.44],x,0,0)
-  const cover = box([2.9,2.12,0.10],0,0,0.71)
-  const cap = box([2.9,0.13,1.44],0,1.07,0)
+  const { box, mesh, repeat } = detailKit(model)
+  const housing = 0x4e6476
+  box('Housing', [2.8, 2.27, 0.10], 'paint', housing, [0, 0, -0.68])
+  box('Housing', [2.99, 0.13, 1.45], 'steel', 0x81909a, [0, -1.13, 0])
+  for (const x of [-1.36, 1.36]) {
+    box('Housing', [0.11, 2.24, 1.34], 'paint', housing, [x, 0, 0])
+    repeat('Housing', new THREE.BoxGeometry(0.23, 1.82, 0.055), 'paint', 0x617b8b,
+      Array.from({ length: 9 }, (_, i) => [x * 1.095, -0.04, (i - 4) * 0.132]))
+  }
+  const lid = new THREE.Group()
+  model.add(lid)
+  box('Housing', [2.82, 2.13, 0.1], 'paint', housing, [0, 0, 0.68], 0.025, lid)
+  box('Housing', [2.97, 0.13, 1.47], 'paint', 0x718995, [0, 1.09, 0], 0.03, lid)
+  const posts = [-0.88, 0, 0.88]
+  for (const x of posts) {
+    mesh('Housing', new THREE.CylinderGeometry(0.052, 0.075, 0.42, 16), 'ceramic', 0x704d37, [x, 1.3, -0.15], lid)
+    repeat('Housing', new THREE.CylinderGeometry(0.128, 0.114, 0.054, 20), 'ceramic', 0x78553f,
+      Array.from({ length: 5 }, (_, i) => [x, 1.17 + i * 0.06, -0.15]), undefined, lid)
+    mesh('Housing', new THREE.CylinderGeometry(0.034, 0.034, 0.07, 8), 'steel', 0xc6ba9c, [x, 1.52, -0.15], lid)
+  }
   const energy = new THREE.Mesh(new THREE.SphereGeometry(0.09,16,12),new THREE.MeshBasicMaterial({color:0x52e0c6}))
   model.add(energy)
-  return {model, update({values:[view],time}) {
-    cover.visible = cap.visible = view === 1
+  return {model, shadowKey: ({ values }) => values[0], update({values:[view],time}) {
+    lid.visible = view === 1
     transformer.update([Math.cos(1.4*time)])
     energy.position.set(-1.22+2.44*((0.62*time)%1),1.28,0.38)
   }}
@@ -34,7 +46,7 @@ const descriptions = {
 
 export default function DistributionTransformerViewer(props: ActivityProps) {
   const enclosed = props.values[0] === 1
-  return <EquipmentViewer kind="distribution-transformer" build={buildDistributionTransformer} state={props}
+  return <EquipmentViewer studio kind="distribution-transformer" build={buildDistributionTransformer} state={props}
     title="Selectable distribution transformer housing and internals" initialPart="Housing" descriptions={descriptions}
     diagram={selected => <Frame label="Energy transfer through an enclosed distribution transformer"
       summary={enclosed ? 'The enclosure groups and protects the active parts. The moving dot follows the same ideal input-to-output energy path.' : 'The cutaway exposes both winding groups and the shared magnetic core. The moving dot shows the direction of energy transfer.'}>

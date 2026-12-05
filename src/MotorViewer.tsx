@@ -5,7 +5,7 @@ import {
 } from 'lucide-react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { configureStudioRenderer, lightStudio } from './studio'
 import { createMotor, type MotorPartId } from './motorModel'
 import './lesson.css'
 
@@ -32,7 +32,7 @@ const partNames: Record<MotorPartId, string> = {
   fan: 'Cooling fan',
 }
 const partIds = Object.keys(partNames) as MotorPartId[]
-const homeDirection = new THREE.Vector3(3.4, 2.8, 6.2).normalize()
+const homeDirection = new THREE.Vector3(3.30, 2.65, 6.2).normalize()
 
 function MotorFallbackDiagram() {
   return (
@@ -79,11 +79,13 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
   const labelRefs = useRef<Partial<Record<MotorPartId, HTMLButtonElement | null>>>({})
   const selectRef = useRef(onSelect)
   const viewRef = useRef<ViewState>({ selected, cutaway, exploded, labels, playing, pan, grid })
+  const wake = useRef<(() => void) | null>(null)
   const actionRef = useRef<{ reset: () => void; rewind: () => void; zoom: (factor: number) => void } | null>(null)
 
   useEffect(() => {
     selectRef.current = onSelect
     viewRef.current = { selected, cutaway, exploded, labels, playing, pan, grid }
+    wake.current?.()
   }, [onSelect, selected, cutaway, exploded, labels, playing, pan, grid, ready])
 
   useEffect(() => {
@@ -102,40 +104,23 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
       return () => cancelAnimationFrame(fallbackFrame)
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-    renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.28
-    renderer.outputColorSpace = THREE.SRGBColorSpace
+    configureStudioRenderer(renderer)
     renderer.domElement.tabIndex = 0
     renderer.domElement.setAttribute('role', 'img')
     renderer.domElement.setAttribute('aria-label', 'Interactive 3D induction motor. Use arrow keys to rotate.')
     container.prepend(renderer.domElement)
 
     const scene = new THREE.Scene()
-    const room = new RoomEnvironment()
-    const pmrem = new THREE.PMREMGenerator(renderer)
-    const environment = pmrem.fromScene(room, 0.05)
-    scene.environment = environment.texture
-    scene.environmentIntensity = 0.62
-    room.dispose()
-    pmrem.dispose()
-
-    const hemi = new THREE.HemisphereLight(0xb0d9ff, 0x26435a, 2.35)
-    const key = new THREE.DirectionalLight(0xdceaff, 2.7)
-    key.position.set(3.5, 6, 5)
-    const rim = new THREE.DirectionalLight(0x609afa, 2.7)
-    rim.position.set(-3, 2, -4)
-    scene.add(hemi, key, rim)
-
     const grid = new THREE.GridHelper(30, 60, 0x385674, 0x243e59)
-    grid.position.y = -1.54
+    grid.position.y = -1.438
     grid.material.transparent = true
-    grid.material.opacity = 0.44
+    grid.material.opacity = 0.31
     scene.add(grid)
     scene.fog = new THREE.Fog(0x0a1524, 9, 22)
 
     const motor = createMotor()
     scene.add(motor.model)
+    const studio = lightStudio(renderer, scene, motor.model)
 
     const camera = new THREE.PerspectiveCamera(37, 1, 0.05, 75)
     const controls = new OrbitControls(camera, renderer.domElement)
@@ -147,20 +132,30 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
     controls.zoomSpeed = 0.9
 
     let needsRender = true
+    let frame = 0
+    let failed = false
     function invalidate() {
       needsRender = true
+      if (!frame && !failed) frame = requestAnimationFrame(animate)
     }
+    wake.current = invalidate
     controls.addEventListener('change', invalidate)
     const offset = new THREE.Vector3()
     const orbit = new THREE.Spherical()
     const homeDistance = () => {
-      const distance = viewRef.current.exploded ? 12.6 : 9.8
-      return distance * Math.max(1, 1.28 / camera.aspect)
+      const distance = viewRef.current.exploded ? 12.7 : 8.85
+      return distance * Math.max(1, 1.22 / camera.aspect)
     }
     function reset() {
+      // Consume pending orbit damping before restoring the home pose.
+      const damping = controls.enableDamping
+      controls.enableDamping = false
+      controls.update()
       controls.target.set(0, 0.02, 0)
       camera.position.copy(homeDirection).multiplyScalar(homeDistance()).add(controls.target)
       controls.update()
+      controls.enableDamping = damping
+      invalidate()
     }
     function zoom(factor: number) {
       offset.copy(camera.position).sub(controls.target)
@@ -237,12 +232,12 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
     renderer.domElement.addEventListener('pointerup', pointerUp)
     renderer.domElement.addEventListener('keydown', keyboardRotate)
 
-    let frame = 0
     let lastTime = 0
     let phase = 0
     let previousView: ViewState | null = null
     let modelMoving = false
     function showFallback() {
+      failed = true
       cancelAnimationFrame(frame)
       renderer.domElement.style.visibility = 'hidden'
       renderer.domElement.tabIndex = -1
@@ -252,10 +247,10 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
     renderer.domElement.addEventListener('webglcontextlost', showFallback)
     const projected = new THREE.Vector3()
     function animate(time: number) {
-      frame = requestAnimationFrame(animate)
+      frame = 0
       const view = viewRef.current
       if (view.playing && lastTime) phase += Math.min((time - lastTime) / 1000, 0.05) * 2.3
-      lastTime = time
+      lastTime = view.playing ? time : 0
 
       if (view.exploded && !previousView?.exploded) {
         const distance = camera.position.distanceTo(controls.target)
@@ -268,10 +263,13 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
 
       needsRender = false
       const firstFrame = previousView === null
+      const cutChanged = previousView?.cutaway !== view.cutaway || previousView?.exploded !== view.exploded
       previousView = view
       modelMoving = motor.updateView({ ...view, phase })
       grid.visible = view.grid
+      if (firstFrame || modelMoving || cutChanged) renderer.shadowMap.needsUpdate = true
       renderer.render(scene, camera)
+      if (modelMoving || view.playing) invalidate()
       if (firstFrame) {
         setStatus('ready')
       }
@@ -304,7 +302,7 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
         button.style.top = `${y}px`
       }
     }
-    frame = requestAnimationFrame(animate)
+    invalidate()
 
     return () => {
       cancelAnimationFrame(frame)
@@ -318,10 +316,11 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
       motor.dispose()
       grid.geometry.dispose()
       grid.material.dispose()
-      environment.dispose()
+      studio.dispose()
       renderer.dispose()
       renderer.domElement.remove()
       actionRef.current = null
+      wake.current = null
     }
   }, [])
 
