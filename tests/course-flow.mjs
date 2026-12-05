@@ -5,8 +5,8 @@ import process from 'node:process'
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:5173'
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
-  args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
-const page = await browser.newPage({ viewport:{width:900,height:800} })
+  args: ['--no-sandbox', '--disable-webgl'] })
+const page = await browser.newPage({ viewport:{width:390,height:844}, reducedMotion:'reduce' })
 const errors = []
 page.on('pageerror', error => errors.push(error.message))
 try {
@@ -24,12 +24,13 @@ try {
     const figure = lab.locator('figure').first()
     const graphic = figure.locator('svg').first()
     await graphic.waitFor()
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), id+' mobile width')
     const original = await graphic.innerHTML()
     const control = lab.locator('input,select').first()
     if (await control.evaluate(e=>e.tagName==='SELECT')) {
       const value = await control.inputValue()
       await control.selectOption(value === '0' ? '1' : '0')
-    } else await control.press('End')
+    } else await control.press(await control.inputValue() === await control.getAttribute('max') ? 'Home' : 'End')
     assert.notEqual(await graphic.innerHTML(),original,id+' input must change the graphic')
     const play = lab.getByRole('button',{name:'Play',exact:true})
     if(await play.count()) {

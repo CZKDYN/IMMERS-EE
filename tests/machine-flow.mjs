@@ -6,6 +6,7 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:5173'
 const settings = {executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
 const ids=process.argv.slice(2)
 const equipmentParts = {
+  'diodes': ['P region', 'N region'],
   'resistors': ['Resistive element', 'Leads'],
   'capacitors': ['Dielectric', 'Plates'],
   'inductors': ['Core', 'Coil'],

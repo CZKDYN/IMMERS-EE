@@ -104,7 +104,12 @@ function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
           </nav>
         )}
       </div>
-      <dialog className="search-dialog" ref={dialog} aria-labelledby="search-title">
+      <dialog className="search-dialog" ref={dialog} aria-labelledby="search-title" onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault()
+          event.currentTarget.close()
+        }
+      }}>
         <div className="search-heading">
           <h2 id="search-title">Search ImmersEE</h2>
           <button className="icon-button" type="button" aria-label="Close search" onClick={() => dialog.current?.close()}><X size={20} /></button>
