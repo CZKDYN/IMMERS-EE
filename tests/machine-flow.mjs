@@ -124,11 +124,11 @@ try {
       assert.ok(!before.equals(await snap()),'exploded geometry')
     }
     if (await button(legacy?'Animate':'Play').count()) {
-      await button(legacy?'Animate':'Play').click()
       before=await snap()
-      await page.waitForTimeout(210)
-      assert.ok(!before.equals(await snap()),id+' motion should alter rendered WebGL pixels')
+      await button(legacy?'Animate':'Play').click()
+      await page.waitForTimeout(250)
       await button('Pause').click()
+      assert.ok(!before.equals(await snap()),id+' motion should alter rendered WebGL pixels')
     }
     await button(legacy?'Reset model controls and camera':'Reset activity').click()
     if(legacy){

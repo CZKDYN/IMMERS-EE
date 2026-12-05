@@ -1,4 +1,4 @@
-import { slider, type Course } from './types'
+import { select, slider, type Course } from './types'
 import { questions } from './questions'
 import { SolarPanel, SolarCell, Wind } from './block18'
 
@@ -9,9 +9,9 @@ export const block18: Course[] = [
     concept: "A photovoltaic panel contains a repeating set of cells. Light reaches the cells through a protective front layer. The cells convert a portion of incident energy into electrical energy, while the backing supports the assembly. The lab holds area, temperature and relative conversion efficiency fixed.",
     application: "At 0.4 pu sunlight the toy model gives 0.4 pu relative output. Doubling light to 0.8 pu doubles this modeled output under fixed conditions.",
     example: "A panel model distinguishes the cell array responsible for conversion from layers that help it retain its shape and admit light.",
-    investigation: "Predict what happens to the output bar when light doubles. Inspect each layer and change the light slider during playback. Explain the role of fixed conditions in the observed trend.",
+    investigation: "Predict what happens to the output bar when light doubles. Choose Exploded layers to inspect the glass, cells and backing. Change the light slider during playback. Explain the role of fixed conditions in the observed trend.",
     reference: { title: "U.S. Department of Energy · Solar photovoltaic cell basics", url: "https://www.energy.gov/eere/solar/solar-photovoltaic-cell-basics" },
-    activity: { id: "solar-photovoltaic-systems-lab", mode: '3D', controls: [slider('Relative light','pu',0,1,0.4,0.1)], View: SolarPanel, timed: true },
+    activity: { id: "solar-photovoltaic-systems-lab", mode: '3D', controls: [slider('Relative light','pu',0,1,0.4,0.1), select('Panel view', ['Assembled', 'Exploded layers'])], View: SolarPanel, timed: true },
     questions: questions([
       ["Where does the conversion take place?","In the cell array","In the backing alone","In the output bar","Solar cells convert absorbed light into electrical output."],
       ["What does the front layer do in the model?","Lets light through and covers the array","Generates shaft motion","Blocks all light","It represents a protective surface that admits light."],
