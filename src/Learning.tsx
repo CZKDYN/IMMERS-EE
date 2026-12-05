@@ -1,19 +1,16 @@
+import { curriculum, library, pathFor } from './courses/registry'
+import { CourseLinks } from './courses/CourseLinks'
+import type {Course} from './courses/types'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Activity, ArrowLeft, ArrowRight, Bookmark, BookOpen, Check, ChevronRight, CircleHelp,
-  Clock3, GraduationCap, History, Layers3, RotateCcw, Target, Trophy, X, Zap,
+  Activity, ArrowLeft, ArrowRight, BookOpen, Check, CircleHelp,
+  Clock3, Layers3, RotateCcw, Target, Trophy, X, Zap,
 } from 'lucide-react'
 import './learning.css'
 
 const motorTitle = 'Three-Phase Induction Motor'
 const motorPath = '/learn/induction-motor'
-
-const upcomingModules = [
-  { title: 'DC Circuits and Ohm’s Law', topic: 'Electrical Fundamentals', description: 'Follow current through series and parallel circuits.', icon: Zap },
-  { title: 'Single-Phase Transformers', topic: 'Electrical Machines', description: 'Explore how magnetic flux couples two windings.', icon: Layers3 },
-  { title: 'Solar Photovoltaic Systems', topic: 'Renewable Energy', description: 'Trace how solar cells convert light into electrical energy.', icon: Activity },
-]
 
 export function Modules() {
   return (
@@ -37,6 +34,7 @@ export function Modules() {
         </div>
         <img src="/images/motor-hero.webp" alt="Cutaway of an electric motor showing its copper windings" />
       </article>
+      <section className="learning-section"><h2>Learning library · {curriculum.length} lessons</h2><CourseLinks topics={library}/></section>
       <section className="learning-section" aria-labelledby="practiceActivities">
         <h2 id="practiceActivities">Practice activities</h2>
         <div className="learning-activity-list">
@@ -50,20 +48,6 @@ export function Modules() {
             <div><h3>Induction motor assessment</h3><p>Identify components and explain how the motor works.</p></div>
             <ArrowRight size={19} />
           </Link>
-        </div>
-      </section>
-      <section className="learning-section" aria-labelledby="upcomingModules">
-        <h2 id="upcomingModules">Upcoming modules</h2>
-        <div className="learning-upcoming-grid">
-          {upcomingModules.map(({ title, topic, description, icon: Icon }) => (
-            <article className="learning-card learning-upcoming" key={title}>
-              <span className="learning-coming">Coming Soon</span>
-              <div className="learning-icon"><Icon size={20} /></div>
-              <p className="learning-tag">{topic}</p>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
-          ))}
         </div>
       </section>
     </div>
@@ -95,7 +79,7 @@ type MatchingQuestion = {
 }
 type Question = ChoiceQuestion | MatchingQuestion
 
-const questions: Question[] = [
+const motorQuestions: Question[] = [
   {
     kind: 'choice',
     format: 'Component identification',
@@ -202,7 +186,7 @@ function MotorDiagram({ variant, selected, onSelect, checked }: {
   )
 }
 
-export function Quiz({ onComplete }: { onComplete: (score: number, total: number) => void }) {
+export function Quiz({ onComplete, course }: { course?: Course; onComplete: (score: number, total: number) => void }) {
   const [step, setStep] = useState(0)
   const [selected, setSelected] = useState<number | null>(null)
   const [matches, setMatches] = useState<(number | null)[]>(() => matchingTerms.map(() => null))
@@ -212,6 +196,7 @@ export function Quiz({ onComplete }: { onComplete: (score: number, total: number
   const promptHeading = useRef<HTMLHeadingElement>(null)
   const resultHeading = useRef<HTMLHeadingElement>(null)
   const changedStep = useRef(false)
+  const questions: Question[] = course?.questions ?? motorQuestions
   const question = questions[step]
   const total = questions.length
   const isMatching = question.kind === 'matching'
@@ -259,11 +244,11 @@ export function Quiz({ onComplete }: { onComplete: (score: number, total: number
 
   return (
     <div className="learning-shell learning-quiz-shell">
-      <Link className="learning-back" to={motorPath}><ArrowLeft size={16} /> Back to module</Link>
+      <Link className="learning-back" to={course ? pathFor(course.id) : motorPath}><ArrowLeft size={16} /> Back to module</Link>
       <header className="learning-heading">
         <p className="learning-eyebrow"><Target size={16} /> Knowledge assessment</p>
-        <h1>{motorTitle}</h1>
-        <p>Review the motor’s main components and test your understanding of how it works.</p>
+        <h1>{course?.title ?? motorTitle}</h1>
+        <p>{course ? 'Apply the concepts from the lesson.' : 'Review the motor’s main components and test your understanding of how it works.'}</p>
       </header>
       {finished ? (
         <section className="learning-card learning-results" aria-labelledby="assessmentResults">
@@ -283,7 +268,7 @@ export function Quiz({ onComplete }: { onComplete: (score: number, total: number
             <span>{question.format}</span>
           </div>
           <div className="learning-progress" role="progressbar" aria-label="Questions answered" aria-valuenow={step + Number(checked !== null)} aria-valuemin={0} aria-valuemax={total}>
-            {questions.map((entry, index) => <span key={entry.format} className={index <= step ? 'is-active' : ''} />)}
+            {questions.map((entry, index) => <span key={entry.prompt} className={index <= step ? 'is-active' : ''} />)}
           </div>
           <h2 id="questionHeading" tabIndex={-1} ref={promptHeading}>{question.prompt}</h2>
           {question.kind === 'choice' && question.diagram && (
@@ -342,80 +327,6 @@ export function Quiz({ onComplete }: { onComplete: (score: number, total: number
           </form>
         </section>
       )}
-    </div>
-  )
-}
-
-export function Dashboard({ visited, bookmarked, result }: {
-  visited: boolean
-  bookmarked: boolean
-  result: { score: number; total: number } | null
-}) {
-  const stats = [
-    { name: 'Modules explored', value: visited ? '1' : '0', icon: BookOpen },
-    { name: 'Completed modules', value: result ? '1 / 1' : '0 / 1', icon: Check },
-    { name: 'Latest quiz score', value: result ? `${result.score} / ${result.total}` : '—', icon: Trophy },
-  ]
-
-  return (
-    <div className="learning-shell">
-      <header className="learning-heading">
-        <p className="learning-eyebrow"><GraduationCap size={17} /> Student dashboard</p>
-        <h1>My Learning</h1>
-        <p>Welcome to your learning space. Pick up a module, review your quiz results, or revisit a saved topic.</p>
-      </header>
-      <div className="learning-stat-grid">
-        {stats.map(({ name, value, icon: Icon }) => (
-          <section className="learning-card learning-stat" key={name}>
-            <span className="learning-icon"><Icon size={21} /></span>
-            <div><strong>{value}</strong><p>{name}</p></div>
-          </section>
-        ))}
-      </div>
-      <div className="learning-dashboard-grid">
-        <section className="learning-card learning-dashboard-main">
-          <h2>{visited && !result ? 'Continue Learning' : 'Recommended Module'}</h2>
-          <div className="learning-dashboard-motor">
-            <img src="/images/motor-hero.webp" alt="" />
-            <div>
-              <p className="learning-tag">Electrical Machines</p>
-              <h3>{motorTitle}</h3>
-              <p>{result ? 'Revisit the motor and review its working principle.' : 'Explore how three-phase electricity creates rotation.'}</p>
-              <Link to={motorPath} className="learning-inline-link">{result ? 'Review module' : visited ? 'Resume module' : 'Start module'} <ArrowRight size={16} /></Link>
-            </div>
-          </div>
-          <div className="learning-dashboard-progress">
-            <p><strong>Learning progress</strong><span>{result ? '1 of 1 module completed' : '0 of 1 module completed'}</span></p>
-            <progress aria-label="Available modules completed" max={1} value={result ? 1 : 0} />
-          </div>
-        </section>
-        <section className="learning-card learning-dashboard-side">
-          <h2><Bookmark size={19} /> Bookmarked topics</h2>
-          {bookmarked ? (
-            <Link className="learning-dashboard-row" to={motorPath}><span>{motorTitle}</span><ChevronRight size={17} /></Link>
-          ) : (
-            <p>Bookmark a topic in the learning workspace to find it here.</p>
-          )}
-          <h2><History size={19} /> Recently viewed</h2>
-          {visited ? (
-            <Link className="learning-dashboard-row" to={motorPath}><span>{motorTitle}</span><ChevronRight size={17} /></Link>
-          ) : (
-            <p>Modules you open will appear here.</p>
-          )}
-          <h2><Check size={19} /> Completed modules</h2>
-          {result ? (
-            <Link className="learning-dashboard-row" to={motorPath}><span>{motorTitle}</span><ChevronRight size={17} /></Link>
-          ) : (
-            <p>Complete a module assessment to record it here.</p>
-          )}
-          <h2><Target size={19} /> Quiz results</h2>
-          {result ? (
-            <Link className="learning-dashboard-row" to="/quiz"><span>Induction motor assessment</span><strong>{result.score}/{result.total}</strong></Link>
-          ) : (
-            <p>Finish an assessment to see your score here.</p>
-          )}
-        </section>
-      </div>
     </div>
   )
 }

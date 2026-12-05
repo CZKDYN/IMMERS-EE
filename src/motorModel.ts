@@ -392,12 +392,25 @@ export function createMotor() {
     })
   }
 
+  // Field direction in a plane perpendicular to the shaft. Its illustrative
+  // rotation leads the cage in the motoring example (8% slip).
+  const field = new THREE.Group()
+  const indicator = new THREE.MeshBasicMaterial({ color: 0x55e0ca })
+  const line = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.05, 10), indicator)
+  line.position.y = 0.525
+  const head = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.23, 12), indicator)
+  head.position.y = 1.13
+  field.add(line, head)
+  field.position.x = 1.38
+  model.add(field)
+
   const explodedPositions: Record<MotorPartId, number> = { housing: 0, stator: -1.63, rotor: 1.52, shaft: 1.95, fan: -2.34 }
   let lastSelected: MotorPartId | null = null
   function updateView({ exploded, cutaway, selected, phase }: MotorView) {
     housingInsert.visible = !cutaway
     statorInsert.visible = !cutaway
     fanInsert.visible = !cutaway
+    field.rotation.x = phase / 0.92
     rotor.rotation.x = phase
     fanBlades.rotation.x = phase
     let moving = false

@@ -1,0 +1,30 @@
+import { lazy } from 'react'
+import { Frame } from './graphics'
+import type { ActivityProps } from './types'
+
+const GridViewer = lazy(() => import('./GridViewer'))
+const consumers = ['Homes', 'School', 'Workshops']
+const illustrativePower = [2,3,5]
+
+export function Distribution({ values: [branch], time }: ActivityProps) {
+  const marker = (time*0.85)%1
+  return <Frame label="Three branches sharing a local distribution supply"
+    summary={consumers[branch] + ' receives ' + illustrativePower[branch] + ' of 10 fictional power units. The dot traces the study path. All branches retain their assigned shares.'}>
+    <text x="24" y="74">Local supply</text><text x="24" y="94">10 units →</text>
+    <path d="M28 110H211" stroke="var(--accent)" strokeWidth="4"/>
+    {consumers.map((consumer,index)=>{
+      const y=57+53*index
+      const x = 211 + 278*marker
+      const dotY = 110 + (y-110)*Math.min((x-211)/80,1)
+      return <g key={consumer}>
+        <path d={'M211 110L291 '+y+'H489'} stroke={index===branch?'var(--accent)':'var(--muted)'} strokeWidth={index===branch?4:2} fill="none"/>
+        <text x="324" y={y-11}>{consumer} · {illustrativePower[index]} units</text>
+        {index===branch && <circle cx={x} cy={dotY} r="7" fill="var(--teal)"/>}
+      </g>
+    })}
+    <text x="25" y="208">Assigned branches · 2 + 3 + 5 = 10</text>
+  </Frame>
+}
+
+export const Substation = (props: ActivityProps) => <GridViewer {...props} kind="substation" />
+export const Tower = (props: ActivityProps) => <GridViewer {...props} kind="tower" />

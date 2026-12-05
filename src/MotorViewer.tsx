@@ -79,7 +79,7 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
   const labelRefs = useRef<Partial<Record<MotorPartId, HTMLButtonElement | null>>>({})
   const selectRef = useRef(onSelect)
   const viewRef = useRef<ViewState>({ selected, cutaway, exploded, labels, playing, pan, grid })
-  const actionRef = useRef<{ reset: () => void; zoom: (factor: number) => void } | null>(null)
+  const actionRef = useRef<{ reset: () => void; rewind: () => void; zoom: (factor: number) => void } | null>(null)
 
   useEffect(() => {
     selectRef.current = onSelect
@@ -183,7 +183,7 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
       camera.position.copy(offset.setFromSpherical(orbit)).add(controls.target)
       controls.update()
     }
-    actionRef.current = { reset, zoom }
+    actionRef.current = { reset, zoom, rewind: () => { phase = 0; invalidate() } }
 
     let viewportWidth = 0
     let viewportHeight = 0
@@ -409,6 +409,7 @@ export default function MotorViewer({ selected, onSelect }: MotorViewerProps) {
             setGrid(true)
             setPlaying(false)
             setPan(false)
+            actionRef.current?.rewind()
             viewRef.current.exploded = false
             actionRef.current?.reset()
           }}

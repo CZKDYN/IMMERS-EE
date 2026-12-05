@@ -6,9 +6,11 @@ import {
 } from 'lucide-react'
 import MotorViewer from './MotorViewer'
 import type { MotorPartId } from './motorModel'
-import { useStoredState } from './storage'
+import type { MotorSections } from './progress'
 
 type LessonProps = {
+  progress: MotorSections
+  saveProgress: (value: MotorSections) => void
   onQuiz: () => void
   onVisit: () => void
   bookmarked: boolean
@@ -133,8 +135,7 @@ function QuickCheck() {
   )
 }
 
-export default function Lesson({ onQuiz, onVisit, bookmarked, onBookmark }: LessonProps) {
-  const [progress, saveProgress] = useStoredState('immersee.motor.progress', { step: 0, viewed: [0] })
+export default function Lesson({ onQuiz, onVisit, bookmarked, onBookmark, progress, saveProgress }: LessonProps) {
   const step = stages[progress.step] ? progress.step : 0
   const [selected, setSelected] = useState<MotorPartId>(() => step === 0 ? 'stator' : stages[step].selected)
   const onVisitRef = useRef(onVisit)
@@ -161,7 +162,7 @@ export default function Lesson({ onQuiz, onVisit, bookmarked, onBookmark }: Less
         <div>
           <p className="lesson-eyebrow"><Zap size={15} /> ELECTRICAL MACHINES</p>
           <h1>Three-Phase Induction Motor</h1>
-          <p>Explore the construction and operating principle of a squirrel-cage induction motor.</p>
+          <p>Explore the construction and operating principle of a squirrel-cage induction motor. Pending expert review.</p>
         </div>
         <button
           type="button"
@@ -270,6 +271,7 @@ export default function Lesson({ onQuiz, onVisit, bookmarked, onBookmark }: Less
           Next Lesson <ArrowRight size={17} />
         </button>
       </nav>
+      <section className="lesson-detail-card"><div><h2>Predict, interact, observe and explain</h2><p>Predict whether the rotor keeps up with the rotating stator field. Animate the cutaway and compare the teal field arrow with the cage. Pause to inspect each part. Explain how relative motion induces rotor current. With a 1,500 rpm field and 8% slip, rotor speed is 1,500 × (1 − 0.08) = 1,380 rpm. Playback slows both rotations for inspection.</p></div></section>
       <p className="lesson-model-note"><ListChecks size={15} /> The cutaway and animation are schematic aids. Rotation speed and geometry are illustrative.</p>
       <p className="lesson-references">Further reading <a href="https://ocw.mit.edu/courses/6-685-electric-machines-fall-2013/pages/course-notes/">MIT OpenCourseWare · Electric Machines course notes</a></p>
     </div>

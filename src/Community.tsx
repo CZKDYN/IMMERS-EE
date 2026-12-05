@@ -1,3 +1,4 @@
+import { downloadJson } from './download'
 import { useState, type FormEvent } from 'react'
 import { ArrowRight, BookOpen, Box, Building2, CircleCheck, ClipboardList, Download, GraduationCap, HandHeart, Handshake, Landmark, MessageSquare, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -102,21 +103,22 @@ function readFeedback(): FeedbackResponse | null {
   }
 }
 
-function downloadFeedback(response: FeedbackResponse) {
-  const file = new Blob([JSON.stringify(response, null, 2) + '\n'], { type: 'application/json' })
-  const url = URL.createObjectURL(file)
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'immersee-feedback.json'
-  document.body.append(link)
-  link.click()
-  link.remove()
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
-
 export function Feedback() {
   const [saved, setSaved] = useState(readFeedback)
+  const [formVersion, setFormVersion] = useState(0)
   const [status, setStatus] = useState<{ message: string; tone: 'success' | 'notice' } | null>(null)
+
+  function clearFeedback() {
+    try {
+      localStorage.removeItem(feedbackKey)
+    } catch {
+      setStatus({ message: 'Browser storage is unavailable. Use your browser settings to clear saved site data.', tone: 'notice' })
+      return
+    }
+    setSaved(null)
+    setFormVersion(version => version + 1)
+    setStatus({ message: 'Saved feedback cleared.', tone: 'success' })
+  }
 
   function saveFeedback(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -142,7 +144,7 @@ export function Feedback() {
         <h1>What was your experience?</h1>
         <p>Share what helped you learn and what could improve. Every question is optional. Leave out your name, email address, and other personal information.</p>
       </div>
-      <form className="community-feedback" onSubmit={saveFeedback} onChange={() => setStatus(null)} aria-describedby="feedback-storage">
+      <form key={formVersion} className="community-feedback" onSubmit={saveFeedback} onChange={() => setStatus(null)} aria-describedby="feedback-storage">
         <p className="feedback-storage" id="feedback-storage"><ShieldCheck size={19} aria-hidden="true" /> Your latest response stays in this browser. Download a copy if you choose to share it with the project team.</p>
         <fieldset>
           <legend>Your experience</legend>
@@ -180,7 +182,8 @@ export function Feedback() {
         </fieldset>
         <div className="community-form-actions">
           <button className="button primary" type="submit">Save feedback</button>
-          {saved && <button className="button secondary" type="button" onClick={() => downloadFeedback(saved)}><Download size={16} /> Download saved feedback</button>}
+          {saved && <button className="button secondary" type="button" onClick={() => downloadJson('immersee-feedback.json', saved)}><Download size={16} /> Download saved feedback</button>}
+          {saved && <button className="button secondary" type="button" onClick={clearFeedback}>Clear saved feedback</button>}
         </div>
         <div className="community-form-status" role="status">
           {status && (status.tone === 'success' ? <CircleCheck size={18} aria-hidden="true" /> : null)}

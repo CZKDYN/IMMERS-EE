@@ -1,3 +1,4 @@
+import { categoryTopics } from './courses/registry'
 export const lessonUrl = '/learn/induction-motor'
 
 export const circuitUrl = '/activities/circuit'
@@ -19,11 +20,6 @@ export const categories = [
 
 export const categoryUrl = (id: string) => '/explore/' + id
 
-export const featuredTopics = {
-  machines: { path: lessonUrl, title: 'Three-Phase Induction Motor', level: 'Introductory 3D module' },
-  circuits: { path: circuitUrl, title: 'Interactive DC Circuit', level: 'Introductory activity' },
-}
-
 export function getCategoryTopic(id: string) {
-  return featuredTopics[id as keyof typeof featuredTopics]
+  return categoryTopics(id)[0]
 }

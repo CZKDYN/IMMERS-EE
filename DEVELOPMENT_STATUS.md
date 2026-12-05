@@ -1,0 +1,423 @@
+# Phase 1 development status
+
+Development branch: `feature/immersee-complete-platform`, created from main at `8551618`. All educational content is pending expert review. Routes, identifiers, activity inputs, outputs and verification are recorded below as checkpoints finish.
+
+| Checkpoint | Scoped lesson checklist |
+|---|---|
+| 01 | Introduction to electricity · Voltage, current, and resistance · Ohm’s Law |
+| 02 | Electrical power and energy · Alternating current and direct current · Conductors, insulators, and semiconductors |
+| 03 | Series circuits · Parallel circuits · Series-parallel circuits |
+| 04 | Kirchhoff’s Current Law · Kirchhoff’s Voltage Law · RC and RL circuits |
+| 05 | RLC circuits · AC circuit fundamentals |
+| 06 | Three-phase induction motor · Single-phase induction motor · DC motor |
+| 07 | Synchronous motor · Electrical generator · Alternator |
+
+## 00 — Shared architecture
+
+The existing motor workspace, five-question assessment, motor progress keys, DC circuit practice activity, calculators and Workers routing were inspected. The motor and practice activity keep their original routes. The existing quiz engine accepts lesson-specific questions. New lessons use a typed registry, shared renderer, activity controls, local progress and a generated directory. The module dashboard also reads existing motor records. No new topics marked complete at this checkpoint.
+
+Changed files: src/courses/{types,registry,CourseLinks,CoursePage,courses.css}, src/{App,Home,Learning,catalog}, package manifests, tests/course-flow.mjs and this log. Run the browser suite against Vite with `node tests/course-flow.mjs [lesson IDs...]`. Set BASE_URL and CHROMIUM_PATH to override the local defaults. New modules are checked for input-driven graphic changes, playback where applicable, reset, assessment feedback, persistence and navigation. Physical equipment validation is outside these conceptual activities.
+
+Checkpoint 00 verified: TypeScript and the focused legacy route and missing-lesson browser checks passed. Next: 01.
+
+## 01 — verified
+- `/learn/introduction-to-electricity` · VIS · `introduction-to-electricity-lab` · field direction → carrier drift
+- `/learn/voltage-current-resistance` · VIS · `voltage-current-resistance-lab` · V and R → current in diagram
+- `/learn/ohms-law` · VIS · `ohms-law-lab` · V and R → slope and operating point
+
+Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons. All three passed input, reset, bookmark, five-question scoring, reload and dashboard checks. Timed drift also passed play/pause. Shared graphics, question authoring and browser test updated.
+Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block01* and registry.ts. Next checkpoint: 02.
+
+## 02 — verified
+- `/learn/power-and-energy` · VIS · `power-and-energy-lab` · power and duration → shaded energy rectangle
+- `/learn/ac-and-dc` · VIS · `ac-and-dc-lab` · frequency, amplitude, time → AC/DC traces
+- `/learn/material-carriers` · VIS · `material-carriers-lab` · material and time → representative population and speed
+
+Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons.
+Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block02* and registry.ts. Next checkpoint: 03.
+
+## 03 — verified
+- `/learn/series-circuits` · VIS · `series-circuits-lab` · two resistances → shared current and drops
+- `/learn/parallel-circuits` · VIS · `parallel-circuits-lab` · two branch resistances and time → current division and carrier markers
+- `/learn/series-parallel-circuits` · VIS · `series-parallel-circuits-lab` · network topology values → terminal equivalent, lead and branch quantities
+
+Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons.
+Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block03* and registry.ts. Next checkpoint: 04.
+
+## 04 — verified
+- `/learn/kirchhoffs-current-law` · VIS · `kirchhoffs-current-law-lab` · feed and share → branch flow arrows and conservation residual
+- `/learn/kirchhoffs-voltage-law` · VIS · `kirchhoffs-voltage-law-lab` · rise and drop fraction → signed node potentials and closure
+- `/learn/rc-rl-circuits` · VIS · `rc-rl-circuits-lab` · storage state and normalized τ → capacitor voltage or inductor current rise
+
+Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons.
+Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block04* and registry.ts. Next checkpoint: 05.
+
+## 05 — verified
+- `/learn/rlc-circuits` · VIS · `rlc-circuits-lab` · frequency ratio, damping and scan → resonance plot and cursor
+- `/learn/ac-circuit-fundamentals` · VIS · `ac-circuit-fundamentals-lab` · peak, frequency, phase and time → sinusoid and phasor projection
+
+Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons.
+Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block05* and registry.ts. Next checkpoint: 06.
+
+## 06 — verified
+- `/learn/induction-motor` · 3D · `induction-motor-lab` · legacy cutaway, explode and playback → field arrow and cage rotation at 8% illustrative slip
+- `/learn/single-phase-induction-motor` · 3D · `single-phase-induction-motor-lab` · phase and field representation → resultant or counter-rotating vectors
+- `/learn/dc-motor` · 3D · `dc-motor-lab` · angle and current → rotating armature and commutated torque trace
+
+Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons. The existing induction-motor activity retains its specialized viewer at /learn/induction-motor and /quiz. All three passed software WebGL selection, camera, play/pause/reset, assessment, persistence and mobile diagram fallback. Changed legacy Lesson, MotorViewer, motorModel, shared machine viewer and tests.
+Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block06* and registry.ts. Next checkpoint: 07.
+
+## 07 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/synchronous-motor` | 3D · `synchronous-motor-lab` | Rotor lag, component selection and playback | Coupled field and rotor vectors turn at equal speed with a fixed offset. The diagram and readout show the chosen load angle and normalized torque. |
+| `/learn/electrical-generator` | 3D · `electrical-generator-lab` | Starting angle, angular speed, ideal output circuit, component selection and playback | A rotating loop with flux and emf readouts, a synchronized voltage trace and a power plot. The fictitious load draws power equal to the mechanical input in the lossless model. |
+| `/learn/alternator` | 3D · `alternator-lab` | Starting angle, angular speed, component selection and playback | A two-pole rotor and three selectable phase windings, with phase emf readouts and three plotted waveforms displaced by 120 electrical degrees. |
+
+All three lessons have objectives, a worked example, a guided investigation, a reference, and five explained assessment questions. They are pending expert review. The references point to MIT OpenCourseWare and OpenStax. Live link checks from the cloud workspace were blocked by the network proxy.
+
+Changed files include `src/courses/block07.tsx`, `src/courses/block07Content.ts`, `src/courses/MachineLab.tsx`, `src/courses/graphics.tsx`, `src/courses/registry.ts`, `tests/machine-flow.mjs`, and this status log.
+
+- `node tests/course-flow.mjs synchronous-motor electrical-generator alternator` passed input-driven diagram updates, reset, five-question scoring and feedback, saved bookmarks and quiz results, and navigation.
+- `node tests/machine-flow.mjs induction-motor single-phase-induction-motor dc-motor synchronous-motor electrical-generator alternator` passed Chromium software WebGL and mobile fallback checks on all six machine routes. It exercised selection, orbit, zoom, pan on the shared viewer, the original motor's exploded view, and playback and reset. The new model checks confirmed zero torque at zero synchronous load angle, 2 W of generator power at 90° with the ideal load, and balanced alternator voltages of +2 V, −1 V and −1 V.
+- `npm run lint`, `npm run typecheck`, and `npm run build` passed. The local production preview listed all six machine routes and 21 directory entries (20 scoped lessons and the existing DC practice activity). The alternator opened from search and rendered after a direct reload.
+
+Prompt 1 is complete through Checkpoint 07. Checkpoint 08 is the next task for Prompt 2 after approval. The production branch and deployment are outside this checkpoint.
+
+## 08 — Electrical Machines verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/single-phase-transformer` | 3D · `single-phase-transformer-lab` | Phase, ideal turns ratio, part selection and playback | Selectable core and two winding groups, a signed flux marker and normalized input/output traces. |
+| `/learn/three-phase-transformer` | 3D · `three-phase-transformer-lab` | Phase, part selection and playback | Selectable core and three winding groups, animated flux directions and per-limb readings with a zero-sum check. |
+
+Both lessons are pending expert review and use ideal core models and relative geometry.
+
+- The course-flow suite passed input changes, animation, reset, navigation, five explained questions, bookmarks and quiz persistence for both routes.
+- Type-checking and the Chromium software WebGL suite passed for both transformers and the existing single-phase induction motor. Checks included component selection, orbit, zoom, pan, play/pause/reset and mobile diagram fallback. The transformer checks verified 1 pu in → 2 pu out at ratio 2 and fluxes +1, −0.5, −0.5 pu at phase 0°.
+
+The change adds `block08*`, transformer geometry and views, and a shared equipment viewer extracted from the machine viewer. The registry and WebGL tests include both routes. Checkpoint 09 follows.
+
+## 09 — Power Systems verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/introduction-to-power-systems` | VIS · `introduction-to-power-systems-lab` | System stage and playback | Highlighted stage and an animated marker on the selected transfer path. |
+| `/learn/power-generation` | VIS · `power-generation-lab` | Energy source and playback | Four distinct conversion paths and a conserved energy split using fictional values. |
+| `/learn/electrical-transmission` | VIS · `electrical-transmission-lab` | Normalized sending voltage and playback | Animated conceptual transfer, current readout, delivered power and resistive loss. |
+
+All three lessons are pending expert review. Each has a guided observation, worked example, five explained assessment questions and a reading reference. The focused Chromium course-flow suite passed input-driven visualization, animation, reset, navigation, explanations, bookmarks, and saved quiz results for all three. Changes add `block09*` and register the power category in the course types and registry. Checkpoint 10 follows.
+
+## 10 — Power Systems verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/electrical-distribution` | VIS · `electrical-distribution-lab` | Study branch and playback | A marker traces a selected branch, with individual fictional demands and a conserved total. |
+| `/learn/electrical-substations` | 3D · `electrical-substations-lab` | Energy path segment, part selection, camera and playback | Selectable generic objects with an animated marker and diagram at each abstract transfer stage. |
+| `/learn/transmission-towers-and-insulators` | 3D · `transmission-towers-and-insulators-lab` | Overlay selection, part selection and camera | Rotatable tower, conductors, and insulator discs with an optional qualitative field overlay and matching diagram. |
+
+All three are pending expert review. Chromium course-flow checks passed for controls, reset, relevant playback, navigation, five explained quiz questions and persisted bookmarks and results. Software WebGL checks passed for both 3D scenes, including camera movement, selection, substation playback and an observed change in the tower overlay pixels. Both diagram fallbacks fit the 390-pixel viewport. Changes add `block10*` and `GridViewer.tsx`, and update the registry and machine-flow tests. Checkpoint 11 follows.
+
+## 11 — Power Systems verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/distribution-transformers` | 3D · `distribution-transformers-lab` | Cutaway or enclosed view, part selection, camera and playback | Selectable housing, core and winding groups, with animated flux and energy-transfer markers and a matching diagram. |
+| `/learn/introduction-to-power-quality` | VIS · `introduction-to-power-quality-lab` | Waveform example and cursor playback | Comparison of an ideal reference against a dip, third harmonic, or interruption, with explanatory text. |
+
+Both lessons are pending expert review. Focused Chromium course-flow tests passed controls, animation, reset, navigation, five-question feedback, bookmarks and quiz persistence. Software WebGL passed enclosure pixel changes, component selection, camera, playback and reset. The transformer fallback passed with WebGL disabled at mobile width. Changes add `block11*` and `DistributionTransformerViewer.tsx` and update the registry and machine-flow tests. Checkpoint 12 follows.
+
+## 12 — Electrical Protection verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/fundamentals-of-electrical-protection` | VIS · `fundamentals-of-electrical-protection-lab` | Fictional scenario | Before-and-after interruption on an upper, lower, or shared path. |
+| `/learn/circuit-breakers` | 3D · `circuit-breakers-lab` | Observed state, camera, part selection and playback | Selectable contacts and housing, contact separation, and a flow marker that stops before the gap in the protective state. |
+| `/learn/fuses` | 3D · `fuses-lab` | Observed element state, camera and part selection | Selectable cutaway with an intact link or visible gap. |
+
+All three lessons are pending expert review. Focused course-flow checks passed navigation, input-driven diagram changes, reset, applicable playback, five explained questions and quiz and bookmark persistence. The initial fuse WebGL test exposed a cutaway facing away from the camera. The rerun verified canvas changes for both interruptions, component selection, camera controls, applicable playback, reset, and mobile fallbacks. Changes add `block12*` and `ProtectionViewer.tsx`, extend the registry and category type, and update machine-flow tests. Checkpoint 13 follows.
+
+## 13 — Electrical Protection verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/protective-relays` | 3D · `protective-relays-lab` | Fictional signal case, component selection, camera and playback | Selectable enclosure and sensing, decision and response blocks, with an animated signal path and matching diagram. |
+| `/learn/surge-protection-devices` | 3D · `surge-protection-devices-lab` | Steady or transient case, component selection and camera | Selectable conceptual limiter and transient highlight, with normalized input and reduced-peak traces. |
+| `/learn/grounding-and-bonding-concepts` | VIS · `grounding-and-bonding-concepts-lab` | Purpose overlay | Shared potential band or conceptual earth reference plane, with distinct explanations. |
+
+All three are pending expert review. The focused course-flow checks passed navigation, input response, applicable playback, reset, five-question feedback and local persistence. The relay and surge model passed software WebGL selection, camera, their respective signal animation or transient pixel change, reset and mobile fallback. Changes add `block13*` and `SignalProtectionViewer.tsx`, and update the registry and machine-flow tests. Checkpoint 14 follows.
+
+## 14 — Electrical Protection verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/overcurrent-and-fault-concepts` | VIS · `overcurrent-and-fault-concepts-lab` | Fictional condition | Ordinary flow, a thicker arrow on the intended path for overload, or a highlighted unintended path for fault. |
+| `/learn/protection-coordination-fundamentals` | VIS · `protection-coordination-fundamentals-lab` | Fictional outcome | Branch-only gap or common-path gap, with status labels for both branches. |
+
+Both lessons are pending expert review. The diagrams use qualitative indicators and fictional outcomes. Focused Chromium course-flow checks passed state changes, reset, navigation, five explained questions and quiz and bookmark persistence. Changes add `block14*` and register both routes. Checkpoint 15 follows.
+
+## 15 — Electronics verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/resistors` | 3D · `resistors-lab` | Cross-section, modeled resistance, part selection and camera | Generic shell and exposed resistive material, with a live I–V line and current at the marked voltage. |
+| `/learn/capacitors` | 3D · `capacitors-lab` | Target voltage, layer selection, camera and playback | Selectable plate and dielectric geometry, visibly changing opposite charges and an ideal charging curve. |
+| `/learn/inductors` | 3D · `inductors-lab` | Final current, coil/core selection, camera and playback | Magnetic field overlay changes with the ideal current rise. A marker tracks the same response on the graph. |
+
+All three are pending expert review. Focused Chromium checks passed input response, reset, applicable playback, navigation, five-question feedback and quiz and bookmark persistence. Software WebGL passed part selection, camera controls, resistor cutaway pixels, plate charge and field animation, numeric checks, and mobile diagram fallbacks. Changes add `block15*`, `PassiveComponentViewer.tsx`, and shared step-response math. They extend category types, the registry and machine-flow tests, and exclude invisible geometry from equipment picking.
+
+## Prompt 2 completion
+
+Checkpoints 08–15 are complete for all 21 scoped lessons. Each checkpoint has a development commit. Earlier commits in this phase are `74c62d5` (08), `183bd6a` (09), `ac3e3be` (10), `ec4f7c3` (11), `2ffb616` (12), `d8f76f0` (13), and `c0bc2f6` (14). Checkpoint 15 and this phase record share the final commit.
+
+- `npm run lint`, `npm run typecheck`, and `npm run build` passed.
+- The production preview passed direct loads and mobile-width checks for all 21 new routes, the four affected category lists, global search, and reload. The directory contained 41 lessons plus the existing DC practice activity.
+- The 12 new 3D lessons were exercised in Chromium software WebGL and with WebGL disabled for fallback checks. GPU coverage describes this software renderer, and the models remain conceptual.
+- Live verification of the 13 external reference URLs was blocked by the cloud network proxy. Educational review remains pending across the phase.
+
+The next work is Checkpoint 16 in Prompt 3 after owner approval.
+
+## 16 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/diodes` | 3D · `diodes-lab` | Normalized bias, part selection and camera | Junction barrier geometry and a live current characteristic |
+| `/learn/transistors` | 3D · `transistors-lab` | Abstract input, part selection and camera | Emitter, base and collector cross-section with a bounded response plot |
+| `/learn/leds` | 3D · `leds-lab` | Normalized input, part selection, camera and playback | Animated outward markers and labeled emitting layers |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL pixel checks passed orbit, zoom, pan and input-driven geometry for all three, with LED animation and mobile fallbacks. The chart primitive now supports signed horizontal axes. Changed files are recorded in this checkpoint commit. Checkpoint 17 follows.
+
+## 17 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/operational-amplifier-fundamentals` | VIS · `operational-amplifier-fundamentals-lab` | Signal, reference and model gain | Signed bounded transfer curve and current output marker |
+| `/learn/rectification-and-filtering-concepts` | VIS · `rectification-and-filtering-concepts-lab` | Transformation and playback | Original, rectified or averaged waveforms with a moving cursor |
+| `/learn/digital-logic-fundamentals` | VIS · `digital-logic-fundamentals-lab` | Gate and two binary inputs | Live gate symbol, output and highlighted truth-table row |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. The logic activity highlights the active truth-table row and the two waveform activities describe their ideal math. Changed files are recorded in this checkpoint commit. Checkpoint 18 follows.
+
+## 18 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/solar-photovoltaic-systems` | 3D · `solar-photovoltaic-systems-lab` | Illustrative light, layer selection, camera and playback | Panel stack, falling light markers and relative output |
+| `/learn/solar-cell-operating-principles` | 3D · `solar-cell-operating-principles-lab` | Incident light, layer selection, camera and playback | Photon markers, separated carrier markers and normalized output |
+| `/learn/wind-energy-systems` | 3D · `wind-energy-systems-lab` | Relative wind, part selection, camera and playback | Rotating blades, glowing nacelle marker and relative cubic output |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL passed rotating blades and photovoltaic marker animation, model updates, camera and part selection. All three diagram fallbacks passed at 390 px. Removed the two stale upcoming cards from the module page because both lesson topics are available in the registry. Changed files are recorded in this checkpoint commit. Checkpoint 19 follows.
+
+## 19 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/hydroelectric-energy` | 3D · `hydroelectric-energy-lab` | Relative water flow, part selection, camera and playback | Water markers, rotating runner and normalized electrical output |
+| `/learn/geothermal-energy` | VIS · `geothermal-energy-lab` | Geothermal stage and playback | Highlighted thermal stage and heat-flow marker |
+| `/learn/battery-energy-storage-concepts` | 3D · `battery-energy-storage-concepts-lab` | Fictional balance, part selection, camera and playback | Abstract cell layers and a changing normalized stored-energy gauge |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Hydro and storage passed software WebGL selection, orbit, zoom, pan, model-state pixel changes, animation, reset, and mobile fallbacks. The geothermal lesson reuses the three-stage flow diagram. Changed files are recorded in this checkpoint commit. Checkpoint 20 follows.
+
+## 20 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/renewable-energy-conversion` | VIS · `renewable-energy-conversion-lab` | Source scenario, fictional input energy and playback | Animated conversion paths, normalized output fraction and conserved energy readouts |
+| `/learn/introduction-to-inverters` | VIS · `introduction-to-inverters-lab` | Waveform view and playback | Steady DC reference, alternating sine trace and moving sample marker |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Both animated VIS activities keep normalized or fictional scales. Changed files are recorded in this checkpoint commit. Checkpoint 21 follows.
+
+## 21 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/introduction-to-industrial-automation` | VIS · `introduction-to-industrial-automation-lab` | Process stage and playback | Highlighted information blocks and animated signal movement |
+| `/learn/programmable-logic-controllers` | 3D · `programmable-logic-controllers-lab` | Fictional input and permission, part selection and camera | Generic enclosure with functional blocks and live input and output indicators |
+| `/learn/sensors` | 3D · `sensors-lab` | Stimulus, sensor concept, part selection and camera | Three conceptual sensor forms and live response indicator |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. PLC and sensor passed software WebGL input-state pixel changes, part selection, camera controls, reset, and mobile fallbacks. Changed files are recorded in this checkpoint commit. Checkpoint 22 follows.
+
+## 22 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/actuators` | 3D · `actuators-lab` | Position request, part selection, camera and playback | Linear shaft motion and virtual displacement readout |
+| `/learn/relays-and-contactors` | 3D · `relays-and-contactors-lab` | Observed contact state, device comparison, part selection, camera and playback | Generic magnetic control and moving contacts with continuity animation |
+| `/learn/variable-frequency-drives` | 3D · `variable-frequency-drives-lab` | Model frequency, block selection, camera and playback | Functional blocks, qualitative rotating marker and ideal normalized sine |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. All three passed software WebGL for camera and part selection, input-driven model pixel changes, animation and reset. The diagrams passed mobile fallback checks. Changed files are recorded in this checkpoint commit. Checkpoint 23 follows.
+
+## 23 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/human-machine-interfaces` | VIS · `human-machine-interfaces-lab` | Synthetic baseline, comparison target and playback | Fictional display, moving value bar and labeled status indicator |
+| `/learn/automated-control-concepts` | VIS · `automated-control-concepts-lab` | Feedback case, fictional target and playback | Process/target plot and animated measurement return |
+
+The two lessons are pending expert review. Focused Chromium checks passed input response, playback, reset, navigation, five explained questions and quiz and bookmark persistence for both. Changes add `block23*` and register the two lessons.
+
+## Prompt 3 completion
+
+Checkpoints 16–23 are complete for all 22 scoped lessons. The checkpoint commits are `fa11b0b` (16), `27e446e` (17), `01a9a02` (18), `08ffe5c` (19), `168e220` (20), `5a81265` (21), and `8006d7b` (22). Checkpoint 23 and this phase record share the final commit.
+
+- `npm run lint`, `npm run typecheck`, and `npm run build` passed.
+- Twenty-two new routes passed focused lesson exercises. The 13 new 3D lessons also passed Chromium software WebGL tests for camera, part selection, visual state change, applicable playback and reset. The fallback diagrams loaded at 390 pixels with WebGL disabled.
+- The production preview passed direct visits to all 22 new routes, the three category lists, global search and reload, mobile layout, and numeric checks for amplifier clipping, XOR, normalized wind power, and the simulated PLC output. The directory showed 63 lessons and the existing DC practice activity.
+- The cloud network proxy blocked live checks of all 17 external reference URLs. All content remains pending educational expert review. WebGL results describe Chromium software rendering.
+
+Checkpoint 24 is the first task of Prompt 4 after owner approval.
+
+## 24 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/electrical-measurement-fundamentals` | VIS · `electrical-measurement-fundamentals-lab` | Quantity and synthetic sample | Unit, numeric reading and highlighted sample bar |
+| `/learn/voltmeter` | 3D · `voltmeter-lab` | Synthetic sample, part selection and camera | 3D digit changes and an accessible voltage readout |
+| `/learn/ammeter` | 3D · `ammeter-lab` | Synthetic sample, part selection and camera | 3D number updates with current in amperes |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL passed input-driven digit changes, part selection, camera and reset for both meters. Their text and diagram fallbacks passed at mobile width. Changed files are recorded in this checkpoint commit. Checkpoint 25 follows.
+
+## 25 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/ohmmeter` | 3D · `ohmmeter-lab` | Synthetic resistance sample, part selection and camera | 3D digits and an equivalent reading in ohms |
+| `/learn/digital-multimeter` | 3D · `digital-multimeter-lab` | Simulated display example, part selection and camera | Shared instrument display with distinct values and units in the fallback |
+| `/learn/oscilloscope` | 3D · `oscilloscope-lab` | Mathematical amplitude and frequency, part selection, camera and playback | Animated 3D screen trace and labeled time-domain fallback |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL passed part and camera controls, pixel changes for both meter displays and the scope waveform, scope playback, and mobile fallbacks. Changed files are recorded in this checkpoint commit. Checkpoint 26 follows.
+
+## 26 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/wattmeter` | 3D · `wattmeter-lab` | Synthetic RMS dataset, part selection and camera | Updating watt readout and explanation of power factor |
+| `/learn/measurement-accuracy-and-uncertainty` | VIS · `measurement-accuracy-and-uncertainty-lab` | Noise scale, sample count and added offset | Synthetic scatter, reference, mean and uncertainty band |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. The wattmeter passed software WebGL display pixel changes, part selection, camera and reset, plus its mobile fallback. The uncertainty scatter uses a deterministic, repeatable sequence and an illustrative standard error. Changed files are recorded in this checkpoint commit. Checkpoint 27 follows.
+
+## 27 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/electric-fields` | 3D · `electric-fields-lab` | Distance, bearing, source sign, selection and camera | Movable positive test marker, directed arrow and inverse-square strength |
+| `/learn/magnetic-fields` | 3D · `magnetic-fields-lab` | Overlay density, direction indicators, selection and camera | Additional exterior field curves and optional arrows from N to S |
+| `/learn/electromagnetic-induction` | 3D · `electromagnetic-induction-lab` | Motion amplitude, part selection, camera and playback | Moving magnet, fixed coil, and synchronized signed response |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL passed geometry changes, part selection, camera controls, magnet playback and reset. All three mobile diagram fallbacks rendered with WebGL disabled. Changed files are recorded in this checkpoint commit. Checkpoint 28 follows.
+
+## 28 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/faradays-law` | VIS · `faradays-law-lab` | Flux amplitude, frequency and synchronized playback | Side-by-side flux and negative-derivative traces |
+| `/learn/lenzs-law` | VIS · `lenzs-law-lab` | Growth or shrinkage of inward or outward flux | Opposing directed arrows with an explicit outward reference |
+| `/learn/magnetic-flux` | 3D · `magnetic-flux-lab` | Surface angle, field magnitude, part selection and camera | Rotated surface, field and normal arrows, projected area and signed flux |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. The flux model passed software WebGL rotation, camera controls, state change, reset and the mobile diagram fallback. The Faraday graphs share their playback clock. Changed files are recorded in this checkpoint commit. Checkpoint 29 follows.
+
+## 29 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/electromagnetic-force` | 3D · `electromagnetic-force-lab` | Two vector directions, part selection and camera | Rotating motion and field vectors, computed normal force and signed fallback |
+| `/learn/magnetic-circuits` | VIS · `magnetic-circuits-lab` | Normalized magnetic drive and reluctance | Flux-path width, numeric comparison and live linear relationship plot |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. The force scene passed camera and part controls, software WebGL vector changes, reset and mobile fallback. The circuit has normalized academic parameters. Changed files are recorded in this checkpoint commit. Checkpoint 30 follows.
+
+## 30 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/electrical-engineering-symbols` | VIS · `electrical-engineering-symbols-lab` | Symbol shape | Instant match highlight and meaning |
+| `/learn/schematic-diagram-interpretation` | VIS · `schematic-diagram-interpretation-lab` | Selected function | Highlighted relationships beside a fictional schematic symbol |
+| `/learn/single-line-diagrams` | VIS · `single-line-diagrams-lab` | Grouped stage and playback | Highlighted functional group and animated high-level energy path |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. The three diagram activities use a fictional glossary and abstract links. The single-line path also passed the playback check. Changed files are recorded in this checkpoint commit. Checkpoint 31 follows.
+
+## 31 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/wiring-diagram-concepts` | VIS · `wiring-diagram-concepts-lab` | Informational overlay | Matching abstract identifiers or highlighted relationship marks |
+| `/learn/electrical-load-fundamentals` | VIS · `electrical-load-fundamentals-lab` | Demand category and fictional activity factor | Relative demand bars, selected share and comparison total |
+| `/learn/conceptual-electrical-layouts` | VIS · `conceptual-electrical-layouts-lab` | Diagram layer and selected zone | Functional zones and optional conceptual relationships |
+
+All three lessons are pending expert review. Focused Chromium checks passed input-driven diagram changes, reset, navigation, five explained questions, bookmarks and quiz persistence. Changes add `block31*` and register all three lesson routes.
+
+## Prompt 4 completion
+
+Checkpoints 24–31 are complete for all 22 scoped lessons. The earlier checkpoint commits are `3b63b95` (24), `c1369e2` (25), `f9b2b79` (26), `2c000b9` (27), `241369e` (28), `7b40865` (29), and `f3b4b18` (30). Checkpoint 31 and this phase record share the final commit.
+
+- `npm run lint`, `npm run typecheck`, and `npm run build` passed.
+- All 22 lessons passed the focused course flow. All 11 new 3D lessons passed Chromium software WebGL camera, selection, model-state changes, applicable playback and reset checks. Mobile diagram fallbacks rendered at 390 pixels with WebGL disabled.
+- The production preview passed direct visits for all 22 new routes, the three affected category lists, search and reload, and the 390-pixel layout. The directory showed 85 lessons and the original DC practice activity. Numeric checks matched the expected wattmeter result, inverse-square strength, perpendicular flux, collinear force, and relative demand total.
+- The cloud network proxy blocked live checks of all 14 distinct external reference URLs. Educational expert review remains pending. The WebGL checks cover Chromium software rendering.
+
+Prompt 5 begins at Checkpoint 32 after owner approval. Its final eight checkpoints cover the remaining ten lesson topics from the 95-topic plan.
+
+## 32 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/engineering-design-documentation` | VIS · `engineering-design-documentation-lab` | Document section | Highlighted section and its purpose |
+| `/learn/electrical-safety-and-design-principles` | VIS · `electrical-safety-and-design-principles-lab` | Fictional situation and response | Safer or unresolved outcome and explanation |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Changed files are recorded in this checkpoint commit. Checkpoint 33 follows.
+
+## 33 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/introduction-to-control-systems` | VIS · `introduction-to-control-systems-lab` | Abstract input and playback | Animated block path and a first-order response |
+| `/learn/open-loop-control` | VIS · `open-loop-control-lab` | Fixed command, disturbance and playback | Time trace and unchanged command reference |
+| `/learn/closed-loop-control` | VIS · `closed-loop-control-lab` | Feedback state, signed disturbance and playback | Comparison traces, error readout and measurement-return arrow |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Changed files are recorded in this checkpoint commit. Checkpoint 34 follows.
+
+## 34 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/feedback-systems` | VIS · `feedback-systems-lab` | Correction gain, measurement offset and playback | Return arrow, measured error trend and actual-output readout |
+| `/learn/transfer-function-fundamentals` | VIS · `transfer-function-fundamentals-lab` | Transfer preset, gain, time scale and playback | Updated ideal step response and final-value reference |
+| `/learn/system-response` | VIS · `system-response-lab` | Damping, relative natural frequency and playback | Time response, peak-time indicator and overshoot readout |
+
+Focused Chromium course-flow checks passed input, reset, playback, quizzes, progress and navigation for all three lessons. Educational review is pending. Next: checkpoint 35.
+
+## 35 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/stability-concepts` | VIS · `stability-concepts-lab` | Response preset and initial displacement | Response curve, playback marker and signed rate |
+| `/learn/pid-controller-fundamentals` | VIS · `pid-controller-fundamentals-lab` | Unitless P, I and D coefficients | Numerical output trace, peak and reference |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Changed files are recorded in this checkpoint commit. Checkpoint 36 follows.
+
+## 36 — verified
+
+Added 12 academic tools to the existing calculator workbench. The first six cover capacitive and inductive reactance, series impedance, ideal resonant frequency, and RC and RL time constants. The second six cover synchronous speed, motoring slip, efficiency, single-phase apparent power, reactive-power magnitude and pure-sine RMS/peak conversion.
+
+Chromium calculator-flow passed reference examples for all 24 tools, changed-input calculations and reset for the 12 new tools, both RMS directions, alternate legacy methods and conversion, numeric and domain validation, and 390 px layout. Models are ideal academic examples. Changed files: `src/Calculators.tsx`, `src/academicCalculators.ts`, `tests/calculator-flow.mjs` and this log. This checkpoint also normalizes checkpoint 35 controls through the shared typed constructors. Next: checkpoint 37.
+
+## 37 — verified
+
+My Learning now uses a versioned local snapshot. It migrates prior lesson records, motor bookmarks, motor quiz scores and motor section progress. Category completion is computed from the 95 lessons. The dashboard handles bookmark removal, recent lessons, up to 50 quiz attempts per lesson, JSON export, explicit replacement on import, and confirmed reset. Feedback retains voluntary local export and now offers local deletion. Quiz history previously contained only the latest result per lesson, so migration can preserve only that earlier result. The dashboard and feedback require no account or backend.
+
+Focused Chromium progress-flow passed legacy migration, category totals, restored motor section, bookmark removal, multiple quiz attempts, persistence, export/import, cancellation, reset, and local feedback save/export/delete. Focused course-flow also passed for stability and PID with the new progress store. Changed files: `src/{App,Dashboard,Learning,Lesson,Community,progress,download,learning.css}`, course registry and types, the three progress-aware browser suites, and this log. Next: checkpoint 38.
+
+## 38 — verified
+
+- Inventory audit matched all 95 documented lesson paths to the library and the 12 category pages, with 42 3D lessons and 53 VIS lessons. The separate DC circuit practice is excluded. Search found all 95. Chromium verified keyboard search, Escape dismissal, skip-link focus, phone-width layouts, reduced-motion DC practice, direct lesson and quiz navigation, and unknown-route handling.
+- The 94 shared lessons passed Chromium course-flow checks for visible input response, reset, playback where provided, five-question assessment feedback, bookmarks, saved scores and reload. The specialized induction motor passed its separate WebGL, exploded-model, assessment and persistence checks.
+- Software WebGL exercised all 42 3D lesson routes for camera movement, component selection and scene interaction. The shared activity diagrams were exercised at 390 px with WebGL disabled. The induction motor passed its dedicated mobile fallback check. Hardware GPU and physical touch-device testing are outside this environment’s coverage.
+- The 24 calculator tools and local progress and feedback suites passed. Full `npm run lint`, `npm run typecheck` and `npm run build` passed. Educational review is pending.
+- Changed files: `src/App.tsx` restores single-Escape keyboard dismissal of search, `tests/curriculum-flow.mjs` audits the published library, `tests/{course-flow,equipment-flow,machine-flow}.mjs` extend browser coverage, and this log. Next: checkpoint 39.
+
+Local Wrangler generates a `.wrangler/` cache. Git and ESLint now ignore that generated directory. Lint and type checking passed with the local Worker running.
+
+## 39 — release review ready
+
+Wrangler 4.171.0 dry-run accepted the production `dist/` directory (72 files). Local Wrangler browser tests passed library/search, category routes, keyboard and mobile behavior, direct navigation and refresh on deep lesson and quiz URLs, calculators, local progress, feedback and the induction motor’s mobile fallback. The existing `wrangler.jsonc` is unchanged from the start of this phase and `public/_redirects` is absent. The remote account’s `workers.dev` setting was unavailable for inspection. The live endpoint request stopped at a proxy CONNECT HTTP 403.
+
+Updated `README.md`, `RELEASE_NOTES.md` and this log. The development branch is ready for a pull request targeting `main`. Remaining after Prompt 5: expert content review, owner approval for merge and deployment, then live verification of the released routes where accessible.

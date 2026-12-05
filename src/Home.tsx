@@ -1,3 +1,5 @@
+import {categoryTopics} from './courses/registry'
+import {CourseLinks} from './courses/CourseLinks'
 import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Box, Calculator, ChevronRight, Clock3, Compass, Grid2X2, Play, Search } from 'lucide-react'
@@ -75,7 +77,7 @@ function CategoryGrid({ items }: { items: typeof categories }) {
             <div className="category-card-content">
               <h3><Link to={categoryUrl(category.id)}>{category.title}</Link></h3>
               <p>{category.description}</p>
-              {topic && <div className="category-card-module">{topic.title} · {topic.level}</div>}
+              {topic && <div className="category-card-module">{categoryTopics(category.id).length} available</div>}
               <Link className="text-link" to={categoryUrl(category.id)} aria-label={'Explore ' + category.title}>Explore <ArrowRight size={16} /></Link>
             </div>
           </article>
@@ -185,7 +187,7 @@ export function Explore({ category }: { category?: string }) {
             <h1>{active.title}</h1>
             <p>{active.description}</p>
             <p className="topic-line">{active.topics}</p>
-            {topic ? <><p className="category-module-meta">{topic.level}</p><Link className="button primary" to={topic.path}>{topic.title} <ArrowRight size={17} /></Link></> :
+            {topic ? <CourseLinks topics={categoryTopics(active.id)}/>  :
               <Link className="button secondary" to={lessonUrl}>Try the available 3D lesson <ArrowRight size={17} /></Link>}
           </div>
           <img src={'/images/' + active.id + '.webp'} width="504" height="336" alt={'Illustration for ' + active.title} />
