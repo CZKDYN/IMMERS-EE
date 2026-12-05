@@ -304,7 +304,7 @@ All lessons are pending expert review. Focused Chromium course-flow checks passe
 | `/learn/magnetic-fields` | 3D · `magnetic-fields-lab` | Overlay density, direction indicators, selection and camera | Additional exterior field curves and optional arrows from N to S |
 | `/learn/electromagnetic-induction` | 3D · `electromagnetic-induction-lab` | Motion amplitude, part selection, camera and playback | Moving magnet, fixed coil, and synchronized signed response |
 
-All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL passed geometry changes, part selection, camera controls, magnet playback and reset. All three mobile references rendered with WebGL disabled. Changed files are recorded in this checkpoint commit. Checkpoint 28 follows.
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL passed geometry changes, part selection, camera controls, magnet playback and reset. All three mobile diagram fallbacks rendered with WebGL disabled. Changed files are recorded in this checkpoint commit. Checkpoint 28 follows.
 
 ## 28 — verified
 
@@ -334,3 +334,24 @@ All lessons are pending expert review. Focused Chromium course-flow checks passe
 | `/learn/single-line-diagrams` | VIS · `single-line-diagrams-lab` | Grouped stage and playback | Highlighted functional group and animated high-level energy path |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. The three diagram activities use a fictional glossary and abstract links. The single-line path also passed the playback check. Changed files are recorded in this checkpoint commit. Checkpoint 31 follows.
+
+## 31 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/wiring-diagram-concepts` | VIS · `wiring-diagram-concepts-lab` | Informational overlay | Matching abstract identifiers or highlighted relationship marks |
+| `/learn/electrical-load-fundamentals` | VIS · `electrical-load-fundamentals-lab` | Demand category and fictional activity factor | Relative demand bars, selected share and comparison total |
+| `/learn/conceptual-electrical-layouts` | VIS · `conceptual-electrical-layouts-lab` | Diagram layer and selected zone | Functional zones and optional conceptual relationships |
+
+All three lessons are pending expert review. Focused Chromium checks passed input-driven diagram changes, reset, navigation, five explained questions, bookmarks and quiz persistence. Changes add `block31*` and register all three lesson routes.
+
+## Prompt 4 completion
+
+Checkpoints 24–31 are complete for all 22 scoped lessons. The earlier checkpoint commits are `3b63b95` (24), `c1369e2` (25), `f9b2b79` (26), `2c000b9` (27), `241369e` (28), `7b40865` (29), and `f3b4b18` (30). Checkpoint 31 and this phase record share the final commit.
+
+- `npm run lint`, `npm run typecheck`, and `npm run build` passed.
+- All 22 lessons passed the focused course flow. All 11 new 3D lessons passed Chromium software WebGL camera, selection, model-state changes, applicable playback and reset checks. Mobile diagram fallbacks rendered at 390 pixels with WebGL disabled.
+- The production preview passed direct visits for all 22 new routes, the three affected category lists, search and reload, and the 390-pixel layout. The directory showed 85 lessons and the original DC practice activity. Numeric checks matched the expected wattmeter result, inverse-square strength, perpendicular flux, collinear force, and relative demand total.
+- The cloud network proxy blocked live checks of all 14 distinct external reference URLs. Educational expert review remains pending. The WebGL checks cover Chromium software rendering.
+
+Prompt 5 begins at Checkpoint 32 after owner approval. Its final eight checkpoints cover the remaining ten lesson topics from the 95-topic plan.
