@@ -1,3 +1,4 @@
+import './courses.css'
 import { Link } from 'react-router-dom'
 import { library } from './registry'
 export function CourseLinks({topics}: {topics: typeof library}) {

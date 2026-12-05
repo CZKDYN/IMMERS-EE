@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict'
+import process from 'node:process'
+import { chromium } from 'playwright-core'
+
+const base = process.env.BASE_URL || 'http://127.0.0.1:5173'
+const settings = {executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
+const ids=process.argv.slice(2)
+const browser=await chromium.launch(settings)
+try {
+  const page=await browser.newPage({viewport:{width:760,height:800},reducedMotion:'reduce'})
+  const errors=[]
+  page.on('pageerror',error=>errors.push(error.message))
+  for(const id of ids){
+    await page.goto(base+'/learn/'+id)
+    const canvas=page.locator('canvas')
+    await canvas.waitFor()
+    const legacy=id==='induction-motor'
+    const region=legacy?page.locator('.motor-viewer'):page.locator('.lab')
+    const button=name=>region.getByRole('button',{name,exact:true})
+    const snap=()=>canvas.screenshot({timeout:20000})
+    let before=await snap()
+    // Focus and orbit the specialized legacy viewer or use the shared orbit control.
+    if(legacy){await canvas.focus(); await canvas.press('ArrowRight')}
+    else await button('Orbit').click()
+    assert.ok(!before.equals(await snap()),id+' orbit must move the camera')
+    before=await snap()
+    await button('Zoom in').click()
+    assert.ok(!before.equals(await snap()),id+' zoom must change framing')
+    if(!legacy){
+      before=await snap()
+      await button('Pan left').click()
+      assert.ok(!before.equals(await snap()),id+' pan')
+      await page.getByLabel('Component',{exact:true}).selectOption('Stator')
+      await page.getByText('Selected · Stator',{exact:true}).waitFor()
+      await button('Reset camera').click()
+    }else{
+      await page.locator('.lesson-directory').getByRole('button',{name:'Squirrel-cage rotor'}).click()
+      await page.getByRole('heading',{name:'Squirrel-cage rotor',exact:true}).waitFor()
+      before=await snap()
+      await button('Exploded').click()
+      assert.ok(!before.equals(await snap()),'exploded geometry')
+    }
+    await button(legacy?'Animate':'Play').click()
+    before=await snap()
+    await page.waitForTimeout(210)
+    assert.ok(!before.equals(await snap()),id+' motion should alter rendered WebGL pixels')
+    await button('Pause').click()
+    await button(legacy?'Reset model controls and camera':'Reset activity').click()
+    if(legacy){
+      assert.equal(await button('Exploded').getAttribute('aria-pressed'),'false')
+      await page.getByRole('button',{name:'Bookmark',exact:true}).click()
+      await page.getByRole('button',{name:'Take Quiz'}).click()
+      for(let i=0;i<5;i++){
+        const matches=page.locator('.learning-matches select')
+        if(await matches.count()){
+          for(const [idx,ans] of [1,2,0].entries()) await matches.nth(idx).selectOption(String(ans))
+        }else await page.locator('.learning-options input').first().check()
+        await page.getByRole('button',{name:'Check answer'}).click()
+        await page.locator('.learning-feedback p').waitFor()
+        await page.getByRole('button',{name:i===4?'See results':'Next question'}).click()
+      }
+      await page.getByRole('heading',{name:'Assessment complete'}).waitFor()
+      await page.reload()
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('immersee.motor.quiz')).total),5)
+      assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('immersee.motor.bookmarked'))),true)
+    }
+    console.log(id,'passed WebGL selection, camera, animation and reset')
+  }
+  assert.deepEqual(errors,[])
+}finally {await browser.close()}
+
+const fallback=await chromium.launch({...settings,args:['--no-sandbox','--disable-webgl']})
+try{
+  const page=await fallback.newPage({viewport:{width:390,height:844}})
+  for(const id of ids){
+    await page.goto(base+'/learn/'+id)
+    if(id==='induction-motor') await page.locator('.motor-fallback-diagram').waitFor()
+    else{
+      await page.getByLabel('Component',{exact:true}).selectOption('Shaft')
+      await page.getByText('Selected · Shaft',{exact:true}).waitFor()
+      assert.equal(await page.getByRole('button',{name:'Orbit',exact:true}).count(),0)
+    }
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+' mobile fit')
+    console.log(id,'passed mobile diagram fallback')
+  }
+}finally {await fallback.close()}

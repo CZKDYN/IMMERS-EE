@@ -58,3 +58,11 @@ Changed files are recorded by this checkpoint commit (git show --stat); see src/
 
 Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons.
 Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block05* and registry.ts. Next checkpoint: 06.
+
+## 06 — verified
+- `/learn/induction-motor` · 3D · `induction-motor-lab` · legacy cutaway, explode and playback → field arrow and cage rotation at 8% illustrative slip
+- `/learn/single-phase-induction-motor` · 3D · `single-phase-induction-motor-lab` · phase and field representation → resultant or counter-rotating vectors
+- `/learn/dc-motor` · 3D · `dc-motor-lab` · angle and current → rotating armature and commutated torque trace
+
+Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons. The existing induction-motor activity retains its specialized viewer at /learn/induction-motor and /quiz. All three passed software WebGL selection, camera, play/pause/reset, assessment, persistence and mobile diagram fallback. Changed legacy Lesson, MotorViewer, motorModel, shared machine viewer and tests.
+Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block06* and registry.ts. Next checkpoint: 07.
