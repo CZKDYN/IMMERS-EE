@@ -315,3 +315,12 @@ All lessons are pending expert review. Focused Chromium course-flow checks passe
 | `/learn/magnetic-flux` | 3D · `magnetic-flux-lab` | Surface angle, field magnitude, part selection and camera | Rotated surface, field and normal arrows, projected area and signed flux |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. The flux model passed software WebGL rotation, camera controls, state change, reset and the mobile diagram fallback. The Faraday graphs share their playback clock. Changed files are recorded in this checkpoint commit. Checkpoint 29 follows.
+
+## 29 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/electromagnetic-force` | 3D · `electromagnetic-force-lab` | Two vector directions, part selection and camera | Rotating motion and field vectors, computed normal force and signed fallback |
+| `/learn/magnetic-circuits` | VIS · `magnetic-circuits-lab` | Normalized magnetic drive and reluctance | Flux-path width, numeric comparison and live linear relationship plot |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. The force scene passed camera and part controls, software WebGL vector changes, reset and mobile fallback. The circuit has normalized academic parameters. Changed files are recorded in this checkpoint commit. Checkpoint 30 follows.
