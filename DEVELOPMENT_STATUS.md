@@ -266,3 +266,13 @@ Checkpoints 16–23 are complete for all 22 scoped lessons. The checkpoint commi
 - The cloud network proxy blocked live checks of all 17 external reference URLs. All content remains pending educational expert review. WebGL results describe Chromium software rendering.
 
 Checkpoint 24 is the first task of Prompt 4 after owner approval.
+
+## 24 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/electrical-measurement-fundamentals` | VIS · `electrical-measurement-fundamentals-lab` | Quantity and synthetic sample | Unit, numeric reading and highlighted sample bar |
+| `/learn/voltmeter` | 3D · `voltmeter-lab` | Synthetic sample, part selection and camera | 3D digit changes and an accessible voltage readout |
+| `/learn/ammeter` | 3D · `ammeter-lab` | Synthetic sample, part selection and camera | 3D number updates with current in amperes |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL passed input-driven digit changes, part selection, camera and reset for both meters. Their text and diagram fallbacks passed at mobile width. Changed files are recorded in this checkpoint commit. Checkpoint 25 follows.
