@@ -226,3 +226,13 @@ All lessons are pending expert review. Focused Chromium course-flow checks passe
 | `/learn/introduction-to-inverters` | VIS · `introduction-to-inverters-lab` | Waveform view and playback | Steady DC reference, alternating sine trace and moving sample marker |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Both animated VIS activities keep normalized or fictional scales. Changed files are recorded in this checkpoint commit. Checkpoint 21 follows.
+
+## 21 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/introduction-to-industrial-automation` | VIS · `introduction-to-industrial-automation-lab` | Process stage and playback | Highlighted information blocks and animated signal movement |
+| `/learn/programmable-logic-controllers` | 3D · `programmable-logic-controllers-lab` | Fictional input and permission, part selection and camera | Generic enclosure with functional blocks and live input and output indicators |
+| `/learn/sensors` | 3D · `sensors-lab` | Stimulus, sensor concept, part selection and camera | Three conceptual sensor forms and live response indicator |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. PLC and sensor passed software WebGL input-state pixel changes, part selection, camera controls, reset, and mobile fallbacks. Changed files are recorded in this checkpoint commit. Checkpoint 22 follows.
