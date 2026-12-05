@@ -51,3 +51,10 @@ Changed files are recorded by this checkpoint commit (git show --stat); see src/
 
 Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons.
 Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block04* and registry.ts. Next checkpoint: 05.
+
+## 05 — verified
+- `/learn/rlc-circuits` · VIS · `rlc-circuits-lab` · frequency ratio, damping and scan → resonance plot and cursor
+- `/learn/ac-circuit-fundamentals` · VIS · `ac-circuit-fundamentals-lab` · peak, frequency, phase and time → sinusoid and phasor projection
+
+Each listed lesson includes five explained questions, objectives, a worked example, an investigation and a reference. Pending expert review. Focused browser checks passed for the listed lessons.
+Changed files are recorded by this checkpoint commit (git show --stat); see src/courses/block05* and registry.ts. Next checkpoint: 06.
