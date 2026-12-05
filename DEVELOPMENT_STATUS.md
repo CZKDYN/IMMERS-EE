@@ -147,3 +147,12 @@ All three lessons are pending expert review. Focused course-flow checks passed n
 | `/learn/grounding-and-bonding-concepts` | VIS · `grounding-and-bonding-concepts-lab` | Purpose overlay | Shared potential band or conceptual earth reference plane, with distinct explanations. |
 
 All three are pending expert review. The focused course-flow checks passed navigation, input response, applicable playback, reset, five-question feedback and local persistence. The relay and surge model passed software WebGL selection, camera, their respective signal animation or transient pixel change, reset and mobile fallback. Changes add `block13*` and `SignalProtectionViewer.tsx`, and update the registry and machine-flow tests. Checkpoint 14 follows.
+
+## 14 — Electrical Protection verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/overcurrent-and-fault-concepts` | VIS · `overcurrent-and-fault-concepts-lab` | Fictional condition | Ordinary flow, a thicker arrow on the intended path for overload, or a highlighted unintended path for fault. |
+| `/learn/protection-coordination-fundamentals` | VIS · `protection-coordination-fundamentals-lab` | Fictional outcome | Branch-only gap or common-path gap, with status labels for both branches. |
+
+Both lessons are pending expert review. The diagrams use qualitative indicators and fictional outcomes. Focused Chromium course-flow checks passed state changes, reset, navigation, five explained questions and quiz and bookmark persistence. Changes add `block14*` and register both routes. Checkpoint 15 follows.
