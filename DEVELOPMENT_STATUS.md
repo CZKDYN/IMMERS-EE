@@ -84,3 +84,17 @@ Changed files include `src/courses/block07.tsx`, `src/courses/block07Content.ts`
 - `npm run lint`, `npm run typecheck`, and `npm run build` passed. The local production preview listed all six machine routes and 21 directory entries (20 scoped lessons and the existing DC practice activity). The alternator opened from search and rendered after a direct reload.
 
 Prompt 1 is complete through Checkpoint 07. Checkpoint 08 is the next task for Prompt 2 after approval. The production branch and deployment are outside this checkpoint.
+
+## 08 — Electrical Machines verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/single-phase-transformer` | 3D · `single-phase-transformer-lab` | Phase, ideal turns ratio, part selection and playback | Selectable core and two winding groups, a signed flux marker and normalized input/output traces. |
+| `/learn/three-phase-transformer` | 3D · `three-phase-transformer-lab` | Phase, part selection and playback | Selectable core and three winding groups, animated flux directions and per-limb readings with a zero-sum check. |
+
+Both lessons are pending expert review and use ideal core models and relative geometry.
+
+- The course-flow suite passed input changes, animation, reset, navigation, five explained questions, bookmarks and quiz persistence for both routes.
+- Type-checking and the Chromium software WebGL suite passed for both transformers and the existing single-phase induction motor. Checks included component selection, orbit, zoom, pan, play/pause/reset and mobile diagram fallback. The transformer checks verified 1 pu in → 2 pu out at ratio 2 and fluxes +1, −0.5, −0.5 pu at phase 0°.
+
+The change adds `block08*`, transformer geometry and views, and a shared equipment viewer extracted from the machine viewer. The registry and WebGL tests include both routes. Checkpoint 09 follows.

@@ -5,6 +5,10 @@ import { chromium } from 'playwright-core'
 const base = process.env.BASE_URL || 'http://127.0.0.1:5173'
 const settings = {executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']}
 const ids=process.argv.slice(2)
+const equipmentParts = {
+  'single-phase-transformer': ['Primary', 'Secondary'],
+  'three-phase-transformer': ['Phase B', 'Phase C'],
+}
 const browser=await chromium.launch(settings)
 try {
   const page=await browser.newPage({viewport:{width:760,height:800},reducedMotion:'reduce'})
@@ -30,10 +34,20 @@ try {
       before=await snap()
       await button('Pan left').click()
       assert.ok(!before.equals(await snap()),id+' pan')
-      await page.getByLabel('Component',{exact:true}).selectOption('Stator')
-      await page.getByText('Selected · Stator',{exact:true}).waitFor()
+      const part = equipmentParts[id]?.[0] ?? 'Stator'
+      await page.getByLabel('Component',{exact:true}).selectOption(part)
+      await page.getByText('Selected · ' + part,{exact:true}).waitFor()
       await button('Reset camera').click()
-      if (id === 'synchronous-motor') {
+      if (id === 'single-phase-transformer') {
+        await region.getByRole('slider',{name:/Initial phase/}).fill('90')
+        await region.getByRole('slider',{name:/turns ratio/}).fill('2')
+        await region.getByText(/Input 1 pu, output 2 pu/).waitFor()
+      } else if (id === 'three-phase-transformer') {
+        await region.getByRole('slider',{name:/Initial phase/}).fill('0')
+        await region.getByText('Phase A 1 pu',{exact:true}).waitFor()
+        await region.getByText('Phase B -0.5 pu',{exact:true}).waitFor()
+        await region.getByText('Phase C -0.5 pu',{exact:true}).waitFor()
+      } else if (id === 'synchronous-motor') {
         await region.getByRole('slider',{name:/Rotor lag/}).press('Home')
         await region.getByText(/trails by 0°.*sin δ = 0/).waitFor()
         await page.getByLabel('Component',{exact:true}).selectOption('Phase B')
@@ -95,8 +109,9 @@ try{
     await page.goto(base+'/learn/'+id)
     if(id==='induction-motor') await page.locator('.motor-fallback-diagram').waitFor()
     else{
-      await page.getByLabel('Component',{exact:true}).selectOption('Shaft')
-      await page.getByText('Selected · Shaft',{exact:true}).waitFor()
+      const part = equipmentParts[id]?.[1] ?? 'Shaft'
+      await page.getByLabel('Component',{exact:true}).selectOption(part)
+      await page.getByText('Selected · ' + part,{exact:true}).waitFor()
       assert.equal(await page.getByRole('button',{name:'Orbit',exact:true}).count(),0)
     }
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),id+' mobile fit')
