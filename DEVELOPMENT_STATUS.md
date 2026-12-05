@@ -187,3 +187,13 @@ The next work is Checkpoint 16 in Prompt 3 after owner approval.
 | `/learn/leds` | 3D · `leds-lab` | Normalized input, part selection, camera and playback | Animated outward markers and labeled emitting layers |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Software WebGL pixel checks passed orbit, zoom, pan and input-driven geometry for all three, with LED animation and mobile fallbacks. The chart primitive now supports signed horizontal axes. Changed files are recorded in this checkpoint commit. Checkpoint 17 follows.
+
+## 17 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/operational-amplifier-fundamentals` | VIS · `operational-amplifier-fundamentals-lab` | Signal, reference and model gain | Signed bounded transfer curve and current output marker |
+| `/learn/rectification-and-filtering-concepts` | VIS · `rectification-and-filtering-concepts-lab` | Transformation and playback | Original, rectified or averaged waveforms with a moving cursor |
+| `/learn/digital-logic-fundamentals` | VIS · `digital-logic-fundamentals-lab` | Gate and two binary inputs | Live gate symbol, output and highlighted truth-table row |
+
+All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. The logic activity highlights the active truth-table row and the two waveform activities describe their ideal math. Changed files are recorded in this checkpoint commit. Checkpoint 18 follows.

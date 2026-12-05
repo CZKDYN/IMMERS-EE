@@ -20,3 +20,7 @@
 .machine-tools .button {min-height:32px;font-size:12px}
 .machine-part {display:inline-flex;gap:8px;margin:10px 0;align-items:center}
 @media(max-width:550px){.lab figure svg text {font-size:16px}}
+.lesson-truth {width:100%;border-collapse:collapse;text-align:left;margin-bottom:12px;font-size:0.9rem}
+.lesson-truth caption {text-align:left;font-weight:650;margin-bottom:6px}
+.lesson-truth th,.lesson-truth td {padding:6px 9px;border-bottom:1px solid var(--line)}
+.lesson-truth tr[aria-current="true"] {background:var(--surface);color:var(--accent)}
