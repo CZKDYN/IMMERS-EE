@@ -374,3 +374,13 @@ All lessons are pending expert review. Focused Chromium course-flow checks passe
 | `/learn/closed-loop-control` | VIS · `closed-loop-control-lab` | Feedback state, signed disturbance and playback | Comparison traces, error readout and measurement-return arrow |
 
 All lessons are pending expert review. Focused Chromium course-flow checks passed input-driven visualization, reset, applicable playback, navigation, five-question feedback, and persisted bookmarks and quiz results. Changed files are recorded in this checkpoint commit. Checkpoint 34 follows.
+
+## 34 — verified
+
+| Lesson route | Mode and activity | Inputs | Visible outputs |
+| --- | --- | --- | --- |
+| `/learn/feedback-systems` | VIS · `feedback-systems-lab` | Correction gain, measurement offset and playback | Return arrow, measured error trend and actual-output readout |
+| `/learn/transfer-function-fundamentals` | VIS · `transfer-function-fundamentals-lab` | Transfer preset, gain, time scale and playback | Updated ideal step response and final-value reference |
+| `/learn/system-response` | VIS · `system-response-lab` | Damping, relative natural frequency and playback | Time response, peak-time indicator and overshoot readout |
+
+Focused Chromium course-flow checks passed input, reset, playback, quizzes, progress and navigation for all three lessons. Educational review is pending. Next: checkpoint 35.
