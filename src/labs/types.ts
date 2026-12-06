@@ -1,7 +1,7 @@
 import type { Course, Activity } from '../courses/types'
 import type { TransformerPose } from '../courses/transformerAsset'
 
-export type ComponentQuestion = { prompt: string; accepts: readonly string[]; explanation: string }
+export type ComponentQuestion = { prompt: string; accepts: readonly string[]; explanation: string; pose?: TransformerPose }
 export type ComponentStudy = { slug: string; pose: TransformerPose; questions: readonly ComponentQuestion[] }
 export type LabDefinition = {
   id: string

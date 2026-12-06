@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
 import Lab from './ActivityWorkspace'
-import { Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import { Quiz } from '../Learning'
 import { MissingPage } from '../Home'
 import { categoryUrl } from '../catalog'
 import { isCategoryAvailable } from '../categoryAvailability'
+import { assessmentPathForLesson } from '../labs/assessmentLinks'
 import { courses, pathFor } from './registry'
 import type { Course, Progress } from './types'
 import { LearningObjectives, LessonPresentation } from './LessonPresentation'
@@ -17,6 +18,7 @@ function LessonView({course, progress, update, quiz}: Props & {course: Course}) 
   const state = progress[course.id]
   if (quiz) return <Quiz course={course} onComplete={(score,total) => update(course.id,{result:{score,total}})}/>
   const [summary, ...principle] = course.concept.split(/(?<=[.!?])\s+(?=[A-Z])/)
+  const componentCheck = assessmentPathForLesson(course.id)
   return <LessonPresentation id={course.id} title={course.title} category={course.category}
     summary={summary} quizPath={pathFor(course.id) + '/quiz'} result={state?.result}
     bookmarked={!!state?.bookmarked} onBookmark={() => update(course.id, { bookmarked: !state?.bookmarked })}>
@@ -25,6 +27,8 @@ function LessonView({course, progress, update, quiz}: Props & {course: Course}) 
       <aside className="lesson-context" aria-label="Lesson guidance">
         <LearningObjectives objectives={course.objectives} />
         <section className="lesson-panel"><h2>Investigate</h2><p>{course.investigation}</p></section>
+        {componentCheck && <section className="lesson-panel"><h2>Equipment check</h2>
+          <Link className="text-link" to={componentCheck}>Try the component assessment</Link></section>}
       </aside>
     </div>
     <div className="lesson-reading">

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   ArrowLeft, ArrowRight, BookOpen, Box, Check, ChevronRight, CircleHelp,
   Compass, Gauge, ListChecks, RotateCw, Target, Zap,
@@ -260,6 +261,7 @@ export default function Lesson({ onVisit, bookmarked, onBookmark, progress, save
             )}
           </div>
           <QuickCheck />
+          <div className="lesson-side-section"><Link className="text-link" to="/laboratory/induction-motor-speed/assessment">Try the component assessment</Link></div>
         </aside>
       </div>
 

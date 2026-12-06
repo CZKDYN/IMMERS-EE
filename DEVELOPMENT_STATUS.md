@@ -911,3 +911,7 @@ All ten labs now separate concept review, prediction, equipment exploration, tri
 ### C · Laboratory reports
 
 Completed attempts have a dedicated report with an optional name, A4 print layout, synthetic settings and observations, graph, written responses, assessment and model limitations. CSV uses separately named parameter columns and observation units. The name stays in report-page memory. Chromium verified report history navigation, print controls, privacy and CSV content. The exported A4 example was rendered and inspected.
+
+### D · Equipment assessments
+
+There are now 26 component assessments across the 26 equipment lessons. Thirteen existing checks retain their questions and IDs. The new checks cover starting windings, commutation, excitation, stationary generation windings, protective elements, instrument signal paths, photovoltaic cells, a hydroelectric conversion chain and battery storage. The single-phase motor check uses both cutaway and assembled views. Chromium validated all 52 questions against the published state manifests, both feedback paths, fallback previews and WebGL picking.
