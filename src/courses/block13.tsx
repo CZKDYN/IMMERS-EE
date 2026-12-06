@@ -2,7 +2,7 @@ import { lazy } from 'react'
 import { Frame, Plot } from './graphics'
 import type { ActivityProps } from './types'
 
-const SignalProtectionViewer = lazy(() => import('./SignalProtectionViewer'))
+const SurgeAssetViewer = lazy(() => import('./SurgeAssetViewer'))
 const RelayAssetViewer = lazy(() => import('./RelayAssetViewer'))
 export const Relay = (props: ActivityProps) => <RelayAssetViewer {...props}/>
 
@@ -10,11 +10,15 @@ export function Surge(props: ActivityProps) {
   const mode = props.values[0]
   const base = (x: number) => 0.35*Math.sin(2*Math.PI*x)
   const pulse = (x: number) => mode*1.65*Math.exp(-((x-1.18)**2)/0.018)
+  const transient = mode === 1
+  const cursor = ((transient ? 1.18 : 0) + props.time * .57) % 2.5
+  const trace = Math.min(1, Math.max(0, (cursor - .95) / .46))
   return <>
-    <SignalProtectionViewer {...props} kind="surge"/>
+    <SurgeAssetViewer transient={transient} engaged={pulse(cursor) > .09} trace={trace} />
     <Plot label="Relative transient waveforms" xLabel="Relative time" yLabel="Relative amplitude"
       xMax={2.5} yMin={-0.5} yMax={2.2} fn={x=>base(x)+pulse(x)} second={x=>base(x)+pulse(x)*0.31}
-      summary="Blue solid is the input illustration. Teal dashed shows a smaller excursion in the conceptual limited case. The normalized scales describe the example."/>
+      marker={cursor}
+      summary="The solid trace shows the input illustration. The dashed trace shows the smaller excursion in the limited case. The plot cursor is synchronized with the cutaway’s transient path."/>
   </>
 }
 

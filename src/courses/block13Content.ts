@@ -29,7 +29,7 @@ export const block13: Course[] = [
     example: "If an academic sketch gives the input pulse one relative unit and the output pulse about one third of a unit, the excess peak in the output sketch is smaller. The underlying baseline stays the same in the comparison.",
     investigation: "Predict which region of the output trace will differ most from the input. Inspect the limiter block and toggle the transient. Point out where the peaks diverge and explain why both traces look similar away from the pulse.",
     reference: {title: "Electrical Installation Guide · Surge protection device overview", url: "https://www.electrical-installation.org/enwiki/The_Surge_Protection_Device_(SPD)"},
-    activity: { id: "surge-protection-devices-lab", mode: '3D', controls: [select('Trace scenario',['Steady reference','Transient comparison'])], View: Surge, timed: false },
+    activity: { id: "surge-protection-devices-lab", mode: '3D', controls: [select('Trace scenario',['Steady reference','Transient comparison'])], View: Surge, timed: true },
     questions: questions([
       ["What is a transient in this lesson?","A brief deviation from the reference","A permanent frequency setting","A constant supply magnitude","The pulse is localized in time and the trace returns to the baseline."],
       ["Which visual change illustrates limiting?","A smaller pulse near the excursion","A doubled baseline frequency","An indefinitely disconnected trace","The conceptual output curve has a reduced peak in the transient interval."],

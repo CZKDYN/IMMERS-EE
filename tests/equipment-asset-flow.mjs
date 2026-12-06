@@ -32,6 +32,8 @@ const assets = {
     component: 'secondary', energyPathControl: true },
   'transmission-towers-and-insulators': { name: 'Transmission tower', slug: 'transmission-tower',
     component: 'section_insulator', towerOverlay: true },
+  'surge-protection-devices': { name: 'Surge protection device', slug: 'surge-protection-device',
+    component: 'discs', surgeControl: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -68,6 +70,7 @@ try {
     assert.ok(part?.length > 3)
     await canvas.scrollIntoViewIfNeeded()
     const before = await canvas.screenshot()
+    let observedFrame
     const slider = asset.slider ? page.getByRole('slider', { name: asset.slider }) : null
     if (slider) {
       await slider.press('End')
@@ -113,6 +116,17 @@ try {
       await page.getByRole('button', { name: 'Play', exact: true }).click()
       await canvas.scrollIntoViewIfNeeded()
       assert.ok(!pausedField.equals(await canvas.screenshot()), 'playback moves the field tracer')
+    } else if (asset.surgeControl) {
+      const pulse = page.getByLabel('Trace scenario')
+      assert.equal(await options.locator('option[value="shunt_path"]').count(), 0)
+      await pulse.selectOption('1')
+      await options.locator('option[value="shunt_path"]').waitFor({ state: 'attached' })
+      await canvas.scrollIntoViewIfNeeded()
+      const pausedPulse = await canvas.screenshot()
+      observedFrame = pausedPulse
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await canvas.scrollIntoViewIfNeeded()
+      assert.ok(!pausedPulse.equals(await canvas.screenshot()), 'the waveform cursor advances the model tracer')
     } else if (asset.stageParts) {
       const stage = page.getByLabel(asset.stageControl)
       for (const value of [1, 2, 0, 1]) {
@@ -127,8 +141,8 @@ try {
       assert.ok(!pausedStudy.equals(await canvas.screenshot()), 'the instrument study animation moves its marker')
     }
     await canvas.scrollIntoViewIfNeeded()
-    assert.ok(!before.equals(await canvas.screenshot()), 'lesson modifies the model, not only the explanatory text')
-    if (asset.relayControl || asset.study || asset.energyPathControl || asset.towerOverlay)
+    assert.ok(!before.equals(observedFrame ?? await canvas.screenshot()), 'the scenario changes the model')
+    if (asset.relayControl || asset.study || asset.energyPathControl || asset.towerOverlay || asset.surgeControl)
       await page.getByRole('button', { name: 'Pause', exact: true }).click()
     if (asset.alternate) {
       await options.selectOption('field_resultant')

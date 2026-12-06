@@ -606,3 +606,13 @@ The existing `/learn/transmission-towers-and-insulators` lesson uses an original
 The 1,786,488-byte GLB contains 14 selectable meshes, 64,620 triangles, nine materials and three clips. In the final revision the cutaway shows separate metal fittings divided by porcelain. The local Transmission Tower folder contains the editable Blender file, numbered source and export backups, component metadata and three studio PNGs.
 
 The final revision passed separate Blender re-import, desktop and mobile Chromium checks, all three WebGL fallback views, the existing assessment and local learning progress. ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `f9dd4b3`.
+
+### C3 — Polymer-housed surge arrester
+
+The `/learn/surge-protection-devices` lesson uses an original arrester with molded silicone sheds, a grading ring, distinct electrodes, fiberglass supports and a selectable metal-oxide disc stack. The existing trace scenario selector exposes the transient path in cutaway. The waveform cursor and GLB marker advance together while preserving the original normalized waveform functions and attenuation factor.
+
+The 846,444-byte GLB contains 12 selectable meshes, 33,263 triangles, ten materials and three clips. The local Surge Protection Device folder contains the native master, numbered backups, component metadata and three studio PNGs.
+
+Independent Blender re-import passed after recovery. Desktop and mobile Chromium confirmed that the trace scenario activates the cutaway overlay and playback moves the marker. All three WebGL fallback previews, the existing assessment, local progress, ESLint, TypeScript, the production build and the Wrangler dry run passed.

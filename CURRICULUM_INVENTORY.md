@@ -6,7 +6,7 @@ The curriculum registry exposes **40 lessons** across **5 active categories**. 2
 | --- | ---: | ---: | ---: | ---: |
 | Electrical Machines | 8 | 8 | 0 | 8 |
 | Power Systems | 8 | 3 | 5 | 3 |
-| Electrical Protection | 8 | 4 | 4 | 3 |
+| Electrical Protection | 8 | 4 | 4 | 4 |
 | Electrical Instrumentation | 8 | 6 | 2 | 0 |
 | Renewable Energy | 8 | 5 | 3 | 0 |
 
@@ -46,7 +46,7 @@ Timed activities retain the lesson’s play, pause and reset controls. Phase 1 v
 | Circuit breakers · `/learn/circuit-breakers` | 3D equipment · timed | Observed state | `/learn/circuit-breakers/quiz` · 5 questions | [Blender GLB](public/models/circuit-breaker/circuit-breaker.glb) · 654,444 bytes. Sectioned contacts and synchronized interruption state. Blender re-import, viewer and lesson tests passed. |
 | Fuses · `/learn/fuses` | 3D equipment | Observed element | `/learn/fuses/quiz` · 5 questions | [Blender GLB](public/models/fuse/fuse.glb) · 484,052 bytes. Ceramic cross-section with independently selectable intact and interrupted element geometry. |
 | Protective relays · `/learn/protective-relays` | 3D equipment · timed | Observed signal | `/learn/protective-relays/quiz` · 5 questions | [Blender GLB](public/models/protective-relay/protective-relay.glb) · 896,476 bytes. Selectable sensing, decision and response boards with staged signal motion. Blender re-import, viewer and lesson tests passed. |
-| Surge protection devices · `/learn/surge-protection-devices` | 3D equipment | Trace scenario | `/learn/surge-protection-devices/quiz` · 5 questions | Protective enclosure and distinct path states. Existing procedural activity. Browser lesson and assessment passed. Blender upgrade pending. |
+| Surge protection devices · `/learn/surge-protection-devices` | 3D equipment · timed | Trace scenario | `/learn/surge-protection-devices/quiz` · 5 questions | [Blender arrester](public/models/surge-protection-device/surge-protection-device.glb) (846,444 bytes) with a sectioned metal-oxide stack and transient trace synchronized to the waveform. |
 | Grounding and bonding concepts · `/learn/grounding-and-bonding-concepts` | Scientific visualization | Purpose overlay | `/learn/grounding-and-bonding-concepts/quiz` · 5 questions | Retain the interactive scientific visualization and review it in its assigned phase. Browser lesson and assessment passed. Further simulation review is scheduled. |
 | Overcurrent and fault concepts · `/learn/overcurrent-and-fault-concepts` | Scientific visualization | Conceptual condition | `/learn/overcurrent-and-fault-concepts/quiz` · 5 questions | Retain the interactive scientific visualization and review it in its assigned phase. Browser lesson and assessment passed. Further simulation review is scheduled. |
 | Protection coordination fundamentals · `/learn/protection-coordination-fundamentals` | Scientific visualization | Observed outcome | `/learn/protection-coordination-fundamentals/quiz` · 5 questions | Retain the interactive scientific visualization and review it in its assigned phase. Browser lesson and assessment passed. Further simulation review is scheduled. |

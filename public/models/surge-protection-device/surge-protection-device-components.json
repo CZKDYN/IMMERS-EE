@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "surge-protection-device",
+  "lessonRoute": "/learn/surge-protection-devices",
+  "title": "Surge protection device",
+  "modelFile": "surge-protection-device.glb",
+  "editableFile": "surge-protection-device.blend",
+  "rootNodeName": "ImmersEE Surge Protection Device",
+  "operation": {
+    "clip": "Conceptual transient shunt path",
+    "visibility": [
+      "shunt_path",
+      "shunt_marker"
+    ],
+    "state": "cutaway",
+    "description": "During the synthetic transient, the teal path and marker illustrate the increased conductivity of the metal-oxide stack."
+  },
+  "obscuredInAssembled": [
+    "discs",
+    "support",
+    "lower_contact",
+    "upper_contact"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Polymer-Housed Surge Arrester",
+        "frame": 1,
+        "camera": "Camera | Assembled.016"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "base",
+        "discs",
+        "grading",
+        "housing",
+        "lower_contact",
+        "plate",
+        "support",
+        "terminal",
+        "upper_contact"
+      ],
+      "callouts": [
+        "terminal",
+        "grading",
+        "housing",
+        "base"
+      ],
+      "cameraHint": {
+        "position": [
+          6.7314534187316895,
+          7.970371723175049,
+          13.495722770690918
+        ],
+        "target": [
+          0.13145340979099274,
+          2.1703708171844482,
+          -0.004277333617210388
+        ],
+        "verticalSpan": 5.465158250273728
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Polymer-Housed Surge Arrester",
+        "frame": 95,
+        "camera": "Camera | Exploded.016"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "base",
+        "discs",
+        "grading",
+        "housing",
+        "lower_contact",
+        "plate",
+        "support",
+        "terminal",
+        "upper_contact"
+      ],
+      "callouts": [
+        "terminal",
+        "grading",
+        "housing",
+        "discs",
+        "support",
+        "base"
+      ],
+      "cameraHint": {
+        "position": [
+          5.994720458984375,
+          8.589106559753418,
+          14.608588218688965
+        ],
+        "target": [
+          -0.10527941584587097,
+          2.7891061305999756,
+          0.008588273078203201
+        ],
+        "verticalSpan": 6.727759692727066
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Polymer-Housed Surge Arrester Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.016"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "base",
+        "discs",
+        "grading",
+        "lower_contact",
+        "plate",
+        "section_housing",
+        "support",
+        "terminal",
+        "upper_contact"
+      ],
+      "callouts": [
+        "section_housing",
+        "discs",
+        "upper_contact",
+        "lower_contact",
+        "support",
+        "shunt_path"
+      ],
+      "cameraHint": {
+        "position": [
+          7.030355453491211,
+          7.28720235824585,
+          14.180761337280273
+        ],
+        "target": [
+          0.1303555816411972,
+          2.187202215194702,
+          -0.019238393753767014
+        ],
+        "verticalSpan": 5.4058882724948045
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "base",
+      "nodeName": "SA | Base flange and reference lug",
+      "educationalLabel": "Base flange and reference lug",
+      "description": "The fitting supports the arrester at the reference side of the conceptual surge path.",
+      "group": "housing",
+      "groupLabel": "Enclosure and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.31000001525878906,
+          0
+        ],
+        "exploded": [
+          0,
+          0.31000001525878906,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.31000001525878906,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "discs",
+      "nodeName": "SA | Stack of metal-oxide discs",
+      "educationalLabel": "Stack of metal-oxide discs",
+      "description": "The metal-oxide elements have a nonlinear response. They provide a much more conductive path during a transient.",
+      "group": "electrical",
+      "groupLabel": "Surge path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.079,
+        0.18,
+        0.202
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          2.308,
+          0
+        ],
+        "exploded": [
+          1.07,
+          2.758,
+          0.32
+        ],
+        "cutaway": [
+          0,
+          2.308,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "grading",
+      "nodeName": "SA | Terminal grading ring",
+      "educationalLabel": "Terminal grading ring",
+      "description": "The smooth ring illustrates how the field near the upper fitting can be graded.",
+      "group": "electrical",
+      "groupLabel": "Surge path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.64,
+        -0.02,
+        0.365
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          4.142873167991638,
+          0
+        ],
+        "exploded": [
+          0.7699999809265137,
+          5.072873115539551,
+          -0.5600000023841858
+        ],
+        "cutaway": [
+          0,
+          4.142873167991638,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "SA | Molded silicone housing",
+      "educationalLabel": "Molded silicone housing",
+      "description": "The alternating sheds extend the surface path across the environmental housing and surround the disc stack.",
+      "group": "housing",
+      "groupLabel": "Enclosure and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.05,
+        0.37,
+        0.41
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          2.4305000007152557,
+          0
+        ],
+        "exploded": [
+          -1.51,
+          2.550500000715256,
+          -0.23
+        ],
+        "cutaway": [
+          0,
+          2.4305000007152557,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "lower_contact",
+      "nodeName": "SA | Lower stack electrode",
+      "educationalLabel": "Lower stack electrode",
+      "description": "The metal electrode connects one end of the stack to the corresponding terminal in the conceptual path.",
+      "group": "electrical",
+      "groupLabel": "Surge path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.5634999871253967,
+          0
+        ],
+        "exploded": [
+          0.74,
+          0.6534999871253967,
+          0.32
+        ],
+        "cutaway": [
+          0,
+          0.5634999871253967,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "plate",
+      "nodeName": "SA | Identification plate",
+      "educationalLabel": "Identification plate",
+      "description": "The plate identifies this original classroom asset.",
+      "group": "housing",
+      "groupLabel": "Enclosure and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.379,
+          0.413,
+          0.42
+        ],
+        "exploded": [
+          1.519,
+          0.483,
+          0.95
+        ],
+        "cutaway": [
+          0.379,
+          0.413,
+          0.42
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "SA | Sectioned silicone shed housing",
+      "educationalLabel": "Sectioned silicone shed housing",
+      "description": "The alternating sheds extend the surface path across the environmental housing and surround the disc stack.",
+      "group": "housing",
+      "groupLabel": "Enclosure and insulation",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        0.29,
+        0.21,
+        0.09
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.0001868661405783345,
+          2.408,
+          -0.32572200228415976
+        ],
+        "exploded": [
+          0.0001868661405783345,
+          2.408,
+          -0.32572200228415976
+        ],
+        "cutaway": [
+          0.0001868661405783345,
+          2.408,
+          -0.32572200228415976
+        ]
+      }
+    },
+    {
+      "componentId": "shunt_marker",
+      "nodeName": "SA | Transient tracer",
+      "educationalLabel": "Transient tracer",
+      "description": "This marker traces the visible shunt path during the model excursion.",
+      "group": "field",
+      "groupLabel": "Conceptual transient",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        -2.3096799850463867e-7,
+        1.4901161193847656e-8
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0.032,
+          4.49,
+          0.3
+        ],
+        "exploded": [
+          0.032,
+          4.49,
+          0.3
+        ],
+        "cutaway": [
+          0.032,
+          4.49,
+          0.3
+        ]
+      }
+    },
+    {
+      "componentId": "shunt_path",
+      "nodeName": "SA | Transient shunt path",
+      "educationalLabel": "Conceptual transient path",
+      "description": "During the excursion, the teaching path follows the stack toward the reference side.",
+      "group": "field",
+      "groupLabel": "Conceptual transient",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0.27258926071226597,
+          2.416852131485939,
+          0.33770546317100525
+        ],
+        "exploded": [
+          0.27258926071226597,
+          2.416852131485939,
+          0.33770546317100525
+        ],
+        "cutaway": [
+          0.27258926071226597,
+          2.416852131485939,
+          0.33770546317100525
+        ]
+      }
+    },
+    {
+      "componentId": "support",
+      "nodeName": "SA | Fiberglass disc-stack supports",
+      "educationalLabel": "Fiberglass disc-stack supports",
+      "description": "Insulating supports help retain alignment of the disc stack independently of the electrical path.",
+      "group": "housing",
+      "groupLabel": "Enclosure and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.13,
+        -0.4,
+        -0.08
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.00008541290872593477,
+          2.425000101327896,
+          -0.13992141802226016
+        ],
+        "exploded": [
+          0.00008541290872593477,
+          2.5650001013278962,
+          -1.1799214180222601
+        ],
+        "cutaway": [
+          0.00008541290872593477,
+          2.425000101327896,
+          -0.13992141802226016
+        ]
+      }
+    },
+    {
+      "componentId": "terminal",
+      "nodeName": "SA | Line terminal and retaining cap",
+      "educationalLabel": "Line terminal and retaining cap",
+      "description": "The terminal represents the line potential at the top of the conceptual arrester path.",
+      "group": "electrical",
+      "groupLabel": "Surge path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          4.388499975204468,
+          0
+        ],
+        "exploded": [
+          0.07000000029802322,
+          5.668499946594238,
+          -0.029999999329447746
+        ],
+        "cutaway": [
+          0,
+          4.388499975204468,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "upper_contact",
+      "nodeName": "SA | Upper stack electrode",
+      "educationalLabel": "Upper stack electrode",
+      "description": "The metal electrode connects one end of the stack to the corresponding terminal in the conceptual path.",
+      "group": "electrical",
+      "groupLabel": "Surge path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          4.19349992275238,
+          0
+        ],
+        "exploded": [
+          0.9399999976158142,
+          5.303500175476074,
+          0.3100000023841858
+        ],
+        "cutaway": [
+          0,
+          4.19349992275238,
+          0
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 846444,
+    "componentNodes": 12,
+    "triangles": 33263,
+    "materials": 10
+  }
+}
