@@ -1,6 +1,7 @@
 import BlenderTransformerViewer, { type EquipmentViewerAsset } from './BlenderTransformerViewer'
 import { equipmentAssetPath } from './transformerAsset'
 import { Frame, fmt } from './graphics'
+import { relativeSolarPower } from './learningMath'
 import type { ActivityProps } from './types'
 
 const asset: EquipmentViewerAsset = {
@@ -13,7 +14,7 @@ const poses = ['assembled', 'exploded', 'cutaway'] as const
 const lightParts = ['light_1', 'light_2', 'light_3', 'light_4']
 
 export default function SolarPanelAssetViewer({ values: [light, view], time, changeValue }: ActivityProps) {
-  const output = fmt(light)
+  const output = fmt(relativeSolarPower(light))
   const progress = (time * .8) % 1
   const rayCount = Math.round(light * lightParts.length)
   return <BlenderTransformerViewer asset={asset} requestedPose={poses[view]}

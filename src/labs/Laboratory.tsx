@@ -6,6 +6,7 @@ import { MissingPage } from '../Home'
 import { ActivityWorkspace } from '../courses/ActivityWorkspace'
 import { availableCurriculum, courses } from '../courses/registry'
 import type { Activity } from '../courses/types'
+import FormulaPanel from '../education/FormulaPanel'
 import { laboratories, laboratoryPath } from './catalog'
 import { additionalAssessments } from './additionalAssessments'
 import { formatSetting, labReading, ObservationGraph, ObservationTable, restoreLabDraft } from './LabObservations'
@@ -158,6 +159,7 @@ function GuidedLab({ lab, activity, saved, saveLab }: {
           </div>}
           <p id="experiment-hint" hidden={!hint || draft.step === summaryStep} className="lab-hint">{lab.hint}</p>
         </section>
+        {(draft.step === 0 || graphicalStep) && <FormulaPanel lesson={lab.lesson} />}
         {(draft.step === 2 || draft.step === 3) && <ActivityWorkspace activity={activity} values={draft.values}
           onValues={next => {
             setDraft(previous => ({ ...previous, values: typeof next === 'function' ? next(previous.values) : next }))

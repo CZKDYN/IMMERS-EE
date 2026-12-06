@@ -5,6 +5,11 @@ export function lineBalance(voltage: number) {
 }
 
 export const relativeWindPower = (speed: number) => speed ** 3
+export const relativeSolarPower = (light: number) => light
+export const idealSecondaryVoltage = (primary: number, ratio: number) => primary * ratio
+export const periodForFrequency = (frequency: number) => 1 / frequency
+export const synchronousSpeed = (frequency: number, poles: number) => 120 * (frequency / poles)
+export const sinusoidalRealPower = (voltage: number, current: number, powerFactor: number) => voltage * current * powerFactor
 
 const deviations = [0.25, -0.73, 0.35, -0.19, 0.79, -0.52, 0.08, 0.46, -0.66, 0.22, -0.91, 0.66, -0.34, 0.41, 0.97, -0.63]
 export function measurementStats(noise: number, count: number, bias: number) {
@@ -15,6 +20,6 @@ export function measurementStats(noise: number, count: number, bias: number) {
 }
 
 export function inductionSpeeds(frequency: number, slipPercent: number) {
-  const synchronous = 120 * frequency / 4
+  const synchronous = synchronousSpeed(frequency, 4)
   return { synchronous, rotor: synchronous * (1 - slipPercent / 100) }
 }

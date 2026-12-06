@@ -1,3 +1,5 @@
+import { sinusoidalRealPower } from './learningMath'
+
 export type MeterKind = 'voltmeter' | 'ammeter' | 'ohmmeter' | 'multimeter' | 'wattmeter'
 
 const quantities=[
@@ -19,7 +21,7 @@ export const powerSamples=[
 export function meterSample(kind:MeterKind,index:number) {
   if(kind==='wattmeter') {
     const {voltage,current,factor}=powerSamples[index]
-    return {value:voltage*current*factor,unit:'W',detail:'The fictional sinusoidal dataset uses '+voltage+' V RMS, '+current+' A RMS and power factor '+factor+'. The display reports real power.'}
+    return {value:sinusoidalRealPower(voltage,current,factor),unit:'W',detail:'The fictional sinusoidal dataset uses '+voltage+' V RMS, '+current+' A RMS and power factor '+factor+'. The display reports real power.'}
   }
   if(kind==='multimeter') {
     const source=quantities[index]

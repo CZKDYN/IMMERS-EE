@@ -3,6 +3,7 @@ import BlenderTransformerViewer, { type EquipmentViewerAsset } from './BlenderTr
 import { Plot, fmt } from './graphics'
 import SystemStudyReadout from './SystemStudyReadout'
 import { scopeTrace } from './scopeMath'
+import { periodForFrequency } from './learningMath'
 import { equipmentAssetPath } from './transformerAsset'
 import type { ActivityProps } from './types'
 
@@ -21,7 +22,7 @@ export default function ScopeAssetViewer({ values: [amplitude, frequency], time 
     value: `${fmt(amplitude)} pu   •   ${fmt(frequency)} cycles / unit`,
     trace: Array.from({ length: 101 }, (_, i) => scopeTrace(amplitude, frequency, 2 * i / 100, displayedTime)),
   }), [amplitude, displayedTime, frequency])
-  const period = 1 / frequency
+  const period = periodForFrequency(frequency)
   const summary = `Peak ${fmt(amplitude)} pu. Frequency ${fmt(frequency)} cycles per relative time unit. The shaded interval marks one period of ${fmt(period)} time units in the fixed two-unit window.`
   return <BlenderTransformerViewer asset={asset} screenReading={reading}
     diagram={selected => <>

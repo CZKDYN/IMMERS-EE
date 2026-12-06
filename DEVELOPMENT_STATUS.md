@@ -915,3 +915,7 @@ Completed attempts have a dedicated report with an optional name, A4 print layou
 ### D · Equipment assessments
 
 There are now 26 component assessments across the 26 equipment lessons. Thirteen existing checks retain their questions and IDs. The new checks cover starting windings, commutation, excitation, stationary generation windings, protective elements, instrument signal paths, photovoltaic cells, a hydroelectric conversion chain and battery storage. The single-phase motor check uses both cutaway and assembled views. Chromium validated all 52 questions against the published state manifests, both feedback paths, fallback previews and WebGL picking.
+
+### E · Interactive formula explorers
+
+Nine formula explorers serve eleven lesson routes and seven guided labs. Each shares the relevant simulation or calculator relationship and shows assumptions, variable symbols and units, substitution, a calculated result and a keyboard-inspectable plot. The topics cover ideal transformer ratios, induced emf, rotor slip, real AC power, synthetic discrepancy, period, solar and wind conversion, and the line energy balance. Fixed-value, boundary, shared-model and mobile keyboard checks passed.

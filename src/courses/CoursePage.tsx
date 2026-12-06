@@ -6,6 +6,7 @@ import { MissingPage } from '../Home'
 import { categoryUrl } from '../catalog'
 import { isCategoryAvailable } from '../categoryAvailability'
 import { assessmentPathForLesson } from '../labs/assessmentLinks'
+import FormulaPanel from '../education/FormulaPanel'
 import { courses, pathFor } from './registry'
 import type { Course, Progress } from './types'
 import { LearningObjectives, LessonPresentation } from './LessonPresentation'
@@ -31,6 +32,7 @@ function LessonView({course, progress, update, quiz}: Props & {course: Course}) 
           <Link className="text-link" to={componentCheck}>Try the component assessment</Link></section>}
       </aside>
     </div>
+    <FormulaPanel lesson={course.id} />
     <div className="lesson-reading">
       <section className="lesson-panel"><h2>Worked example</h2><p>{course.example}</p></section>
       <section className="lesson-panel"><h2>Engineering application</h2><p>{course.application}</p></section>
