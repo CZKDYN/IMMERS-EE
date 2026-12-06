@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "disconnect-switch",
+  "lessonRoute": "/learn/electrical-substations",
+  "title": "Disconnect switch",
+  "modelFile": "disconnect-switch.glb",
+  "editableFile": "disconnect-switch.blend",
+  "rootNodeName": "ImmersEE Disconnect Switch",
+  "operation": {
+    "clip": "Connection and visible isolation gap",
+    "visibility": [
+      "continuity"
+    ],
+    "state": "cutaway",
+    "additionalStates": [
+      "assembled",
+      "exploded"
+    ],
+    "description": "A marker traces the closed contact path. In the isolation study the two contacts move sideways to show the air gap."
+  },
+  "obscuredInAssembled": [
+    "gears",
+    "link",
+    "shafts"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Center-Break Disconnect Switch",
+        "frame": 1,
+        "camera": "Camera | Assembled.013"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "frame",
+        "gears",
+        "guard",
+        "left_arm",
+        "left_post",
+        "link",
+        "right_arm",
+        "right_post",
+        "shafts"
+      ],
+      "callouts": [
+        "frame",
+        "left_post",
+        "right_post",
+        "left_arm",
+        "right_arm"
+      ],
+      "cameraHint": {
+        "position": [
+          6.844480514526367,
+          8.716567993164062,
+          13.806346893310547
+        ],
+        "target": [
+          0.044480327516794205,
+          1.4165676832199097,
+          0.006347114220261574
+        ],
+        "verticalSpan": 4.787529491796726
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Center-Break Disconnect Switch",
+        "frame": 95,
+        "camera": "Camera | Exploded.013"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "frame",
+        "gears",
+        "guard",
+        "left_arm",
+        "left_post",
+        "link",
+        "right_arm",
+        "right_post",
+        "shafts"
+      ],
+      "callouts": [
+        "frame",
+        "left_post",
+        "right_post",
+        "left_arm",
+        "right_arm",
+        "gears",
+        "link"
+      ],
+      "cameraHint": {
+        "position": [
+          6.470751762390137,
+          11.842695236206055,
+          15.772351264953613
+        ],
+        "target": [
+          -0.029248222708702087,
+          1.842695951461792,
+          -0.027648553252220154
+        ],
+        "verticalSpan": 5.409498139125545
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Center-Break Disconnect Switch Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.013"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "gears",
+        "left_arm",
+        "left_post",
+        "link",
+        "right_arm",
+        "right_post",
+        "section_frame",
+        "section_guard",
+        "shafts"
+      ],
+      "callouts": [
+        "left_arm",
+        "right_arm",
+        "section_guard",
+        "gears",
+        "link",
+        "shafts"
+      ],
+      "cameraHint": {
+        "position": [
+          5.072981357574463,
+          9.418968200683594,
+          15.502796173095703
+        ],
+        "target": [
+          0.0729815661907196,
+          1.4189682006835938,
+          0.0027965717017650604
+        ],
+        "verticalSpan": 4.829326178969406
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "continuity",
+      "nodeName": "DS | Continuity marker",
+      "educationalLabel": "Continuity marker",
+      "description": "The marker highlights the continuous path when the two tip contacts touch.",
+      "group": "field",
+      "groupLabel": "Conceptual continuity",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -3.725290298461914e-8,
+        1.043081283569336e-7,
+        0
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -1.71,
+          3.094,
+          0.04
+        ],
+        "exploded": [
+          -1.71,
+          3.094,
+          0.04
+        ],
+        "cutaway": [
+          -1.71,
+          3.094,
+          0.04
+        ]
+      }
+    },
+    {
+      "componentId": "frame",
+      "nodeName": "DS | Galvanized channel support frame",
+      "educationalLabel": "Galvanized channel support frame",
+      "description": "Channels and feet support both insulating columns and the drive linkage.",
+      "group": "structure",
+      "groupLabel": "Frame and drive enclosure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.346,
+          0
+        ],
+        "exploded": [
+          0,
+          0.346,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.346,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "gears",
+      "nodeName": "DS | Linkage gear sectors",
+      "educationalLabel": "Linkage gear sectors",
+      "description": "Steel gear sectors represent the change from drive motion to rotation of the column shafts.",
+      "group": "linkage",
+      "groupLabel": "Mechanical linkage",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.83,
+        0.087,
+        0.1
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.4599999934434891,
+          0.09000000000000001
+        ],
+        "exploded": [
+          0.44999998807907104,
+          0.47999998927116394,
+          0.9299999475479126
+        ],
+        "cutaway": [
+          0,
+          0.4599999934434891,
+          0.09000000000000001
+        ]
+      }
+    },
+    {
+      "componentId": "guard",
+      "nodeName": "DS | Drive linkage cover",
+      "educationalLabel": "Drive linkage cover",
+      "description": "The protective cover encloses the linkage that coordinates the visible contact arms.",
+      "group": "structure",
+      "groupLabel": "Frame and drive enclosure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.45775,
+          0.04599999809265137
+        ],
+        "exploded": [
+          -0.55,
+          1.12775,
+          -0.9940000019073487
+        ],
+        "cutaway": [
+          0,
+          0.45775,
+          0.04599999809265137
+        ]
+      }
+    },
+    {
+      "componentId": "left_arm",
+      "nodeName": "DS | Left contact arm and jaw",
+      "educationalLabel": "Left contact arm and jaw",
+      "description": "Two arms meet at the centre in the connected pose. Turning aside creates a visible isolation gap.",
+      "group": "conductor",
+      "groupLabel": "Conductive arms",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.95,
+        0.16,
+        0.12
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.76,
+          2.81,
+          0
+        ],
+        "exploded": [
+          -2.490000009536743,
+          3.859999895095825,
+          0.4399999976158142
+        ],
+        "cutaway": [
+          -1.76,
+          2.81,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "left_post",
+      "nodeName": "DS | Left glazed insulator post",
+      "educationalLabel": "Left glazed insulator post",
+      "description": "The ribbed porcelain post mechanically supports one contact arm and electrically separates it from the frame.",
+      "group": "insulation",
+      "groupLabel": "Insulated support",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.1,
+        0.24,
+        0.22
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.7599999904632568,
+          1.7305000722408295,
+          0
+        ],
+        "exploded": [
+          -2.589999990463257,
+          2.0105000722408297,
+          -0.15
+        ],
+        "cutaway": [
+          -1.7599999904632568,
+          1.7305000722408295,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "link",
+      "nodeName": "DS | Synchronizing link and clevis",
+      "educationalLabel": "Synchronizing link and clevis",
+      "description": "The connecting link coordinates both contact arms so their tips separate visibly.",
+      "group": "linkage",
+      "groupLabel": "Mechanical linkage",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.061,
+        0.058
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.5785000035762787,
+          -0.0072500032186508245
+        ],
+        "exploded": [
+          -0.4699999988079071,
+          0.9585000276565552,
+          1.162750005722046
+        ],
+        "cutaway": [
+          0,
+          0.5785000035762787,
+          -0.0072500032186508245
+        ]
+      }
+    },
+    {
+      "componentId": "right_arm",
+      "nodeName": "DS | Right contact arm and blade",
+      "educationalLabel": "Right contact arm and blade",
+      "description": "Two arms meet at the centre in the connected pose. Turning aside creates a visible isolation gap.",
+      "group": "conductor",
+      "groupLabel": "Conductive arms",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.96,
+        0.16,
+        -0.12
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.76,
+          2.81,
+          0
+        ],
+        "exploded": [
+          2.490000009536743,
+          3.859999895095825,
+          0.4399999976158142
+        ],
+        "cutaway": [
+          1.76,
+          2.81,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "right_post",
+      "nodeName": "DS | Right glazed insulator post",
+      "educationalLabel": "Right glazed insulator post",
+      "description": "The ribbed porcelain post mechanically supports one contact arm and electrically separates it from the frame.",
+      "group": "insulation",
+      "groupLabel": "Insulated support",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.1,
+        0.24,
+        0.22
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.7599999904632568,
+          1.7305000722408295,
+          0
+        ],
+        "exploded": [
+          2.589999990463257,
+          2.0105000722408297,
+          -0.15
+        ],
+        "cutaway": [
+          1.7599999904632568,
+          1.7305000722408295,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_frame",
+      "nodeName": "DS | Sectioned channel frame",
+      "educationalLabel": "Sectioned channel frame",
+      "description": "Channels and feet support both insulating columns and the drive linkage.",
+      "group": "structure",
+      "groupLabel": "Frame and drive enclosure",
+      "variantOf": "frame",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.346,
+          0
+        ],
+        "exploded": [
+          0,
+          0.346,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.346,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_guard",
+      "nodeName": "DS | Drive case section",
+      "educationalLabel": "Drive case section",
+      "description": "The protective cover encloses the linkage that coordinates the visible contact arms.",
+      "group": "structure",
+      "groupLabel": "Frame and drive enclosure",
+      "variantOf": "guard",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.43925,
+          0.006000000000000005
+        ],
+        "exploded": [
+          0,
+          0.43925,
+          0.006000000000000005
+        ],
+        "cutaway": [
+          0,
+          0.43925,
+          0.006000000000000005
+        ]
+      }
+    },
+    {
+      "componentId": "shafts",
+      "nodeName": "DS | Column drive shafts",
+      "educationalLabel": "Column drive shafts",
+      "description": "The shafts transmit the sideways rotation through the supports.",
+      "group": "linkage",
+      "groupLabel": "Mechanical linkage",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.5909999907016754,
+          0
+        ],
+        "exploded": [
+          0.5199999809265137,
+          1.0809999704360962,
+          -0.8700000047683716
+        ],
+        "cutaway": [
+          0,
+          0.5909999907016754,
+          0
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 795604,
+    "componentNodes": 12,
+    "triangles": 27732,
+    "materials": 14
+  }
+}

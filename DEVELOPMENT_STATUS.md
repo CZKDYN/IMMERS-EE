@@ -576,3 +576,13 @@ The **Voltage transformer** study in `/learn/electrical-substations` adds an ori
 The 915,444-byte GLB contains 16 selectable meshes, 36,263 triangles, 16 materials and three clips. The local Voltage Transformer folder contains the Blender master, numbered backups through v006, metadata and three studio renders.
 
 Independent Blender re-import verified the exported meshes and clips. Desktop and mobile Chromium confirmed all three sensing stages, selection, model motion, studio mode controls and the three fallback images. The existing substation assessment, browser-local progress, lint, type-check, production build and Wrangler dry run passed.
+
+Pushed as `8f4db0b`.
+
+### B3 — Center-break disconnect switch
+
+The **Disconnect switch** study in `/learn/electrical-substations` uses a fictional single pole with two glazed support columns and separate contact arms. The connected study traces a continuous metal path. The visible-gap study pivots the two arms apart and synchronizes the same motion with a diagram. The cutaway exposes the mechanical drive shafts, gears and link.
+
+The 795,604-byte GLB contains 12 selectable meshes, 27,732 triangles, 14 materials and three clips. Separate Blender re-import passed, including both arm animation channels. The local Disconnect Switch folder includes the editable master, numbered Blender backups through v006, metadata and three studio PNGs.
+
+Desktop and mobile Chromium verified the contact geometry change, arm motion during playback, component selection, the studio modes and all three WebGL fallback images. The substation lesson assessment and browser-local progress passed, along with lint, type-check, production build and the local Wrangler dry run.

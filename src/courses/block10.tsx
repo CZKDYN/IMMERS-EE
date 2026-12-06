@@ -4,6 +4,7 @@ import type { ActivityProps } from './types'
 
 const GridViewer = lazy(() => import('./GridViewer'))
 const SubstationStudy = lazy(() => import('./SubstationStudyViewer'))
+const DisconnectStudy = lazy(() => import('./SubstationStudyViewer').then(module => ({ default: module.DisconnectStudy })))
 const consumers = ['Homes', 'School', 'Workshops']
 const illustrativePower = [2,3,5]
 
@@ -28,9 +29,10 @@ export function Distribution({ values: [branch], time }: ActivityProps) {
 }
 
 export function Substation(props: ActivityProps) {
-  const [, study, currentStage, voltageStage] = props.values
+  const [, study, currentStage, voltageStage, contactState] = props.values
   if (study === 1) return <SubstationStudy key="current" kind="current" stage={currentStage} time={props.time} />
   if (study === 2) return <SubstationStudy key="voltage" kind="voltage" stage={voltageStage} time={props.time} />
+  if (study === 3) return <DisconnectStudy gap={contactState === 1} time={props.time} />
   return <GridViewer {...props} kind="substation" />
 }
 export const Tower = (props: ActivityProps) => <GridViewer {...props} kind="tower" />

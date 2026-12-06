@@ -39,6 +39,47 @@ const studies = {
 }
 const visible = ['signal']
 
+const disconnect: EquipmentViewerAsset = {
+  base: equipmentAssetPath('disconnect-switch'), manifest: 'disconnect-switch-components.json',
+  equipmentName: 'disconnect switch', viewerLabel: 'Disconnect switch viewer',
+  preview: 'assembled.webp', initialPose: 'assembled',
+  defaultParts: { assembled: 'left_arm', exploded: 'left_arm', cutaway: 'gears' },
+  defaultLabel: 'Left contact arm and jaw',
+}
+const continuity = ['continuity']
+const gapKeyframes = [[2.35, 43], [3.10, 56], [3.75, 53], [4.60, 43]] as const
+
+export function DisconnectStudy({ gap, time }: { gap: boolean; time: number }) {
+  const progress = time * .58 % 1
+  const seconds = gap ? 2.35 + 2.25 * progress : 1.62 * progress
+  let angle = 0
+  if (gap) {
+    const end = gapKeyframes.findIndex(([sec]) => sec > seconds)
+    const [startTime, startAngle] = gapKeyframes[Math.max(0, end - 1)]
+    const [endTime, endAngle] = gapKeyframes[end < 0 ? gapKeyframes.length - 1 : end]
+    angle = (startAngle + (endAngle - startAngle) * (seconds - startTime) / (endTime - startTime)) * Math.PI / 180
+  }
+  const reach = 129 * Math.cos(angle)
+  const offset = 72 * Math.sin(angle)
+  return <BlenderTransformerViewer asset={disconnect}
+    operationSample={{ seconds, visible: gap ? [] : continuity }}
+    diagram={selected => <Frame label="Disconnect switch contact geometry"
+      summary={gap ? 'The contacts are separated by a visible air gap. This illustrates isolation.'
+        : 'The connected contact arms form a continuous metal path in the conceptual example.'}>
+      <rect x="20" y="16" width="480" height="188" rx="12" fill="var(--surface)" stroke="var(--muted)" />
+      <text x="42" y="46" fontWeight="600">{gap ? 'Visible isolation gap' : 'Contacts together'}</text>
+      <path d="M83 113H131M389 113H437" stroke="var(--muted)" strokeWidth="5" />
+      <path d={`M131 113L${131 + reach} ${113 - offset}M389 113L${389 - reach} ${113 + offset}`}
+        stroke="var(--accent)" strokeWidth="8" strokeLinecap="round" fill="none" />
+      <circle cx="131" cy="113" r="11" fill="var(--surface)" stroke="var(--muted)" strokeWidth="3" />
+      <circle cx="389" cy="113" r="11" fill="var(--surface)" stroke="var(--muted)" strokeWidth="3" />
+      {gap ? <path d={`M${131 + reach} ${113 - offset}L${389 - reach} ${113 + offset}`}
+        stroke="var(--teal)" strokeDasharray="5 7" strokeWidth="2" />
+        : <circle cx={132 + 256 * progress} cy="113" r="6" fill="var(--teal)" />}
+      <text x="42" y="187" fill="var(--muted)">Selected · {selected}</text>
+    </Frame>} />
+}
+
 export default function SubstationStudyViewer({ kind, stage, time }: { kind: keyof typeof studies; stage: number; time: number }) {
   const { asset, stages, title } = studies[kind]
   const sample = stages[stage] ?? stages[0]

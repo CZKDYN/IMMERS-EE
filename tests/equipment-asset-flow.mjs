@@ -26,6 +26,8 @@ const assets = {
   'voltage-transformer': { name: 'Voltage transformer', slug: 'voltage-transformer',
     component: 'secondary', route: 'electrical-substations', study: 'Voltage transformer',
     stageControl: 'Voltage transformer study stage', stageParts: ['feed', 'core', 'secondary'] },
+  'disconnect-switch': { name: 'Disconnect switch', slug: 'disconnect-switch',
+    component: 'link', route: 'electrical-substations', study: 'Disconnect switch', disconnectControl: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -79,6 +81,15 @@ try {
     } else if (asset.housingControl) {
       await page.getByLabel('Housing view').selectOption('1')
       await viewer.locator('button[aria-pressed="true"]').filter({ hasText: 'Assembled' }).waitFor()
+    } else if (asset.disconnectControl) {
+      await page.getByLabel('Observed contact geometry').selectOption('1')
+      await page.getByText('The contacts are separated by a visible air gap. This illustrates isolation.').waitFor()
+      assert.equal(await options.inputValue(), 'link', 'the selected linkage remains selected when the contact geometry changes')
+      await canvas.scrollIntoViewIfNeeded()
+      const pausedGap = await canvas.screenshot()
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await canvas.scrollIntoViewIfNeeded()
+      assert.ok(!pausedGap.equals(await canvas.screenshot()), 'playback rotates the arms')
     } else if (asset.stageParts) {
       const stage = page.getByLabel(asset.stageControl)
       for (const value of [1, 2, 0, 1]) {
