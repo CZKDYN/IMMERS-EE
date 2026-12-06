@@ -248,9 +248,9 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
           {!showPreview && <button type="button" aria-label={theme === 'studio' ? 'Use dark viewer' : 'Use studio viewer'}
             title={theme === 'studio' ? 'Use dark viewer' : 'Use studio viewer'} onClick={() => setTheme(theme === 'studio' ? 'dark' : 'studio')}>
             {theme === 'studio' ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}</button>}
-          {ready && <button type="button" aria-label="Labels" aria-pressed={labelsShown} title={labelsShown ? 'Hide labels' : 'Show labels'}
+          {!showPreview && <button type="button" disabled={!ready} aria-label="Labels" aria-pressed={labelsShown} title={labelsShown ? 'Hide labels' : 'Show labels'}
             onClick={() => setLabelsShown(!labelsShown)}>{labelsShown ? <Eye size={17} aria-hidden="true" /> : <EyeOff size={17} aria-hidden="true" />}</button>}
-          {ready && <button type="button" aria-label="Selected label only" aria-pressed={selectedLabelOnly && labelsShown}
+          {!showPreview && <button type="button" disabled={!ready} aria-label="Selected label only" aria-pressed={selectedLabelOnly && labelsShown}
             title={selectedLabelOnly && labelsShown ? 'Show all available callouts' : 'Show the selected component label'}
             onClick={() => { setSelectedLabelOnly(!selectedLabelOnly || !labelsShown); setLabelsShown(true) }}>
             <Crosshair size={17} aria-hidden="true" />
@@ -272,18 +272,18 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
           <span role="status">{loadState === 'fallback' ? '3D unavailable. Showing a studio preview.' : 'The 3D model could not load. Showing a studio preview.'}</span>
         </div>}
       </div>
-      {ready && <div className="transformer-camera-tools machine-tools" role="group" aria-label="Camera and animation">
-        {transformerCameraActions.map(command => <button className="button secondary" key={command} type="button"
+      {!showPreview && <div className="transformer-camera-tools machine-tools" role="group" aria-label="Camera and animation">
+        {transformerCameraActions.map(command => <button className="button secondary" key={command} type="button" disabled={!ready}
           title={command} onClick={() => renderer.current?.moveCamera(command)}>
           {command === 'Reset camera' && <RotateCcw size={13} aria-hidden="true" />}{command}
         </button>)}
-        {pose !== 'cutaway' && <button className="button secondary transformer-play" type="button" onClick={togglePlayback}>
+        {pose !== 'cutaway' && <button className="button secondary transformer-play" type="button" disabled={!ready} onClick={togglePlayback}>
           {playback === 'playing' ? <><Pause size={14} aria-hidden="true" />Pause assembly animation</> :
             <><Play size={14} aria-hidden="true" />Play assembly animation</>}</button>}
-        {manifest?.operation && !operationSample && <button className="button secondary transformer-play" type="button" onClick={toggleOperation}>
+        {manifest?.operation && !operationSample && <button className="button secondary transformer-play" type="button" disabled={!ready} onClick={toggleOperation}>
           {operating === 'playing' ? <><Pause size={14} aria-hidden="true" />Pause operating animation</> :
             <><Play size={14} aria-hidden="true" />Play operating animation</>}</button>}
-        {asset && <button className="button secondary" type="button" onClick={resetEquipment} aria-label="Reset model controls and camera">
+        {asset && <button className="button secondary" type="button" disabled={!ready} onClick={resetEquipment} aria-label="Reset model controls and camera">
           <RotateCcw size={14} aria-hidden="true" />Reset viewer</button>}
       </div>}
       {manifest && <div className="transformer-info">

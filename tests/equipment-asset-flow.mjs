@@ -68,6 +68,14 @@ try {
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
     const isModel = value => value.endsWith(`/${asset.slug}.glb`)
+    let resumeModel
+    if (id === 'oscilloscope' && width === 390) {
+      const paused = new Promise(resolve => { resumeModel = resolve })
+      await page.route(`**/${asset.slug}.glb`, async route => {
+        await paused
+        await route.continue()
+      })
+    }
     const requests = []
     page.on('request', request => { if (isModel(request.url())) requests.push(request.url()) })
     const load = page.waitForResponse(r => isModel(r.url()), { timeout: 60_000 })
@@ -79,10 +87,31 @@ try {
     }
     const viewer = page.getByRole('region', { name: asset.name + ' viewer', exact: true })
     await viewer.scrollIntoViewIfNeeded()
+    const button = name => viewer.getByRole('button', { name, exact: true })
+    const measureLayout = () => viewer.evaluate(element => {
+      const top = element.getBoundingClientRect().top
+      return ['.transformer-stage', '.transformer-camera-tools', '.transformer-info'].map(selector => {
+        const { y, height } = element.querySelector(selector).getBoundingClientRect()
+        return [Math.round(y - top), Math.round(height)]
+      })
+    })
+    let loadingLayout
+    if (resumeModel) {
+      try {
+        await viewer.getByLabel('Component', { exact: true }).waitFor()
+        assert.equal(await button('Orbit').isDisabled(), true, 'camera controls reserve their space during loading')
+        loadingLayout = await measureLayout()
+      } finally {
+        resumeModel()
+      }
+    }
     const canvas = viewer.locator('canvas')
     await canvas.waitFor()
     assert.equal((await load).status(), 200)
-    const button = name => viewer.getByRole('button', { name, exact: true })
+    if (loadingLayout) {
+      await button('Orbit').and(viewer.locator('button:enabled')).waitFor()
+      assert.deepEqual(await measureLayout(), loadingLayout, 'the layout stays stable when the model becomes interactive')
+    }
     await button('Cutaway').click()
     const options = viewer.getByLabel('Component', { exact: true })
     await options.selectOption(asset.component)
