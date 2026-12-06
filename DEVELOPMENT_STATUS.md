@@ -897,3 +897,9 @@ The local Phase 5 instructor inventory includes objectives, source concepts, mod
 The full regression matrix covered all 40 original lesson routes and assessments, 26 equipment integrations, three embedded substation studies, 14 standalone simulations, and 24 calculators. The layout matrix passed from 360 to 1920 px after moving the compact navigation breakpoint to accommodate the added links. Distribution-transformer and wind tests passed focused reruns. Emulated touch tests verified camera reset against rendered component anchors.
 
 The final build passed lint, type-checking and Wrangler’s deployment dry run. Existing GLBs, preview assets, model manifests, and Workers routing configuration match the Phase 4 Git tree. Desktop and mobile comparisons, test results and the benchmark are stored in the Phase 5 local reports. GitHub Actions and the branch preview are tracked on the Phase 5 pull request.
+
+## Phase 6 — Advanced laboratory and product readiness
+
+### A · Verified baseline
+
+Phase 6 starts from main commit `bbf592d`, the merge of PR #11. The production homepage returned HTTP 200 and served the verified Phase 5 application bundle. The curriculum and asset audit confirmed five active and seven upcoming categories, 40 lessons, 26 equipment lessons, 14 standalone simulations and 29 GLBs. Phase 5 adds ten guided laboratories, 13 component assessments and five study pathways to the existing 24 calculator tools. Phase 6 work proceeds on `feature/phase-06-product-readiness`.
