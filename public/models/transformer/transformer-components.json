@@ -1,0 +1,1133 @@
+{
+  "schemaVersion": 1,
+  "assetId": "immersee-transformer",
+  "title": "Three-phase oil-immersed transformer",
+  "description": "Conceptual educational model showing the enclosure, cooling system and three-phase active assembly.",
+  "modelFile": "immersee-transformer.glb",
+  "editableFile": "immersee-transformer.blend",
+  "rootNodeName": "ImmersEE Transformer",
+  "coordinateSystem": {
+    "upAxis": "+Y",
+    "frontAxis": "+Z",
+    "translationSpace": "local to the transformer root",
+    "labelAnchorSpace": "local to each component node"
+  },
+  "integration": {
+    "componentIdUserDataKey": "component_id",
+    "nodeLookup": "Match components by userData.component_id. The loader may sanitize node names.",
+    "manualStates": "Stop active actions. For each component, assign the translation for the selected state, reset scale to [1,1,1], and set visible using that state’s visibleComponentIds.",
+    "animationStates": "Use one clip at a time. The assembled asset is the GLB rest pose. For cutaway, sample the Cutaway clip at time zero. If visibility was changed manually, restore it before using clips.",
+    "performance": "When setting a state manually, hide unused meshes so omitted components are neither drawn nor included in picking."
+  },
+  "states": {
+    "assembled": {
+      "preview": "transformer-assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Oil-Immersed Transformer",
+        "frame": 1,
+        "camera": "Camera | Assembled"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "conservator_supports_and_relay",
+        "core_clamping_frame",
+        "housing_details",
+        "hv_bushing_a",
+        "hv_bushing_b",
+        "hv_bushing_c",
+        "identification_plate",
+        "lv_bushing_a",
+        "lv_bushing_b",
+        "lv_bushing_c",
+        "magnetic_core",
+        "main_tank",
+        "oil_conservator",
+        "oil_temperature_indicator",
+        "primary_winding_a",
+        "primary_winding_b",
+        "primary_winding_c",
+        "radiator_bank_left",
+        "radiator_bank_right",
+        "secondary_winding_a",
+        "secondary_winding_b",
+        "secondary_winding_c",
+        "supporting_frame",
+        "tank_cover",
+        "terminal_phase_ids"
+      ],
+      "cameraHint": {
+        "projection": "orthographic",
+        "position": [
+          8.962550163269043,
+          11.087324142456055,
+          13.958086013793945
+        ],
+        "target": [
+          0.3625461459159851,
+          2.587327003479004,
+          -0.24191421270370483
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "verticalSpan": 7.296562153360118
+      }
+    },
+    "exploded": {
+      "preview": "transformer-exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Oil-Immersed Transformer",
+        "frame": 96,
+        "camera": "Camera | Exploded"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 3.9583333333333335
+      },
+      "visibleComponentIds": [
+        "conservator_supports_and_relay",
+        "core_clamping_frame",
+        "housing_details",
+        "hv_bushing_a",
+        "hv_bushing_b",
+        "hv_bushing_c",
+        "identification_plate",
+        "lv_bushing_a",
+        "lv_bushing_b",
+        "lv_bushing_c",
+        "magnetic_core",
+        "main_tank",
+        "oil_conservator",
+        "oil_temperature_indicator",
+        "primary_winding_a",
+        "primary_winding_b",
+        "primary_winding_c",
+        "radiator_bank_left",
+        "radiator_bank_right",
+        "secondary_winding_a",
+        "secondary_winding_b",
+        "secondary_winding_c",
+        "supporting_frame",
+        "tank_cover",
+        "terminal_phase_ids"
+      ],
+      "cameraHint": {
+        "projection": "orthographic",
+        "position": [
+          7.06110143661499,
+          14.854927062988281,
+          14.890924453735352
+        ],
+        "target": [
+          0.061098456382751465,
+          7.054929733276367,
+          -0.10907602310180664
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "verticalSpan": 15.885713079701299
+      }
+    },
+    "cutaway": {
+      "preview": "transformer-cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Educational Cutaway",
+        "frame": 1,
+        "camera": "Camera | Educational Cutaway"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "conservator_supports_and_relay",
+        "core_clamping_frame",
+        "lv_bushing_a",
+        "lv_bushing_b",
+        "lv_bushing_c",
+        "magnetic_core",
+        "oil_conservator",
+        "primary_winding_a",
+        "primary_winding_c",
+        "radiator_bank_left",
+        "radiator_bank_right",
+        "secondary_winding_a",
+        "secondary_winding_c",
+        "section_main_tank",
+        "section_primary_winding_b",
+        "section_secondary_winding_b",
+        "section_tank_cover",
+        "supporting_frame"
+      ],
+      "cameraHint": {
+        "projection": "orthographic",
+        "position": [
+          5.15075159072876,
+          8.032303810119629,
+          15.049338340759277
+        ],
+        "target": [
+          0.35075050592422485,
+          2.6323044300079346,
+          -0.15066111087799072
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "verticalSpan": 6.789381856503694
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "conservator_supports_and_relay",
+      "nodeName": "Conservator Supports and Oil Relay",
+      "educationalLabel": "Conservator supports and oil relay",
+      "description": "Represents the oil connection and monitoring device between the main tank and conservator.",
+      "group": "oil",
+      "groupLabel": "Oil conservator and pipework",
+      "phase": null,
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "translations": {
+        "assembled": [
+          0.13119727611541754,
+          3.9850637435913088,
+          -0.89
+        ],
+        "exploded": [
+          0.1311972737312317,
+          11.0650634765625,
+          -1.0299999713897705
+        ],
+        "cutaway": [
+          0.13119727611541754,
+          3.9850637435913088,
+          -0.89
+        ]
+      }
+    },
+    {
+      "componentId": "core_clamping_frame",
+      "nodeName": "Core Clamps and Tie Rods",
+      "educationalLabel": "Core clamps and tie rods",
+      "description": "Hold the laminated core assembly together.",
+      "group": "core",
+      "groupLabel": "Magnetic core assembly",
+      "phase": null,
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          2.0488523826599123,
+          0
+        ],
+        "exploded": [
+          0,
+          7.628852367401123,
+          -1.3200000524520874
+        ],
+        "cutaway": [
+          0,
+          2.0488523826599123,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "housing_details",
+      "nodeName": "External Housing Details",
+      "educationalLabel": "Tank fittings and lifting eyes",
+      "description": "Represents external handling, reinforcement and service features.",
+      "group": "exterior",
+      "groupLabel": "Exterior fittings",
+      "phase": null,
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          2.1074999666213987,
+          0.10325002670288086
+        ],
+        "exploded": [
+          0,
+          2.677500009536743,
+          0.10325002670288086
+        ],
+        "cutaway": [
+          0,
+          2.1074999666213987,
+          0.10325002670288086
+        ]
+      }
+    },
+    {
+      "componentId": "hv_bushing_a",
+      "nodeName": "HV Bushing • Phase A",
+      "educationalLabel": "High-voltage bushing, Phase A",
+      "description": "Carries the phase connection through the tank cover while electrically insulating it from the enclosure.",
+      "group": "terminals",
+      "groupLabel": "Bushings and terminals",
+      "phase": "A",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        2.9802322387695312e-8,
+        0.7290002012159675,
+        0
+      ],
+      "translations": {
+        "assembled": [
+          -1.29,
+          3.645,
+          0.61
+        ],
+        "exploded": [
+          -1.2899999618530273,
+          11.405000686645508,
+          0.6899999976158142
+        ],
+        "cutaway": [
+          -1.29,
+          3.645,
+          0.61
+        ]
+      }
+    },
+    {
+      "componentId": "hv_bushing_b",
+      "nodeName": "HV Bushing • Phase B",
+      "educationalLabel": "High-voltage bushing, Phase B",
+      "description": "Carries the phase connection through the tank cover while electrically insulating it from the enclosure.",
+      "group": "terminals",
+      "groupLabel": "Bushings and terminals",
+      "phase": "B",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.7290002012159675,
+        0
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          3.645,
+          0.61
+        ],
+        "exploded": [
+          0,
+          11.405000686645508,
+          0.6899999976158142
+        ],
+        "cutaway": [
+          0,
+          3.645,
+          0.61
+        ]
+      }
+    },
+    {
+      "componentId": "hv_bushing_c",
+      "nodeName": "HV Bushing • Phase C",
+      "educationalLabel": "High-voltage bushing, Phase C",
+      "description": "Carries the phase connection through the tank cover while electrically insulating it from the enclosure.",
+      "group": "terminals",
+      "groupLabel": "Bushings and terminals",
+      "phase": "C",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -2.9802322387695312e-8,
+        0.7290002012159675,
+        0
+      ],
+      "translations": {
+        "assembled": [
+          1.29,
+          3.645,
+          0.61
+        ],
+        "exploded": [
+          1.2899999618530273,
+          11.405000686645508,
+          0.6899999976158142
+        ],
+        "cutaway": [
+          1.29,
+          3.645,
+          0.61
+        ]
+      }
+    },
+    {
+      "componentId": "identification_plate",
+      "nodeName": "ImmersEE Identification Plate",
+      "educationalLabel": "Equipment nameplate",
+      "description": "Identifies the transformer and its three-phase oil-immersed construction.",
+      "group": "exterior",
+      "groupLabel": "Exterior fittings",
+      "phase": null,
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "translations": {
+        "assembled": [
+          -0.3600000000000001,
+          2.33,
+          1.2730000000000001
+        ],
+        "exploded": [
+          -0.36000001430511475,
+          2.8999998569488525,
+          1.2730000019073486
+        ],
+        "cutaway": [
+          -0.3600000000000001,
+          2.33,
+          1.2730000000000001
+        ]
+      }
+    },
+    {
+      "componentId": "lv_bushing_a",
+      "nodeName": "LV Bushing • Phase A",
+      "educationalLabel": "Low-voltage bushing, Phase A",
+      "description": "Carries the phase connection through the tank cover while electrically insulating it from the enclosure.",
+      "group": "terminals",
+      "groupLabel": "Bushings and terminals",
+      "phase": "A",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        4.470348358154297e-8,
+        0.49600016116164625,
+        7.450580596923828e-9
+      ],
+      "translations": {
+        "assembled": [
+          -1.29,
+          3.645,
+          -0.2
+        ],
+        "exploded": [
+          -1.2899999618530273,
+          11.375,
+          -0.3700000047683716
+        ],
+        "cutaway": [
+          -1.29,
+          3.645,
+          -0.2
+        ]
+      }
+    },
+    {
+      "componentId": "lv_bushing_b",
+      "nodeName": "LV Bushing • Phase B",
+      "educationalLabel": "Low-voltage bushing, Phase B",
+      "description": "Carries the phase connection through the tank cover while electrically insulating it from the enclosure.",
+      "group": "terminals",
+      "groupLabel": "Bushings and terminals",
+      "phase": "B",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.49600016116164625,
+        7.450580596923828e-9
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          3.645,
+          -0.2
+        ],
+        "exploded": [
+          0,
+          11.375,
+          -0.3700000047683716
+        ],
+        "cutaway": [
+          0,
+          3.645,
+          -0.2
+        ]
+      }
+    },
+    {
+      "componentId": "lv_bushing_c",
+      "nodeName": "LV Bushing • Phase C",
+      "educationalLabel": "Low-voltage bushing, Phase C",
+      "description": "Carries the phase connection through the tank cover while electrically insulating it from the enclosure.",
+      "group": "terminals",
+      "groupLabel": "Bushings and terminals",
+      "phase": "C",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -4.470348358154297e-8,
+        0.49600016116164625,
+        7.450580596923828e-9
+      ],
+      "translations": {
+        "assembled": [
+          1.29,
+          3.645,
+          -0.2
+        ],
+        "exploded": [
+          1.2899999618530273,
+          11.375,
+          -0.3700000047683716
+        ],
+        "cutaway": [
+          1.29,
+          3.645,
+          -0.2
+        ]
+      }
+    },
+    {
+      "componentId": "magnetic_core",
+      "nodeName": "Three-Limb Laminated Magnetic Core",
+      "educationalLabel": "Three-limb laminated magnetic core",
+      "description": "Guides alternating magnetic flux through the three phase limbs. Thin steel laminations reduce eddy-current losses.",
+      "group": "core",
+      "groupLabel": "Magnetic core assembly",
+      "phase": null,
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.08,
+        -0.46,
+        0.285
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          2.02,
+          0
+        ],
+        "exploded": [
+          0,
+          7.599999904632568,
+          -1.3200000524520874
+        ],
+        "cutaway": [
+          0,
+          2.02,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "main_tank",
+      "nodeName": "Main Transformer Tank",
+      "educationalLabel": "Main oil tank",
+      "description": "Contains the insulating oil and the active assembly.",
+      "group": "tank",
+      "groupLabel": "Oil enclosure",
+      "phase": null,
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.69,
+        0.1,
+        1.228
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          1.95,
+          0
+        ],
+        "exploded": [
+          0,
+          2.5199999809265137,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.95,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "oil_conservator",
+      "nodeName": "Oil Conservator and Level Gauge",
+      "educationalLabel": "Oil conservator and level gauge",
+      "description": "Accommodates changes in oil volume as the transformer warms and cools.",
+      "group": "oil",
+      "groupLabel": "Oil conservator and pipework",
+      "phase": null,
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.0387500524520874,
+        -0.01950007677078247,
+        1.4901161193847656e-8
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          4.74,
+          -0.89
+        ],
+        "exploded": [
+          0.20000000298023224,
+          13.329999923706055,
+          -1.7999999523162842
+        ],
+        "cutaway": [
+          0,
+          4.74,
+          -0.89
+        ]
+      }
+    },
+    {
+      "componentId": "oil_temperature_indicator",
+      "nodeName": "Oil Temperature Indicator Housing",
+      "educationalLabel": "Oil temperature indicator",
+      "description": "Represents a local indication of oil temperature.",
+      "group": "exterior",
+      "groupLabel": "Exterior fittings",
+      "phase": null,
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "translations": {
+        "assembled": [
+          1.22,
+          1.9,
+          1.3180000348091125
+        ],
+        "exploded": [
+          1.2200000286102295,
+          2.4700000286102295,
+          1.318000078201294
+        ],
+        "cutaway": [
+          1.22,
+          1.9,
+          1.3180000348091125
+        ]
+      }
+    },
+    {
+      "componentId": "primary_winding_a",
+      "nodeName": "Primary Winding • Phase A",
+      "educationalLabel": "Primary winding, Phase A",
+      "description": "Carries the input alternating current and contributes to the shared magnetic flux.",
+      "group": "primary",
+      "groupLabel": "Primary windings",
+      "phase": "A",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        5.960464477539063e-8,
+        0.061499983072280884,
+        0
+      ],
+      "translations": {
+        "assembled": [
+          -1.29,
+          2.02,
+          0
+        ],
+        "exploded": [
+          -2.819999933242798,
+          6.259999752044678,
+          1.2599999904632568
+        ],
+        "cutaway": [
+          -1.29,
+          2.02,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "primary_winding_b",
+      "nodeName": "Primary Winding • Phase B",
+      "educationalLabel": "Primary winding, Phase B",
+      "description": "Carries the input alternating current and contributes to the shared magnetic flux.",
+      "group": "primary",
+      "groupLabel": "Primary windings",
+      "phase": "B",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.061499983072280884,
+        0
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          2.02,
+          0
+        ],
+        "exploded": [
+          -1.5299999713897705,
+          6.259999752044678,
+          1.2599999904632568
+        ],
+        "cutaway": [
+          0,
+          2.02,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "primary_winding_c",
+      "nodeName": "Primary Winding • Phase C",
+      "educationalLabel": "Primary winding, Phase C",
+      "description": "Carries the input alternating current and contributes to the shared magnetic flux.",
+      "group": "primary",
+      "groupLabel": "Primary windings",
+      "phase": "C",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -5.960464477539063e-8,
+        0.061499983072280884,
+        0
+      ],
+      "translations": {
+        "assembled": [
+          1.29,
+          2.02,
+          0
+        ],
+        "exploded": [
+          -0.24000000953674316,
+          6.259999752044678,
+          1.2599999904632568
+        ],
+        "cutaway": [
+          1.29,
+          2.02,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "radiator_bank_left",
+      "nodeName": "Cooling Radiators • Left Bank",
+      "educationalLabel": "Left radiator bank",
+      "description": "Transfers heat from circulating transformer oil to the surrounding air.",
+      "group": "cooling",
+      "groupLabel": "Cooling radiators",
+      "phase": null,
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.019249916076660156,
+        -0.002499878406524658,
+        0
+      ],
+      "translations": {
+        "assembled": [
+          -2.83,
+          1.98,
+          0
+        ],
+        "exploded": [
+          -4.49,
+          2.41,
+          -0.43
+        ],
+        "cutaway": [
+          -2.83,
+          1.98,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "radiator_bank_right",
+      "nodeName": "Cooling Radiators • Right Bank",
+      "educationalLabel": "Right radiator bank",
+      "description": "Transfers heat from circulating transformer oil to the surrounding air.",
+      "group": "cooling",
+      "groupLabel": "Cooling radiators",
+      "phase": null,
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.019249916076660156,
+        -0.002499878406524658,
+        0
+      ],
+      "translations": {
+        "assembled": [
+          2.83,
+          1.98,
+          0
+        ],
+        "exploded": [
+          4.49,
+          2.41,
+          -0.05
+        ],
+        "cutaway": [
+          2.83,
+          1.98,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "secondary_winding_a",
+      "nodeName": "Secondary Winding • Phase A",
+      "educationalLabel": "Secondary winding, Phase A",
+      "description": "Develops an induced voltage from the changing flux shared through the core.",
+      "group": "secondary",
+      "groupLabel": "Secondary windings",
+      "phase": "A",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        2.9802322387695312e-8,
+        0.06599998474121094,
+        0.026249989867210388
+      ],
+      "translations": {
+        "assembled": [
+          -1.29,
+          2.02,
+          0
+        ],
+        "exploded": [
+          0.7699999809265137,
+          6.599999904632568,
+          0.41999998688697815
+        ],
+        "cutaway": [
+          -1.29,
+          2.02,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "secondary_winding_b",
+      "nodeName": "Secondary Winding • Phase B",
+      "educationalLabel": "Secondary winding, Phase B",
+      "description": "Develops an induced voltage from the changing flux shared through the core.",
+      "group": "secondary",
+      "groupLabel": "Secondary windings",
+      "phase": "B",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.06599998474121094,
+        0.026249989867210388
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          2.02,
+          0
+        ],
+        "exploded": [
+          2.059999942779541,
+          6.599999904632568,
+          0.41999998688697815
+        ],
+        "cutaway": [
+          0,
+          2.02,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "secondary_winding_c",
+      "nodeName": "Secondary Winding • Phase C",
+      "educationalLabel": "Secondary winding, Phase C",
+      "description": "Develops an induced voltage from the changing flux shared through the core.",
+      "group": "secondary",
+      "groupLabel": "Secondary windings",
+      "phase": "C",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -2.9802322387695312e-8,
+        0.06599998474121094,
+        0.026249989867210388
+      ],
+      "translations": {
+        "assembled": [
+          1.29,
+          2.02,
+          0
+        ],
+        "exploded": [
+          3.3499999046325684,
+          6.599999904632568,
+          0.41999998688697815
+        ],
+        "cutaway": [
+          1.29,
+          2.02,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_main_tank",
+      "nodeName": "Sectioned Main Transformer Tank",
+      "educationalLabel": "Sectioned oil tank",
+      "description": "A teaching section that exposes the active assembly while showing the remaining tank wall and floor.",
+      "group": "tank",
+      "groupLabel": "Oil enclosure",
+      "phase": null,
+      "variantOf": "main_tank",
+      "labelAnchorLocal": [
+        -2.22,
+        -0.19,
+        1.02
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          1.95,
+          0
+        ],
+        "exploded": [
+          0,
+          1.95,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.95,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_primary_winding_b",
+      "nodeName": "Sectioned Primary Winding • Phase B",
+      "educationalLabel": "Sectioned primary winding, Phase B",
+      "description": "Shows the outer winding layer around the Phase B secondary winding and core limb.",
+      "group": "primary",
+      "groupLabel": "Primary windings",
+      "phase": "B",
+      "variantOf": "primary_winding_b",
+      "labelAnchorLocal": [
+        -0.51,
+        0.34,
+        0.315
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          2.02,
+          0
+        ],
+        "exploded": [
+          0,
+          2.02,
+          0
+        ],
+        "cutaway": [
+          0,
+          2.02,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_secondary_winding_b",
+      "nodeName": "Sectioned Secondary Winding • Phase B",
+      "educationalLabel": "Sectioned secondary winding, Phase B",
+      "description": "Shows the inner winding layer adjacent to the center core limb.",
+      "group": "secondary",
+      "groupLabel": "Secondary windings",
+      "phase": "B",
+      "variantOf": "secondary_winding_b",
+      "labelAnchorLocal": [
+        0.37,
+        0.08,
+        0.235
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          2.02,
+          0
+        ],
+        "exploded": [
+          0,
+          2.02,
+          0
+        ],
+        "cutaway": [
+          0,
+          2.02,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_tank_cover",
+      "nodeName": "Sectioned Tank Cover and Gasket",
+      "educationalLabel": "Sectioned tank cover",
+      "description": "A teaching section through the lid that retains the rear terminal row and the conservator fittings.",
+      "group": "cover",
+      "groupLabel": "Tank cover",
+      "phase": null,
+      "variantOf": "tank_cover",
+      "labelAnchorLocal": [
+        0,
+        0,
+        -0.4440499544143677
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          3.584000062942505,
+          0
+        ],
+        "exploded": [
+          0,
+          3.584000062942505,
+          0
+        ],
+        "cutaway": [
+          0,
+          3.584000062942505,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "supporting_frame",
+      "nodeName": "Supporting Frame and Mounting Skids",
+      "educationalLabel": "Supporting frame and skids",
+      "description": "Supports the tank and provides a base for the assembly.",
+      "group": "base",
+      "groupLabel": "Supporting frame",
+      "phase": null,
+      "variantOf": null,
+      "labelAnchorLocal": [
+        1.85,
+        -0.11,
+        1.04
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          0.2890750072002411,
+          0
+        ],
+        "exploded": [
+          0,
+          0.2890750072002411,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.2890750072002411,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "tank_cover",
+      "nodeName": "Tank Cover and Gasket",
+      "educationalLabel": "Tank cover and gasket",
+      "description": "Closes the oil enclosure and supports the bushings and conservator fittings.",
+      "group": "cover",
+      "groupLabel": "Tank cover",
+      "phase": null,
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          3.584000062942505,
+          0
+        ],
+        "exploded": [
+          0,
+          10.663999557495117,
+          -0.14000000059604645
+        ],
+        "cutaway": [
+          0,
+          3.584000062942505,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "terminal_phase_ids",
+      "nodeName": "Terminal Phase Identifiers",
+      "educationalLabel": "Terminal phase markers",
+      "description": "Identify the two terminal rows and the three phases.",
+      "group": "cover",
+      "groupLabel": "Tank cover",
+      "phase": null,
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "translations": {
+        "assembled": [
+          0,
+          3.638,
+          0.583
+        ],
+        "exploded": [
+          0,
+          10.718000411987305,
+          0.44300001859664917
+        ],
+        "cutaway": [
+          0,
+          3.638,
+          0.583
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "selectableMeshNodes": 29,
+    "uniqueMeshes": 21,
+    "uniqueTriangles": 87551,
+    "materials": 16,
+    "bytes": 2155312,
+    "visibleTriangles": {
+      "assembled": 126147,
+      "exploded": 126147,
+      "cutaway": 95432
+    }
+  }
+}

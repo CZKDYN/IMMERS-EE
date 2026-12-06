@@ -18,7 +18,7 @@ const equipmentParts = {
   'electrical-substations': ['Bus', 'Support'],
   'transmission-towers-and-insulators': ['Tower', 'Conductors'],
   'single-phase-transformer': ['Primary', 'Secondary'],
-  'three-phase-transformer': ['Phase B', 'Phase C'],
+  'three-phase-transformer': ['High-voltage bushing, Phase B', 'High-voltage bushing, Phase C'],
 }
 const browser=await chromium.launch(settings)
 try {
@@ -46,7 +46,7 @@ try {
       await button('Pan left').click()
       assert.ok(!before.equals(await snap()),id+' pan')
       const part = equipmentParts[id]?.[0] ?? 'Stator'
-      await page.getByLabel('Component',{exact:true}).selectOption(part)
+      await page.getByLabel('Component',{exact:true}).selectOption({ label: part })
       await page.getByText('Selected · ' + part,{exact:true}).waitFor()
       await button('Reset camera').click()
       if (id === 'resistors') {
@@ -124,11 +124,14 @@ try {
       assert.ok(!before.equals(await snap()),'exploded geometry')
     }
     if (await button(legacy?'Animate':'Play').count()) {
+      const flux = id === 'three-phase-transformer' ? region.locator('figure svg') : null
+      const still = flux ? await flux.innerHTML() : ''
       before=await snap()
       await button(legacy?'Animate':'Play').click()
       await page.waitForTimeout(250)
       await button('Pause').click()
-      assert.ok(!before.equals(await snap()),id+' motion should alter rendered WebGL pixels')
+      if (flux) assert.notEqual(await flux.innerHTML(), still, id+' lesson playback updates the flux diagram')
+      else assert.ok(!before.equals(await snap()),id+' motion should alter rendered WebGL pixels')
     }
     await button(legacy?'Reset model controls and camera':'Reset activity').click()
     if(legacy){
@@ -162,7 +165,7 @@ try{
     if(id==='induction-motor') await page.locator('.motor-fallback-diagram').waitFor()
     else{
       const part = equipmentParts[id]?.[1] ?? 'Shaft'
-      await page.getByLabel('Component',{exact:true}).selectOption(part)
+      await page.getByLabel('Component',{exact:true}).selectOption({ label: part })
       await page.getByText('Selected · ' + part,{exact:true}).waitFor()
       assert.equal(await page.getByRole('button',{name:'Orbit',exact:true}).count(),0)
     }

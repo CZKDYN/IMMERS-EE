@@ -61,5 +61,5 @@ export function lightStudio(renderer: THREE.WebGLRenderer, scene: THREE.Scene, m
     floor.material.dispose()
   }
 
-  return { box, center, radius, dispose }
+  return { box, center, radius, key, floor, dispose }
 }
