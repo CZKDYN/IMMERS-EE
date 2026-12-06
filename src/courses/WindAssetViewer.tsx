@@ -35,6 +35,7 @@ export default function WindAssetViewer({ values: [wind], time }: ActivityProps)
       </Frame>} />
     <Plot label="Idealized relative power against wind speed" xLabel="Relative wind speed (pu)" yLabel="Relative output (pu)"
       xMax={1} yMax={1} fn={relativePower} marker={wind}
+      legend={['Relative electrical power']} yUnit="pu"
       summary="The cursor follows the input. In this idealized comparison, relative output follows the cube of relative wind speed." />
   </>
 }

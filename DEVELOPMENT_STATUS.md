@@ -811,3 +811,13 @@ Desktop and mobile equipment checks passed for the induction motor, electrical g
 Shared figures use theme-aware plot frames, grid lines, axis labels, line-style legends and keyboard or pointer inspection. Live markers continue to follow the lesson input and playback. The generator derives its 3D loop position, rotor diagram, voltage waveform, power waveform and operating metrics from the same angle and speed.
 
 Chromium verified ±3 V at 90° and 270° with the speed set to 3 rad/s. The open circuit delivered 0 W and the ideal 2 Ω load delivered 4.5 W at both peaks. Chart inspection, synchronized live markers, camera motion, pause and reset passed at 390 and 1440 px. The early science regression covered all 14 simulation lessons.
+
+### G through J · Category dashboards
+
+- Electrical Machines shows signed current and torque for the DC motor, the standstill field decomposition for the single-phase motor and named winding or phase legend entries in waveform comparisons.
+- Power Systems uses a shared proportional energy balance for generation and line losses, with named measured and reference traces in Power Quality.
+- Electrical Protection shows the relay stage and the fictional decision in its readout. The coordination diagram identifies supplied and interrupted branches with symbols as well as text.
+- Electrical Instrumentation couples the oscilloscope display and accessible trace to the same amplitude and frequency. The timebase readout provides period and window length. The existing sample distribution and uncertainty charts use the shared presentation.
+- Renewable Energy labels the steady and alternating inverter traces, identifies the wind power curve and pairs the hydroelectric flow and output indicators with the fixed-head relationship.
+
+The category suite passed the nine Power Systems and Protection studies, all five Phase 3 science studies, and focused equipment and lesson flows for the DC motor, single-phase motor, relay, scope and hydro unit.

@@ -1,5 +1,6 @@
 import BlenderTransformerViewer, { type EquipmentViewerAsset } from './BlenderTransformerViewer'
 import { Frame } from './graphics'
+import SystemStudyReadout from './SystemStudyReadout'
 import { equipmentAssetPath } from './transformerAsset'
 import type { ActivityProps } from './types'
 
@@ -19,7 +20,13 @@ export default function RelayAssetViewer({ values: [mode], time }: ActivityProps
   const active = Math.min(stages.length - 1, Math.floor((recognized ? stages.length : 1) * progress))
   return <BlenderTransformerViewer asset={asset}
     operationSample={{ seconds: recognized ? 2 + 2 * progress : progress, visible }}
-    diagram={selected => <Frame label="Protective relay detection-to-response signal"
+    diagram={selected => <>
+      <SystemStudyReadout title="Conceptual relay outcome" metrics={[
+        { label: 'Observed signal', value: recognized?'Abnormal event':'Reference signal' },
+        { label: 'Current stage', value: stages[active] },
+        { label: 'Fictional outcome', value: recognized?'Response requested':'No response requested', emphasis: true },
+      ]} />
+      <Frame label="Protective relay detection-to-response signal"
       summary={recognized
         ? 'The fictional event is recognized. The marker follows the information path from sensing through decision to the response signal.'
         : 'In the reference case the signal is observed. The decision stage leaves the response signal inactive.'}>
@@ -34,5 +41,5 @@ export default function RelayAssetViewer({ values: [mode], time }: ActivityProps
       <path d={recognized ? 'M44 145H473' : 'M44 145H170'} stroke="var(--accent)" strokeWidth="4" />
       <circle cx={44 + (recognized ? 429 : 126) * progress} cy="145" r="7" fill="var(--teal)" />
       <text x="42" y="181" fill="var(--muted)">Selected · {selected}</text>
-    </Frame>} />
+    </Frame></>} />
 }

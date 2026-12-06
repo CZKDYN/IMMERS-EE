@@ -1,5 +1,6 @@
 import { Frame, fmt } from './graphics'
 import SystemStudyReadout from './SystemStudyReadout'
+import { EnergyBalance } from './EnergyBalance'
 import type { ActivityProps } from './types'
 
 const stages = ['Generation', 'Transmission', 'Distribution', 'Consumption']
@@ -55,10 +56,7 @@ export function Generation({ values: [selected], time }: ActivityProps) {
       {index<3 && <text x={126+128*index} y="75">›</text>}
     </g>)}
     <circle cx={25 + (time*120)%468} cy="111" r="6" fill="var(--teal)"/>
-    <rect x="30" y="151" width="460" height="18" rx="3" fill="var(--muted)"/>
-    <rect x="30" y="151" width={4.6*source.units} height="18" rx="3" fill="var(--accent)"/>
-    <text x="30" y="195">Electrical · {source.units}</text>
-    <text x="488" y="195" textAnchor="end">Other forms · {100-source.units}</text>
+    <EnergyBalance total={100} output={source.units} outputLabel="Electrical" remainderLabel="Other forms" unit="units" />
   </Frame>
     <SystemStudyReadout title="Conversion energy balance" note="Electrical output + other energy forms = 100 fictional units."
       metrics={[
@@ -79,9 +77,7 @@ export function Transmission({ values: [voltage], time }: ActivityProps) {
     <circle cx={35+(time*95)%450} cy="78" r="7" fill="var(--teal)"/>
     <path d="M260 86v33" stroke="#ef9b5c" strokeWidth={3+18*loss}/>
     <text x="274" y="117">Heat {fmt(loss)} pu</text>
-    <rect x="35" y="145" width={450*delivered} height="20" fill="var(--accent)"/>
-    <rect x={35+450*delivered} y="145" width={450*loss} height="20" fill="#ef9b5c"/>
-    <text x="35" y="193">Blue · delivered</text><text x="485" y="193" textAnchor="end">Amber · dissipated</text>
+    <EnergyBalance total={1} output={delivered} outputLabel="Delivered" remainderLabel="Dissipated" unit="pu" />
   </Frame>
     <SystemStudyReadout title="Normalized line balance"
       note="With input fixed at 1 pu, I = P/V. Resistive loss is 0.6 × I². Received power is input minus resistive loss."

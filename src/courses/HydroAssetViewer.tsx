@@ -1,5 +1,6 @@
 import BlenderTransformerViewer, { type EquipmentViewerAsset } from './BlenderTransformerViewer'
 import { Frame, fmt } from './graphics'
+import SystemStudyReadout from './SystemStudyReadout'
 import { equipmentAssetPath } from './transformerAsset'
 import type { ActivityProps } from './types'
 
@@ -19,7 +20,12 @@ export default function HydroAssetViewer({ values: [flow], time }: ActivityProps
   return <BlenderTransformerViewer asset={asset}
     operationSample={{ seconds: phase * 3, visible: flow > 0 ? flowMarkers : [],
       rotationsX: { runner: turn, shaft: turn, rotor: turn } }}
-    diagram={selected => <Frame label="Hydroelectric conversion path and relative output"
+    diagram={selected => <>
+      <SystemStudyReadout title="Hydroelectric operating point" metrics={[
+        { label: 'Relative water flow', value: fmt(flow)+' pu', share: flow*100 },
+        { label: 'Relative electrical output', value: output+' pu', share: .7*flow*100, emphasis: true },
+      ]} note="With head fixed, relative output = 0.7 × relative flow." />
+      <Frame label="Hydroelectric conversion path and relative output"
       summary={`At ${fmt(flow)} pu modeled water flow, relative electrical output is ${output} pu with head and conversion factor fixed.`}>
       <text x="28" y="34" fontWeight="600">Water flow, shaft rotation and electrical output</text>
       <path d="M43 87H138L220 121H455" fill="none" stroke="var(--accent)" strokeWidth="4" />
@@ -31,5 +37,5 @@ export default function HydroAssetViewer({ values: [flow], time }: ActivityProps
       <rect x="319" y="138" width="145" height="13" rx="4" fill="var(--surface)" stroke="var(--line)" />
       <rect x="319" y="138" width={145 * .7 * flow} height="13" rx="4" fill="var(--teal)" />
       <text x="28" y="200" fill="var(--muted)">Selected · {selected}</text>
-    </Frame>} />
+    </Frame></>} />
 }

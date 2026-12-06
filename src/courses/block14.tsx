@@ -36,7 +36,7 @@ export function Coordination({ values: [mode] }: ActivityProps) {
   const selective = mode===0
   return <><Frame label="Coordination outcome comparison"
     summary={selective?'Only the affected branch is isolated in the selective outcome. The unaffected branch stays available.':'The common path is interrupted in the nonselective outcome. Both branches lose supply in the fictional comparison.'}>
-    <text x="28" y="36">{selective?'Selective outcome':'Nonselective outcome'}</text>
+    <text x="28" y="36" fontWeight="700">{selective?'Selective outcome':'Nonselective outcome'}</text>
     <rect x="28" y="85" width="108" height="56" rx="7" fill="var(--surface)" stroke="var(--muted)"/>
     <text x="82" y="118" textAnchor="middle">Supply</text>
     <path d="M136 112H247V72H439" fill="none" stroke={selective?'var(--accent)':'var(--muted)'} strokeWidth="5"/>
@@ -47,6 +47,9 @@ export function Coordination({ values: [mode] }: ActivityProps) {
     </g>
     <text x="312" y="57">{selective?'Unaffected · supplied':'Unaffected · interrupted'}</text>
     <text x="312" y="181">Affected · interrupted</text>
+    <path d={selective?'M441 76l5 5 9-11':'M442 73l11 11m0 -11l-11 11'} fill="none"
+      stroke={selective?'var(--teal)':'var(--science-amber)'} strokeWidth="3" />
+    <path d="M442 150l11 11m0 -11l-11 11" fill="none" stroke="var(--science-amber)" strokeWidth="3" />
     <text x="29" y="213">Gap · interrupted path</text>
   </Frame>
     <SystemStudyReadout title="Availability after interruption" metrics={[
