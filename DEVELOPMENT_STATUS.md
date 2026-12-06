@@ -490,3 +490,11 @@ The `/learn/synchronous-motor` lesson uses an original cast-frame synchronous mo
 The 2,108,188-byte GLB re-imported into a separate Blender scene with 25 named, selectable meshes and three clips. The editable master and six numbered backups include the assembled and cutaway studio scenes. All three studio previews also have lightweight WebP versions for the website.
 
 ESLint, TypeScript, production build and Wrangler dry run passed. The 1440 px and 390 px browser checks verified lesson-driven motion, model states, selection, camera, labels, theme and fullscreen. All three WebGL fallback previews decoded. The existing assessment, bookmark and learning progress persisted in Chromium.
+
+### B2 — Electrical generator
+
+The `/learn/electrical-generator` cutaway exposes a rotating copper loop, opposed stationary poles, continuous slip rings and graphite collector brushes. The existing angle and speed controls drive the GLB rotation and remain synchronized with the voltage and power plots. The ideal-load setting displays current direction through both half-cycles. Open circuit retains induced voltage with zero load current.
+
+The 945,068-byte GLB has 21 selectable nodes and three clips. Separate Blender re-import preserved the nodes and clips. The editable master, six backups and the three studio renders are in the Electrical Generator asset folder.
+
+ESLint, TypeScript, production build and Wrangler dry run passed. Software Chromium passed both viewport sizes, the three WebGL fallback previews, load-current reversal, the 90° voltage and power readings, component controls, the assessment and persisted learning progress.

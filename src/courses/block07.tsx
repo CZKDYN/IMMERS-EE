@@ -14,6 +14,13 @@ const synchronousAsset: EquipmentViewerAsset = {
   defaultParts: { assembled: 'housing', exploded: 'rotor', cutaway: 'rotor' }, defaultLabel: 'Salient-pole rotor',
 }
 const synchronousFields = ['field_stator', 'field_rotor']
+const generatorAsset: EquipmentViewerAsset = {
+  base: equipmentAssetPath('electrical-generator'), manifest: 'electrical-generator-components.json',
+  equipmentName: 'electrical generator', viewerLabel: 'Electrical generator viewer',
+  preview: 'assembled.webp', initialPose: 'cutaway',
+  defaultParts: { assembled: 'housing', exploded: 'loop', cutaway: 'loop' }, defaultLabel: 'Rotating copper loop',
+}
+const generatorField = [{ angle: 0, magnitude: 1, color: '#39c6ad' }]
 
 const rad = Math.PI / 180
 const phaseWindings = {
@@ -36,14 +43,15 @@ export function Generator({ values: [initial, speed, load], time }: ActivityProp
   const degrees = theta / rad
   const emf = (angle: number) => speed * Math.sin(angle * rad)
   const power = (angle: number) => load === 0 ? 0 : emf(angle)**2 / 2
+  const voltage = emf(degrees)
+  const visible = ['fixed_field', 'loop_normal']
+  if (load !== 0 && Math.abs(voltage) >= 0.001) {
+    visible.push(voltage > 0 ? 'output_positive' : 'output_negative')
+  }
+  const summary = 'For a peak flux linkage of 1 Wb-turn, λ = cos θ = ' + fmt(Math.cos(theta)) + ' Wb-turn. Rotation changes the linkage and induces ' + fmt(voltage) + ' V. ' + (load === 0 ? 'The open circuit delivers zero load power.' : 'The ideal load absorbs ' + fmt(power(degrees)) + ' W. At this prescribed speed the drive supplies equal mechanical power against an opposing torque of magnitude ' + fmt(power(degrees)/speed) + ' N·m.')
   return <>
-    <MachineLab construction="loop-generator" angle={theta}
-      fields={[{ angle: 0, magnitude: 1, color: '#39c6ad' }]}
-      descriptions={{ ...commonParts,
-        Stator: 'Opposed stationary poles establish the uniform reference field across the loop.',
-        Rotor: 'The conducting loop rotates with the shaft. Its area normal is the blue radius in the end view.',
-      }}
-      summary={'For a peak flux linkage of 1 Wb-turn, λ = cos θ = ' + fmt(Math.cos(theta)) + ' Wb-turn. Rotation changes the linkage and induces ' + fmt(emf(degrees)) + ' V. ' + (load === 0 ? 'The open circuit delivers zero load power.' : 'The ideal load absorbs ' + fmt(power(degrees)) + ' W. At this prescribed speed the drive supplies equal mechanical power against an opposing torque of magnitude ' + fmt(power(degrees)/speed) + ' N·m.')} />
+    <EquipmentAsset asset={generatorAsset} operationSample={{ seconds: theta, visible }}
+      diagram={selected => <MachineFieldDiagram angle={theta} fields={generatorField} selected={selected} summary={summary} />} />
     <Plot label="Induced voltage over one revolution" xLabel="Loop normal angle (degrees)" yLabel="Induced emf (V)"
       xMax={360} yMax={3} yMin={-3} fn={emf} marker={degrees%360}
       summary={'The dot follows the shaft angle. Peak emf is ' + speed + ' V because peak linkage is fixed and the angular speed is ' + speed + ' rad/s.'} />

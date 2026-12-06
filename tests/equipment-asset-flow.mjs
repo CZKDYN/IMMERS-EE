@@ -9,6 +9,7 @@ const assets = {
     component: 'section_winding_main', slider: 'Initial field phase', alternate: 'Counter-rotating components' },
   'dc-motor': { name: 'DC motor', slug: 'dc-motor', component: 'commutator', slider: 'Initial rotor angle', signedCurrent: true },
   'synchronous-motor': { name: 'Synchronous motor', slug: 'synchronous-motor', component: 'section_phase_b', slider: 'Rotor lag' },
+  'electrical-generator': { name: 'Electrical generator', slug: 'electrical-generator', component: 'slip_rings', slider: 'Initial loop angle', outputCircuit: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -52,6 +53,14 @@ try {
       await page.getByRole('slider', { name: /Signed current/ }).press('Home')
       assert.ok(await options.locator('option[value="torque_negative"]').count())
       assert.equal(await options.locator('option[value="torque_positive"]').count(), 0)
+    }
+    if (asset.outputCircuit) {
+      assert.equal(await options.locator('option[value="output_negative"]').count(), 0)
+      await page.getByLabel('Output circuit').selectOption('1')
+      await options.locator('option[value="output_negative"]').waitFor({ state: 'attached' })
+      await slider.fill('90')
+      await options.locator('option[value="output_positive"]').waitFor({ state: 'attached' })
+      assert.equal(await options.locator('option[value="output_negative"]').count(), 0)
     }
     for (const state of ['Assembled', 'Exploded', 'Cutaway']) {
       await button(state).click()

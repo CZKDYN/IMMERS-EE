@@ -21,6 +21,7 @@ const equipmentParts = {
   'single-phase-induction-motor': ['Sectioned stator core', 'Laminated rotor core'],
   'dc-motor': ['Split-ring copper commutator', 'Graphite brushes and holders'],
   'synchronous-motor': ['Salient-pole rotor', 'Phase B stator winding (section)'],
+  'electrical-generator': ['Far field pole', 'Continuous copper slip rings'],
   'three-phase-transformer': ['High-voltage bushing, Phase B', 'High-voltage bushing, Phase C'],
 }
 const browser=await chromium.launch(settings)
