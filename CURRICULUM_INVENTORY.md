@@ -8,9 +8,9 @@ The curriculum registry exposes **40 lessons** across **5 active categories**. 2
 | Power Systems | 8 | 3 | 5 | 3 |
 | Electrical Protection | 8 | 4 | 4 | 4 |
 | Electrical Instrumentation | 8 | 6 | 2 | 0 |
-| Renewable Energy | 8 | 5 | 3 | 1 |
+| Renewable Energy | 8 | 5 | 3 | 2 |
 
-Timed activities retain play, pause and reset controls. The inventory lists 16 verified Blender lessons across the MVP and three additional equipment studies inside the substation lesson. Power Systems and Electrical Protection cover seven equipment lessons with Blender models and nine lessons with upgraded scientific visualizations.
+Timed activities retain play, pause and reset controls. The inventory lists 17 verified Blender lessons across the MVP and three additional equipment studies inside the substation lesson. Power Systems and Electrical Protection cover seven equipment lessons with Blender models and nine lessons with upgraded scientific visualizations.
 
 ## Electrical Machines
 
@@ -69,7 +69,7 @@ Timed activities retain play, pause and reset controls. The inventory lists 16 v
 | Lesson and route | Activity | Lesson inputs | Assessment | Asset and next work |
 | --- | --- | --- | --- | --- |
 | Solar photovoltaic systems · `/learn/solar-photovoltaic-systems` | 3D equipment · timed | Relative light, Panel view | `/learn/solar-photovoltaic-systems/quiz` · 5 questions | [Blender photovoltaic module](public/models/solar-photovoltaic-systems/solar-photovoltaic-systems.glb) (917,320 bytes) with laminate views, animated incident light and ideal relative output. |
-| Solar cell operating principles · `/learn/solar-cell-operating-principles` | 3D equipment · timed | Incident light | `/learn/solar-cell-operating-principles/quiz` · 5 questions | Photovoltaic cell cross-section with carrier animation. Existing procedural activity. Browser lesson and assessment passed. Blender upgrade pending. |
+| Solar cell operating principles · `/learn/solar-cell-operating-principles` | 3D equipment · timed | Incident light | `/learn/solar-cell-operating-principles/quiz` · 5 questions | [Blender cell cross-section](public/models/solar-cell-operating-principles/solar-cell-operating-principles.glb) (302,460 bytes) with separate semiconductor layers and photon and carrier animation. |
 | Wind energy systems · `/learn/wind-energy-systems` | 3D equipment · timed | Relative wind speed | `/learn/wind-energy-systems/quiz` · 5 questions | Wind turbine with timed rotor motion and power readout. Existing procedural activity. Browser lesson and assessment passed. Blender upgrade pending. |
 | Hydroelectric energy · `/learn/hydroelectric-energy` | 3D equipment · timed | Relative water flow | `/learn/hydroelectric-energy/quiz` · 5 questions | Turbine/generator and synchronized water and energy flow. Existing procedural activity. Browser lesson and assessment passed. Blender upgrade pending. |
 | Geothermal energy · `/learn/geothermal-energy` | Scientific visualization · timed | Focus | `/learn/geothermal-energy/quiz` · 5 questions | Retain the interactive scientific visualization and review it in its assigned phase. Browser lesson and assessment passed. Further simulation review is scheduled. |

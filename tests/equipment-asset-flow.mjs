@@ -36,6 +36,8 @@ const assets = {
     component: 'discs', surgeControl: true },
   'solar-photovoltaic-systems': { name: 'Solar photovoltaic module', slug: 'solar-photovoltaic-systems',
     component: 'cells', slider: 'Relative light', solarPanel: true },
+  'solar-cell-operating-principles': { name: 'Solar cell', slug: 'solar-cell-operating-principles',
+    component: 'junction', slider: 'Incident light', solarCell: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -161,6 +163,23 @@ try {
       const rest = await canvas.screenshot()
       await page.getByRole('button', { name: 'Play', exact: true }).click()
       assert.ok(!rest.equals(await canvas.screenshot()), 'incident-light arrows move during playback')
+      await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    }
+    if (asset.solarCell) {
+      await options.locator('option[value="electron"]').waitFor({ state: 'attached' })
+      await options.locator('option[value="hole"]').waitFor({ state: 'attached' })
+      await slider.press('Home')
+      assert.equal(await options.locator('option[value="electron"], option[value="hole"]').count(), 0)
+      await slider.press('End')
+      await canvas.scrollIntoViewIfNeeded()
+      const carriers = await canvas.screenshot()
+      const marker = page.getByRole('img', { name: 'Solar cell carrier separation and normalized output' }).locator('circle').first()
+      const restingX = await marker.getAttribute('cx')
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await page.waitForFunction(x => document.querySelector('svg[aria-label="Solar cell carrier separation and normalized output"] circle')
+        ?.getAttribute('cx') !== x, restingX)
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      assert.ok(!carriers.equals(await canvas.screenshot()), 'the carrier traces move during playback')
       await page.getByRole('button', { name: 'Pause', exact: true }).click()
     }
     if (asset.alternate) {

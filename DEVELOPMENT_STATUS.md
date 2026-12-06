@@ -648,3 +648,13 @@ The `/learn/solar-photovoltaic-systems` lesson uses a 60-cell crystalline module
 The 917,320-byte GLB contains 17 named meshes, 34,400 triangles, 14 materials and three clips. The final revision adjusts the glazing so the silicon cells and collection grid remain visible through the cover. The standalone Blender master, studio renders and numbered backups are stored in the Solar Photovoltaic Systems equipment folder.
 
 The final GLB passed independent Blender re-import, desktop and mobile viewer tests, touch orbit and camera reset, and three WebGL fallbacks. The activity’s existing assessment and browser-local progress passed alongside ESLint, TypeScript, the production build and Wrangler dry run.
+
+Pushed as `9efcf82`.
+
+### A2 — Photovoltaic cell cross-section
+
+The `/learn/solar-cell-operating-principles` lesson examines an enlarged conceptual silicon cell with separate absorber, emitter, junction, front and rear contacts, and antireflection surface. The three model states expose the layers at different levels of detail. The incident-light input drives the original ideal relative output and the photon, electron and hole illustration.
+
+The 302,460-byte GLB contains 13 named meshes, 10,569 triangles, 15 materials and three clips. Its editable source and previews are stored in the Solar Cell Operating Principles folder.
+
+Independent Blender re-import passed. Desktop and mobile Chromium verified the three poses, selection, the incident-light response and moving carrier traces. The studio fallbacks, assessment, local progress, ESLint, TypeScript, production build and Wrangler dry run passed.
