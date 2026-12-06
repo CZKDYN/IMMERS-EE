@@ -845,3 +845,9 @@ The equipment matrix passed desktop and mobile interaction and WebGL fallback on
 The local development logs contain the curriculum and asset audit, simulation inventory, browser test summary, raw benchmark, 12 pairs of screenshots and the Phase 4 delivery report. ESLint, TypeScript, the production build, local Workers routing and the Wrangler deployment dry run passed.
 
 The Phase 4 pull request tracks GitHub Actions and the hosted Cloudflare Workers preview for release review. Physical-device testing in Safari and Firefox and independent instructional review remain part of preliminary evaluation. The browser benchmark used software WebGL. Actual device performance and GPU memory usage need physical-device validation.
+
+## Phase 5 — Learning experience and virtual laboratory
+
+### A · Baseline
+
+Development begins from deployed main commit `e6da791`, the merge of PR #10. The registry and model inventory cover five active and seven upcoming categories, 40 lessons, 26 equipment integrations, 14 standalone simulations and 29 GLBs. The release includes 24 calculators. Phase 4 reports identify generator and oscilloscope first-callout readiness as targets for comparable measurements. Phase 5 work is isolated on `feature/phase-05-learning-experience`.
