@@ -1,0 +1,581 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "ohmmeter",
+  "lessonRoute": "/learn/ohmmeter",
+  "title": "Ohmmeter",
+  "modelFile": "ohmmeter.glb",
+  "editableFile": "ohmmeter.blend",
+  "rootNodeName": "ImmersEE Ohmmeter",
+  "operation": {
+    "clip": "Synthetic resistance comparison",
+    "visibility": [
+      "signal_marker"
+    ],
+    "state": "cutaway",
+    "description": "The marker connects the conceptual reference network, conversion processor and synthetic resistance display."
+  },
+  "obscuredInAssembled": [
+    "board",
+    "reference",
+    "processor"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Bench Resistance Meter",
+        "frame": 1,
+        "camera": "Camera | Assembled.024"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "bezel",
+        "board",
+        "buttons",
+        "cover",
+        "dial",
+        "display",
+        "feet",
+        "handle",
+        "housing",
+        "processor",
+        "reference"
+      ],
+      "callouts": [
+        "display",
+        "dial",
+        "buttons",
+        "bezel",
+        "feet"
+      ],
+      "cameraHint": {
+        "position": [
+          6.05656099319458,
+          7.030282020568848,
+          13.971205711364746
+        ],
+        "target": [
+          0.05656104162335396,
+          0.8302822113037109,
+          -0.028794001787900925
+        ],
+        "verticalSpan": 3.628376516342163
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Bench Resistance Meter",
+        "frame": 95,
+        "camera": "Camera | Exploded.024"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "bezel",
+        "board",
+        "buttons",
+        "cover",
+        "dial",
+        "display",
+        "feet",
+        "handle",
+        "housing",
+        "processor",
+        "reference"
+      ],
+      "callouts": [
+        "display",
+        "processor",
+        "reference",
+        "board",
+        "dial",
+        "cover"
+      ],
+      "cameraHint": {
+        "position": [
+          7.006197452545166,
+          10.326080322265625,
+          14.962711334228516
+        ],
+        "target": [
+          0.006197351962327957,
+          1.1260813474655151,
+          -0.0372886136174202
+        ],
+        "verticalSpan": 5.090633579889933
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Bench Resistance Meter Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.024"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "board",
+        "display",
+        "feet",
+        "handle",
+        "processor",
+        "reference",
+        "section_housing"
+      ],
+      "callouts": [
+        "display",
+        "processor",
+        "reference",
+        "board",
+        "section_housing"
+      ],
+      "cameraHint": {
+        "position": [
+          8.57000732421875,
+          16.184486389160156,
+          11.542746543884277
+        ],
+        "target": [
+          0.07000695914030075,
+          0.7844861149787903,
+          -0.05725397542119026
+        ],
+        "verticalSpan": 4.317681990305583
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "bezel",
+      "nodeName": "OM | Shaped faceplate",
+      "educationalLabel": "Shaped faceplate",
+      "description": "The faceplate separates the synthetic display from the model controls.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.876,
+          0.86325
+        ],
+        "exploded": [
+          0.2,
+          0.6859999999999999,
+          1.78325
+        ],
+        "cutaway": [
+          0,
+          0.876,
+          0.86325
+        ]
+      }
+    },
+    {
+      "componentId": "board",
+      "nodeName": "OM | Resistance measurement board",
+      "educationalLabel": "Resistance measurement board",
+      "description": "The board groups the reference elements and the conceptual conversion stages.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.88,
+        0.045,
+        0.44
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.6964999976158142,
+          -0.127
+        ],
+        "exploded": [
+          0.64,
+          1.1664999976158141,
+          -0.607
+        ],
+        "cutaway": [
+          0,
+          0.6964999976158142,
+          -0.127
+        ]
+      }
+    },
+    {
+      "componentId": "buttons",
+      "nodeName": "OM | Four soft keys",
+      "educationalLabel": "Four soft keys",
+      "description": "The face keys make the bench instrument recognizable.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.6759999999999999,
+          0.502,
+          0.956
+        ],
+        "exploded": [
+          -1.126,
+          0.622,
+          2.216
+        ],
+        "cutaway": [
+          -0.6759999999999999,
+          0.502,
+          0.956
+        ]
+      }
+    },
+    {
+      "componentId": "cover",
+      "nodeName": "OM | Vented top shroud",
+      "educationalLabel": "Vented top shroud",
+      "description": "The top shroud is removed to expose the teaching electronics.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.5152500023841857,
+          -0.05700000000000005
+        ],
+        "exploded": [
+          0.21,
+          2.5152500023841857,
+          -0.41700000000000004
+        ],
+        "cutaway": [
+          0,
+          1.5152500023841857,
+          -0.05700000000000005
+        ]
+      }
+    },
+    {
+      "componentId": "dial",
+      "nodeName": "OM | Indexed control wheel",
+      "educationalLabel": "Indexed control wheel",
+      "description": "The wheel illustrates an instrument control. The actual sample control belongs to the lesson.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        2.9802322387695312e-8,
+        0.11049997657537425
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.11,
+          1.006,
+          1.05
+        ],
+        "exploded": [
+          1.75,
+          1.596,
+          1.6
+        ],
+        "cutaway": [
+          1.11,
+          1.006,
+          1.05
+        ]
+      }
+    },
+    {
+      "componentId": "display",
+      "nodeName": "OM | Recessed resistance display",
+      "educationalLabel": "Recessed resistance display",
+      "description": "The screen displays the selected fictional resistance in ohms.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.55,
+        0.14,
+        0.035
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.399,
+          0.992,
+          0.984
+        ],
+        "exploded": [
+          -0.9490000000000001,
+          1.932,
+          1.6640000000000001
+        ],
+        "cutaway": [
+          -0.399,
+          0.992,
+          0.984
+        ]
+      }
+    },
+    {
+      "componentId": "feet",
+      "nodeName": "OM | Bench feet and edge bars",
+      "educationalLabel": "Bench feet and edge bars",
+      "description": "The edge bars reinforce the case and the feet steady the bench model.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.1905,
+          -0.014000000000000012
+        ],
+        "exploded": [
+          0,
+          0.0005000000000000004,
+          -0.20400000000000001
+        ],
+        "cutaway": [
+          0,
+          0.1905,
+          -0.014000000000000012
+        ]
+      }
+    },
+    {
+      "componentId": "handle",
+      "nodeName": "OM | Rear transport grip",
+      "educationalLabel": "Rear transport grip",
+      "description": "The rear grip is a feature of the fictional bench enclosure.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.8078233871459961,
+          -1.0756691741943358
+        ],
+        "exploded": [
+          0.3,
+          1.217823387145996,
+          -1.6356691741943359
+        ],
+        "cutaway": [
+          0,
+          0.8078233871459961,
+          -1.0756691741943358
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "OM | Deep violet bench housing",
+      "educationalLabel": "Deep violet bench housing",
+      "description": "The bench housing supports the display and protects the conceptual resistance-measurement stages.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.80125,
+          -0.04200000000000004
+        ],
+        "exploded": [
+          -0.48,
+          0.81125,
+          -0.6020000000000001
+        ],
+        "cutaway": [
+          0,
+          0.80125,
+          -0.04200000000000004
+        ]
+      }
+    },
+    {
+      "componentId": "processor",
+      "nodeName": "OM | Resistance conversion processor",
+      "educationalLabel": "Resistance conversion processor",
+      "description": "The processor represents how a fictional reading becomes the number shown on the display.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.19,
+        0.07,
+        0.16
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.8719999939203262,
+          0.80825,
+          -0.42650000000000005
+        ],
+        "exploded": [
+          1.7419999939203263,
+          1.8282500000000002,
+          -0.7765
+        ],
+        "cutaway": [
+          0.8719999939203262,
+          0.80825,
+          -0.42650000000000005
+        ]
+      }
+    },
+    {
+      "componentId": "reference",
+      "nodeName": "OM | Reference resistor network",
+      "educationalLabel": "Reference resistor network",
+      "description": "The grouped resistors represent known reference values in the isolated teaching model.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.39,
+        0.12,
+        0.12
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.5365000087767839,
+          0.7727499933242798,
+          -0.48650000000000004
+        ],
+        "exploded": [
+          -1.286500008776784,
+          1.70274999332428,
+          -0.6565000000000001
+        ],
+        "cutaway": [
+          -0.5365000087767839,
+          0.7727499933242798,
+          -0.48650000000000004
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "OM | Sectioned resistance meter chassis",
+      "educationalLabel": "Sectioned resistance meter chassis",
+      "description": "The bench housing supports the display and protects the conceptual resistance-measurement stages.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.80125,
+          -0.04200000000000004
+        ],
+        "exploded": [
+          0,
+          0.80125,
+          -0.04200000000000004
+        ],
+        "cutaway": [
+          0,
+          0.80125,
+          -0.04200000000000004
+        ]
+      }
+    },
+    {
+      "componentId": "signal_marker",
+      "nodeName": "OM | Conceptual data tracer",
+      "educationalLabel": "Conceptual data tracer",
+      "description": "The animated marker links the conceptual measurement stages.",
+      "group": "field",
+      "groupLabel": "Teaching overlay",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.005999952554702759,
+        2.9802322387695312e-8,
+        1.4901161193847656e-8
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -1.22,
+          0.91,
+          -0.45
+        ],
+        "exploded": [
+          -1.22,
+          0.91,
+          -0.45
+        ],
+        "cutaway": [
+          -1.22,
+          0.91,
+          -0.45
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 863280,
+    "componentNodes": 13,
+    "triangles": 31497,
+    "materials": 16
+  }
+}

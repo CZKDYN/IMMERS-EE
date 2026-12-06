@@ -48,6 +48,8 @@ const assets = {
     reading: { control: 'Synthetic voltage sample', values: ['1.50 V', '2.80 V', '4.20 V', '5.10 V'] } },
   ammeter: { name: 'Ammeter', slug: 'ammeter', component: 'shunt',
     reading: { control: 'Synthetic current sample', values: ['0.20 A', '0.60 A', '0.90 A', '1.30 A'] } },
+  ohmmeter: { name: 'Ohmmeter', slug: 'ohmmeter', component: 'reference',
+    reading: { control: 'Synthetic resistance sample', values: ['2.40 Ω', '4.70 Ω', '6.80 Ω', '8.20 Ω'] } },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -170,9 +172,13 @@ try {
         await page.getByLabel(asset.reading.control).selectOption(String(index))
         await readout.getByText(reading, { exact: true }).waitFor()
       }
-      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
       await canvas.scrollIntoViewIfNeeded()
-      observedFrame = await canvas.screenshot()
+      // Mobile scrolling can resume the viewer after the sample's DOM update.
+      for (let frame = 0; frame < 8; frame++) {
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+        observedFrame = await canvas.screenshot()
+        if (!initialReadout.equals(observedFrame)) break
+      }
       assert.ok(!initialReadout.equals(observedFrame), 'the mounted instrument screen changes with the selected sample')
       await button('Play operating animation').click()
       await options.locator('option[value="signal_marker"]').waitFor({ state: 'attached' })

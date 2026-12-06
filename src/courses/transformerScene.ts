@@ -129,7 +129,7 @@ export async function createTransformerScene(options: Options) {
   controls.maxPolarAngle = Math.PI * 0.94
   controls.touches.ONE = THREE.TOUCH.ROTATE
   controls.touches.TWO = THREE.TOUCH.DOLLY_PAN
-  const overlay = createTransformerCallouts(labels, manifest, nodes, select)
+  const overlay = createTransformerCallouts(labels, manifest, nodes, select, screenMount)
   const screenPart = screenMount && nodes.get(screenMount.part)
   const updateScreen = screenMount && screenPart && mountInstrumentScreen(screenPart, screenMount)
 

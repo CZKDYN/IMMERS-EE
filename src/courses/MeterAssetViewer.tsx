@@ -26,6 +26,10 @@ const meters = {
     asset: meterAsset('ammeter', { part: 'display', size: [1.26, .38], offset: [0, 0, .031], color: '#ffcb75' }, 'Recessed current display'),
     quantity: 'Current', caption: 'SYNTHETIC CURRENT', unitRelationship: '1 A = 1 C/s',
   },
+  ohmmeter: {
+    asset: meterAsset('ohmmeter', { part: 'display', size: [1.99, .48], offset: [0, 0, .038], color: '#80d8ff' }, 'Recessed resistance display'),
+    quantity: 'Resistance', caption: 'SYNTHETIC RESISTANCE', unitRelationship: '1 Ω = 1 V/A',
+  },
 }
 
 export default function MeterAssetViewer({ values: [index], kind }: ActivityProps & { kind: keyof typeof meters }) {

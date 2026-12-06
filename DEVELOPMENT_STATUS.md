@@ -708,3 +708,13 @@ The `/learn/ammeter` lesson presents an upright ammeter with a circular graphite
 The 408,012-byte GLB has 11 selectable components, 14,317 triangles, 15 materials and three animation clips. The Ammeter folder contains the Blender master, three studio renders, component metadata and numbered backups.
 
 Blender re-import and studio review passed. Desktop and mobile Chromium verified the four current samples, 3D screen and pose changes, component controls and fallback images. Lint, type-checking, the production build, Workers dry run, assessment and saved progress passed.
+
+Pushed as `3522ec3`.
+
+### C3 — Bench resistance meter
+
+The `/learn/ohmmeter` lesson uses a violet bench enclosure with an indexed control wheel, transport grip and blue resistance display. The cutaway exposes the reference resistor network and conversion processor. The embedded and accessible displays present the same four original synthetic samples in ohms.
+
+The 863,280-byte GLB has 13 selectable components, 31,497 triangles, 16 materials and three animation clips. The Ohmmeter folder contains the master, metadata, three studio renders and six numbered backups.
+
+Independent Blender re-import and visual review passed. The shared viewer now reserves the screen area when laying out component labels. Desktop and mobile Chromium verified all four readings and the viewport updates. The three poses, fallback previews, assessment, saved progress, ESLint, TypeScript, build and Wrangler dry run passed.
