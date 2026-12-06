@@ -10,7 +10,7 @@ export type LabDraft = {
   samples: number[][]
   interpretation?: number
 }
-export type LabAttempt = { draft: LabDraft; result: Score & { at: number } }
+export type LabAttempt = { draft: LabDraft; result: Score & { at: number }; reportedAt?: number }
 export type LabRecord = {
   draft?: LabDraft
   result?: Score & { at: number }
@@ -23,6 +23,7 @@ export type LabProgress = Record<string, LabRecord>
 export const labSteps = ['Understand', 'Predict', 'Explore', 'Collect', 'Analyze', 'Explain', 'Assessment', 'Summary'] as const
 export const summaryStep = labSteps.length - 1
 export const attemptLimit = 50
+export const labReportPath = (id: string, at?: number) => '/laboratory/' + id + '/report' + (at === undefined ? '' : '?attempt=' + at)
 export const emptyDraft = (values: number[]): LabDraft =>
   ({ workflow: 2, step: 0, values, prediction: '', analysis: '', reflection: '', samples: [] })
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -61,11 +62,11 @@ export function parseLabProgress(value: unknown): LabProgress {
     if (!/^[a-z][a-z0-9-]{2,79}$/.test(id) || !isRecord(entry)) return []
     const draft = readDraft(entry.draft)
     const result = readScore(entry.result)
-    const attempts = Array.isArray(entry.attempts) ? entry.attempts.slice(-attemptLimit).flatMap(item => {
+    const attempts: LabAttempt[] = Array.isArray(entry.attempts) ? entry.attempts.slice(-attemptLimit).flatMap(item => {
       if (!isRecord(item)) return []
       const saved = readDraft(item.draft)
       const score = readScore(item.result)
-      return saved?.step === summaryStep && score ? [{ draft: saved, result: score }] : []
+      return saved?.step === summaryStep && score ? [{ draft: saved, result: score, reportedAt: date(item.reportedAt) }] : []
     }) : []
     if (!attempts.length && draft?.step === summaryStep && result) attempts.push({ draft, result })
     return [[id, { draft, result, attempts, component: readScore(entry.component), updatedAt: date(entry.updatedAt) }]]

@@ -1,7 +1,18 @@
 import type { Activity } from '../courses/types'
+import { emptyDraft, type LabDraft } from './labProgress'
 import type { LabDefinition } from './types'
 
 export const formatReading = new Intl.NumberFormat(undefined, { maximumFractionDigits: 4 })
+
+export function restoreLabDraft(draft: LabDraft | undefined, activity: Activity) {
+  if (!draft) return emptyDraft(activity.controls.map(control => control.initial))
+  const normalize = (values: number[]) => activity.controls.map((control, index) => {
+    const value = values[index]
+    if (value === undefined || value < control.min || value > control.max) return control.initial
+    return Number((control.min + Math.round((value - control.min) / control.step) * control.step).toFixed(8))
+  })
+  return { ...draft, values: normalize(draft.values), samples: draft.samples.map(normalize) }
+}
 
 export function formatSetting(control: Activity['controls'][number], value: number) {
   return control.choices?.[value] ?? [formatReading.format(value), control.unit].filter(Boolean).join(' ')

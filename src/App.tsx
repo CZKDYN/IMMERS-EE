@@ -10,6 +10,7 @@ import { courses, pathFor } from './courses/registry'
 import { useProgress } from './progress'
 const CoursePage = lazy(() => import('./courses/CoursePage'))
 const Laboratory = lazy(() => import('./labs/Laboratory'))
+const LabReport = lazy(() => import('./labs/LabReport'))
 const ComponentAssessment = lazy(() => import('./labs/ComponentAssessment'))
 const Pathways = lazy(() => import('./labs/Pathways'))
 import RouteError from './RouteError'
@@ -172,7 +173,7 @@ function CategoryPage() {
 
 function App() {
   const [theme, setTheme] = useStoredState<'dark' | 'light'>('immersee.theme', 'dark')
-  const { snapshot, setSnapshot, update, saveMotorSections, saveLab } = useProgress()
+  const { snapshot, setSnapshot, update, saveMotorSections, saveLab, markLabReport } = useProgress()
   const progress = snapshot.lessons
   const motor = progress['induction-motor']
   const { pathname } = useLocation()
@@ -208,6 +209,7 @@ function App() {
               <Route path="/modules" element={<Modules />} />
               <Route path="/laboratory" element={<Laboratory records={snapshot.labs} saveLab={saveLab} />} />
               <Route path="/laboratory/:id" element={<Laboratory records={snapshot.labs} saveLab={saveLab} />} />
+              <Route path="/laboratory/:id/report" element={<LabReport records={snapshot.labs} markReport={markLabReport} />} />
               <Route path="/laboratory/:id/assessment" element={<ComponentAssessment records={snapshot.labs} saveLab={saveLab} />} />
               <Route path="/components/:id" element={<ComponentAssessment standalone records={snapshot.labs} saveLab={saveLab} />} />
               <Route path="/pathways" element={<Pathways progress={progress} labProgress={snapshot.labs} />} />

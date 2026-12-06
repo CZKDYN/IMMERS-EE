@@ -8,8 +8,8 @@ import { availableCurriculum, courses } from '../courses/registry'
 import type { Activity } from '../courses/types'
 import { laboratories, laboratoryPath } from './catalog'
 import { additionalAssessments } from './additionalAssessments'
-import { formatSetting, labReading, ObservationGraph, ObservationTable } from './LabObservations'
-import { emptyDraft, labSteps, summaryStep, type LabDraft, type LabProgress, type LabRecord } from './labProgress'
+import { formatSetting, labReading, ObservationGraph, ObservationTable, restoreLabDraft } from './LabObservations'
+import { emptyDraft, labReportPath, labSteps, summaryStep, type LabDraft, type LabProgress, type LabRecord } from './labProgress'
 import type { LabDefinition } from './types'
 import './laboratory.css'
 
@@ -41,24 +41,10 @@ function LabIndex({ records }: Pick<Props, 'records'>) {
   </div>
 }
 
-function normalize(values: number[], activity: Activity) {
-  return activity.controls.map((control, index) => {
-    const value = values[index]
-    if (value === undefined || value < control.min || value > control.max) return control.initial
-    return Number((control.min + Math.round((value - control.min) / control.step) * control.step).toFixed(8))
-  })
-}
-
-function restore(draft: LabDraft | undefined, activity: Activity) {
-  if (!draft) return emptyDraft(activity.controls.map(control => control.initial))
-  const samples = draft.samples.map(row => normalize(row, activity))
-  return { ...draft, values: normalize(draft.values, activity), samples }
-}
-
 function GuidedLab({ lab, activity, saved, saveLab }: {
   lab: LabDefinition; activity: Activity; saved?: LabRecord; saveLab: Props['saveLab']
 }) {
-  const [draft, setDraft] = useState(() => restore(saved?.draft, activity))
+  const [draft, setDraft] = useState(() => restoreLabDraft(saved?.draft, activity))
   const [status, setStatus] = useState('')
   const [confirmReset, setConfirmReset] = useState(false)
   const [hint, showHint] = useState(false)
@@ -158,6 +144,7 @@ function GuidedLab({ lab, activity, saved, saveLab }: {
             <dl className="lab-reflection"><dt>Prediction</dt><dd>{draft.prediction}</dd>
               {draft.analysis && <><dt>Analysis</dt><dd>{draft.analysis}</dd></>}<dt>Reflection</dt><dd>{draft.reflection}</dd></dl>
             <div className="lab-actions">
+              <Link className="button primary" to={labReportPath(lab.id)}>Open laboratory report</Link>
               <button className="button secondary" type="button" onClick={reset}>Repeat experiment</button>
               <Link className="button secondary" to={laboratoryPath(lab.id) + '/assessment'}>Component assessment <ArrowRight size={16} aria-hidden="true" /></Link>
             </div>
@@ -204,7 +191,10 @@ function GuidedLab({ lab, activity, saved, saveLab }: {
               </option>)}
             </select>
           </label>
-          {earlier && <p>Compare each trial’s settings before drawing a conclusion.</p>}
+          {earlier && <>
+            <p>Compare each trial’s settings before drawing a conclusion.</p>
+            <Link className="text-link" to={labReportPath(lab.id, earlier.result.at)}>Open this attempt’s report <ArrowRight size={15} aria-hidden="true" /></Link>
+          </>}
         </section>}
         <section className="lab-card"><h2>Study notes</h2><p>{lab.theory}</p>
           <Link className="text-link" to={detail.path}>Related lesson <ArrowRight size={15} aria-hidden="true" /></Link>

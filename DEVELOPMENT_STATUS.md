@@ -907,3 +907,7 @@ Phase 6 starts from main commit `bbf592d`, the merge of PR #11. The production h
 ### B · Seven-step laboratories
 
 All ten labs now separate concept review, prediction, equipment exploration, trial capture, analysis, explanation and assessment. A recorded trial keeps all parameter settings and its derived reading. The analysis view plots trial readings with an equivalent table. Repeat attempts and comparisons preserve existing completion and component scores. Earlier drafts resume at the corresponding step, and complete Phase 5 submissions with saved trials are available for comparison. Chromium verified all ten workflows, reduced-motion fallback, reload, repeat and Phase 5 migration.
+
+### C · Laboratory reports
+
+Completed attempts have a dedicated report with an optional name, A4 print layout, synthetic settings and observations, graph, written responses, assessment and model limitations. CSV uses separately named parameter columns and observation units. The name stays in report-page memory. Chromium verified report history navigation, print controls, privacy and CSV content. The exported A4 example was rendered and inspected.

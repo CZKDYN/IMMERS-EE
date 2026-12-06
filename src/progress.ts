@@ -141,5 +141,15 @@ export function useProgress() {
     })
   }
 
-  return { snapshot, setSnapshot, update, saveMotorSections, saveLab }
+  function markLabReport(id: string, index: number, completedAt: number) {
+    const reportedAt = Date.now()
+    setSnapshot(previous => {
+      const prior = previous.labs?.[id]
+      if (!prior?.attempts || prior.attempts[index]?.result.at !== completedAt) return previous
+      const attempts = prior.attempts.map((attempt, i) => i === index ? { ...attempt, reportedAt } : attempt)
+      return { ...previous, labs: { ...previous.labs, [id]: { ...prior, attempts } } }
+    })
+  }
+
+  return { snapshot, setSnapshot, update, saveMotorSections, saveLab, markLabReport }
 }
