@@ -1,13 +1,12 @@
-import { lazy, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { ActivityProps } from './types'
 import { Plot, fmt } from './graphics'
 import { MachineFieldDiagram } from './MachineFieldDiagram'
 import { equipmentAssetPath } from './transformerAsset'
-import type { EquipmentViewerAsset } from './BlenderTransformerViewer'
+import EquipmentAsset, { type EquipmentViewerAsset } from './BlenderTransformerViewer'
 import { generatorCurves, generatorPoint } from './generatorMath'
 import SystemStudyReadout from './SystemStudyReadout'
 
-const EquipmentAsset = lazy(() => import('./BlenderTransformerViewer'))
 const synchronousAsset: EquipmentViewerAsset = {
   base: equipmentAssetPath('synchronous-motor'), manifest: 'synchronous-motor-components.json',
   equipmentName: 'synchronous motor', viewerLabel: 'Synchronous motor viewer',

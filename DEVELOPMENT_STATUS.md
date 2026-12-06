@@ -851,3 +851,33 @@ The Phase 4 pull request tracks GitHub Actions and the hosted Cloudflare Workers
 ### A · Baseline
 
 Development begins from deployed main commit `e6da791`, the merge of PR #10. The registry and model inventory cover five active and seven upcoming categories, 40 lessons, 26 equipment integrations, 14 standalone simulations and 29 GLBs. The release includes 24 calculators. Phase 4 reports identify generator and oscilloscope first-callout readiness as targets for comparable measurements. Phase 5 work is isolated on `feature/phase-05-learning-experience`.
+
+### B · Homepage and identity
+
+The homepage uses the original motor cutaway preview and opens its existing model on demand. Three featured lessons, category cards, registry counts, the virtual laboratory, calculators, and an optional tour provide learning entry points. Initial homepage and directory visits requested zero GLBs at 360, 768 and 1440 px.
+
+### C through H · Guided laboratory and five categories
+
+The laboratory shares the existing lesson activity controls and scientific views. Drafts carry predictions, trial settings, reflected observations and progress. Completion saves the interpretation result, and repeating an experiment preserves the prior result and lesson history.
+
+- D · Compare the ideal transformer turns ratio and the field-versus-rotor speed of a four-pole induction motor.
+- E · Identify stages in a conceptual substation and quantify resistive losses at fixed sending power.
+- F · Compare simulated contact continuity with fictional signal recognition.
+- G · Compare one-period oscilloscope readings and the effect of an offset in repeated synthetic measurements.
+- H · Compare idealized photovoltaic and wind output.
+
+All ten activities passed prediction, hint, both trial controls, distinct synthetic outputs, reflection, assessment, refresh and repeat checks.
+
+### I · Component identification
+
+The assessment mode disables model callouts and explanatory labels before submission. Both mesh clicks and an accessible list use manifest component IDs for scoring. After submission, the viewer identifies and highlights the expected component and the result is saved locally. The ten laboratory assessments and three additional equipment checks passed manifest validation, right and wrong feedback, fallback and retry tests. The single-phase transformer also passed the 3D camera and raycast test.
+
+### J and K · Pathways and My Learning
+
+The five pathways re-order the registered lessons for study and keep every activity open. The dashboard adds guided lab progress, component scores, earned achievements and a downloadable personal study summary. The version 2 progress reader accepts older exports and adds optional laboratory records.
+
+Chromium verified all five pathways, the optional tour and light theme, achievement thresholds, and a progress export/import round trip containing earlier lesson results and new component records.
+
+### L · Scientific relationships
+
+The oscilloscope highlights a period in the displayed time window. Guided samples and existing visuals share the line balance, measurement statistics and wind power functions. The induction comparison computes field and rotor speeds from four poles and the selected slip. Diagram motion remains qualitative.

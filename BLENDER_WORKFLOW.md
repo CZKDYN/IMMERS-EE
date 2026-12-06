@@ -8,6 +8,8 @@ Save Phase 3 source assets under `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\
 
 Store any Phase 4 asset revisions under `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\04 - Final MVP Refinement`. The current equipment refinements run in the viewer and use the original GLB, metadata and masters. Phase 4 browser screenshots, benchmark results and inventories are stored in the development logs directory.
 
+Store any Phase 5 revisions in `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\05 - Learning Experience Enhancement`. Guided experiments and assessments reuse the published geometry, metadata and still previews. Accepted answers refer to manifest component IDs and explicitly list appropriate equivalent variants. [Laboratory inventory](LABORATORY_INVENTORY.md)
+
 Store the running progress log and asset inventory in `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\00 - Development Logs`. Record milestone timestamps, actual files, verification results, source references, lesson paths, commit IDs and blockers. Keep `DEVELOPMENT_STATUS.md` synchronized with completed website work.
 
 ## Checkpoint procedure

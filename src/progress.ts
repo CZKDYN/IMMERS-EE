@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { curriculum } from './courses/registry'
 import type { Progress, Score } from './courses/types'
+import { parseLabProgress, type LabProgress, type LabRecord } from './labs/labProgress'
 
 export type MotorSections = { step: number; viewed: number[] }
-export type Snapshot = { version: 2; lessons: Progress; motorSections: MotorSections }
+export type Snapshot = { version: 2; lessons: Progress; motorSections: MotorSections; labs?: LabProgress }
 export const progressKey = 'immersee.progress.v2'
 const defaultSections: MotorSections = { step: 0, viewed: [0] }
 const historyLimit = 50
@@ -63,7 +64,9 @@ export function parseProgress(value: unknown): Snapshot {
   if (!record(value) || value.version !== 2 || !record(value.lessons) || !record(value.motorSections)) {
     throw new Error('Choose an ImmersEE progress export.')
   }
-  return { version: 2, lessons: lessonStates(value.lessons), motorSections: motorSections(value.motorSections) }
+  const labs = parseLabProgress(value.labs)
+  return { version: 2, lessons: lessonStates(value.lessons), motorSections: motorSections(value.motorSections),
+    ...(Object.keys(labs).length ? { labs } : {}) }
 }
 
 function read(key: string): unknown {
@@ -126,5 +129,11 @@ export function useProgress() {
     setSnapshot(previous => ({ ...previous, motorSections: next }))
   }
 
-  return { snapshot, setSnapshot, update, saveMotorSections }
+  function saveLab(id: string, patch: Partial<LabRecord>) {
+    setSnapshot(previous => ({ ...previous, labs: {
+      ...previous.labs, [id]: { ...previous.labs?.[id], ...patch, updatedAt: Date.now() },
+    } }))
+  }
+
+  return { snapshot, setSnapshot, update, saveMotorSections, saveLab }
 }

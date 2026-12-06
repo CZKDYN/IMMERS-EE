@@ -1,3 +1,4 @@
+import { measurementStats } from './learningMath'
 import { lazy } from 'react'
 import { Frame, fmt } from './graphics'
 import SystemStudyReadout from './SystemStudyReadout'
@@ -6,13 +7,8 @@ import type { ActivityProps } from './types'
 const Meter=lazy(()=>import('./MeterAssetViewer'))
 export const Wattmeter=(props:ActivityProps)=><Meter {...props} kind="wattmeter"/>
 
-const deviations=[0.25,-0.73,0.35,-0.19,0.79,-0.52,0.08,0.46,-0.66,0.22,-0.91,0.66,-0.34,0.41,0.97,-0.63]
 export function Uncertainty({values:[noise,count,bias]}:ActivityProps){
-  const samples=deviations.slice(0,count).map(d=>10+bias+noise*d)
-  const mean=samples.reduce((sum,d)=>sum+d,0)/count
-  const sd=Math.sqrt(samples.reduce((sum,d)=>sum+(d-mean)**2,0)/(count-1))
-  const se=sd/Math.sqrt(count)
-  const error=mean-10
+  const { samples, mean, deviation: sd, standardError: se, error } = measurementStats(noise,count,bias)
   const y=(value:number)=>112-24*(value-10)
   const counts = Array.from({ length: 6 }, (_, index) => samples.filter(value => value >= 7+index && value < 8+index).length)
   function asUnits(value:number) { return fmt(value)+' units' }

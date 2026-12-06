@@ -2,6 +2,7 @@ import BlenderTransformerViewer, { type EquipmentViewerAsset } from './BlenderTr
 import { Frame, Plot, fmt } from './graphics'
 import { equipmentAssetPath } from './transformerAsset'
 import type { ActivityProps } from './types'
+import { relativeWindPower } from './learningMath'
 
 const asset: EquipmentViewerAsset = {
   base: equipmentAssetPath('wind-energy-systems'), manifest: 'wind-energy-systems-components.json',
@@ -10,10 +11,9 @@ const asset: EquipmentViewerAsset = {
   defaultLabel: 'Three tapered composite blades',
 }
 const marker = ['output_marker']
-const relativePower = (speed: number) => speed ** 3
 
 export default function WindAssetViewer({ values: [wind], time }: ActivityProps) {
-  const power = relativePower(wind)
+  const power = relativeWindPower(wind)
   const angle = -2.5 * time * wind
   return <>
     <BlenderTransformerViewer asset={asset}
@@ -34,7 +34,7 @@ export default function WindAssetViewer({ values: [wind], time }: ActivityProps)
         <text x="23" y="202" fill="var(--muted)">Selected · {selected}</text>
       </Frame>} />
     <Plot label="Idealized relative power against wind speed" xLabel="Relative wind speed (pu)" yLabel="Relative output (pu)"
-      xMax={1} yMax={1} fn={relativePower} marker={wind}
+      xMax={1} yMax={1} fn={relativeWindPower} marker={wind}
       legend={['Relative electrical power']} yUnit="pu"
       summary="The cursor follows the input. In this idealized comparison, relative output follows the cube of relative wind speed." />
   </>

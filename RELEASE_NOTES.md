@@ -1,4 +1,15 @@
-# ImmersEE Phase 4
+# ImmersEE Phase 5
+
+- The homepage uses a static Blender studio preview and loads the interactive motor on request.
+- Ten guided experiments add predictions, recorded synthetic comparisons, reflections and saved results across the five active categories.
+- Thirteen component assessments use stable equipment IDs and offer a render-free list and preview.
+- Five suggested learning pathways and the dashboard connect lesson, laboratory and assessment progress, including downloadable learning summaries.
+- Existing browser-local exports retain backward compatibility. Current exports include laboratory drafts and component assessment scores.
+- The oscilloscope marks one period on the shared chart. Transmission, wind and measurement labs use the same calculation functions as their lessons.
+
+The platform uses conceptual equipment models and idealized inputs. Physical-device and independent educational review remain pending. [Evaluation guide](PRELIMINARY_EVALUATION_GUIDE.md)
+
+## ImmersEE Phase 4
 
 - All 40 lessons share a centered, responsive interface with consistent navigation, objectives, progress, bookmarks and assessment entry.
 - The induction lesson loads its own stylesheet on direct navigation. Subheadings, controls and the wide equipment viewer now use the shared layout.
