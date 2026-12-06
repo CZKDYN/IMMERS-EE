@@ -3,7 +3,8 @@ import {CourseLinks} from './courses/CourseLinks'
 import { lazy, Suspense, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Box, Calculator, ChevronRight, Clock3, Compass, Grid2X2, Play, Search } from 'lucide-react'
-import { categories, categoryUrl, circuitUrl, getCategoryTopic, lessonUrl } from './catalog'
+import { activeCategories, categories, categoryUrl, circuitUrl, lessonUrl, orderedCategories } from './catalog'
+import { isCategoryAvailable } from './categoryAvailability'
 import type { MotorPartId } from './motorModel'
 
 const MotorViewer = lazy(() => import('./MotorViewer'))
@@ -61,24 +62,26 @@ function Hero() {
   )
 }
 
-function CategoryGrid({ items }: { items: typeof categories }) {
+function CategoryGrid({ items }: { items: readonly (typeof categories)[number][] }) {
   return (
     <div className="category-grid">
       {items.map((category) => {
-        const topic = getCategoryTopic(category.id)
+        const available = isCategoryAvailable(category.id)
         return (
-          <article className="category-card" key={category.id}>
+          <article className={available ? 'category-card' : 'category-card category-upcoming'} key={category.id}>
             <div className="category-image">
               <img src={'/images/' + category.id + '.webp'} alt="" width="504" height="336" loading="lazy" />
-              <span className={topic ? 'category-status available' : 'category-status'}>
-                {topic ? 'Available now' : 'Coming soon'}
+              <span className={available ? 'category-status available' : 'category-status'}>
+                {available ? 'Available now' : 'Coming Soon'}
               </span>
             </div>
             <div className="category-card-content">
               <h3><Link to={categoryUrl(category.id)}>{category.title}</Link></h3>
               <p>{category.description}</p>
-              {topic && <div className="category-card-module">{categoryTopics(category.id).length} available</div>}
-              <Link className="text-link" to={categoryUrl(category.id)} aria-label={'Explore ' + category.title}>Explore <ArrowRight size={16} /></Link>
+              {available && <div className="category-card-module">{categoryTopics(category.id).length} available</div>}
+              <Link className="text-link" to={categoryUrl(category.id)} aria-label={(available ? 'Explore ' : 'About ') + category.title}>
+                {available ? 'Explore' : 'About this category'} <ArrowRight size={16} />
+              </Link>
             </div>
           </article>
         )
@@ -107,7 +110,7 @@ export function Home() {
           </div>
           <Link className="button secondary category-all" to="/explore">View all categories <ArrowRight size={17} /></Link>
         </div>
-        <CategoryGrid items={[categories[0], categories[2], categories[3]]} />
+        <CategoryGrid items={activeCategories} />
       </section>
       <HomeLearning />
     </>
@@ -117,6 +120,7 @@ export function Home() {
 function HomeLearning() {
   const [preview, setPreview] = useState(false)
   const [part, setPart] = useState<MotorPartId>('stator')
+  const circuitAvailable = isCategoryAvailable('circuits')
 
   return (
     <>
@@ -138,7 +142,9 @@ function HomeLearning() {
       </section>
       <section className="container home-section">
         <div className="section-header">
-          <div><h2>Interactive learning preview</h2><p>Try the motor viewer or experiment with an ideal DC circuit.</p></div>
+          <div><h2>Interactive learning preview</h2><p>{circuitAvailable
+            ? 'Try the motor viewer or experiment with an ideal DC circuit.'
+            : 'Try the motor viewer and inspect its labeled components.'}</p></div>
           <button className="button secondary" type="button" aria-expanded={preview} aria-controls="home-viewer" onClick={() => setPreview(!preview)}>
             <Box size={17} /> {preview ? 'Close 3D preview' : 'Launch 3D preview'}
           </button>
@@ -146,7 +152,7 @@ function HomeLearning() {
         <div id="home-viewer">{preview && <Suspense fallback={<p role="status">Loading model…</p>}>
           <MotorViewer selected={part} onSelect={setPart} />
         </Suspense>}</div>
-        <Link className="text-link" to={circuitUrl}>Try the DC circuit activity <ArrowRight size={16} /></Link>
+        {circuitAvailable && <Link className="text-link" to={circuitUrl}>Try the DC circuit activity <ArrowRight size={16} /></Link>}
       </section>
       <section className="container home-section">
         <div className="section-header">
@@ -177,18 +183,18 @@ export function Explore({ category }: { category?: string }) {
   if (category && !active) return <MissingPage />
 
   if (active) {
-    const topic = getCategoryTopic(active.id)
+    const available = isCategoryAvailable(active.id)
     return (
       <section className="container content-page">
         <Link to="/explore" className="text-link"><ArrowLeft size={16} /> All categories</Link>
-        <div className="category-detail">
+        <div className={available ? 'category-detail' : 'category-detail category-upcoming'}>
           <div>
-            <div className="eyebrow">{topic ? 'Available now' : 'Coming soon'}</div>
+            <div className="eyebrow">{available ? 'Available now' : 'Coming Soon'}</div>
             <h1>{active.title}</h1>
             <p>{active.description}</p>
             <p className="topic-line">{active.topics}</p>
-            {topic ? <CourseLinks topics={categoryTopics(active.id)}/>  :
-              <Link className="button secondary" to={lessonUrl}>Try the available 3D lesson <ArrowRight size={17} /></Link>}
+            {available ? <CourseLinks topics={categoryTopics(active.id)}/> :
+              <Link className="button secondary" to="/modules">Browse available lessons <ArrowRight size={17} /></Link>}
           </div>
           <img src={'/images/' + active.id + '.webp'} width="504" height="336" alt={'Illustration for ' + active.title} />
         </div>
@@ -196,8 +202,8 @@ export function Explore({ category }: { category?: string }) {
     )
   }
 
-  const items = categories.filter((item) => {
-    const available = Boolean(getCategoryTopic(item.id))
+  const items = orderedCategories.filter((item) => {
+    const available = isCategoryAvailable(item.id)
     const matchesStatus = filter === 'all' || (filter === 'available' ? available : !available)
     return matchesStatus && (item.title + ' ' + item.topics).toLowerCase().includes(query.trim().toLowerCase())
   })

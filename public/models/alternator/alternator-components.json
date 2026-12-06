@@ -1,0 +1,965 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "alternator",
+  "title": "Alternator",
+  "modelFile": "alternator.glb",
+  "editableFile": "alternator.blend",
+  "rootNodeName": "ImmersEE Three-Phase Alternator",
+  "operation": {
+    "clip": "Revolving alternator field",
+    "visibility": [
+      "field_rotor"
+    ],
+    "state": "cutaway",
+    "description": "Amber shows the revolving magnetic axis. The lesson samples that angle to compute the three phase-displaced voltages."
+  },
+  "obscuredInAssembled": [
+    "stator",
+    "rotor",
+    "rotor_coil",
+    "exciter",
+    "drive_bearing",
+    "rear_bearing",
+    "fan",
+    "phase_a",
+    "phase_b",
+    "phase_c"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Alternator",
+        "frame": 1,
+        "camera": "Camera | Assembled.005"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "drive_bearing",
+        "drive_end",
+        "exciter",
+        "fan",
+        "guard",
+        "housing",
+        "mounting_feet",
+        "nameplate",
+        "phase_a",
+        "phase_b",
+        "phase_c",
+        "rear_bearing",
+        "rear_end",
+        "rotor",
+        "rotor_coil",
+        "shaft",
+        "stator",
+        "terminal_box"
+      ],
+      "callouts": [
+        "shaft",
+        "housing",
+        "terminal_box",
+        "guard",
+        "mounting_feet",
+        "drive_end"
+      ],
+      "cameraHint": {
+        "position": [
+          -10.448379516601562,
+          8.805560111999512,
+          14.235311508178711
+        ],
+        "target": [
+          0.05162004753947258,
+          1.5055599212646484,
+          0.0353115051984787
+        ],
+        "verticalSpan": 4.9922738453237026
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Alternator",
+        "frame": 95,
+        "camera": "Camera | Exploded.005"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "drive_bearing",
+        "drive_end",
+        "exciter",
+        "fan",
+        "guard",
+        "housing",
+        "mounting_feet",
+        "nameplate",
+        "phase_a",
+        "phase_b",
+        "phase_c",
+        "rear_bearing",
+        "rear_end",
+        "rotor",
+        "rotor_coil",
+        "shaft",
+        "stator",
+        "terminal_box"
+      ],
+      "callouts": [
+        "rotor",
+        "stator",
+        "phase_a",
+        "phase_b",
+        "phase_c",
+        "exciter",
+        "terminal_box",
+        "fan"
+      ],
+      "cameraHint": {
+        "position": [
+          -3.639467239379883,
+          10.349564552307129,
+          16.51439666748047
+        ],
+        "target": [
+          0.060533009469509125,
+          3.649563789367676,
+          -0.28560155630111694
+        ],
+        "verticalSpan": 8.97813563230561
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Alternator Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.005"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "drive_bearing",
+        "exciter",
+        "mounting_feet",
+        "rear_bearing",
+        "rotor",
+        "rotor_coil",
+        "section_housing",
+        "section_phase_a",
+        "section_phase_b",
+        "section_phase_c",
+        "section_stator",
+        "shaft"
+      ],
+      "callouts": [
+        "rotor",
+        "rotor_coil",
+        "section_stator",
+        "section_phase_a",
+        "section_phase_b",
+        "section_phase_c",
+        "exciter",
+        "shaft",
+        "section_housing"
+      ],
+      "cameraHint": {
+        "position": [
+          -7.543737411499023,
+          8.153634071350098,
+          13.918651580810547
+        ],
+        "target": [
+          -0.04373747855424881,
+          1.353634238243103,
+          0.018651558086276054
+        ],
+        "verticalSpan": 4.482774920579864
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "drive_bearing",
+      "nodeName": "AL | Drive bearing",
+      "educationalLabel": "Drive bearing",
+      "description": "Keeps the shaft centered as the rotor turns.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.58,
+          1.59,
+          0
+        ],
+        "exploded": [
+          -3.14,
+          2.33,
+          0
+        ],
+        "cutaway": [
+          -1.58,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "drive_end",
+      "nodeName": "AL | Drive coupling flange",
+      "educationalLabel": "Drive coupling flange",
+      "description": "The broad cast coupling flange meets the mechanical drive and supports the drive bearing.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.7094999814033507,
+          1.5899999999999999,
+          0
+        ],
+        "exploded": [
+          -3.6294999814033506,
+          2.02,
+          0
+        ],
+        "cutaway": [
+          -1.7094999814033507,
+          1.5899999999999999,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "exciter",
+      "nodeName": "AL | Brushless exciter rotor",
+      "educationalLabel": "Brushless exciter rotor",
+      "description": "This shaft-mounted auxiliary element represents the brushless excitation stage. The exercise prescribes its field strength.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        1.3700000047683716,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.59,
+          0
+        ],
+        "exploded": [
+          2.51,
+          3.8899999999999997,
+          -0.06
+        ],
+        "cutaway": [
+          0,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "fan",
+      "nodeName": "AL | Shaft-mounted cooling impeller",
+      "educationalLabel": "Shaft-mounted cooling impeller",
+      "description": "The rotating impeller draws cooling air through the housing.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -1.3450000286102295,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.59,
+          0
+        ],
+        "exploded": [
+          -1.98,
+          3.79,
+          -0.57
+        ],
+        "cutaway": [
+          0,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "field_rotor",
+      "nodeName": "AL | Revolving magnetic field",
+      "educationalLabel": "Revolving magnetic field",
+      "description": "The amber arrow marks the two-pole rotor field axis.",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        7.450580596923828e-8,
+        0.11537662334740162,
+        -0.7023824751377106
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -2.08,
+          1.59,
+          0
+        ],
+        "exploded": [
+          -2.08,
+          1.59,
+          0
+        ],
+        "cutaway": [
+          -2.08,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "guard",
+      "nodeName": "AL | Ring ventilation grille",
+      "educationalLabel": "Ring ventilation grille",
+      "description": "Air passes through the illustrated guard around the drive-end fan.",
+      "group": "cooling",
+      "groupLabel": "Cooling system",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.4249999999999998,
+          1.59,
+          -0.0025730337775002887
+        ],
+        "exploded": [
+          -3.8249999999999997,
+          2.88,
+          -0.8825730337775003
+        ],
+        "cutaway": [
+          -1.4249999999999998,
+          1.59,
+          -0.0025730337775002887
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "AL | Rolled alternator barrel",
+      "educationalLabel": "Rolled alternator barrel",
+      "description": "The rigid rolled frame supports the stator core and protects the rotating assembly.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.05,
+        1.253
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.59,
+          0
+        ],
+        "exploded": [
+          0,
+          1.59,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "mounting_feet",
+      "nodeName": "AL | Welded mounting rails",
+      "educationalLabel": "Welded mounting rails",
+      "description": "The mounting rails support the alternator frame.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.2994999933242798,
+          0
+        ],
+        "exploded": [
+          0,
+          0.2994999933242798,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.2994999933242798,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "nameplate",
+      "nodeName": "AL | Identification plate",
+      "educationalLabel": "Identification plate",
+      "description": "Identifies the conceptual three-phase alternator.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.22999999999999998,
+          1.64,
+          1.3375
+        ],
+        "exploded": [
+          0.22999999999999998,
+          1.64,
+          1.3375
+        ],
+        "cutaway": [
+          0.22999999999999998,
+          1.64,
+          1.3375
+        ]
+      }
+    },
+    {
+      "componentId": "phase_a",
+      "nodeName": "AL | Phase A stator winding",
+      "educationalLabel": "Phase A stator winding",
+      "description": "This stationary phase group senses a projection of the revolving field at its own electrical angle.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        5.960464477539063e-8,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.59,
+          0
+        ],
+        "exploded": [
+          -2.8299999237060547,
+          5.389999866485596,
+          0.5899999737739563
+        ],
+        "cutaway": [
+          0,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "phase_b",
+      "nodeName": "AL | Phase B stator winding",
+      "educationalLabel": "Phase B stator winding",
+      "description": "This stationary phase group senses a projection of the revolving field at its own electrical angle.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        5.960464477539063e-8,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.59,
+          0
+        ],
+        "exploded": [
+          0,
+          5.460000038146973,
+          0.8299999833106995
+        ],
+        "cutaway": [
+          0,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "phase_c",
+      "nodeName": "AL | Phase C stator winding",
+      "educationalLabel": "Phase C stator winding",
+      "description": "This stationary phase group senses a projection of the revolving field at its own electrical angle.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.59,
+          0
+        ],
+        "exploded": [
+          2.8399999141693115,
+          5.62000036239624,
+          0.6700000166893005
+        ],
+        "cutaway": [
+          0,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "rear_bearing",
+      "nodeName": "AL | Rear bearing",
+      "educationalLabel": "Rear bearing",
+      "description": "Keeps the shaft centered as the rotor turns.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.61,
+          1.59,
+          0
+        ],
+        "exploded": [
+          3.22,
+          2.39,
+          -0.08
+        ],
+        "cutaway": [
+          1.61,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "rear_end",
+      "nodeName": "AL | Rear bearing shield",
+      "educationalLabel": "Rear bearing shield",
+      "description": "The rear end shield locates the collector-end bearing and closes the housing.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.6779999899864197,
+          1.59,
+          0
+        ],
+        "exploded": [
+          3.49799998998642,
+          2.14,
+          -0.16
+        ],
+        "cutaway": [
+          1.6779999899864197,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "rotor",
+      "nodeName": "AL | Two-pole field rotor",
+      "educationalLabel": "Two-pole field rotor",
+      "description": "The two magnetized pole faces sweep past the stationary phases once per mechanical revolution.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.44,
+        0.23,
+        0.669
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.59,
+          0
+        ],
+        "exploded": [
+          0,
+          7.03000020980835,
+          -0.4099999964237213
+        ],
+        "cutaway": [
+          0,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "rotor_coil",
+      "nodeName": "AL | Rotor excitation windings",
+      "educationalLabel": "Rotor excitation windings",
+      "description": "The shaft-mounted excitation windings establish the revolving magnetic poles.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        -2.9802322387695312e-8,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.59,
+          0
+        ],
+        "exploded": [
+          -0.10000000149011612,
+          6.510000228881836,
+          0.5
+        ],
+        "cutaway": [
+          0,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "AL | Sectioned alternator barrel",
+      "educationalLabel": "Sectioned alternator barrel",
+      "description": "The rigid rolled frame supports the stator core and protects the rotating assembly.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        -0.72,
+        -0.49,
+        0.93
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.59,
+          0
+        ],
+        "exploded": [
+          0,
+          1.59,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_phase_a",
+      "nodeName": "AL | Phase A stator winding (section)",
+      "educationalLabel": "Phase A stator winding (section)",
+      "description": "This stationary phase group senses a projection of the revolving field at its own electrical angle.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": "phase_a",
+      "labelAnchorLocal": [
+        0,
+        0.12095026671886444,
+        -0.9220116138458252
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.59,
+          0
+        ],
+        "exploded": [
+          0,
+          1.59,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_phase_b",
+      "nodeName": "AL | Phase B stator winding (section)",
+      "educationalLabel": "Phase B stator winding (section)",
+      "description": "This stationary phase group senses a projection of the revolving field at its own electrical angle.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": "phase_b",
+      "labelAnchorLocal": [
+        0,
+        -0.6882698088884354,
+        -0.5334126502275467
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.59,
+          0
+        ],
+        "exploded": [
+          0,
+          1.59,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_phase_c",
+      "nodeName": "AL | Phase C stator winding (section)",
+      "educationalLabel": "Phase C stator winding (section)",
+      "description": "This stationary phase group senses a projection of the revolving field at its own electrical angle.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": "phase_c",
+      "labelAnchorLocal": [
+        0,
+        -0.8331763744354248,
+        0.32416530698537827
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.59,
+          0
+        ],
+        "exploded": [
+          0,
+          1.59,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_stator",
+      "nodeName": "AL | Sectioned stator core",
+      "educationalLabel": "Sectioned stator core",
+      "description": "The electrical steel core guides the rotor field through the three stationary winding groups.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": "stator",
+      "labelAnchorLocal": [
+        -0.89,
+        0.83,
+        0.37
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.59,
+          0
+        ],
+        "exploded": [
+          0,
+          1.59,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "shaft",
+      "nodeName": "AL | Keyed drive shaft",
+      "educationalLabel": "Keyed drive shaft",
+      "description": "The shaft carries mechanical input to the main rotor.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -2.17,
+        0.1,
+        0.16
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.59,
+          0
+        ],
+        "exploded": [
+          -0.12999999523162842,
+          7.570000171661377,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "stator",
+      "nodeName": "AL | Laminated stator core",
+      "educationalLabel": "Laminated stator core",
+      "description": "The electrical steel core guides the rotor field through the three stationary winding groups.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -1.13,
+        0.36,
+        0.91
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.59,
+          0
+        ],
+        "exploded": [
+          0,
+          3.51,
+          -0.4
+        ],
+        "cutaway": [
+          0,
+          1.59,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "terminal_box",
+      "nodeName": "AL | Three-phase output enclosure",
+      "educationalLabel": "Three-phase output enclosure",
+      "description": "The stationary phase winding ends are represented inside the top terminal enclosure.",
+      "group": "electrical",
+      "groupLabel": "Terminal enclosure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.45999999999999996,
+          2.944749976158142,
+          -0.010499980449676483
+        ],
+        "exploded": [
+          3.1100001335144043,
+          3.914750099182129,
+          -0.8904999494552612
+        ],
+        "cutaway": [
+          0.45999999999999996,
+          2.944749976158142,
+          -0.010499980449676483
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 2234856,
+    "componentNodes": 24,
+    "triangles": 113079,
+    "materials": 14
+  }
+}

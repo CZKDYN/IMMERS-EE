@@ -14,10 +14,15 @@ const equipmentParts = {
   'surge-protection-devices': ['Path symbol', 'Housing'],
   'circuit-breakers': ['Fixed contact', 'Support'],
   'fuses': ['End caps', 'Housing'],
-  'distribution-transformers': ['Core', 'Housing'],
+  'distribution-transformers': ['Laminated rectangular magnetic core', 'Sectioned steel oil tank'],
   'electrical-substations': ['Bus', 'Support'],
   'transmission-towers-and-insulators': ['Tower', 'Conductors'],
-  'single-phase-transformer': ['Primary', 'Secondary'],
+  'single-phase-transformer': ['Primary copper winding', 'Secondary copper winding'],
+  'single-phase-induction-motor': ['Sectioned stator core', 'Laminated rotor core'],
+  'dc-motor': ['Split-ring copper commutator', 'Graphite brushes and holders'],
+  'synchronous-motor': ['Salient-pole rotor', 'Phase B stator winding (section)'],
+  'electrical-generator': ['Far field pole', 'Continuous copper slip rings'],
+  'alternator': ['Two-pole field rotor', 'Phase C stator winding (section)'],
   'three-phase-transformer': ['High-voltage bushing, Phase B', 'High-voltage bushing, Phase C'],
 }
 const browser=await chromium.launch(settings)
@@ -30,7 +35,7 @@ try {
     const canvas=page.locator('canvas')
     await canvas.waitFor()
     const legacy=id==='induction-motor'
-    const region=legacy?page.locator('.motor-viewer'):page.locator('.lab')
+    const region=legacy?page.getByRole('region',{name:'Induction motor viewer'}):page.locator('.lab')
     const button=name=>region.getByRole('button',{name,exact:true})
     const snap=()=>canvas.screenshot({timeout:20000})
     let before=await snap()
@@ -100,8 +105,8 @@ try {
       } else if (id === 'synchronous-motor') {
         await region.getByRole('slider',{name:/Rotor lag/}).press('Home')
         await region.getByText(/trails by 0°.*sin δ = 0/).waitFor()
-        await page.getByLabel('Component',{exact:true}).selectOption('Phase B')
-        await region.getByText(/Teal winding group/).waitFor()
+        await page.getByLabel('Component',{exact:true}).selectOption('section_phase_b')
+        await region.getByText(/one component of the revolving stator field/).first().waitFor()
       } else if (id === 'electrical-generator') {
         await region.getByRole('slider',{name:/Initial loop angle/}).fill('90')
         await region.getByText(/induces 2 V.*zero load power/).waitFor()
@@ -111,8 +116,8 @@ try {
       } else if (id === 'alternator') {
         await region.getByRole('slider',{name:/Initial rotor angle/}).fill('90')
         await region.getByText(/A = 2 V, B = -1 V, C = -1 V/).waitFor()
-        await page.getByLabel('Component',{exact:true}).selectOption('Phase C')
-        await region.getByText(/Amber winding group/).waitFor()
+        await page.getByLabel('Component',{exact:true}).selectOption('section_phase_c')
+        await region.getByText(/its own electrical angle/).first().waitFor()
         const plot = region.getByRole('img',{name:'Three phase-displaced output voltages'})
         assert.equal(await plot.locator('path[stroke-width]').count(),3)
       }
@@ -123,13 +128,13 @@ try {
       await button('Exploded').click()
       assert.ok(!before.equals(await snap()),'exploded geometry')
     }
-    if (await button(legacy?'Animate':'Play').count()) {
+    if (await button(legacy?'Play operating animation':'Play').count()) {
       const flux = id === 'three-phase-transformer' ? region.locator('figure svg') : null
       const still = flux ? await flux.innerHTML() : ''
       before=await snap()
-      await button(legacy?'Animate':'Play').click()
+      await button(legacy?'Play operating animation':'Play').click()
       await page.waitForTimeout(250)
-      await button('Pause').click()
+      await button(legacy?'Pause operating animation':'Pause').click()
       if (flux) assert.notEqual(await flux.innerHTML(), still, id+' lesson playback updates the flux diagram')
       else assert.ok(!before.equals(await snap()),id+' motion should alter rendered WebGL pixels')
     }
@@ -162,7 +167,7 @@ try{
   const page=await fallback.newPage({viewport:{width:390,height:844}})
   for(const id of ids){
     await page.goto(base+'/learn/'+id)
-    if(id==='induction-motor') await page.locator('.motor-fallback-diagram').waitFor()
+    if(id==='induction-motor') await page.getByRole('img',{name:'Cutaway view of the three-phase induction motor'}).waitFor()
     else{
       const part = equipmentParts[id]?.[1] ?? 'Shaft'
       await page.getByLabel('Component',{exact:true}).selectOption({ label: part })

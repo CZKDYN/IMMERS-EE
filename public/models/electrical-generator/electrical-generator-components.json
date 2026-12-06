@@ -1,0 +1,858 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "electrical-generator",
+  "title": "Electrical generator",
+  "modelFile": "electrical-generator.glb",
+  "editableFile": "electrical-generator.blend",
+  "rootNodeName": "ImmersEE Rotating-Loop Generator",
+  "operation": {
+    "clip": "Rotating loop and collector",
+    "visibility": [
+      "fixed_field",
+      "loop_normal"
+    ],
+    "state": "cutaway",
+    "description": "Teal marks the stationary field and amber marks the rotating loop normal. The load-current arrow reverses with the induced voltage when the lesson connects the ideal load."
+  },
+  "obscuredInAssembled": [
+    "loop",
+    "carrier",
+    "slip_rings",
+    "brushes",
+    "pole_far",
+    "pole_near",
+    "drive_bearing",
+    "collector_bearing"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Electrical Generator",
+        "frame": 1,
+        "camera": "Camera | Assembled.004"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "brushes",
+        "carrier",
+        "collector_bearing",
+        "collector_end",
+        "cover",
+        "drive_bearing",
+        "drive_end",
+        "housing",
+        "loop",
+        "mounting_feet",
+        "pole_far",
+        "pole_near",
+        "shaft",
+        "side_panels",
+        "slip_rings",
+        "terminal_box"
+      ],
+      "callouts": [
+        "shaft",
+        "housing",
+        "side_panels",
+        "terminal_box",
+        "cover",
+        "mounting_feet"
+      ],
+      "cameraHint": {
+        "position": [
+          -8.683445930480957,
+          9.714930534362793,
+          15.313931465148926
+        ],
+        "target": [
+          0.11655406653881073,
+          1.4149301052093506,
+          0.11393128335475922
+        ],
+        "verticalSpan": 5.096637246085376
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Electrical Generator",
+        "frame": 95,
+        "camera": "Camera | Exploded.004"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "brushes",
+        "carrier",
+        "collector_bearing",
+        "collector_end",
+        "cover",
+        "drive_bearing",
+        "drive_end",
+        "housing",
+        "loop",
+        "mounting_feet",
+        "pole_far",
+        "pole_near",
+        "shaft",
+        "side_panels",
+        "slip_rings",
+        "terminal_box"
+      ],
+      "callouts": [
+        "loop",
+        "carrier",
+        "pole_near",
+        "pole_far",
+        "slip_rings",
+        "brushes",
+        "cover"
+      ],
+      "cameraHint": {
+        "position": [
+          -5.624397277832031,
+          10.615352630615234,
+          16.72171974182129
+        ],
+        "target": [
+          0.17560310661792755,
+          3.2153518199920654,
+          -0.07828012108802795
+        ],
+        "verticalSpan": 8.289532155525393
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Electrical Generator Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.004"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "brushes",
+        "carrier",
+        "collector_bearing",
+        "drive_bearing",
+        "loop",
+        "mounting_feet",
+        "pole_far",
+        "section_housing",
+        "shaft",
+        "slip_rings"
+      ],
+      "callouts": [
+        "loop",
+        "slip_rings",
+        "brushes",
+        "pole_far",
+        "shaft",
+        "section_housing"
+      ],
+      "cameraHint": {
+        "position": [
+          6.932633876800537,
+          10.319260597229004,
+          14.775294303894043
+        ],
+        "target": [
+          0.13263384997844696,
+          1.2192598581314087,
+          0.07529421895742416
+        ],
+        "verticalSpan": 4.582670668276345
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "brushes",
+      "nodeName": "GE | Graphite collector brushes",
+      "educationalLabel": "Graphite collector brushes",
+      "description": "The stationary brushes touch the rotating rings and carry the alternating output to the circuit.",
+      "group": "electrical",
+      "groupLabel": "Output collection",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.4300000000000002,
+          1.9365873203277588,
+          -0.45182342195510866
+        ],
+        "exploded": [
+          3.9099998474121094,
+          3.6665873527526855,
+          0.18817657232284546
+        ],
+        "cutaway": [
+          1.4300000000000002,
+          1.9365873203277588,
+          -0.45182342195510866
+        ]
+      }
+    },
+    {
+      "componentId": "carrier",
+      "nodeName": "GE | Insulated loop carrier",
+      "educationalLabel": "Insulated loop carrier",
+      "description": "The lightweight carrier keeps the copper loop on the drive axis and electrically isolates it from the shaft.",
+      "group": "rotating",
+      "groupLabel": "Loop, collector and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.1599999964237213,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.39,
+          0
+        ],
+        "exploded": [
+          -2.7699999809265137,
+          4.759999752044678,
+          0.11999999731779099
+        ],
+        "cutaway": [
+          0,
+          1.39,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "collector_bearing",
+      "nodeName": "GE | Collector bearing",
+      "educationalLabel": "Collector bearing",
+      "description": "The bearing keeps the shaft concentric as it spins.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.87,
+          1.0600733847618686,
+          0
+        ],
+        "exploded": [
+          3.59,
+          2.2500733847618686,
+          -0.1
+        ],
+        "cutaway": [
+          1.87,
+          1.0600733847618686,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "collector_end",
+      "nodeName": "GE | Collector-end casting",
+      "educationalLabel": "Collector-end casting",
+      "description": "The end casting carries the shaft bearing and closes the enclosure.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.83,
+          1.3900000000000001,
+          0
+        ],
+        "exploded": [
+          3.43,
+          1.81,
+          0
+        ],
+        "cutaway": [
+          1.83,
+          1.3900000000000001,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "cover",
+      "nodeName": "GE | Removable top cover",
+      "educationalLabel": "Removable top cover",
+      "description": "This cover protects the internal air gap and collector parts.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          2.5685000000000002,
+          0
+        ],
+        "exploded": [
+          0.10000000149011612,
+          4.858500003814697,
+          -2.75
+        ],
+        "cutaway": [
+          0,
+          2.5685000000000002,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "drive_bearing",
+      "nodeName": "GE | Drive bearing",
+      "educationalLabel": "Drive bearing",
+      "description": "The bearing keeps the shaft concentric as it spins.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.71,
+          1.0600733847618686,
+          0
+        ],
+        "exploded": [
+          -3.3499999999999996,
+          1.9700733847618688,
+          0
+        ],
+        "cutaway": [
+          -1.71,
+          1.0600733847618686,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "drive_end",
+      "nodeName": "GE | Drive-end casting",
+      "educationalLabel": "Drive-end casting",
+      "description": "The end casting carries the shaft bearing and closes the enclosure.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.83,
+          1.3900000000000001,
+          0
+        ],
+        "exploded": [
+          -3.5,
+          1.6300000000000001,
+          0
+        ],
+        "cutaway": [
+          -1.83,
+          1.3900000000000001,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "fixed_field",
+      "nodeName": "GE | Fixed reference field",
+      "educationalLabel": "Fixed reference field",
+      "description": "The teal arrow marks the constant direction of the field across the gap.",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        2.2351741790771484e-8,
+        -1.4901161193847656e-8,
+        -0.5349999889731407
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -1.96,
+          1.39,
+          0
+        ],
+        "exploded": [
+          -1.96,
+          1.39,
+          0
+        ],
+        "cutaway": [
+          -1.96,
+          1.39,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "GE | Enclosure support frame",
+      "educationalLabel": "Enclosure support frame",
+      "description": "The frame carries the removable panel and keeps the fixed poles in place.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.79,
+        0.18,
+        1.05
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.465,
+          0
+        ],
+        "exploded": [
+          0,
+          2.384999990463257,
+          -0.8600000143051147
+        ],
+        "cutaway": [
+          0,
+          1.465,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "loop",
+      "nodeName": "GE | Rotating copper loop",
+      "educationalLabel": "Rotating copper loop",
+      "description": "As the conducting loop turns through the fixed field, its changing flux linkage induces an alternating voltage.",
+      "group": "rotating",
+      "groupLabel": "Loop, collector and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.78,
+        0.71,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.39,
+          0
+        ],
+        "exploded": [
+          0.15000000596046448,
+          4.909999847412109,
+          1.059999942779541
+        ],
+        "cutaway": [
+          0,
+          1.39,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "loop_normal",
+      "nodeName": "GE | Loop area normal",
+      "educationalLabel": "Loop area normal",
+      "description": "The amber arrow rotates with the loop and points perpendicular to its plane.",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -5.21540641784668e-8,
+        -1.4901161193847656e-8,
+        -0.4099999889731407
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -2.01,
+          1.39,
+          0
+        ],
+        "exploded": [
+          -2.01,
+          1.39,
+          0
+        ],
+        "cutaway": [
+          -2.01,
+          1.39,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "mounting_feet",
+      "nodeName": "GE | Boxed support skid",
+      "educationalLabel": "Boxed support skid",
+      "description": "The rigid base supports the stationary frame and holds the shaft supports in alignment.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.2485,
+          0
+        ],
+        "exploded": [
+          0,
+          0.2485,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.2485,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "output_negative",
+      "nodeName": "GE | Negative load current",
+      "educationalLabel": "Negative load current",
+      "description": "Current reverses with voltage during the opposite half of the cycle.",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.32999997213482857,
+        -3.725290298461914e-8,
+        7.450580596923828e-9
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          1.98,
+          2.29,
+          0.4
+        ],
+        "exploded": [
+          1.98,
+          2.29,
+          0.4
+        ],
+        "cutaway": [
+          1.98,
+          2.29,
+          0.4
+        ]
+      }
+    },
+    {
+      "componentId": "output_positive",
+      "nodeName": "GE | Positive load current",
+      "educationalLabel": "Positive load current",
+      "description": "With the ideal load connected, current follows the instantaneous positive voltage.",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.32999998703598976,
+        -3.725290298461914e-8,
+        7.450580596923828e-9
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          1.43,
+          2.29,
+          0.4
+        ],
+        "exploded": [
+          1.43,
+          2.29,
+          0.4
+        ],
+        "cutaway": [
+          1.43,
+          2.29,
+          0.4
+        ]
+      }
+    },
+    {
+      "componentId": "pole_far",
+      "nodeName": "GE | Far field pole",
+      "educationalLabel": "Far field pole",
+      "description": "This stationary pole and its opposite establish the reference field across the rotating loop.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.2,
+        0.18,
+        -0.86
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.39,
+          0
+        ],
+        "exploded": [
+          2.1500000953674316,
+          2.429999828338623,
+          -0.14000000059604645
+        ],
+        "cutaway": [
+          0,
+          1.39,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "pole_near",
+      "nodeName": "GE | Near field pole",
+      "educationalLabel": "Near field pole",
+      "description": "This stationary pole and its opposite establish the reference field across the rotating loop.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.050000011920928955,
+        0,
+        0.9329164028167725
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.39,
+          0
+        ],
+        "exploded": [
+          -2.7899999618530273,
+          2.75,
+          0.44999998807907104
+        ],
+        "cutaway": [
+          0,
+          1.39,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "GE | Sectioned enclosure frame",
+      "educationalLabel": "Sectioned enclosure frame",
+      "description": "The cutaway removes the front and top covers to expose the rotating loop and collector.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.469,
+          -0.4314999985694885
+        ],
+        "exploded": [
+          0,
+          1.469,
+          -0.4314999985694885
+        ],
+        "cutaway": [
+          0,
+          1.469,
+          -0.4314999985694885
+        ]
+      }
+    },
+    {
+      "componentId": "shaft",
+      "nodeName": "GE | Keyed drive shaft",
+      "educationalLabel": "Keyed drive shaft",
+      "description": "Mechanical input turns the shaft and the copper loop at the same angular speed.",
+      "group": "rotating",
+      "groupLabel": "Loop, collector and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -2.19,
+        0.09,
+        0.16
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.39,
+          0
+        ],
+        "exploded": [
+          0.05999999865889549,
+          6.389999866485596,
+          -0.7300000190734863
+        ],
+        "cutaway": [
+          0,
+          1.39,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "side_panels",
+      "nodeName": "GE | Louvered side panels",
+      "educationalLabel": "Louvered side panels",
+      "description": "Protective louvers leave a path for airflow around the generator.",
+      "group": "cooling",
+      "groupLabel": "Cooling system",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.475,
+          0.027000022888183595
+        ],
+        "exploded": [
+          0.029999999329447746,
+          2.2350001335144043,
+          1.437000036239624
+        ],
+        "cutaway": [
+          0,
+          1.475,
+          0.027000022888183595
+        ]
+      }
+    },
+    {
+      "componentId": "slip_rings",
+      "nodeName": "GE | Continuous copper slip rings",
+      "educationalLabel": "Continuous copper slip rings",
+      "description": "Each continuous ring keeps one end of the rotating loop in contact with a fixed brush. Output polarity follows the induced voltage.",
+      "group": "rotating",
+      "groupLabel": "Loop, collector and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        1.32,
+        0.18,
+        0.28
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.39,
+          0
+        ],
+        "exploded": [
+          2.2200000286102295,
+          4.019999980926514,
+          0.6399999856948853
+        ],
+        "cutaway": [
+          0,
+          1.39,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "terminal_box",
+      "nodeName": "GE | Output terminal enclosure",
+      "educationalLabel": "Output terminal enclosure",
+      "description": "The stationary contacts pass the alternating output to the conceptual circuit.",
+      "group": "electrical",
+      "groupLabel": "Output collection",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.03,
+          2.8647499532699583,
+          -0.23749999642372133
+        ],
+        "exploded": [
+          3.4100000858306885,
+          4.894749641418457,
+          -1.7674999237060547
+        ],
+        "cutaway": [
+          1.03,
+          2.8647499532699583,
+          -0.23749999642372133
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 945068,
+    "componentNodes": 21,
+    "triangles": 38578,
+    "materials": 14
+  }
+}

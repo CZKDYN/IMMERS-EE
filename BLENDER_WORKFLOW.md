@@ -1,0 +1,25 @@
+# ImmersEE Blender workflow
+
+Phase 1 uses `feature/blender-phase-01` and the existing lesson registry. Finish and verify one equipment model before starting the next. Use the completed three-phase transformer and synchronous motor as visual and interaction references.
+
+## Local storage
+
+Save source assets under `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\01 - Electrical Machines\<Equipment>`. Use a descriptive lowercase slug for the BLEND, GLB and component JSON. Keep `assembled.png`, `exploded.png`, `cutaway.png`, `asset-report.md` and a `Backups` folder alongside the equipment files. Save a new numbered revision when returning to a completed master.
+
+Store the running progress log and asset inventory in `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\00 - Development Logs`. Record milestone timestamps, actual files, verification results, source references, lesson paths, commit IDs and blockers. Keep `DEVELOPMENT_STATUS.md` synchronized with completed website work.
+
+## Checkpoint procedure
+
+1. Consult the inventory and inspect the live Blender scene over MCP. Confirm the previous master is saved. Preserve unsaved work before activating a fresh equipment scene.
+2. Save a numbered scene backup immediately, after each significant milestone, and approximately every five minutes during active modeling. Track exterior, internals, materials, organization, motion, refinement and export verification.
+3. Build original equipment geometry from credible references. Keep proportions and animations conceptual. Name the stationary, rotating and structural components separately, assign stable IDs and give moving parts useful origin axes.
+4. Inspect the assembled, exploded and cutaway scenes from multiple angles. Use neutral lighting, preserve contact shadows and reserve space for labels. Make a separate GLB with its component IDs, poses and clips intact, and re-import it into an isolated test scene.
+5. Mount the shared GLB viewer on the existing route. Reuse the current lesson parameters and keep lesson text, assessments and progress intact. Publish only the GLB, metadata and lightweight fallback imagery needed by the site.
+6. Run lint, type checking, production build, focused desktop and mobile browser coverage, assessment and progress checks, and the Wrangler deployment dry run. Record what ran and any remaining limits.
+7. Commit and push the completed equipment change. Record its remote commit and continue from the first unfinished item in the inventory. Open or update the Phase 1 PR targeting `main` after the equipment and MVP availability checks pass. Production rollout requires owner approval.
+
+## Curriculum scope
+
+Read the complete registry before each phase. Use [the curriculum and simulation inventory](CURRICULUM_INVENTORY.md) to decide which physical equipment needs a Blender asset and which abstract concepts should retain procedural diagrams. The category availability configuration controls access and discovery. Keep the full registry available to progress import, export and migration.
+
+Phase 1 covers Electrical Machines and the distribution transformer. Phase 2 covers Power Systems and Electrical Protection. Phase 3 covers Renewable Energy and Electrical Instrumentation. Phase 4 covers simulation refinement, shared viewer optimization and final checks. Start the next phase after owner approval.

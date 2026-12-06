@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Blend, Eye, EyeOff, Maximize, Minimize, Moon, PanelTop, Pause, Play, RotateCcw, Sun } from 'lucide-react'
 import {
-  componentInPose, defaultTransformerPart, loadTransformerManifest, resolveTransformerSelection, transformerAssetPath,
+  componentInPose, defaultTransformerPart, loadTransformerManifest, operationInPose, resolveTransformerSelection, transformerAssetPath,
   type TransformerManifest, type TransformerPart, type TransformerPose,
 } from './transformerAsset'
 import {
@@ -14,25 +14,59 @@ const poses = [{ id: 'assembled', label: 'Assembled', Icon: PanelTop }, { id: 'e
   { id: 'cutaway', label: 'Cutaway', Icon: PanelTop }] as const
 type LoadState = 'waiting' | 'ready' | 'fallback' | 'error'
 
-export default function BlenderTransformerViewer({ diagram }: { diagram: (selected: string) => ReactNode }) {
+export type EquipmentViewerAsset = {
+  base: string
+  manifest: string
+  equipmentName: string
+  viewerLabel: string
+  preview: string
+  defaultParts: Record<TransformerPose, string>
+  defaultLabel?: string
+  initialPose?: TransformerPose
+}
+type AssetViewerProps = {
+  diagram?: (selected: string, pose: TransformerPose) => ReactNode
+  asset?: EquipmentViewerAsset
+  initialPart?: string
+  selectionRequest?: { id: string } | null
+  onPart?: (id: string) => void
+  requestedPose?: TransformerPose
+  onPoseChange?: (pose: TransformerPose) => void
+  operationSample?: { seconds: number; visible: readonly string[]; rotationsX?: Readonly<Record<string, number>> }
+}
+
+export default function BlenderTransformerViewer({ diagram, asset, initialPart, selectionRequest, onPart,
+  requestedPose, onPoseChange, operationSample }: AssetViewerProps) {
   const inspector = useRef<HTMLElement>(null)
   const host = useRef<HTMLDivElement>(null)
   const labels = useRef<HTMLDivElement>(null)
   const renderer = useRef<TransformerScene | null>(null)
   const animatePose = useRef(false)
+  const processedRequest = useRef<AssetViewerProps['selectionRequest']>(null)
+  const processedPose = useRef(requestedPose)
   const [near, setNear] = useState(false)
   const [manifest, setManifest] = useState<TransformerManifest>()
   const [loadState, setLoadState] = useState<LoadState>('waiting')
   const [progress, setProgress] = useState(0)
-  const [pose, setPose] = useState<TransformerPose>('assembled')
-  const [selected, select] = useState('main_tank')
+  const [pose, setPose] = useState<TransformerPose>(requestedPose ?? asset?.initialPose ?? 'assembled')
+  const [selected, select] = useState(initialPart ?? asset?.defaultParts[pose] ?? 'main_tank')
   const [theme, setTheme] = useState<ViewerLighting>('studio')
   const [labelsShown, setLabelsShown] = useState(true)
   const [playback, setPlayback] = useState<Playback>('idle')
+  const [operating, setOperating] = useState<'off' | 'playing' | 'paused'>('off')
   const [nativeFullscreen, setNativeFullscreen] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const open = nativeFullscreen || expanded
   const ready = loadState === 'ready'
+  const base = asset?.base ?? transformerAssetPath
+  const manifestName = asset?.manifest ?? 'transformer-components.json'
+  const equipmentName = asset?.equipmentName ?? 'transformer'
+  const selectedPart = manifest?.components.find(component => component.componentId === selected)
+  const operation = manifest?.operation
+  const canOperate = operationInPose(operation, pose)
+  const shownSelection = selectedPart?.visibleWhenOperating && operationSample &&
+    (!canOperate || !operationSample.visible.includes(selected))
+    ? (asset?.defaultParts[pose] ?? defaultTransformerPart(pose)) : selected
 
   useEffect(() => {
     const target = inspector.current
@@ -47,17 +81,18 @@ export default function BlenderTransformerViewer({ diagram }: { diagram: (select
   useEffect(() => {
     if (!near) return
     const abort = new AbortController()
-    loadTransformerManifest(abort.signal).then(setManifest).catch(() => {
+    loadTransformerManifest(abort.signal, base, manifestName).then(setManifest).catch(() => {
       if (!abort.signal.aborted) setLoadState('error')
     })
     return () => abort.abort()
-  }, [near])
+  }, [near, base, manifestName])
 
   useEffect(() => {
     if (!manifest || !host.current || !labels.current) return
     const abort = new AbortController()
     createTransformerScene({ host: host.current, labels: labels.current, manifest, signal: abort.signal,
-      progress: setProgress, select, playback: setPlayback, contextLost: () => setLoadState('fallback') })
+      progress: setProgress, select, playback: setPlayback, contextLost: () => setLoadState('fallback'), base,
+      canvasLabel: asset ? `Interactive ${equipmentName}` : undefined })
       .then(scene => {
         if (abort.signal.aborted) { scene.dispose(); return }
         renderer.current = scene
@@ -70,12 +105,44 @@ export default function BlenderTransformerViewer({ diagram }: { diagram: (select
       renderer.current?.dispose()
       renderer.current = null
     }
-  }, [manifest])
+  }, [asset, base, equipmentName, manifest])
 
   useEffect(() => { if (ready) renderer.current?.setPose(pose, animatePose.current) }, [pose, ready])
-  useEffect(() => { if (ready) renderer.current?.setSelected(selected) }, [selected, ready])
+  useEffect(() => { if (ready) renderer.current?.setSelected(shownSelection) }, [shownSelection, ready])
   useEffect(() => { if (ready) renderer.current?.setLabels(labelsShown) }, [labelsShown, ready])
   useEffect(() => { if (ready) renderer.current?.setLighting(theme) }, [theme, ready])
+  useEffect(() => { if (ready) renderer.current?.setOperating(operating) }, [operating, ready])
+  useEffect(() => {
+    if (ready && operationSample) {
+      renderer.current?.sampleOperation(operationSample.seconds, operationSample.visible, operationSample.rotationsX)
+    }
+  }, [operationSample, pose, ready])
+  useEffect(() => { if (manifest) onPart?.(shownSelection) }, [manifest, onPart, shownSelection])
+
+  useEffect(() => {
+    if (!requestedPose || processedPose.current === requestedPose) return
+    const frame = requestAnimationFrame(() => {
+      processedPose.current = requestedPose
+      animatePose.current = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      setPose(requestedPose)
+      select(current => (manifest && componentInPose(manifest, current, requestedPose)) ??
+        asset?.defaultParts[requestedPose] ?? defaultTransformerPart(requestedPose))
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [asset, manifest, requestedPose])
+
+  useEffect(() => {
+    if (!selectionRequest || !manifest || processedRequest.current === selectionRequest) return
+    const frame = requestAnimationFrame(() => {
+      processedRequest.current = selectionRequest
+      const next = resolveTransformerSelection(manifest, selectionRequest.id, pose)
+      animatePose.current = false
+      if (next.pose !== pose) setOperating('off')
+      setPose(next.pose)
+      select(next.component)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [manifest, pose, selectionRequest])
 
   useEffect(() => {
     function syncFullscreen() { setNativeFullscreen(document.fullscreenElement === inspector.current) }
@@ -102,15 +169,39 @@ export default function BlenderTransformerViewer({ diagram }: { diagram: (select
   function choosePose(next: TransformerPose, explicitPlayback = false) {
     animatePose.current = explicitPlayback || !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setPose(next)
-    select(manifest && componentInPose(manifest, selected, next) || defaultTransformerPart(next))
+    onPoseChange?.(next)
+    if (!operationInPose(operation, next)) setOperating('off')
+    select(manifest && componentInPose(manifest, shownSelection, next) || asset?.defaultParts[next] || defaultTransformerPart(next))
   }
 
   function choosePart(id: string) {
     if (!manifest) return
+    if (operationInPose(operation, pose) && (operationSample?.visible ??
+      (operating === 'off' ? [] : operation.visibility)).includes(id)) {
+      select(id)
+      return
+    }
     const next = resolveTransformerSelection(manifest, id, pose)
     animatePose.current = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setPose(next.pose)
+    onPoseChange?.(next.pose)
+    if (!operationInPose(operation, next.pose)) setOperating('off')
     select(next.component)
+  }
+
+  function toggleOperation() {
+    if (!manifest?.operation) return
+    if (operating === 'playing') { setOperating('paused'); return }
+    if (!canOperate) choosePose(manifest.operation.state)
+    setOperating('playing')
+  }
+
+  function resetEquipment() {
+    choosePose(asset?.initialPose ?? 'assembled')
+    setOperating('off')
+    setLabelsShown(true)
+    setTheme('studio')
+    renderer.current?.moveCamera('Reset camera')
   }
 
   function togglePlayback() {
@@ -120,12 +211,14 @@ export default function BlenderTransformerViewer({ diagram }: { diagram: (select
     else choosePose('exploded', true)
   }
 
-  const part = manifest?.components.find(component => component.componentId === selected)
+  const part = shownSelection === selected ? selectedPart : manifest?.components.find(component => component.componentId === shownSelection)
   const visibleParts = new Set(manifest?.states[pose].visibleComponentIds)
   const replaced = new Set(manifest?.components.filter(component => visibleParts.has(component.componentId))
     .map(component => component.variantOf))
   const groups = new Map<string, TransformerPart[]>()
   for (const component of manifest?.components ?? []) {
+    if (component.visibleWhenOperating && (!canOperate || (operationSample ?
+      !operationSample.visible.includes(component.componentId) : operating === 'off'))) continue
     if (component.variantOf ? !visibleParts.has(component.componentId) : replaced.has(component.componentId)) continue
     const group = groups.get(component.groupLabel) ?? []
     group.push(component)
@@ -135,7 +228,7 @@ export default function BlenderTransformerViewer({ diagram }: { diagram: (select
 
   return <>
     <section ref={inspector} className={`transformer-inspector${expanded ? ' transformer-expanded' : ''}`}
-      data-lighting={theme} data-pose={pose} aria-label="Transformer viewer">
+      data-lighting={theme} data-pose={pose} aria-label={asset?.viewerLabel ?? 'Transformer viewer'}>
       <div className="transformer-toolbar">
         <div className="transformer-pose-controls" role="group" aria-label="Visualization state">
           {poses.map(({ id, label, Icon }) => <button type="button" key={id} aria-pressed={pose === id}
@@ -155,12 +248,12 @@ export default function BlenderTransformerViewer({ diagram }: { diagram: (select
         <div ref={host} className="transformer-canvas" />
         <div ref={labels} className="transformer-callouts" role="group" aria-label="Component callouts" />
         {loadState === 'waiting' && <div className="transformer-loading" role="status">
-          <span>{near ? 'Loading transformer model' : 'Transformer model'}</span>
+          <span>{near ? `Loading ${equipmentName} model` : `${equipmentName} model`}</span>
           {near && <><progress aria-label="Model loading progress" max="100" value={progress} /><span>{progress}%</span></>}
         </div>}
         {showPreview && <div className="transformer-preview">
-          <img src={transformerAssetPath + (manifest?.states[pose].preview ?? 'transformer-assembled.webp')}
-            alt={`${pose[0].toUpperCase() + pose.slice(1)} view of the transformer`} />
+          <img src={base + (manifest?.states[pose].preview ?? asset?.preview ?? 'transformer-assembled.webp')}
+            alt={`${pose[0].toUpperCase() + pose.slice(1)} view of the ${equipmentName}`} />
           <span role="status">{loadState === 'fallback' ? '3D unavailable. Showing a studio preview.' : 'The 3D model could not load. Showing a studio preview.'}</span>
         </div>}
       </div>
@@ -170,9 +263,14 @@ export default function BlenderTransformerViewer({ diagram }: { diagram: (select
         {pose !== 'cutaway' && <button className="button secondary transformer-play" type="button" onClick={togglePlayback}>
           {playback === 'playing' ? <><Pause size={14} aria-hidden="true" />Pause assembly animation</> :
             <><Play size={14} aria-hidden="true" />Play assembly animation</>}</button>}
+        {manifest?.operation && !operationSample && <button className="button secondary transformer-play" type="button" onClick={toggleOperation}>
+          {operating === 'playing' ? <><Pause size={14} aria-hidden="true" />Pause operating animation</> :
+            <><Play size={14} aria-hidden="true" />Play operating animation</>}</button>}
+        {asset && <button className="button secondary" type="button" onClick={resetEquipment} aria-label="Reset model controls and camera">
+          <RotateCcw size={14} aria-hidden="true" />Reset viewer</button>}
       </div>}
       {manifest && <div className="transformer-info">
-        <label className="machine-part">Component <select aria-label="Component" value={selected} onChange={event => choosePart(event.target.value)}>
+        <label className="machine-part">Component <select aria-label="Component" value={shownSelection} onChange={event => choosePart(event.target.value)}>
           {[...groups].map(([group, components]) => <optgroup key={group} label={group}>
             {components.map(component => <option key={component.componentId} value={component.componentId}>{component.educationalLabel}</option>)}
           </optgroup>)}
@@ -183,6 +281,7 @@ export default function BlenderTransformerViewer({ diagram }: { diagram: (select
         </div>}
       </div>}
     </section>
-    {diagram(part?.educationalLabel ?? 'Main oil tank')}
+    {manifest?.operation && (operating !== 'off' || operationSample) && <p className="equipment-operation-note">{manifest.operation.description}</p>}
+    {diagram?.(part?.educationalLabel ?? asset?.defaultLabel ?? 'Main oil tank', pose)}
   </>
 }

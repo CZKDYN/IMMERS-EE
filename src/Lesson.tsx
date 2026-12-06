@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowLeft, ArrowRight, Bookmark, BookOpen, Box, Check, ChevronRight, CircleHelp,
   ClipboardCheck, Compass, Gauge, ListChecks, RotateCw, Target, Zap,
 } from 'lucide-react'
-import MotorViewer from './MotorViewer'
+import type { EquipmentViewerAsset } from './courses/BlenderTransformerViewer'
+import { equipmentAssetPath } from './courses/transformerAsset'
 import type { MotorPartId } from './motorModel'
 import type { MotorSections } from './progress'
 
@@ -15,6 +16,23 @@ type LessonProps = {
   onVisit: () => void
   bookmarked: boolean
   onBookmark: () => void
+}
+
+const MotorAssetViewer = lazy(() => import('./courses/BlenderTransformerViewer'))
+const inductionAsset: EquipmentViewerAsset = {
+  base: equipmentAssetPath('three-phase-induction-motor'),
+  manifest: 'three-phase-induction-motor-components.json',
+  equipmentName: 'three-phase induction motor', viewerLabel: 'Induction motor viewer',
+  preview: 'assembled.webp', initialPose: 'cutaway',
+  defaultParts: { assembled: 'housing', exploded: 'stator', cutaway: 'section_stator' },
+}
+
+function motorLessonPart(id: string): MotorPartId {
+  if (id.includes('stator') || id.includes('winding') || id === 'magnetic_field' || id === 'terminal_block') return 'stator'
+  if (id === 'rotor' || id === 'cage') return 'rotor'
+  if (id === 'shaft' || id.endsWith('_bearing')) return 'shaft'
+  if (id === 'fan' || id === 'fan_guard') return 'fan'
+  return 'housing'
 }
 
 const stages = [
@@ -138,6 +156,12 @@ function QuickCheck() {
 export default function Lesson({ onQuiz, onVisit, bookmarked, onBookmark, progress, saveProgress }: LessonProps) {
   const step = stages[progress.step] ? progress.step : 0
   const [selected, setSelected] = useState<MotorPartId>(() => step === 0 ? 'stator' : stages[step].selected)
+  const [selectionRequest, requestPart] = useState<{ id: MotorPartId } | null>(null)
+  const modelSelection = useCallback((id: string) => setSelected(motorLessonPart(id)), [])
+  function selectFromLesson(id: MotorPartId) {
+    setSelected(id)
+    requestPart({ id })
+  }
   const onVisitRef = useRef(onVisit)
   const info = components[selected]
   const stage = stages[step]
@@ -148,7 +172,7 @@ export default function Lesson({ onQuiz, onVisit, bookmarked, onBookmark, progre
 
   function changeStep(nextStep: number) {
     saveProgress({ step: nextStep, viewed: [...new Set([...progress.viewed, nextStep])] })
-    setSelected(stages[nextStep].selected)
+    selectFromLesson(stages[nextStep].selected)
   }
 
   return (
@@ -205,7 +229,7 @@ export default function Lesson({ onQuiz, onVisit, bookmarked, onBookmark, progre
                 key={id}
                 className={id === selected ? 'is-active' : ''}
                 aria-pressed={id === selected}
-                onClick={() => setSelected(id)}
+                onClick={() => selectFromLesson(id)}
               >
                 <span className="lesson-part-dot" />
                 {component.name}
@@ -222,7 +246,10 @@ export default function Lesson({ onQuiz, onVisit, bookmarked, onBookmark, progre
         </aside>
 
         <section className="lesson-center" aria-label="Motor visualization">
-          <MotorViewer selected={selected} onSelect={setSelected} />
+          <Suspense fallback={<p role="status">Loading induction motor viewer</p>}>
+            <MotorAssetViewer asset={inductionAsset} initialPart={selected === 'stator' || selected === 'housing' ? `section_${selected}` : selected}
+              selectionRequest={selectionRequest} onPart={modelSelection} />
+          </Suspense>
           <article className="lesson-detail-card">
             <div className="lesson-stage-icon">{step === 2 ? <RotateCw size={21} /> : <Compass size={21} />}</div>
             <div>

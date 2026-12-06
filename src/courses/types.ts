@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 
-export type ActivityProps = { values: number[]; time: number }
+export type ActivityProps = { values: number[]; time: number; changeValue?: (index: number, value: number) => void }
 export type Control = { label: string; unit: string; min: number; max: number; initial: number; step: number; choices?: string[] }
 export type Activity = {
   id: string

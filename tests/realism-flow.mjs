@@ -59,10 +59,10 @@ try {
     } else if (id !== 'induction-motor') assert.ok(home.equals(reset), id + ' restored camera pose')
 
     if (id === 'induction-motor') {
-      assert.ok(await page.locator('.motor-labels button:visible').count() > 0)
+      await page.locator('.transformer-callout:visible').first().waitFor()
       await button('Labels').tap()
-      assert.equal(await page.locator('.motor-labels').count(), 0)
-      await button('Cutaway').tap()
+      await page.locator('.transformer-callout:visible').first().waitFor({ state: 'hidden' })
+      await button('Assembled').tap()
       assert.equal(await button('Cutaway').getAttribute('aria-pressed'), 'false')
       assert.ok(!home.equals(await pixels()), 'housing should cover the cutaway')
       await button('Cutaway').tap()

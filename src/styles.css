@@ -124,6 +124,7 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .highlight p { color: var(--muted); font-size: 11.5px; line-height: 1.5; }
 
 .home-categories { padding-top: 54px; }
+.category-card.category-upcoming .category-image img, .category-detail.category-upcoming > img { filter: saturate(0.34); opacity: 0.78; }
 .section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
 .section-header h2, .home-start h2, .home-section h2 { font: 700 clamp(25px, 2.6vw, 39px)/1.1 var(--display); letter-spacing: -.04em; }
 .section-header p, .home-start p, .home-section p { margin-top: 8px; color: var(--muted); font-size: 14px; line-height: 1.6; }

@@ -12,8 +12,10 @@ page.on('pageerror', error => errors.push(error.message))
 try {
   await page.goto(base+'/modules')
   await page.getByRole('link',{name:/Three-Phase Induction Motor/}).first().waitFor()
-  await page.getByRole('link',{name:/Interactive DC Circuit/}).first().click()
-  await page.getByRole('heading',{name:'Explore a DC circuit'}).waitFor()
+  assert.equal(await page.locator('a[href="/activities/circuit"]').count(), 0)
+  await page.goto(base+'/activities/circuit')
+  await page.getByRole('heading',{name:'Electrical Circuits'}).waitFor()
+  await page.getByText('Coming Soon', { exact: true }).waitFor()
   await page.goto(base+'/learn/unknown-topic')
   await page.getByRole('heading',{name:'Page not found'}).waitFor()
   for (const id of process.argv.slice(2)) {
@@ -31,7 +33,10 @@ try {
       const value = await control.inputValue()
       await control.selectOption(value === '0' ? '1' : '0')
     } else await control.press(await control.inputValue() === await control.getAttribute('max') ? 'Home' : 'End')
-    assert.notEqual(await graphic.innerHTML(),original,id+' input must change the graphic')
+    await page.waitForFunction(initial => {
+      const svg = document.querySelector('[data-activity] figure svg')
+      return !!svg && svg.innerHTML !== initial
+    }, original)
     const play = lab.getByRole('button',{name:'Play',exact:true})
     if(await play.count()) {
       const still = await graphic.innerHTML()

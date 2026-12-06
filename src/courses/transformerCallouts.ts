@@ -1,9 +1,9 @@
 import { Vector3, type Camera, type Object3D } from 'three'
-import { transformerCalloutIds, type TransformerPart, type TransformerPose } from './transformerAsset'
+import { transformerCalloutIds, type TransformerManifest, type TransformerPose } from './transformerAsset'
 
-export function createTransformerCallouts(layer: HTMLElement, parts: TransformerPart[],
+export function createTransformerCallouts(layer: HTMLElement, manifest: TransformerManifest,
   nodes: Map<string, Object3D>, select: (id: string) => void) {
-  const labels = new Map(parts.map(part => {
+  const labels = new Map(manifest.components.map(part => {
     const leader = document.createElement('span')
     leader.className = 'transformer-leader'
     const button = document.createElement('button')
@@ -33,7 +33,7 @@ export function createTransformerCallouts(layer: HTMLElement, parts: Transformer
     const right: typeof left = []
     const positioned = new Set<string>()
 
-    for (const id of transformerCalloutIds(pose, selected, compact)) {
+    for (const id of transformerCalloutIds(pose, selected, compact, manifest.states[pose].callouts)) {
       const label = labels.get(id)
       if (!label?.node?.visible) continue
       label.node.localToWorld(projected.fromArray(label.anchor)).project(camera)

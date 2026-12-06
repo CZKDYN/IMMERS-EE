@@ -1,8 +1,9 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import { Quiz } from '../Learning'
 import { MissingPage } from '../Home'
-import { categories } from '../catalog'
+import { categories, categoryUrl } from '../catalog'
+import { isCategoryAvailable } from '../categoryAvailability'
 import { courses, pathFor } from './registry'
 import type { Course, Progress, Activity } from './types'
 import './courses.css'
@@ -39,7 +40,7 @@ function Lab({activity}: {activity: Activity}) {
       {c.choices ? <select value={values[i]} onChange={e => change(i, +e.target.value)}>{c.choices.map((name,j) => <option key={name} value={j}>{name}</option>)}</select>
       : <><input type="range" min={c.min} max={c.max} step={c.step} value={values[i]} onChange={e=>change(i,+e.target.value)}/><span>{values[i]} {c.unit}</span></>}
     </label>)}</div>
-    <Suspense fallback={<p>Loading visualization…</p>}><View key={revision} values={values} time={time}/></Suspense>
+    <Suspense fallback={<p>Loading visualization…</p>}><View key={revision} values={values} time={time} changeValue={change}/></Suspense>
     <div className="hero-actions">{activity.timed && <button className="button secondary" onClick={()=>play(!playing)}>{playing ? 'Pause' : 'Play'}</button>}
     <button className="button secondary" onClick={reset}>Reset activity</button></div>
   </section>
@@ -67,5 +68,7 @@ function LessonView({course, progress, update, quiz}: Props & {course: Course}) 
 export default function CoursePage(props: Props) {
   const {id} = useParams()
   const course = courses.find(item=>item.id===id)
-  return course ? <LessonView key={id} course={course} {...props}/> : <MissingPage/>
+  if (!course) return <MissingPage/>
+  if (!isCategoryAvailable(course.category)) return <Navigate to={categoryUrl(course.category)} replace/>
+  return <LessonView key={id} course={course} {...props}/>
 }

@@ -1,4 +1,5 @@
-import { curriculum, library, pathFor } from './courses/registry'
+import { availableCurriculum, availableLibrary, pathFor } from './courses/registry'
+import { isCategoryAvailable } from './categoryAvailability'
 import { CourseLinks } from './courses/CourseLinks'
 import type {Course} from './courses/types'
 import { useEffect, useRef, useState } from 'react'
@@ -13,6 +14,8 @@ const motorTitle = 'Three-Phase Induction Motor'
 const motorPath = '/learn/induction-motor'
 
 export function Modules() {
+  const motorAvailable = isCategoryAvailable('machines')
+  const circuitAvailable = isCategoryAvailable('circuits')
   return (
     <div className="learning-shell">
       <header className="learning-heading">
@@ -20,7 +23,7 @@ export function Modules() {
         <h1>Learning Modules</h1>
         <p>Explore engineering concepts through interactive models and short assessments at your own pace.</p>
       </header>
-      <article className="learning-feature">
+      {motorAvailable && <article className="learning-feature">
         <div className="learning-feature-copy">
           <p className="learning-eyebrow"><Zap size={15} /> Electrical Machines</p>
           <h2>{motorTitle}</h2>
@@ -33,23 +36,23 @@ export function Modules() {
           <Link className="learning-button learning-primary" to={motorPath}>Open module <ArrowRight size={17} /></Link>
         </div>
         <img src="/images/motor-hero.webp" alt="Cutaway of an electric motor showing its copper windings" />
-      </article>
-      <section className="learning-section"><h2>Learning library · {curriculum.length} lessons</h2><CourseLinks topics={library}/></section>
-      <section className="learning-section" aria-labelledby="practiceActivities">
+      </article>}
+      <section className="learning-section"><h2>Learning library · {availableCurriculum.length} lessons</h2><CourseLinks topics={availableLibrary}/></section>
+      {(circuitAvailable || motorAvailable) && <section className="learning-section" aria-labelledby="practiceActivities">
         <h2 id="practiceActivities">Practice activities</h2>
         <div className="learning-activity-list">
-          <Link className="learning-card learning-activity" to="/activities/circuit">
+          {circuitAvailable && <Link className="learning-card learning-activity" to="/activities/circuit">
             <span className="learning-icon"><Activity size={21} /></span>
             <div><h3>Explore a DC circuit</h3><p>Adjust circuit settings and apply Ohm’s law.</p></div>
             <ArrowRight size={19} />
-          </Link>
-          <Link className="learning-card learning-activity" to="/quiz">
+          </Link>}
+          {motorAvailable && <Link className="learning-card learning-activity" to="/quiz">
             <span className="learning-icon"><Target size={21} /></span>
             <div><h3>Induction motor assessment</h3><p>Identify components and explain how the motor works.</p></div>
             <ArrowRight size={19} />
-          </Link>
+          </Link>}
         </div>
-      </section>
+      </section>}
     </div>
   )
 }

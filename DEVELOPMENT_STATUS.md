@@ -460,3 +460,75 @@ The built-in GLB clip drives assembly motion. The manifest maps component IDs to
 `npm run lint`, `npm run typecheck`, `npm run build` and the Wrangler 4.171.0 deployment dry run passed. The production build's shared Three.js chunk is 603 kB minified (155 kB gzip), slightly above Vite's 600 kB advisory. It was 543 kB minified (139 kB gzip) on the baseline. Software Chrome measured zero idle draws on both, with 61 draws for a camera reset on the older 934 × 390 stage and 98 on the new 932 × 560 stage. Those counts describe the tested scene and do not measure hardware GPU speed.
 
 Local Wrangler served the production lesson and quiz deep links and the GLB with `model/gltf-binary`. `tests/transformer-flow.mjs` passed desktop and emulated mobile checks for asset isolation, progress, picking and highlighting, state changes, playback and pause, callout spacing, touch, camera reset, fullscreen, refresh, and the three WebGL-disabled previews. `tests/course-flow.mjs three-phase-transformer` passed the existing five-question assessment, bookmarking and progress after a refresh. Set `BASE_URL` and `CHROMIUM_PATH` to reproduce the suites. Production deployment requires owner approval.
+
+## Phase 1 — Blender electrical machines
+
+Baseline `3af126b` on `feature/blender-phase-01`. See [BLENDER_WORKFLOW.md](BLENDER_WORKFLOW.md) for local source locations, versioned backup rules and the checkpoint process.
+
+### A1 — Three-phase induction motor
+
+The `/learn/induction-motor` lesson uses an original finned motor with an enclosed fan, separate bearings, a laminated stator, three winding groups, a laminated rotor, cage bars, and a keyed shaft. The viewer opens on the cutaway and updates the original lesson component information. Assembly, cutaway, and conceptual rotating-field motion use three clips and 25 selectable meshes. The 2,405,044-byte GLB was re-imported and inspected separately in Blender. The original lesson content, quiz, saved progress and homepage demonstration retain their existing behavior.
+
+Verified lint, type checking, production build and Wrangler 4.171.0 dry run. Software Chromium passed the 1440 px and 390 px viewer tests, all fallback images, camera interaction, the motor assessment, bookmarks and progress persistence. The three-phase transformer regression suite passed. Vite reported the existing shared Three.js size advisory.
+
+### A2 — Single-phase induction motor
+
+The `/learn/single-phase-induction-motor` lesson uses a compact capacitor-run motor with individually selectable main and auxiliary windings and a frame-mounted capacitor. The existing lesson isolates the main winding and keeps the cage stationary. Its phase slider and representation selector drive the GLB's pulsating resultant or counter-rotating component vectors and the original end-view diagram. The 2,492,612-byte GLB contains 26 selectable nodes and three clips. The editable master, three studio renders and six backups are in the designated equipment folder.
+
+The model was re-imported into a separate Blender scene. The desktop and mobile checks exercised lesson-driven motion and view controls. All three fallback images decoded. The existing five-question assessment, bookmarks and local progress passed, along with the three-phase induction viewer regression. Lint, type checking, production build and Wrangler dry run passed.
+
+### A3 — Brushed DC motor
+
+The `/learn/dc-motor` lesson uses an original motor with a cast oxide-enamel frame, stationary field poles, armature core and windings, copper split ring, and stationary graphite brushes. The existing angle input turns the armature. The signed current input changes the direction of the conceptual torque arrow and the original torque plot and calculation. The 1,666,952-byte GLB has 22 selectable nodes and three clips. A separate Blender import preserved the component IDs and clips. The native master, versioned backups and all three studio renders are in the DC Motor equipment folder.
+
+ESLint, TypeScript, production build and Wrangler dry run passed. The 1440 px and 390 px browser checks passed for part selection, scene modes, motion, signed torque reversal, camera, theme, labels and fullscreen. All three fallbacks decoded. The original five-question assessment and local progress checks passed in Chromium.
+
+### B1 — Synchronous motor
+
+The `/learn/synchronous-motor` lesson uses an original cast-frame synchronous motor with an upper cooler, brushless exciter, selectable excitation windings, three stator winding groups and a salient-pole rotor. The existing load-angle slider controls the gap between the teal stator field and amber rotor axis. The two vectors turn at the same illustrative speed. The original end-view diagram and torque calculation follow the same lesson controls.
+
+The 2,108,188-byte GLB re-imported into a separate Blender scene with 25 named, selectable meshes and three clips. The editable master and six numbered backups include the assembled and cutaway studio scenes. All three studio previews also have lightweight WebP versions for the website.
+
+ESLint, TypeScript, production build and Wrangler dry run passed. The 1440 px and 390 px browser checks verified lesson-driven motion, model states, selection, camera, labels, theme and fullscreen. All three WebGL fallback previews decoded. The existing assessment, bookmark and learning progress persisted in Chromium.
+
+### B2 — Electrical generator
+
+The `/learn/electrical-generator` cutaway exposes a rotating copper loop, opposed stationary poles, continuous slip rings and graphite collector brushes. The existing angle and speed controls drive the GLB rotation and remain synchronized with the voltage and power plots. The ideal-load setting displays current direction through both half-cycles. Open circuit retains induced voltage with zero load current.
+
+The 945,068-byte GLB has 21 selectable nodes and three clips. Separate Blender re-import preserved the nodes and clips. The editable master, six backups and the three studio renders are in the Electrical Generator asset folder.
+
+ESLint, TypeScript, production build and Wrangler dry run passed. Software Chromium passed both viewport sizes, the three WebGL fallback previews, load-current reversal, the 90° voltage and power readings, component controls, the assessment and persisted learning progress.
+
+### B3 — Alternator
+
+The `/learn/alternator` lesson now uses an original industrial alternator with an ochre barrel, ventilation grille, drive flange and output enclosure. Its sectioned stator exposes all three winding groups and the revolving two-pole rotor, excitation windings and brushless exciter. The existing angle and speed controls drive the rotor and the moving field marker alongside the three phase-displaced waveforms.
+
+The 2,234,856-byte GLB has 24 selectable components and three clips. A separate Blender import preserved each component and the clips. The native master, six revision backups and assembled, exploded and cutaway PNGs remain in the Alternator equipment folder.
+
+Lint, type checking, production build, Wrangler dry run, 1440 px and 390 px interaction checks, WebGL fallback and the existing assessment and progress checks passed.
+
+### C1 — Single-phase transformer
+
+The `/learn/single-phase-transformer` lesson now uses an original dry-type transformer with a louvered guard, terminal groups, laminated E-I core, compression frames, insulation and separate copper windings. The cutaway exposes both windings on the shared center limb. The phase control reverses the 3D flux indicator at zero crossings and the turns-ratio control scales the existing output curve without changing its frequency.
+
+The 1,068,956-byte GLB has 15 selectable components and three clips. The refined master, numbered revisions through v008, and three PNG studio renders are in the Single-Phase Transformer equipment folder. A separate Blender re-import preserved all component IDs and the assembly, cutaway and flux clips.
+
+Lint, type checking, production build and Wrangler dry run passed. The desktop and mobile browser checks verified flux reversal, turns ratio, model modes, selection and all fallback images. Assessment and learning progress passed.
+
+### C2 — Distribution transformer
+
+The existing `/learn/distribution-transformers` lesson uses a cylindrical pole-mount transformer with a domed steel cover, ribbed porcelain bushings, pressed cooling surfaces, sectional oil region, a laminated core and paper-wrapped winding groups. The housing selector and viewer controls stay synchronized across all three views. The existing energy-transfer animation moves the diagram cursor and a selectable 3D indicator in the enclosed and cutaway views.
+
+The GLB is 1,411,620 bytes with 20 selectable nodes and three clips. The stand-alone Blender master, six versioned backups and all three PNG renders are in the Distribution Transformer equipment folder. The re-import preserved the named meshes and all clips.
+
+ESLint, TypeScript, production build and Wrangler dry run passed. Chromium verified energy motion, view synchronization, component selection, desktop and mobile controls, all three fallback images, assessment and persisted progress. The existing three-phase transformer passed the full viewer regression, including no idle renders and mobile touch interaction.
+
+### Revised MVP catalog and curriculum audit
+
+The registry exposes 40 lessons across Electrical Machines, Power Systems, Electrical Protection, Electrical Instrumentation and Renewable Energy. Each category has eight lessons. There are 26 lessons registered as 3D and 14 as scientific visualizations or simulations. All eight Electrical Machines lessons have verified Blender assets. The distribution transformer under Power Systems is the ninth verified Blender lesson across the five categories. The [curriculum and interactive simulation inventory](CURRICULUM_INVENTORY.md) records actual routes, controls, assessments, asset sizes, test coverage and remaining equipment work.
+
+`src/categoryAvailability.ts` governs category access. Electrical Fundamentals, Electrical Circuits, Electronics, Industrial Automation, Electromagnetism, Electrical Design and Control Systems are Coming Soon. Their lessons stay in the source registry. Previous lesson, assessment and circuit-practice links open the matching category page. Active counts, recommendations, search and dashboard omit archived lessons, and progress import and export retain their records.
+
+Chromium verified input response, reset, assessment and progress across all 40 active lessons, including the dedicated induction motor assessment. It also verified archived routes, search, mobile width, progress import and export, and all 24 calculators. Lint, TypeScript, Vite production build and Wrangler 4.171.0 dry run passed. A local Worker served direct lesson and quiz paths, the component manifest and the GLB with its expected MIME type. Shared Three.js code remains above Vite’s 600 kB advisory by about 3 kB minified. Physical-device performance and instructional expert review remain open.
+
+Phase 2 work is scoped in the inventory. The phase branch targets `main` for review.

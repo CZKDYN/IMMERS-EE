@@ -1,0 +1,900 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "dc-motor",
+  "title": "Brushed DC motor",
+  "modelFile": "dc-motor.glb",
+  "editableFile": "dc-motor.blend",
+  "rootNodeName": "ImmersEE Brushed DC Motor",
+  "operation": {
+    "clip": "Armature and commutator rotation",
+    "visibility": [
+      "fixed_field",
+      "torque_positive",
+      "torque_negative"
+    ],
+    "state": "cutaway",
+    "description": "Teal shows the fixed field. The amber arrow shows the sign of ideal torque. The lesson sweeps the rotor angle independently of the torque calculation."
+  },
+  "obscuredInAssembled": [
+    "poles",
+    "field_winding",
+    "rotor",
+    "armature_winding",
+    "commutator",
+    "brushes",
+    "fan",
+    "drive_bearing",
+    "rear_bearing"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | DC Motor",
+        "frame": 1,
+        "camera": "Camera | Assembled.002"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "armature_winding",
+        "brush_cover",
+        "brushes",
+        "commutator",
+        "drive_bearing",
+        "drive_end_shield",
+        "fan",
+        "fan_guard",
+        "field_winding",
+        "housing",
+        "mounting_feet",
+        "nameplate",
+        "poles",
+        "rear_bearing",
+        "rear_end_shield",
+        "rotor",
+        "shaft",
+        "terminal_box"
+      ],
+      "callouts": [
+        "shaft",
+        "housing",
+        "terminal_box",
+        "fan_guard",
+        "mounting_feet",
+        "nameplate"
+      ],
+      "cameraHint": {
+        "position": [
+          -6.752180576324463,
+          8.741740226745605,
+          14.403860092163086
+        ],
+        "target": [
+          0.34781932830810547,
+          1.4417399168014526,
+          0.20386025309562683
+        ],
+        "verticalSpan": 4.775545591261329
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | DC Motor",
+        "frame": 95,
+        "camera": "Camera | Exploded.002"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 3.9583333333333335
+      },
+      "visibleComponentIds": [
+        "armature_winding",
+        "brush_cover",
+        "brushes",
+        "commutator",
+        "drive_bearing",
+        "drive_end_shield",
+        "fan",
+        "fan_guard",
+        "field_winding",
+        "housing",
+        "mounting_feet",
+        "nameplate",
+        "poles",
+        "rear_bearing",
+        "rear_end_shield",
+        "rotor",
+        "shaft",
+        "terminal_box"
+      ],
+      "callouts": [
+        "rotor",
+        "commutator",
+        "brushes",
+        "poles",
+        "field_winding",
+        "armature_winding",
+        "terminal_box",
+        "fan"
+      ],
+      "cameraHint": {
+        "position": [
+          -3.0417516231536865,
+          11.06679916381836,
+          16.58489418029785
+        ],
+        "target": [
+          0.8582484722137451,
+          3.866798162460327,
+          -0.21510547399520874
+        ],
+        "verticalSpan": 9.672230714704932
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | DC Motor Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.002"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "armature_winding",
+        "brushes",
+        "commutator",
+        "drive_bearing",
+        "fan",
+        "field_winding",
+        "mounting_feet",
+        "poles",
+        "rear_bearing",
+        "rotor",
+        "section_housing",
+        "shaft"
+      ],
+      "callouts": [
+        "commutator",
+        "brushes",
+        "rotor",
+        "armature_winding",
+        "poles",
+        "shaft",
+        "section_housing"
+      ],
+      "cameraHint": {
+        "position": [
+          -7.939269065856934,
+          7.382055759429932,
+          14.302063941955566
+        ],
+        "target": [
+          0.060731127858161926,
+          1.2820558547973633,
+          0.10206396877765656
+        ],
+        "verticalSpan": 4.206283729250838
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "armature_winding",
+      "nodeName": "DC | Armature copper windings",
+      "educationalLabel": "Armature copper windings",
+      "description": "Current in the rotating copper conductors interacts with the stationary field to produce torque.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.004027009010314941,
+        2.9802322387695312e-8,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          5.970000267028809,
+          0.4300000071525574
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "brush_cover",
+      "nodeName": "DC | Brush Access Cover",
+      "educationalLabel": "Brush access cover",
+      "description": "In the assembled model this cover protects the stationary brush holders.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.02,
+          1.42,
+          1.2672500104904176
+        ],
+        "exploded": [
+          -3.359999895095825,
+          2.179999828338623,
+          1.5072500705718994
+        ],
+        "cutaway": [
+          -1.02,
+          1.42,
+          1.2672500104904176
+        ]
+      }
+    },
+    {
+      "componentId": "brushes",
+      "nodeName": "DC | Graphite brushes and holders",
+      "educationalLabel": "Graphite brushes and holders",
+      "description": "Fixed graphite contacts touch the turning commutator as it exchanges the armature connections.",
+      "group": "electrical",
+      "groupLabel": "Terminal enclosure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.03700000420212746,
+        -0.000049740076065063477,
+        -0.0001499950885772705
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.47,
+          1.44,
+          0
+        ],
+        "exploded": [
+          -2.820000171661377,
+          4.010000228881836,
+          0.27000001072883606
+        ],
+        "cutaway": [
+          -1.47,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "commutator",
+      "nodeName": "DC | Split-ring copper commutator",
+      "educationalLabel": "Split-ring copper commutator",
+      "description": "The two idealized copper halves exchange the armature connections once per half-turn.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -1.4290000200271606,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          -1.9800000190734863,
+          6.159999847412109,
+          0.49000000953674316
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "drive_bearing",
+      "nodeName": "DC | Drive-end bearing",
+      "educationalLabel": "Drive-end bearing",
+      "description": "Supports and centers the shaft.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.0005000010132789612,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.815,
+          1.44,
+          0
+        ],
+        "exploded": [
+          -2.815,
+          2.75,
+          0
+        ],
+        "cutaway": [
+          -1.815,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "drive_end_shield",
+      "nodeName": "DC | Drive-end shield",
+      "educationalLabel": "Drive-end shield",
+      "description": "Locates the bearing at one end of the armature shaft.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.0010000094771385193,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.75,
+          1.44,
+          0
+        ],
+        "exploded": [
+          -3.44,
+          1.75,
+          0
+        ],
+        "cutaway": [
+          -1.75,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "fan",
+      "nodeName": "DC | Shaft cooling impeller",
+      "educationalLabel": "Shaft cooling impeller",
+      "description": "Moves cooling air as the shaft turns.",
+      "group": "cooling",
+      "groupLabel": "Cooling system",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.001499902456998825,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          2.11,
+          1.44,
+          0
+        ],
+        "exploded": [
+          4.159999847412109,
+          2.3600001335144043,
+          0.46000000834465027
+        ],
+        "cutaway": [
+          2.11,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "fan_guard",
+      "nodeName": "DC | Rear Ventilated Shroud",
+      "educationalLabel": "Ventilated rear shroud",
+      "description": "Protects the fan and directs cooling air around the frame.",
+      "group": "cooling",
+      "groupLabel": "Cooling system",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.008999958634376526,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          2.21,
+          1.44,
+          0
+        ],
+        "exploded": [
+          5.300000190734863,
+          1.8200000524520874,
+          -0.1599999964237213
+        ],
+        "cutaway": [
+          2.21,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "field_winding",
+      "nodeName": "DC | Stationary field windings",
+      "educationalLabel": "Stationary field windings",
+      "description": "These copper windings establish the modeled stationary field.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.00037220120429992676,
+        0.0002034902572631836
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          -2.700000047683716,
+          4.180000305175781,
+          -0.5099999904632568
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "fixed_field",
+      "nodeName": "DC | Stationary magnetic field",
+      "educationalLabel": "Stationary magnetic field",
+      "description": "Stationary magnetic field",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -1.840999960899353,
+        0.800000011920929,
+        0.019999980926513672
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "DC | Ribbed Cast Frame",
+      "educationalLabel": "Ribbed cast frame",
+      "description": "Supports the magnetic poles and keeps the shaft bearings aligned.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.05,
+        1.253
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "mounting_feet",
+      "nodeName": "DC | Boxed Mounting Feet",
+      "educationalLabel": "Boxed mounting feet",
+      "description": "Supports the assembled frame and provides a flat installation interface.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.27625,
+          0
+        ],
+        "exploded": [
+          0,
+          0.27625,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.27625,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "nameplate",
+      "nodeName": "DC | ImmersEE Nameplate",
+      "educationalLabel": "Equipment nameplate",
+      "description": "Identifies this illustrative brushed direct-current motor.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.35999999999999993,
+          1.73,
+          1.2550000000000001
+        ],
+        "exploded": [
+          0.35999999999999993,
+          1.73,
+          1.2550000000000001
+        ],
+        "cutaway": [
+          0.35999999999999993,
+          1.73,
+          1.2550000000000001
+        ]
+      }
+    },
+    {
+      "componentId": "poles",
+      "nodeName": "DC | Main field poles",
+      "educationalLabel": "Main field poles",
+      "description": "Opposed stationary iron poles concentrate the magnetic field across the armature.",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.0350000262260437,
+        0.00040906667709350586,
+        0.00023415684700012207
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          3.87,
+          -0.66
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "rear_bearing",
+      "nodeName": "DC | Rear bearing",
+      "educationalLabel": "Rear bearing",
+      "description": "Supports and centers the shaft.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.0005000010132789612,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.815,
+          1.44,
+          0
+        ],
+        "exploded": [
+          2.815,
+          2.75,
+          0
+        ],
+        "cutaway": [
+          1.815,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "rear_end_shield",
+      "nodeName": "DC | Rear bearing shield",
+      "educationalLabel": "Rear bearing shield",
+      "description": "Locates the bearing at one end of the armature shaft.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.00299999862909317,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.75,
+          1.44,
+          0
+        ],
+        "exploded": [
+          3.44,
+          1.75,
+          0
+        ],
+        "cutaway": [
+          1.75,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "rotor",
+      "nodeName": "DC | Laminated armature core",
+      "educationalLabel": "Laminated armature core",
+      "description": "The laminated rotating core carries the armature conductors and channels magnetic flux.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.44,
+        0.23,
+        0.669
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          7.539999961853027,
+          -0.30000001192092896
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "DC | Sectioned Cast Frame",
+      "educationalLabel": "Sectioned cast frame",
+      "description": "Reveals the main poles, commutator and armature without changing the intact housing.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        -0.72,
+        -0.49,
+        0.93
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "shaft",
+      "nodeName": "DC | Keyed armature shaft",
+      "educationalLabel": "Keyed armature shaft",
+      "description": "Carries the armature and transmits its torque to the mechanical load.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -2.17,
+        0.1,
+        0.16
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          7.539999961853027,
+          -0.30000001192092896
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "terminal_box",
+      "nodeName": "DC | Enclosed Terminal Box",
+      "educationalLabel": "Terminal box",
+      "description": "Covers the conceptual contacts of the field and armature circuits.",
+      "group": "electrical",
+      "groupLabel": "Terminal enclosure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.4239999961853027,
+          2.841749958992004,
+          0.15000000000000002
+        ],
+        "exploded": [
+          2.7660000324249268,
+          5.031749725341797,
+          -0.10999998450279236
+        ],
+        "cutaway": [
+          -0.4239999961853027,
+          2.841749958992004,
+          0.15000000000000002
+        ]
+      }
+    },
+    {
+      "componentId": "torque_negative",
+      "nodeName": "DC | Negative torque direction",
+      "educationalLabel": "Negative torque direction",
+      "description": "Negative torque direction",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -2.0799999237060547,
+        0.38415688276290894,
+        -0.11742502450942993
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "torque_positive",
+      "nodeName": "DC | Positive torque direction",
+      "educationalLabel": "Positive torque direction",
+      "description": "Positive torque direction",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -2.0799999237060547,
+        0.05153512954711914,
+        0.4244197607040405
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 1666952,
+    "componentNodes": 22,
+    "triangles": 80243,
+    "materials": 14
+  }
+}

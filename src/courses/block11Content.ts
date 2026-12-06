@@ -12,7 +12,7 @@ export const block11: Course[] = [
     example: "If a fictional ideal transformer transfers 1 power unit while the voltage magnitude falls to half its input value, the output current magnitude doubles under the model’s stated lossless assumptions.",
     investigation: "Predict what the enclosure hides. Play the energy path, compare Enclosed with Cutaway, and select the core and both windings. Explain why the transfer path persists while the view changes.",
     reference: {title: "OpenStax · University Physics Volume 2 · Transformers", url: "https://openstax.org/books/university-physics-volume-2/pages/15-6-transformers"},
-    activity: { id: "distribution-transformers-lab", mode: '3D', controls: [select('Housing view',['Cutaway','Enclosed'])], View: DistributionTransformer, timed: true },
+    activity: { id: "distribution-transformers-lab", mode: '3D', controls: [select('Housing view',['Cutaway','Enclosed','Exploded'])], View: DistributionTransformer, timed: true },
     questions: questions([
       ["Which part encloses the core and windings?","Housing","Primary winding","The flux marker","The housing is a structural enclosure around the active parts."],
       ["What links the winding groups?","Time-varying magnetic flux","A connection shown between the winding terminals","The exterior shell alone","Both groups link changing flux in the shared core."],

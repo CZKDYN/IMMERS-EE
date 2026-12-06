@@ -2,18 +2,17 @@
 
 **Experience Electrical Engineering.**
 
-ImmersEE is a free learning platform for electrical engineering students. Explore 95 lessons across 12 categories with 42 interactive 3D activities and 53 interactive visual simulations. Practice with 24 academic calculators and five-question lesson assessments. The interactive DC circuit is an additional practice activity.
+ImmersEE is a free learning platform for electrical engineering students. The MVP opens five categories: Electrical Machines, Power Systems, Electrical Protection, Electrical Instrumentation and Renewable Energy. Explore the current lesson counts, models, simulations and assessments in the [curriculum inventory](CURRICULUM_INVENTORY.md).
 
 ## What’s inside
 
 | Page | What you can do |
 | --- | --- |
 | `/` | Browse platform features, featured learning content, and links to core tools. |
-| `/explore` | Browse 12 electrical engineering categories. |
-| `/modules` | Find all 95 interactive lessons. |
-| `/learn/induction-motor` | Rotate, zoom, and pan around a procedural motor. Inspect individual parts, compare views, and explore the operating principle. |
-| `/learn/:id` and `/learn/:id/quiz` | Open a lesson simulation and its assessment. The induction motor has a dedicated assessment at `/quiz`. |
-| `/activities/circuit` | Change voltage and resistance in a conceptual DC circuit and see how the current responds. |
+| `/explore` | Browse active and Coming Soon categories. |
+| `/modules` | Find the active interactive lessons. |
+| `/learn/induction-motor` | Inspect labeled Blender components, compare equipment states, and explore the rotating field and rotor slip. |
+| `/learn/:id` and `/learn/:id/quiz` | Open an active lesson and its assessment. The induction motor has a dedicated assessment at `/quiz`. Older bookmarks to archived lessons open the category’s Coming Soon page. |
 | `/calculators` | Work through 24 educational calculators with units, formulas, and intermediate steps. |
 | `/quiz` | Check your understanding of the induction motor and read explanations for each answer. |
 | `/my-learning` | Review category progress, bookmarks and quiz history. Export, import or reset local progress. |
@@ -30,7 +29,7 @@ git clone https://github.com/CZKDYN/IMMERS-EE.git
 cd IMMERS-EE
 ```
 
-For the curriculum release review, check out `feature/immersee-complete-platform`.
+The Blender electrical machines review branch is `feature/blender-phase-01`.
 
 ```sh
 npm ci
@@ -52,26 +51,26 @@ Browser checks use Playwright with Chromium. Start Vite in a separate terminal. 
 
 ```sh
 node tests/curriculum-flow.mjs
-node tests/course-flow.mjs ohms-law pid-controller-fundamentals
+node tests/course-flow.mjs synchronous-motor electrical-generator alternator
 node tests/machine-flow.mjs induction-motor
-node tests/equipment-flow.mjs diodes
+node tests/equipment-asset-flow.mjs synchronous-motor
 node tests/calculator-flow.mjs
 node tests/progress-flow.mjs
 ```
 
-The course, machine and equipment scripts accept lesson IDs. See [development status](DEVELOPMENT_STATUS.md) for the full curriculum inventory and [release notes](RELEASE_NOTES.md) for the release checks.
+The course, machine and equipment scripts accept lesson IDs. See the [curriculum inventory](CURRICULUM_INVENTORY.md) for lesson-by-lesson coverage, [development status](DEVELOPMENT_STATUS.md) for checkpoints, and [release notes](RELEASE_NOTES.md) for the release checks.
 
 ## Project layout
 
 - `src/` contains the React pages, TypeScript learning content, calculator logic, shared styles, and browser-storage helpers.
-- `src/catalog.ts` defines the categories. `src/courses/` contains the lesson registry, assessment content and shared visual components.
+- `src/categoryAvailability.ts` controls public access. `src/catalog.ts` defines category details, and `src/courses/` holds the full lesson registry, assessment content and shared visual components.
 - `src/Lesson.tsx`, `src/MotorViewer.tsx`, and `src/motorModel.ts` define the induction motor lesson, its Three.js viewer, and the model geometry.
-- `public/images/` contains optimized WebP illustrations for the library and homepage.
+- `public/images/` contains WebP category illustrations. `public/models/` contains the GLB assets, component metadata and fallback previews. Editable masters and versioned backups are tracked by the local asset inventory. [Blender workflow](BLENDER_WORKFLOW.md)
 - `.github/workflows/validate.yml` defines repository checks.
 
-The site uses React, React Router, TypeScript, Vite, Three.js, and Lucide icons. The 3D models use original procedural geometry. The product-style thumbnails are AI-generated illustrations. The site bundles Inter and Space Grotesk through Fontsource. See [third-party licenses](public/third-party-notices.txt) for the copyright and license notices.
+The site uses React, React Router, TypeScript, Vite, Three.js, and Lucide icons. It uses original Blender equipment assets, procedural 3D activities and interactive scientific diagrams. The product-style thumbnails are AI-generated illustrations. The site bundles Inter and Space Grotesk through Fontsource. See [third-party licenses](public/third-party-notices.txt) for the copyright and license notices.
 
-Learning progress, theme preferences and feedback use browser storage. Progress exports contain local bookmarks, completion and quiz history. Import replaces the current browser’s progress after confirmation. Feedback can be saved, downloaded or cleared locally.
+Learning progress, theme preferences and feedback use browser storage. Progress exports include archived lesson data, so reactivating a category restores its bookmarks, completion and quiz history. Import replaces the current browser’s progress after confirmation. Feedback can be saved, downloaded or cleared locally.
 
 ## Working with GitHub
 
@@ -89,7 +88,7 @@ After the local checks pass, commit the completed changes and push your feature 
 git push -u origin feature/lesson-topic
 ```
 
-Open a pull request on GitHub and review the **Validate** checks before merging. The curriculum release uses `feature/immersee-complete-platform` as the source and `main` as the target. Use a GitHub account with access to the existing repository and keep credentials in your Git credential manager. [ImmersEE on GitHub](https://github.com/CZKDYN/IMMERS-EE)
+Open a pull request on GitHub and review the **Validate** checks before merging. The Phase 1 review targets `main`. Use a GitHub account with repository access and keep credentials in your Git credential manager. [ImmersEE on GitHub](https://github.com/CZKDYN/IMMERS-EE)
 
 ## Cloudflare Workers deployment
 
