@@ -886,6 +886,14 @@ The oscilloscope highlights a period in the displayed time window. Guided sample
 
 The guided workspace places sample capture next to the numerical readings and retains each trial’s supporting settings. Component check controls follow the model and equivalent list. The workspace shares the lesson control styling. The generator and oscilloscope load their viewer dependencies without an intermediate activity request. An offline prototype is deferred until cache revisioning, update behavior and browser storage can be tested together.
 
+The main minified JavaScript chunk measures 545.9 kB compared with 551.2 kB in the deployed Phase 4 build. The homepage requests a GLB only when its equipment preview opens. The before-and-after report records cold-route software WebGL timing, idle draws and JavaScript heap separately from hardware behavior.
+
 ### N · Instructor review readiness
 
 The local Phase 5 instructor inventory includes objectives, source concepts, model paths, working examples, controls, outputs, assessment answers and references for all 40 active lessons. It records equations and example readings for the ten guided activities plus accepted manifest IDs for all 13 component assessments. The preliminary evaluation guide includes voluntary student tasks, instructor checks and device coverage. Independent validation remains pending.
+
+### O · Acceptance and review
+
+The full regression matrix covered all 40 original lesson routes and assessments, 26 equipment integrations, three embedded substation studies, 14 standalone simulations, and 24 calculators. The layout matrix passed from 360 to 1920 px after moving the compact navigation breakpoint to accommodate the added links. Distribution-transformer and wind tests passed focused reruns. Emulated touch tests verified camera reset against rendered component anchors.
+
+The final build passed lint, type-checking and Wrangler’s deployment dry run. Existing GLBs, preview assets, model manifests, and Workers routing configuration match the Phase 4 Git tree. Desktop and mobile comparisons, test results and the benchmark are stored in the Phase 5 local reports. GitHub Actions and the branch preview are tracked on the Phase 5 pull request.

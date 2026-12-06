@@ -202,8 +202,6 @@ svg { flex-shrink: 0; vertical-align: middle; }
   .annotation.stator { top: 27%; }
   .annotation-leader { display: none; }
   .highlight { padding: 13px 10px; gap: 8px; }
-}
-@media (max-width: 1020px) {
   .desktop-nav { display: none; }
   .menu-button { display: grid; }
   .mobile-nav { display: grid; position: absolute; top: 100%; left: 0; right: 0; padding: 10px max(17px, 4.45vw) 14px; background: var(--panel); border-bottom: 1px solid var(--line); }

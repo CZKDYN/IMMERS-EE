@@ -52,7 +52,7 @@ try {
     assert.ok(dimensions.pixels <= dimensions.width * 1.36, id + ' mobile pixel ratio is capped')
     await button('Reset camera').tap()
     const home = await pixels()
-    const verifyAnchors = id === 'three-phase-transformer' || id === 'oscilloscope'
+    const verifyAnchors = ['three-phase-transformer', 'oscilloscope', 'digital-multimeter'].includes(id)
     const homeAnchors = verifyAnchors ? await transformerAnchors() : []
     if (verifyAnchors) assert.ok(homeAnchors.length > 0, id + ' projected anchors')
     await swipe()
@@ -71,7 +71,7 @@ try {
     }
     const reset = await pixels()
     assert.ok(!orbited.equals(reset), id + ' reset camera')
-    if (id === 'three-phase-transformer') {
+    if (verifyAnchors) {
       assert.deepEqual(await transformerAnchors(), homeAnchors, id + ' restored camera pose')
     } else if (id !== 'induction-motor') assert.ok(home.equals(reset), id + ' restored camera pose')
 
