@@ -22,7 +22,10 @@ const assets = {
     component: 'decision', relayControl: true },
   'current-transformer': { name: 'Current transformer', slug: 'current-transformer',
     component: 'secondary', route: 'electrical-substations', study: 'Current transformer',
-    stageControl: 'Current transformer study stage', stagePart: 'core' },
+    stageControl: 'Current transformer study stage', stageParts: ['primary', 'core', 'leads'] },
+  'voltage-transformer': { name: 'Voltage transformer', slug: 'voltage-transformer',
+    component: 'secondary', route: 'electrical-substations', study: 'Voltage transformer',
+    stageControl: 'Voltage transformer study stage', stageParts: ['feed', 'core', 'secondary'] },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -76,14 +79,18 @@ try {
     } else if (asset.housingControl) {
       await page.getByLabel('Housing view').selectOption('1')
       await viewer.locator('button[aria-pressed="true"]').filter({ hasText: 'Assembled' }).waitFor()
-    } else if (asset.study) {
-      await page.getByLabel(asset.stageControl).selectOption('1')
+    } else if (asset.stageParts) {
+      const stage = page.getByLabel(asset.stageControl)
+      for (const value of [1, 2, 0, 1]) {
+        await stage.selectOption(String(value))
+        await page.waitForFunction(id => document.querySelector('.transformer-inspector select')?.value === id,
+          asset.stageParts[value])
+      }
       await canvas.scrollIntoViewIfNeeded()
-      assert.equal(await options.inputValue(), asset.stagePart)
       const pausedStudy = await canvas.screenshot()
       await page.getByRole('button', { name: 'Play', exact: true }).click()
       await canvas.scrollIntoViewIfNeeded()
-      assert.ok(!pausedStudy.equals(await canvas.screenshot()), 'the current study animation moves its marker')
+      assert.ok(!pausedStudy.equals(await canvas.screenshot()), 'the instrument study animation moves its marker')
     }
     await canvas.scrollIntoViewIfNeeded()
     assert.ok(!before.equals(await canvas.screenshot()), 'lesson modifies the model, not only the explanatory text')

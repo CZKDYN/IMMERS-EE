@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "voltage-transformer",
+  "lessonRoute": "/learn/electrical-substations",
+  "title": "Voltage transformer",
+  "modelFile": "voltage-transformer.glb",
+  "editableFile": "voltage-transformer.blend",
+  "rootNodeName": "ImmersEE Voltage Transformer",
+  "operation": {
+    "clip": "Voltage sensing stages",
+    "visibility": [
+      "signal"
+    ],
+    "state": "cutaway",
+    "description": "The teaching marker traces the applied voltage connection, the magnetic coupling path or the scaled secondary signal."
+  },
+  "obscuredInAssembled": [
+    "core",
+    "primary",
+    "secondary",
+    "feed",
+    "clamps",
+    "leads"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Inductive Voltage Transformer",
+        "frame": 1,
+        "camera": "Camera | Assembled.012"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "base",
+        "bushing",
+        "clamps",
+        "core",
+        "cover",
+        "feed",
+        "leads",
+        "output",
+        "primary",
+        "secondary",
+        "tank",
+        "terminal"
+      ],
+      "callouts": [
+        "tank",
+        "cover",
+        "bushing",
+        "terminal",
+        "output"
+      ],
+      "cameraHint": {
+        "position": [
+          7.921966552734375,
+          8.203789710998535,
+          14.294819831848145
+        ],
+        "target": [
+          0.12196632474660873,
+          2.203789234161377,
+          -0.005179945379495621
+        ],
+        "verticalSpan": 5.655763344066899
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Inductive Voltage Transformer",
+        "frame": 95,
+        "camera": "Camera | Exploded.012"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "base",
+        "bushing",
+        "clamps",
+        "core",
+        "cover",
+        "feed",
+        "leads",
+        "output",
+        "primary",
+        "secondary",
+        "tank",
+        "terminal"
+      ],
+      "callouts": [
+        "tank",
+        "cover",
+        "feed",
+        "core",
+        "primary",
+        "secondary",
+        "bushing"
+      ],
+      "cameraHint": {
+        "position": [
+          5.021674633026123,
+          9.673796653747559,
+          15.013407707214355
+        ],
+        "target": [
+          -0.4783252775669098,
+          3.1737968921661377,
+          0.013407273218035698
+        ],
+        "verticalSpan": 7.695181794282867
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Inductive Voltage Transformer Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.012"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "base",
+        "clamps",
+        "core",
+        "feed",
+        "leads",
+        "output",
+        "primary",
+        "secondary",
+        "section_bushing",
+        "section_cover",
+        "section_tank",
+        "terminal"
+      ],
+      "callouts": [
+        "section_bushing",
+        "feed",
+        "core",
+        "primary",
+        "secondary",
+        "output"
+      ],
+      "cameraHint": {
+        "position": [
+          9.116546630859375,
+          8.202142715454102,
+          14.768798828125
+        ],
+        "target": [
+          0.1165468767285347,
+          2.2021424770355225,
+          -0.031201178207993507
+        ],
+        "verticalSpan": 5.604275110291272
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "base",
+      "nodeName": "VT | Skid and lower tank flange",
+      "educationalLabel": "Skid and lower tank flange",
+      "description": "The skid supports the instrument and the magnetic assembly.",
+      "group": "housing",
+      "groupLabel": "Tank and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.20975,
+          0
+        ],
+        "exploded": [
+          0,
+          0.20975,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.20975,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "bushing",
+      "nodeName": "VT | Glazed porcelain entrance",
+      "educationalLabel": "Glazed porcelain entrance",
+      "description": "The porcelain entrance separates the observed voltage conductor from the grounded tank.",
+      "group": "housing",
+      "groupLabel": "Tank and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.19,
+        0.44
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.25999999046325684,
+          3.2654999494552612,
+          0
+        ],
+        "exploded": [
+          0.40999999046325686,
+          4.575499949455262,
+          -0.42
+        ],
+        "cutaway": [
+          0.25999999046325684,
+          3.2654999494552612,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "clamps",
+      "nodeName": "VT | Core clamps and insulation blocks",
+      "educationalLabel": "Core clamps and insulation blocks",
+      "description": "Steel clamps and pressboard maintain the core geometry and isolate the windings from the tank floor.",
+      "group": "housing",
+      "groupLabel": "Tank and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.15000000000000002,
+          1.1997499999999999,
+          -0.0037500000000000033
+        ],
+        "exploded": [
+          -0.15000000000000002,
+          1.31975,
+          -1.1737499999999998
+        ],
+        "cutaway": [
+          -0.15000000000000002,
+          1.1997499999999999,
+          -0.0037500000000000033
+        ]
+      }
+    },
+    {
+      "componentId": "core",
+      "nodeName": "VT | Laminated rectangular core",
+      "educationalLabel": "Laminated rectangular core",
+      "description": "The pair of legs and end yokes form the closed magnetic path that couples the windings.",
+      "group": "magnetic",
+      "groupLabel": "Magnetic assembly",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.47,
+        0.39,
+        0.31
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.15025,
+          1.209,
+          0.0010000000000000009
+        ],
+        "exploded": [
+          -0.86025,
+          2.059,
+          0.391
+        ],
+        "cutaway": [
+          -0.15025,
+          1.209,
+          0.0010000000000000009
+        ]
+      }
+    },
+    {
+      "componentId": "cover",
+      "nodeName": "VT | Bolted tank cover",
+      "educationalLabel": "Bolted tank cover",
+      "description": "The cover carries the entrance insulator and seals the tank.",
+      "group": "housing",
+      "groupLabel": "Tank and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          2.0945,
+          0
+        ],
+        "exploded": [
+          0,
+          3.1145,
+          -1.44
+        ],
+        "cutaway": [
+          0,
+          2.0945,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "feed",
+      "nodeName": "VT | Insulated primary feedthrough",
+      "educationalLabel": "Insulated primary feedthrough",
+      "description": "This conductor links the observed voltage terminal to the primary winding.",
+      "group": "electrical",
+      "groupLabel": "Voltage and sensing path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.29,
+        0.061
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.41451888531446457,
+          3.084611177444458,
+          0.06869658268988132
+        ],
+        "exploded": [
+          1.7745188853144647,
+          4.084611177444458,
+          -0.23130341731011866
+        ],
+        "cutaway": [
+          0.41451888531446457,
+          3.084611177444458,
+          0.06869658268988132
+        ]
+      }
+    },
+    {
+      "componentId": "leads",
+      "nodeName": "VT | Secondary sensing leads",
+      "educationalLabel": "Secondary sensing leads",
+      "description": "The leads link the secondary winding to the represented metering and protection signal.",
+      "group": "electrical",
+      "groupLabel": "Voltage and sensing path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.5752722471952438,
+          0.7694303691387177,
+          0.5405585318803787
+        ],
+        "exploded": [
+          2.035272247195244,
+          0.8794303691387176,
+          0.9605585318803787
+        ],
+        "cutaway": [
+          0.5752722471952438,
+          0.7694303691387177,
+          0.5405585318803787
+        ]
+      }
+    },
+    {
+      "componentId": "output",
+      "nodeName": "VT | Secondary signal enclosure",
+      "educationalLabel": "Secondary signal enclosure",
+      "description": "The case identifies the low-voltage sensing interface of the instrument.",
+      "group": "electrical",
+      "groupLabel": "Voltage and sensing path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.55,
+          0.7315,
+          0.8597500309944153
+        ],
+        "exploded": [
+          1.57,
+          0.9115,
+          1.2797500309944152
+        ],
+        "cutaway": [
+          0.55,
+          0.7315,
+          0.8597500309944153
+        ]
+      }
+    },
+    {
+      "componentId": "primary",
+      "nodeName": "VT | Primary winding",
+      "educationalLabel": "Primary winding",
+      "description": "The many turns on the primary represent the voltage being observed.",
+      "group": "electrical",
+      "groupLabel": "Voltage and sensing path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.03,
+        0.11,
+        0.403
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.301,
+          1.4304999999999999,
+          0
+        ],
+        "exploded": [
+          1.201,
+          2.6205,
+          0.39
+        ],
+        "cutaway": [
+          0.301,
+          1.4304999999999999,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "secondary",
+      "nodeName": "VT | Secondary winding",
+      "educationalLabel": "Secondary winding",
+      "description": "The secondary has fewer turns in this teaching model and supplies a proportional lower-voltage signal.",
+      "group": "electrical",
+      "groupLabel": "Voltage and sensing path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.04,
+        -0.06,
+        0.407
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.301,
+          0.9500000000000001,
+          0
+        ],
+        "exploded": [
+          1.7009999999999998,
+          1.4000000000000001,
+          -0.26
+        ],
+        "cutaway": [
+          0.301,
+          0.9500000000000001,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_bushing",
+      "nodeName": "VT | Sectioned porcelain entrance",
+      "educationalLabel": "Sectioned porcelain entrance",
+      "description": "The porcelain entrance separates the observed voltage conductor from the grounded tank.",
+      "group": "housing",
+      "groupLabel": "Tank and insulation",
+      "variantOf": "bushing",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.26016446006175287,
+          3.2654999494552612,
+          -0.0611083007122778
+        ],
+        "exploded": [
+          0.26016446006175287,
+          3.2654999494552612,
+          -0.0611083007122778
+        ],
+        "cutaway": [
+          0.26016446006175287,
+          3.2654999494552612,
+          -0.0611083007122778
+        ]
+      }
+    },
+    {
+      "componentId": "section_cover",
+      "nodeName": "VT | Sectioned tank cover",
+      "educationalLabel": "Sectioned tank cover",
+      "description": "The remaining cover shows how the entrance insulator is supported above the windings.",
+      "group": "housing",
+      "groupLabel": "Tank and insulation",
+      "variantOf": "cover",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          2.1025000085830685,
+          -0.35200000000000004
+        ],
+        "exploded": [
+          0,
+          2.1025000085830685,
+          -0.35200000000000004
+        ],
+        "cutaway": [
+          0,
+          2.1025000085830685,
+          -0.35200000000000004
+        ]
+      }
+    },
+    {
+      "componentId": "section_tank",
+      "nodeName": "VT | Sectioned instrument tank",
+      "educationalLabel": "Sectioned instrument tank",
+      "description": "The grounded tank encloses and supports the magnetic circuit and insulated windings.",
+      "group": "housing",
+      "groupLabel": "Tank and insulation",
+      "variantOf": "tank",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.0402499999999999,
+          1.166,
+          -0.03075
+        ],
+        "exploded": [
+          -0.0402499999999999,
+          1.166,
+          -0.03075
+        ],
+        "cutaway": [
+          -0.0402499999999999,
+          1.166,
+          -0.03075
+        ]
+      }
+    },
+    {
+      "componentId": "signal",
+      "nodeName": "VT | Voltage study marker",
+      "educationalLabel": "Voltage study marker",
+      "description": "The marker indicates which part of the voltage sensing process is being studied.",
+      "group": "field",
+      "groupLabel": "Conceptual signal",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -7.450580596923828e-9,
+        -2.2351741790771484e-8,
+        0
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0.26,
+          4.52,
+          0.12
+        ],
+        "exploded": [
+          0.26,
+          4.52,
+          0.12
+        ],
+        "cutaway": [
+          0.26,
+          4.52,
+          0.12
+        ]
+      }
+    },
+    {
+      "componentId": "tank",
+      "nodeName": "VT | Ribbed steel instrument tank",
+      "educationalLabel": "Ribbed steel instrument tank",
+      "description": "The grounded tank encloses and supports the magnetic circuit and insulated windings.",
+      "group": "housing",
+      "groupLabel": "Tank and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.166,
+          0.02799999999999997
+        ],
+        "exploded": [
+          -1.95,
+          1.306,
+          -0.402
+        ],
+        "cutaway": [
+          0,
+          1.166,
+          0.02799999999999997
+        ]
+      }
+    },
+    {
+      "componentId": "terminal",
+      "nodeName": "VT | Primary voltage terminal",
+      "educationalLabel": "Primary voltage terminal",
+      "description": "The terminal identifies the primary voltage under study.",
+      "group": "electrical",
+      "groupLabel": "Voltage and sensing path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.09,
+        0.132
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.25999999791383743,
+          4.565000057220459,
+          0
+        ],
+        "exploded": [
+          0.3599999979138374,
+          6.485000057220459,
+          -0.49
+        ],
+        "cutaway": [
+          0.25999999791383743,
+          4.565000057220459,
+          0
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 915444,
+    "componentNodes": 16,
+    "triangles": 36263,
+    "materials": 16
+  }
+}

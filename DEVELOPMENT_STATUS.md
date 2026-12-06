@@ -566,3 +566,13 @@ The existing `/learn/electrical-substations` lesson offers a **Current transform
 The 916,320-byte GLB contains 14 selectable nodes, 36,472 triangles and three clips. The local Current Transformer folder contains the Blender master, numbered backups through v006, metadata, and three studio renders. Independent Blender re-import verified the exported equipment and animations.
 
 Desktop and mobile Chromium verified that the overview leaves the GLB unloaded, the stage selector moves the teaching marker and highlights each named part, and WebGL-disabled mode can display all three studio previews. The existing substation assessment, local progress, ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `624b7f3`.
+
+### B2 — Single-pole inductive voltage transformer
+
+The **Voltage transformer** study in `/learn/electrical-substations` adds an original ribbed steel tank and porcelain entrance. The cutaway exposes the laminated rectangular magnetic core, separate copper windings, core clamps, primary feedthrough and secondary sensing leads. The study traces the applied voltage, magnetic coupling and scaled secondary signal, with stage-specific component highlighting. The current transformer study and substation overview remain available through the same equipment selector.
+
+The 915,444-byte GLB contains 16 selectable meshes, 36,263 triangles, 16 materials and three clips. The local Voltage Transformer folder contains the Blender master, numbered backups through v006, metadata and three studio renders.
+
+Independent Blender re-import verified the exported meshes and clips. Desktop and mobile Chromium confirmed all three sensing stages, selection, model motion, studio mode controls and the three fallback images. The existing substation assessment, browser-local progress, lint, type-check, production build and Wrangler dry run passed.

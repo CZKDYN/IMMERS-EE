@@ -27,7 +27,10 @@ export function Distribution({ values: [branch], time }: ActivityProps) {
   </Frame>
 }
 
-export const Substation = (props: ActivityProps) => props.values[1] === 1
-  ? <SubstationStudy stage={props.values[2]} time={props.time} />
-  : <GridViewer {...props} kind="substation" />
+export function Substation(props: ActivityProps) {
+  const [, study, currentStage, voltageStage] = props.values
+  if (study === 1) return <SubstationStudy key="current" kind="current" stage={currentStage} time={props.time} />
+  if (study === 2) return <SubstationStudy key="voltage" kind="voltage" stage={voltageStage} time={props.time} />
+  return <GridViewer {...props} kind="substation" />
+}
 export const Tower = (props: ActivityProps) => <GridViewer {...props} kind="tower" />

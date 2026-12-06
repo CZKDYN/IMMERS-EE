@@ -32,9 +32,11 @@ export const block10: Course[] = [
     activity: { id: "electrical-substations-lab", mode: '3D', controls: [
       { ...select('Energy path segment', ['Arrival', 'Voltage conversion', 'Departure']),
         visibleWhen: values => values[1] === 0 },
-      select('Equipment study', ['Substation overview', 'Current transformer']),
+      select('Equipment study', ['Substation overview', 'Current transformer', 'Voltage transformer']),
       { ...select('Current transformer study stage', ['Primary path', 'Magnetic coupling', 'Secondary signal']),
         visibleWhen: values => values[1] === 1 },
+      { ...select('Voltage transformer study stage', ['Applied voltage', 'Magnetic coupling', 'Scaled secondary']),
+        visibleWhen: values => values[1] === 2 },
     ], View: Substation, timed: true },
     questions: questions([
       ["Which object represents a voltage-level change?","Transformer","Pedestal","A page label","A transformer couples electrical energy between circuits at different voltage amplitudes."],
