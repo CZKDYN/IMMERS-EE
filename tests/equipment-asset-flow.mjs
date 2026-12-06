@@ -38,6 +38,8 @@ const assets = {
     component: 'cells', slider: 'Relative light', solarPanel: true },
   'solar-cell-operating-principles': { name: 'Solar cell', slug: 'solar-cell-operating-principles',
     component: 'junction', slider: 'Incident light', solarCell: true },
+  'wind-energy-systems': { name: 'Wind turbine', slug: 'wind-energy-systems',
+    component: 'gearset', slider: 'Relative wind speed', windControl: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -77,7 +79,7 @@ try {
     let observedFrame
     const slider = asset.slider ? page.getByRole('slider', { name: asset.slider }) : null
     if (slider) {
-      await slider.press('End')
+      await slider.press(asset.windControl ? 'Home' : 'End')
     } else if (asset.breakerControl) {
       await page.getByLabel('Observed state').selectOption('1')
       await page.getByText('Continuity = 0', { exact: true }).waitFor()
@@ -180,6 +182,25 @@ try {
         ?.getAttribute('cx') !== x, restingX)
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
       assert.ok(!carriers.equals(await canvas.screenshot()), 'the carrier traces move during playback')
+      await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    }
+    if (asset.windControl) {
+      const output = page.getByRole('img', { name: 'Wind turbine rotor and relative output' })
+      await output.getByText('Relative output · 0 pu', { exact: true }).waitFor()
+      assert.equal(await options.locator('option[value="output_marker"]').count(), 0)
+      await slider.fill('0.5')
+      await output.getByText('Relative output · 0.125 pu', { exact: true }).waitFor()
+      await slider.press('End')
+      await output.getByText('Relative output · 1 pu', { exact: true }).waitFor()
+      await button('Assembled').click()
+      await canvas.scrollIntoViewIfNeeded()
+      const rest = await canvas.screenshot()
+      const transform = await output.locator('g').getAttribute('transform')
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await page.waitForFunction(still => document.querySelector('svg[aria-label="Wind turbine rotor and relative output"] g')
+        ?.getAttribute('transform') !== still, transform)
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      assert.ok(!rest.equals(await canvas.screenshot()), 'rotor blades turn during playback')
       await page.getByRole('button', { name: 'Pause', exact: true }).click()
     }
     if (asset.alternate) {

@@ -658,3 +658,13 @@ The `/learn/solar-cell-operating-principles` lesson examines an enlarged concept
 The 302,460-byte GLB contains 13 named meshes, 10,569 triangles, 15 materials and three clips. Its editable source and previews are stored in the Solar Cell Operating Principles folder.
 
 Independent Blender re-import passed. Desktop and mobile Chromium verified the three poses, selection, the incident-light response and moving carrier traces. The studio fallbacks, assessment, local progress, ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `06d2abc`.
+
+### B1 — Geared wind turbine
+
+The `/learn/wind-energy-systems` lesson uses a geared turbine with three swept composite blades, a bolted tubular tower and a sectioned nacelle. The cutaway exposes the main shaft and bearing, speed-conversion gears and finned generator. The original speed parameter controls rotor motion, while the graph and cursor show the ideal cubic relationship between relative wind speed and relative power.
+
+The 628,420-byte GLB contains 14 selectable meshes, 21,134 triangles, 11 materials and three clips. The editable model and three studio renders are in the Wind Energy Systems folder.
+
+Blender re-import, desktop and mobile Chromium, all pose fallbacks, rotor motion and the cubic readout passed. The original assessment and saved progress, linting, type-checking, the production build and the Wrangler dry run passed.
