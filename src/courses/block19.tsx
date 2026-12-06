@@ -2,10 +2,10 @@ import { lazy } from 'react'
 import { FlowDiagram } from './FlowDiagram'
 import type { ActivityProps } from './types'
 
-const Viewer=lazy(()=>import('./HydroStorageViewer'))
 const HydroViewer=lazy(()=>import('./HydroAssetViewer'))
+const StorageViewer=lazy(()=>import('./StorageAssetViewer'))
 export const Hydro=(props:ActivityProps)=><HydroViewer {...props}/>
-export const Storage=(props:ActivityProps)=><Viewer {...props} kind="storage"/>
+export const Storage=(props:ActivityProps)=><StorageViewer {...props}/>
 
 const notes=[
   'Heat in rock and fluids provides the thermal source.',

@@ -42,6 +42,8 @@ const assets = {
     component: 'gearset', slider: 'Relative wind speed', windControl: true },
   'hydroelectric-energy': { name: 'Hydroelectric teaching unit', slug: 'hydroelectric-energy',
     component: 'runner', slider: 'Relative water flow', hydroControl: true },
+  'battery-energy-storage-concepts': { name: 'Battery storage cabinet', slug: 'battery-energy-storage-concepts',
+    component: 'cells', storageControl: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -135,6 +137,24 @@ try {
       await page.getByRole('button', { name: 'Play', exact: true }).click()
       await canvas.scrollIntoViewIfNeeded()
       assert.ok(!pausedPulse.equals(await canvas.screenshot()), 'the waveform cursor advances the model tracer')
+    } else if (asset.storageControl) {
+      const scenario = page.getByLabel('Fictional energy balance')
+      const balance = page.getByRole('img', { name: 'Stored energy and synthetic transfer balance' })
+      await balance.getByText('Stored energy · 50%', { exact: true }).waitFor()
+      await scenario.selectOption('2')
+      await balance.getByText('Stored energy · 44%', { exact: true }).waitFor()
+      await options.locator('option[value="outward"]').waitFor({ state: 'attached' })
+      assert.equal(await options.locator('option[value="inward"]').count(), 0)
+      await scenario.selectOption('1')
+      await balance.getByText('Stored energy · 56%', { exact: true }).waitFor()
+      await options.locator('option[value="inward"]').waitFor({ state: 'attached' })
+      await canvas.scrollIntoViewIfNeeded()
+      const pausedBalance = await canvas.screenshot()
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await balance.getByText('Stored energy · 56%', { exact: true }).waitFor({ state: 'hidden' })
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      assert.ok(!pausedBalance.equals(await canvas.screenshot()), 'the energy indicator changes during replay')
+      await page.getByRole('button', { name: 'Pause', exact: true }).click()
     } else if (asset.stageParts) {
       const stage = page.getByLabel(asset.stageControl)
       for (const value of [1, 2, 0, 1]) {

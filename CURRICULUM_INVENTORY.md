@@ -8,9 +8,9 @@ The curriculum registry exposes **40 lessons** across **5 active categories**. 2
 | Power Systems | 8 | 3 | 5 | 3 |
 | Electrical Protection | 8 | 4 | 4 | 4 |
 | Electrical Instrumentation | 8 | 6 | 2 | 0 |
-| Renewable Energy | 8 | 5 | 3 | 4 |
+| Renewable Energy | 8 | 5 | 3 | 5 |
 
-Timed activities retain play, pause and reset controls. The inventory lists 19 verified Blender lessons across the MVP and three additional equipment studies inside the substation lesson. Power Systems and Electrical Protection cover seven equipment lessons with Blender models and nine lessons with upgraded scientific visualizations.
+Timed activities retain play, pause and reset controls. The inventory lists 20 Blender lessons across the MVP and three additional equipment studies inside the substation lesson. Power Systems and Electrical Protection cover seven equipment lessons with Blender models and nine lessons with upgraded scientific visualizations.
 
 ## Electrical Machines
 
@@ -73,6 +73,6 @@ Timed activities retain play, pause and reset controls. The inventory lists 19 v
 | Wind energy systems · `/learn/wind-energy-systems` | 3D equipment · timed | Relative wind speed | `/learn/wind-energy-systems/quiz` · 5 questions | [Blender wind turbine](public/models/wind-energy-systems/wind-energy-systems.glb) (628,420 bytes) with sectioned drivetrain, parameter-linked rotor and cubic output graph. |
 | Hydroelectric energy · `/learn/hydroelectric-energy` | 3D equipment · timed | Relative water flow | `/learn/hydroelectric-energy/quiz` · 5 questions | [Blender hydroelectric teaching unit](public/models/hydroelectric-energy/hydroelectric-energy.glb) (895,420 bytes) with sectioned waterway, runner and generator, and synchronized flow and fixed-head output. |
 | Geothermal energy · `/learn/geothermal-energy` | Scientific visualization · timed | Focus | `/learn/geothermal-energy/quiz` · 5 questions | Retain the interactive scientific visualization and review it in its assigned phase. Browser lesson and assessment passed. Further simulation review is scheduled. |
-| Battery energy storage concepts · `/learn/battery-energy-storage-concepts` | 3D equipment · timed | Fictional energy balance | `/learn/battery-energy-storage-concepts/quiz` · 5 questions | Pack enclosure and state-of-charge visualization. Existing procedural activity. Browser lesson and assessment passed. Blender upgrade pending. |
+| Battery energy storage concepts · `/learn/battery-energy-storage-concepts` | 3D equipment · timed | Fictional energy balance | `/learn/battery-energy-storage-concepts/quiz` · 5 questions | [Blender storage cabinet](public/models/battery-energy-storage-concepts/battery-energy-storage-concepts.glb) (703,524 bytes) with module rack, selectable cell study, cabinet cutaway and scenario-linked energy gauge. |
 | Renewable energy conversion · `/learn/renewable-energy-conversion` | Scientific visualization · timed | Source scenario, Fictional input energy | `/learn/renewable-energy-conversion/quiz` · 5 questions | Retain the interactive scientific visualization and review it in its assigned phase. Browser lesson and assessment passed. Further simulation review is scheduled. |
 | Introduction to inverters · `/learn/introduction-to-inverters` | Scientific visualization · timed | Waveform view | `/learn/introduction-to-inverters/quiz` · 5 questions | Retain the interactive scientific visualization and review it in its assigned phase. Browser lesson and assessment passed. Further simulation review is scheduled. |

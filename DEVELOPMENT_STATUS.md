@@ -678,3 +678,13 @@ The `/learn/hydroelectric-energy` activity uses a fictional teaching skid with a
 The 895,420-byte GLB contains 16 selectable meshes, 31,853 triangles, 15 materials and three clips. The native master, three studio renders and backups through v007 are in the Hydroelectric Energy folder.
 
 The final model passed independent Blender re-import. Desktop and mobile Chromium verified the water-flow response, three poses, output readout, viewer controls and WebGL fallbacks. The assessment, local progress, ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `8bb72d6`.
+
+### B3 — Battery energy storage cabinet
+
+The `/learn/battery-energy-storage-concepts` lesson uses a rack-mounted teaching cabinet with a ventilated shell, three storage modules, separate monitoring electronics and a sectioned cell sample. The display follows the original fictional energy balance. The inward and outward markers show the direction of energy transfer in the selected study.
+
+The 703,524-byte GLB contains 25 selectable meshes, 25,036 triangles, 16 materials and three clips. The Battery Energy Storage Concepts folder contains the editable master, three studio renders and six numbered backups. The exported model passed independent Blender re-import.
+
+Desktop and mobile Chromium verified the three poses, energy readings, animated transfer, viewer controls and fallback images. The assessment, browser-local progress, ESLint, TypeScript, production build and Wrangler dry run passed.
