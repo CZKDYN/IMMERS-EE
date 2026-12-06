@@ -1,19 +1,20 @@
 import { lazy } from 'react'
-import EquipmentViewer from './EquipmentViewer'
-import { buildTransformer } from './TransformerGeometry'
 import { Frame, fmt } from './graphics'
+import type { EquipmentViewerAsset } from './BlenderTransformerViewer'
+import { equipmentAssetPath } from './transformerAsset'
 
 const colors = ['#64a5ff', '#52e0c6', '#f4ac58']
 const BlenderTransformerViewer = lazy(() => import('./BlenderTransformerViewer'))
+const singlePhaseAsset: EquipmentViewerAsset = {
+  base: equipmentAssetPath('single-phase-transformer'), manifest: 'single-phase-transformer-components.json',
+  equipmentName: 'single-phase transformer', viewerLabel: 'Single-phase transformer viewer',
+  preview: 'assembled.webp', initialPose: 'cutaway',
+  defaultParts: { assembled: 'housing', exploded: 'core', cutaway: 'core' }, defaultLabel: 'Laminated E-I magnetic core',
+}
 
-export default function TransformerViewer({ kind, flux, summary }: {
-  kind: 'single' | 'three'; flux: number[]; summary: string
+export default function TransformerViewer({ kind, flux, summary, phaseRadians = 0 }: {
+  kind: 'single' | 'three'; flux: number[]; summary: string; phaseRadians?: number
 }) {
-  const descriptions = {
-    Core: 'The iron core gives alternating magnetic flux a common path through both winding groups.',
-    Primary: 'The copper winding with blue insulation represents the input. Its changing flux passes through the core.',
-    Secondary: 'The upper winding links the same core flux. Its induced voltage scales with its relative turn count.',
-  }
   const diagram = (selected: string) => <Frame label="Transformer flux in the core limbs" summary={summary}>
       <rect x="84" y="57" width="352" height="101" rx="3" fill="none" stroke="var(--muted)" strokeWidth="11"/>
       {flux.map((value, index) => {
@@ -30,6 +31,7 @@ export default function TransformerViewer({ kind, flux, summary }: {
       <text x="40" y="211">Selected · {selected}</text>
     </Frame>
   if (kind === 'three') return <BlenderTransformerViewer diagram={diagram} />
-  return <EquipmentViewer studio kind={kind} build={buildTransformer} state={flux}
-    title="Selectable transformer core and windings" descriptions={descriptions} initialPart="Core" diagram={diagram} />
+  const signedFlux = flux[0]
+  const visible = Math.abs(signedFlux) < 0.001 ? [] : [signedFlux > 0 ? 'flux_positive' : 'flux_negative']
+  return <BlenderTransformerViewer asset={singlePhaseAsset} diagram={diagram} operationSample={{ seconds: phaseRadians, visible }} />
 }

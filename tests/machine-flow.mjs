@@ -17,7 +17,7 @@ const equipmentParts = {
   'distribution-transformers': ['Core', 'Housing'],
   'electrical-substations': ['Bus', 'Support'],
   'transmission-towers-and-insulators': ['Tower', 'Conductors'],
-  'single-phase-transformer': ['Primary', 'Secondary'],
+  'single-phase-transformer': ['Primary copper winding', 'Secondary copper winding'],
   'single-phase-induction-motor': ['Sectioned stator core', 'Laminated rotor core'],
   'dc-motor': ['Split-ring copper commutator', 'Graphite brushes and holders'],
   'synchronous-motor': ['Salient-pole rotor', 'Phase B stator winding (section)'],

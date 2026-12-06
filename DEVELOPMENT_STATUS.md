@@ -506,3 +506,11 @@ The `/learn/alternator` lesson now uses an original industrial alternator with a
 The 2,234,856-byte GLB has 24 selectable components and three clips. A separate Blender import preserved each component and the clips. The native master, six revision backups and assembled, exploded and cutaway PNGs remain in the Alternator equipment folder.
 
 Lint, type checking, production build, Wrangler dry run, 1440 px and 390 px interaction checks, WebGL fallback and the existing assessment and progress checks passed.
+
+### C1 — Single-phase transformer
+
+The `/learn/single-phase-transformer` lesson now uses an original dry-type transformer with a louvered guard, terminal groups, laminated E-I core, compression frames, insulation and separate copper windings. The cutaway exposes both windings on the shared center limb. The phase control reverses the 3D flux indicator at zero crossings and the turns-ratio control scales the existing output curve without changing its frequency.
+
+The 1,068,956-byte GLB has 15 selectable components and three clips. The refined master, numbered revisions through v008, and three PNG studio renders are in the Single-Phase Transformer equipment folder. A separate Blender re-import preserved all component IDs and the assembly, cutaway and flux clips.
+
+Lint, type checking, production build and Wrangler dry run passed. The desktop and mobile browser checks verified flux reversal, turns ratio, model modes, selection and all fallback images. Assessment and learning progress passed.

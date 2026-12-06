@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "single-phase-transformer",
+  "title": "Single-Phase Transformer",
+  "modelFile": "single-phase-transformer.glb",
+  "editableFile": "single-phase-transformer.blend",
+  "rootNodeName": "ImmersEE Dry-Type Single-Phase Transformer",
+  "operation": {
+    "clip": "Alternating shared core flux",
+    "visibility": [
+      "flux_positive",
+      "flux_negative"
+    ],
+    "state": "cutaway",
+    "description": "The arrow reverses direction with the signed core flux. Its length follows magnitude. The turns ratio changes the output voltage and leaves the shared flux unchanged."
+  },
+  "obscuredInAssembled": [
+    "core",
+    "primary",
+    "secondary",
+    "insulation",
+    "lower_clamp",
+    "upper_clamp"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Single-Phase Transformer",
+        "frame": 1,
+        "camera": "Camera | Assembled.006"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "base",
+        "core",
+        "cover",
+        "guard",
+        "housing",
+        "input_terminals",
+        "insulation",
+        "lower_clamp",
+        "output_terminals",
+        "primary",
+        "secondary",
+        "upper_clamp"
+      ],
+      "callouts": [
+        "housing",
+        "cover",
+        "guard",
+        "input_terminals",
+        "output_terminals",
+        "base"
+      ],
+      "cameraHint": {
+        "position": [
+          -8.680946350097656,
+          9.620304107666016,
+          14.316707611083984
+        ],
+        "target": [
+          0.019053634256124496,
+          1.3203035593032837,
+          0.11670750379562378
+        ],
+        "verticalSpan": 4.2712100017361525
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Single-Phase Transformer",
+        "frame": 95,
+        "camera": "Camera | Exploded.006"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "base",
+        "core",
+        "cover",
+        "guard",
+        "housing",
+        "input_terminals",
+        "insulation",
+        "lower_clamp",
+        "output_terminals",
+        "primary",
+        "secondary",
+        "upper_clamp"
+      ],
+      "callouts": [
+        "core",
+        "primary",
+        "secondary",
+        "cover",
+        "guard",
+        "input_terminals",
+        "output_terminals"
+      ],
+      "cameraHint": {
+        "position": [
+          -4.436168193817139,
+          12.242898941040039,
+          16.93369483947754
+        ],
+        "target": [
+          0.16383172571659088,
+          2.742898941040039,
+          0.13369570672512054
+        ],
+        "verticalSpan": 6.715751421160814
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Single-Phase Transformer Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.006"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "base",
+        "core",
+        "insulation",
+        "lower_clamp",
+        "primary",
+        "secondary",
+        "section_housing",
+        "upper_clamp"
+      ],
+      "callouts": [
+        "core",
+        "primary",
+        "secondary",
+        "upper_clamp",
+        "insulation",
+        "section_housing"
+      ],
+      "cameraHint": {
+        "position": [
+          -6.137174129486084,
+          7.821853160858154,
+          14.32882308959961
+        ],
+        "target": [
+          0.06282588839530945,
+          1.2218533754348755,
+          0.12882311642169952
+        ],
+        "verticalSpan": 3.841107833676222
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "base",
+      "nodeName": "ST | Steel mounting base",
+      "educationalLabel": "Steel mounting base",
+      "description": "Supports the control transformer and its active assembly.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.21625,
+          0
+        ],
+        "exploded": [
+          0,
+          0.21625,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.21625,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "core",
+      "nodeName": "ST | Laminated E-I magnetic core",
+      "educationalLabel": "Laminated E-I magnetic core",
+      "description": "The laminated core directs alternating flux through the central limb and the two outer return paths.",
+      "group": "stator",
+      "groupLabel": "Magnetic core and windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.91,
+        0.078,
+        0.51
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.3995000000000002,
+          0
+        ],
+        "exploded": [
+          0,
+          3.179500102996826,
+          -0.36000001430511475
+        ],
+        "cutaway": [
+          0,
+          1.3995000000000002,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "cover",
+      "nodeName": "ST | Top steel cover",
+      "educationalLabel": "Top steel cover",
+      "description": "Protects the upper core clamp and supports the terminal guard.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          2.4857500000000003,
+          0
+        ],
+        "exploded": [
+          0.03500000014901161,
+          5.0657501220703125,
+          -0.5
+        ],
+        "cutaway": [
+          0,
+          2.4857500000000003,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "flux_negative",
+      "nodeName": "ST | Negative core flux",
+      "educationalLabel": "Negative core flux",
+      "description": "The directional arrow indicates the instantaneous shared core flux. Its length follows the flux magnitude.",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        -0.5280000381171703,
+        -7.450580596923828e-9
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0.064,
+          1.4,
+          0.686
+        ],
+        "exploded": [
+          0.064,
+          1.4,
+          0.686
+        ],
+        "cutaway": [
+          0.064,
+          1.4,
+          0.686
+        ]
+      }
+    },
+    {
+      "componentId": "flux_positive",
+      "nodeName": "ST | Positive core flux",
+      "educationalLabel": "Positive core flux",
+      "description": "The directional arrow indicates the instantaneous shared core flux. Its length follows the flux magnitude.",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.5279999859631062,
+        -7.450580596923828e-9
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0.064,
+          1.4,
+          0.686
+        ],
+        "exploded": [
+          0.064,
+          1.4,
+          0.686
+        ],
+        "cutaway": [
+          0.064,
+          1.4,
+          0.686
+        ]
+      }
+    },
+    {
+      "componentId": "guard",
+      "nodeName": "ST | Removable louvered guard",
+      "educationalLabel": "Removable louvered guard",
+      "description": "Louvers guard the active parts and leave space for air to move through the assembly.",
+      "group": "cooling",
+      "groupLabel": "Cooling system",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.4285,
+          0.8240000000000001
+        ],
+        "exploded": [
+          -1.9500000476837158,
+          1.7785000801086426,
+          1.5540000200271606
+        ],
+        "cutaway": [
+          0,
+          1.4285,
+          0.8240000000000001
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "ST | Vented side frame",
+      "educationalLabel": "Vented side frame",
+      "description": "The coated frame protects the dry active assembly and supports the vented front guard.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.98,
+        0.18,
+        0.74
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.391,
+          0
+        ],
+        "exploded": [
+          2.1600000858306885,
+          1.781000018119812,
+          -0.5299999713897705
+        ],
+        "cutaway": [
+          0,
+          1.391,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "input_terminals",
+      "nodeName": "ST | Input terminal group",
+      "educationalLabel": "Input terminal group",
+      "description": "Conceptual terminals for the primary winding.",
+      "group": "electrical",
+      "groupLabel": "Terminals and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.52,
+          2.7249999999999996,
+          0.139
+        ],
+        "exploded": [
+          -2.7300000190734863,
+          4.724999904632568,
+          0.4189999997615814
+        ],
+        "cutaway": [
+          -0.52,
+          2.7249999999999996,
+          0.139
+        ]
+      }
+    },
+    {
+      "componentId": "insulation",
+      "nodeName": "ST | Winding former and barriers",
+      "educationalLabel": "Winding former and barriers",
+      "description": "The former and insulating barriers separate the two winding groups from the steel core.",
+      "group": "electrical",
+      "groupLabel": "Terminals and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.412500023841858,
+          0
+        ],
+        "exploded": [
+          -1.8899999856948853,
+          2.622499942779541,
+          -0.5199999809265137
+        ],
+        "cutaway": [
+          0,
+          1.412500023841858,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "lower_clamp",
+      "nodeName": "ST | Lower compression frame",
+      "educationalLabel": "Lower compression frame",
+      "description": "The clamp holds the core laminations together.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.5782499923706055,
+          0
+        ],
+        "exploded": [
+          0,
+          1.6282498836517334,
+          0.6200000047683716
+        ],
+        "cutaway": [
+          0,
+          0.5782499923706055,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "output_terminals",
+      "nodeName": "ST | Output terminal group",
+      "educationalLabel": "Output terminal group",
+      "description": "Conceptual terminals for the secondary winding.",
+      "group": "electrical",
+      "groupLabel": "Terminals and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.52,
+          2.7249999999999996,
+          0.139
+        ],
+        "exploded": [
+          2.690000057220459,
+          4.724999904632568,
+          0.20899999141693115
+        ],
+        "cutaway": [
+          0.52,
+          2.7249999999999996,
+          0.139
+        ]
+      }
+    },
+    {
+      "componentId": "primary",
+      "nodeName": "ST | Primary copper winding",
+      "educationalLabel": "Primary copper winding",
+      "description": "The primary winding links the shared core flux. Its voltage amplitude is proportional to its conceptual turn count.",
+      "group": "stator",
+      "groupLabel": "Magnetic core and windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.21,
+        0.03,
+        0.545
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.1339457631111145,
+          0
+        ],
+        "exploded": [
+          -2.130000114440918,
+          3.853945732116699,
+          0.4099999964237213
+        ],
+        "cutaway": [
+          0,
+          1.1339457631111145,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "secondary",
+      "nodeName": "ST | Secondary copper winding",
+      "educationalLabel": "Secondary copper winding",
+      "description": "The secondary winding links the shared core flux. Its voltage amplitude is proportional to its conceptual turn count.",
+      "group": "stator",
+      "groupLabel": "Magnetic core and windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.24,
+        0.03,
+        0.54
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.8632121086120605,
+          0
+        ],
+        "exploded": [
+          2.059999942779541,
+          4.0632123947143555,
+          0.3799999952316284
+        ],
+        "cutaway": [
+          0,
+          1.8632121086120605,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "ST | Sectioned enclosure",
+      "educationalLabel": "Sectioned enclosure",
+      "description": "The front is open here to reveal the dry insulation and the two winding groups.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.4220000000000002,
+          -0.49325
+        ],
+        "exploded": [
+          0,
+          1.4220000000000002,
+          -0.49325
+        ],
+        "cutaway": [
+          0,
+          1.4220000000000002,
+          -0.49325
+        ]
+      }
+    },
+    {
+      "componentId": "upper_clamp",
+      "nodeName": "ST | Upper compression frame",
+      "educationalLabel": "Upper compression frame",
+      "description": "The clamp holds the core laminations together.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          2.2982500066757203,
+          0
+        ],
+        "exploded": [
+          0,
+          4.7482500076293945,
+          0.5099999904632568
+        ],
+        "cutaway": [
+          0,
+          2.2982500066757203,
+          0
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 1068956,
+    "componentNodes": 15,
+    "triangles": 43953,
+    "materials": 15
+  }
+}

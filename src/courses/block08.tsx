@@ -9,7 +9,7 @@ export function SingleTransformer({ values: [initialAngle, ratio], time }: Activ
   const angle = initialAngle + 65*time
   const voltage = (degrees: number) => Math.sin(degrees*toRadians)
   return <>
-    <TransformerViewer kind="single" flux={[Math.cos(angle*toRadians)]}
+    <TransformerViewer kind="single" flux={[Math.cos(angle*toRadians)]} phaseRadians={angle*toRadians}
       summary={'Input ' + fmt(voltage(angle)) + ' pu, output ' + fmt(ratio*voltage(angle)) +
         ' pu. The same alternating core flux links both windings. The output follows the input waveform scaled by the ideal turns ratio of ' + ratio + '.'} />
     <Plot label="Normalized voltage on the two windings" xLabel="Electrical angle (°)" yLabel="Voltage (pu)"

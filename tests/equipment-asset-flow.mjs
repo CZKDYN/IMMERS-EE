@@ -11,6 +11,8 @@ const assets = {
   'synchronous-motor': { name: 'Synchronous motor', slug: 'synchronous-motor', component: 'section_phase_b', slider: 'Rotor lag' },
   'electrical-generator': { name: 'Electrical generator', slug: 'electrical-generator', component: 'slip_rings', slider: 'Initial loop angle', outputCircuit: true },
   'alternator': { name: 'Alternator', slug: 'alternator', component: 'section_phase_c', slider: 'Initial rotor angle' },
+  'single-phase-transformer': { name: 'Single-phase transformer', slug: 'single-phase-transformer',
+    component: 'secondary', slider: 'Initial phase', fluxTest: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -62,6 +64,14 @@ try {
       await slider.fill('90')
       await options.locator('option[value="output_positive"]').waitFor({ state: 'attached' })
       assert.equal(await options.locator('option[value="output_negative"]').count(), 0)
+    }
+    if (asset.fluxTest) {
+      await slider.fill('180')
+      await options.locator('option[value="flux_negative"]').waitFor({ state: 'attached' })
+      await slider.fill('90')
+      assert.equal(await options.locator('option[value^="flux_"]').count(), 0)
+      await slider.fill('0')
+      await options.locator('option[value="flux_positive"]').waitFor({ state: 'attached' })
     }
     for (const state of ['Assembled', 'Exploded', 'Cutaway']) {
       await button(state).click()
