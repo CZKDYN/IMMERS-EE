@@ -1,5 +1,6 @@
 import { lazy } from 'react'
 import { Frame } from './graphics'
+import SystemStudyReadout from './SystemStudyReadout'
 import type { ActivityProps } from './types'
 
 const SubstationAssetViewer = lazy(() => import('./SubstationAssetViewer'))
@@ -11,7 +12,7 @@ const illustrativePower = [2,3,5]
 
 export function Distribution({ values: [branch], time }: ActivityProps) {
   const marker = (time*0.85)%1
-  return <Frame label="Three branches sharing a local distribution supply"
+  return <><Frame label="Three branches sharing a local distribution supply"
     summary={consumers[branch] + ' receives ' + illustrativePower[branch] + ' of 10 fictional power units. The dot traces the study path. All branches retain their assigned shares.'}>
     <text x="24" y="74">Local supply</text><text x="24" y="94">10 units →</text>
     <path d="M28 110H211" stroke="var(--accent)" strokeWidth="4"/>
@@ -27,6 +28,12 @@ export function Distribution({ values: [branch], time }: ActivityProps) {
     })}
     <text x="25" y="208">Assigned branches · 2 + 3 + 5 = 10</text>
   </Frame>
+    <SystemStudyReadout title="Assigned branch shares" note="The branch powers add to the 10 fictional units supplied."
+      metrics={consumers.map((label, index) => ({
+        label, value: illustrativePower[index] + ' of 10 units', share: 10 * illustrativePower[index],
+        emphasis: branch === index,
+      }))} />
+  </>
 }
 
 export function Substation(props: ActivityProps) {

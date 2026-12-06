@@ -18,6 +18,10 @@ Store the running progress log and asset inventory in `C:\Users\Tiel\Downloads\T
 6. Run lint, type checking, production build, focused desktop and mobile browser coverage, assessment and progress checks, and the Wrangler deployment dry run. Record what ran and any remaining limits.
 7. Commit and push the completed equipment change. Record its remote commit and continue from the first unfinished item in the inventory. Open or update the phase PR targeting `main` after the equipment and curriculum checks pass. Production rollout requires owner approval.
 
+For the Phase 2 substation lesson, use the overview GLB for the three-stage transfer path. The current transformer, voltage transformer and disconnect switch share that lesson and assessment. They load individually when selected. Keep the existing distribution transformer lesson and its native asset as the detailed distribution study.
+
+On resume, use the asset inventory and the remote branch tip to establish the last checkpoint. A saved export or a packaged runtime asset may still need browser validation and a commit. Re-import the existing export before considering any modeling changes. Preserve earlier geometry and renders in a numbered backup when a visual correction requires a revised export.
+
 ## Curriculum scope
 
 Read the complete registry before each phase. Use [the curriculum and simulation inventory](CURRICULUM_INVENTORY.md) to decide which physical equipment needs a Blender asset and which abstract concepts should retain procedural diagrams. The category availability configuration controls access and discovery. Keep the full registry available to progress import, export and migration.

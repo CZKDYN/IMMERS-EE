@@ -1,4 +1,17 @@
-# ImmersEE Phase 1
+# ImmersEE Phase 2
+
+Phase 2 covers all 16 Power Systems and Electrical Protection lessons. Six existing equipment lessons received original Blender assets. Three additional equipment studies share the substation route and assessment. The existing distribution transformer completes coverage of the seven equipment lesson routes in these categories.
+
+- Electrical Protection adds the molded-case breaker, ceramic cartridge fuse, panel-mounted protective relay and polymer-housed surge arrester.
+- Power Systems adds the fictional substation, suspension tower, current transformer, voltage transformer and disconnect switch.
+- All nine exports provide named selectable components, assembled, exploded and cutaway modes, educational motion and rendered WebGL fallbacks.
+- Nine interactive science lessons add responsive readouts, proportional balances and scenario comparisons. Existing lesson assessments and browser-local progress remain available.
+
+The active curriculum still contains 40 lessons across five categories, with 26 equipment activities and 14 scientific simulations. It now has 15 verified Blender lesson routes and three additional equipment studies within the substation lesson. Seven categories remain Coming Soon. [Curriculum inventory](CURRICULUM_INVENTORY.md)
+
+The Phase 2 branch targets `main` for owner review. Chromium coverage uses software WebGL and emulated touch. Physical-device performance and independent instructional review remain open.
+
+## ImmersEE Phase 1
 
 - Eight new Blender models cover the induction motors, DC and synchronous motors, rotating-loop generator, alternator, dry-type single-phase transformer and oil-filled distribution transformer. The previously integrated three-phase transformer remains available.
 - Machine lesson controls drive rotor motion, rotating fields, signed flux, collector current and the distribution transformer’s energy marker. The GLB viewer provides selectable parts, camera controls, callouts, studio and dark backgrounds, and rendered fallbacks.

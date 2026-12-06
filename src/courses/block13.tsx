@@ -1,5 +1,6 @@
 import { lazy } from 'react'
 import { Frame, Plot } from './graphics'
+import SystemStudyReadout from './SystemStudyReadout'
 import type { ActivityProps } from './types'
 
 const SurgeAssetViewer = lazy(() => import('./SurgeAssetViewer'))
@@ -23,7 +24,7 @@ export function Surge(props: ActivityProps) {
 }
 
 export function GroundBond({ values: [view] }: ActivityProps) {
-  return <Frame label="Conceptual bonding and reference comparison"
+  return <><Frame label="Conceptual bonding and reference comparison"
     summary={view===0?'Bonding emphasizes continuity between the two conductive cases. The teal band represents their shared potential in the ideal picture.':'Grounding emphasizes an electrical reference to earth. The reference plane defines the comparison level in this illustration.'}>
     <rect x="63" y="70" width="144" height="62" rx="9" fill="var(--surface)" stroke="var(--accent)" strokeWidth="3"/>
     <rect x="310" y="70" width="144" height="62" rx="9" fill="var(--surface)" stroke="var(--accent)" strokeWidth="3"/>
@@ -36,4 +37,10 @@ export function GroundBond({ values: [view] }: ActivityProps) {
       <text x="260" y="40" textAnchor="middle">Grounding · reference to earth</text>
       <text x="260" y="205" textAnchor="middle">Earth reference plane (conceptual)</text></>}
   </Frame>
+    <SystemStudyReadout title="Continuity and reference" metrics={[
+      { label: 'Concept', value: view === 0 ? 'Bonding' : 'Grounding', emphasis: true },
+      { label: 'Compared regions', value: view === 0 ? 'Two conductive cases' : 'System and earth' },
+      { label: 'Outcome shown', value: view === 0 ? 'Shared potential in the ideal model' : 'An electrical reference to earth' },
+    ]} />
+  </>
 }

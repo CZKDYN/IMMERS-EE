@@ -1,0 +1,69 @@
+.system-study {
+  margin: 1.2rem 0;
+}
+
+.system-study h3 {
+  margin: 0 0 .55rem;
+  font-size: .98rem;
+}
+
+.system-study-readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: .6rem;
+  margin: 0;
+}
+
+.system-study-readout > div {
+  min-width: 0;
+  padding: .72rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+.system-study-readout > div[data-emphasis] {
+  border-color: var(--accent);
+  box-shadow: inset .18rem 0 var(--accent);
+}
+
+.system-study-readout dt {
+  color: var(--muted);
+  font-size: .81rem;
+  line-height: 1.4;
+}
+
+.system-study-readout dd {
+  margin: .22rem 0 0;
+  font-size: clamp(.92rem, 2vw, 1.125rem);
+  font-weight: 650;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.system-study-readout meter {
+  display: block;
+  width: 100%;
+  height: .52rem;
+  margin-top: .45rem;
+  appearance: none;
+}
+
+.system-study-readout meter::-webkit-meter-bar {
+  border: 0;
+  background: var(--surface);
+}
+
+.system-study-readout meter::-webkit-meter-optimum-value {
+  background: var(--teal);
+}
+
+.system-study-readout meter::-moz-meter-bar {
+  background: var(--teal);
+}
+
+.system-study > p {
+  margin: .55rem 0 0;
+  font-size: .86rem;
+}

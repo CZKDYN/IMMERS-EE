@@ -545,11 +545,15 @@ The existing `/learn/circuit-breakers` activity uses an original molded three-po
 
 The 654,444-byte GLB contains 14 selectable nodes, 24,678 triangles and three clips. The local equipment folder includes the editable master, six numbered backups and the assembled, exploded and cutaway PNGs. Separate Blender re-import, desktop and mobile Chromium, all fallback views, assessment, progress, ESLint, TypeScript, production build and local Wrangler dry run passed.
 
+Pushed as `697cf3e`.
+
 ### A2 — Ceramic cartridge fuse
 
 The `/learn/fuses` lesson uses an original ceramic cartridge with metallic ferrules, separately selectable element sections and a conceptual mineral filler. The existing selector changes the actual center-element geometry and the continuity diagram together. The 484,052-byte GLB contains 10 selectable nodes, 21,243 triangles and three clips, all verified through Blender re-import. The local master, six backups and three studio PNGs are in the Fuse equipment folder.
 
 The 1440 px and 390 px Chromium suites passed the visual-state switch, selection, camera controls and the WebGL-disabled preview of each state. Assessment and progress persistence, ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `8ef8d97`.
 
 ### A3 — Panel-mounted protective relay
 
@@ -616,3 +620,17 @@ The `/learn/surge-protection-devices` lesson uses an original arrester with mold
 The 846,444-byte GLB contains 12 selectable meshes, 33,263 triangles, ten materials and three clips. The local Surge Protection Device folder contains the native master, numbered backups, component metadata and three studio PNGs.
 
 Independent Blender re-import passed after recovery. Desktop and mobile Chromium confirmed that the trace scenario activates the cutaway overlay and playback moves the marker. All three WebGL fallback previews, the existing assessment, local progress, ESLint, TypeScript, the production build and the Wrangler dry run passed.
+
+Pushed as `8b8a784`. The [hosted Workers check for the equipment checkpoint](https://github.com/CZKDYN/IMMERS-EE/runs/146098685880) passed.
+
+### D — Scientific simulations and complete category coverage
+
+All five Power Systems simulations now expose responsive readouts tied to the selected study. Students can trace the four transfer stages, reconcile the fictional energy balance for different generation sources, compare normalized current and resistive loss, inspect assigned distribution shares, and compare reference and measured waveforms with event shading. All four Electrical Protection simulations add corresponding readouts for branch availability, bonding and ground reference, intended and unintended current paths, and coordination outcomes.
+
+An audit of the live lesson registry confirmed **40 active lessons, 26 equipment activities, 14 scientific activities, five active categories, and seven Coming Soon categories**. Across the MVP there are **15 verified Blender lesson routes**, plus three selectable substation studies. The two Phase 2 categories contain 16 lessons. The six refreshed equipment lessons and preserved distribution transformer cover all seven equipment routes. The remaining nine lessons now have reviewed scientific simulations. There is no additional equipment route to model for Phase 2.
+
+The final audit reopened every Phase 2 Blender master in background mode, re-imported all nine GLBs into isolated scenes and matched the runtime GLB hashes to the local exports. Chromium covered all 16 lesson activities, five-question assessments and browser-local progress. Desktop and mobile simulation checks exercised every scenario, the waveform comparisons, generation balance, distribution shares, transmission square-law loss and playback reset. The curriculum and progress suites, targeted WebGL regressions for the substation, arrester and preserved distribution transformer, ESLint, TypeScript, production build and the Wrangler dry run passed. [Lesson inventory](CURRICULUM_INVENTORY.md)
+
+Chromium used software WebGL and emulated touch. Physical-device performance, cross-browser validation and independent educational review remain open. The build retains Vite’s size advisory for the shared Three.js chunk. Phase 2 is on `feature/blender-phase-02` for owner review.
+
+Wrangler’s local Worker served direct and refreshed lesson and quiz URLs. The surge arrester’s GLB served as `model/gltf-binary` with its expected size and component metadata.

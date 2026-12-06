@@ -1,4 +1,5 @@
 import { Frame } from './graphics'
+import SystemStudyReadout from './SystemStudyReadout'
 import type { ActivityProps } from './types'
 
 const flowCases = [
@@ -8,7 +9,7 @@ const flowCases = [
 ]
 export function Overcurrent({ values: [scenario] }: ActivityProps) {
   const [name, summary] = flowCases[scenario]
-  return <Frame label="Qualitative flow comparison" summary={summary+' Arrow thickness shows a qualitative change.'}>
+  return <><Frame label="Qualitative flow comparison" summary={summary+' Arrow thickness shows a qualitative change.'}>
     <text x="24" y="32">{name}</text>
     <rect x="33" y="67" width="108" height="54" rx="7" fill="var(--surface)" stroke="var(--muted)"/>
     <text x="87" y="98" textAnchor="middle">Source</text>
@@ -23,11 +24,17 @@ export function Overcurrent({ values: [scenario] }: ActivityProps) {
     </g>}
     <text x="23" y="213">Branch shapes show concepts and give no current values.</text>
   </Frame>
+    <SystemStudyReadout title="Qualitative current path" metrics={[
+      { label: 'Condition', value: name },
+      { label: 'Highlighted route', value: scenario === 2 ? 'Unintended path' : 'Intended path', emphasis: true },
+      { label: 'Pattern', value: ['Reference demand', 'Higher demand along the load path', 'Current flows along an unintended route'][scenario] },
+    ]} />
+  </>
 }
 
 export function Coordination({ values: [mode] }: ActivityProps) {
   const selective = mode===0
-  return <Frame label="Coordination outcome comparison"
+  return <><Frame label="Coordination outcome comparison"
     summary={selective?'Only the affected branch is isolated in the selective outcome. The unaffected branch stays available.':'The common path is interrupted in the nonselective outcome. Both branches lose supply in the fictional comparison.'}>
     <text x="28" y="36">{selective?'Selective outcome':'Nonselective outcome'}</text>
     <rect x="28" y="85" width="108" height="56" rx="7" fill="var(--surface)" stroke="var(--muted)"/>
@@ -42,4 +49,10 @@ export function Coordination({ values: [mode] }: ActivityProps) {
     <text x="312" y="181">Affected · interrupted</text>
     <text x="29" y="213">Gap · interrupted path</text>
   </Frame>
+    <SystemStudyReadout title="Availability after interruption" metrics={[
+      { label: 'Branches supplied', value: selective ? '1 of 2' : '0 of 2', emphasis: true },
+      { label: 'Affected branch', value: 'Interrupted' },
+      { label: 'Unaffected branch', value: selective ? 'Supplied' : 'Interrupted' },
+    ]} />
+  </>
 }
