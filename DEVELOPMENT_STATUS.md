@@ -748,3 +748,32 @@ The `/learn/wattmeter` lesson uses a green industrial power meter with distinct 
 The 688,608-byte GLB has 14 selectable components, 25,254 triangles, 16 materials and three clips. The Wattmeter folder contains the editable asset, metadata, assembled, exploded and cutaway renders, and numbered backups.
 
 Independent Blender re-import passed. Desktop and mobile Chromium verified all three watts and volt-ampere comparisons, the cabinet poses, operating clip and fallback renders. Assessment, browser-local progress, ESLint, TypeScript, production build and the Wrangler dry run passed. A separate file audit matched all 11 Phase 3 web GLBs to their native exports and verified component metadata, preview files and backup presence.
+
+Pushed as `7d113bd`.
+
+### E and F — Scientific simulations
+
+| Lesson route | Updated activity |
+| --- | --- |
+| `/learn/geothermal-energy` | Animated heat-source, transfer and useful-output stages with a description of the energy at the selected stage. |
+| `/learn/renewable-energy-conversion` | Input, converted output and remainder are shown as proportional branches and synchronized readouts against the existing fictional fractions. |
+| `/learn/introduction-to-inverters` | Live cursor voltage, steady DC and alternating AC traces, and visible extrema in normalized units. |
+| `/learn/electrical-measurement-fundamentals` | Unit-aware comparisons of four samples per quantity, with the selected reading and sample range. |
+| `/learn/measurement-accuracy-and-uncertainty` | Ordered samples, a binned distribution, signed mean error, sample spread and an illustrative standard-error band. |
+
+The five activities use SVG and reuse the original controls and mathematical relationships. Desktop and mobile Chromium exercised every scenario and unit, including conservation of the fictional energy balance, signed waveform extrema, and the separate effects of noise, count and offset. The 39 registered lesson flows and legacy induction assessment passed, including navigation, bookmarks, quiz feedback and browser-local progress. The nine Phase 2 science tests, curriculum navigation, progress migration, import/export and reset also passed.
+
+### Active MVP coverage
+
+| Category | Active lessons | Verified Blender lesson routes | Reviewed science lessons |
+| --- | ---: | ---: | ---: |
+| Electrical Machines | 8 | 8 | 0 |
+| Power Systems | 8 | 3 | 5 |
+| Electrical Protection | 8 | 4 | 4 |
+| Electrical Instrumentation | 8 | 6 | 2 |
+| Renewable Energy | 8 | 5 | 3 |
+| **Total** | **40** | **26** | **14** |
+
+The registry and inventory list 29 unique GLBs. Three assets share the substation lesson as additional studies covering the current transformer, voltage transformer and disconnect switch. The seven Coming Soon categories retain their archived material and current access rules. [Curriculum inventory](CURRICULUM_INVENTORY.md)
+
+The Phase 3 local asset root contains 11 editable Blender masters, three studio previews per equipment model, metadata, versioned backups and asset reports. Their runtime GLBs total 7,951,768 bytes and load by lesson. The local development logs hold before-and-after screenshots, asset SHA-256 verification and lesson-by-lesson test evidence. [Blender workflow](BLENDER_WORKFLOW.md)
