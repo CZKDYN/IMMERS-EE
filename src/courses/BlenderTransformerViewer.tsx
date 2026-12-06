@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Blend, Eye, EyeOff, Maximize, Minimize, Moon, PanelTop, Pause, Play, RotateCcw, Sun } from 'lucide-react'
+import { Blend, Crosshair, Eye, EyeOff, Maximize, Minimize, Moon, PanelTop, Pause, Play, RotateCcw, Sun } from 'lucide-react'
 import {
   componentInPose, defaultTransformerPart, loadTransformerManifest, operationInPose, resolveTransformerSelection, transformerAssetPath,
   type TransformerManifest, type TransformerPart, type TransformerPose,
@@ -55,6 +55,7 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
   const [selected, select] = useState(initialPart ?? asset?.defaultParts[pose] ?? 'main_tank')
   const [theme, setTheme] = useState<ViewerLighting>('studio')
   const [labelsShown, setLabelsShown] = useState(true)
+  const [selectedLabelOnly, setSelectedLabelOnly] = useState(false)
   const [playback, setPlayback] = useState<Playback>('idle')
   const [operating, setOperating] = useState<'off' | 'playing' | 'paused'>('off')
   const [nativeFullscreen, setNativeFullscreen] = useState(false)
@@ -112,7 +113,9 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
 
   useEffect(() => { if (ready) renderer.current?.setPose(pose, animatePose.current) }, [pose, ready])
   useEffect(() => { if (ready) renderer.current?.setSelected(shownSelection) }, [shownSelection, ready])
-  useEffect(() => { if (ready) renderer.current?.setLabels(labelsShown) }, [labelsShown, ready])
+  useEffect(() => {
+    if (ready) renderer.current?.setLabels(labelsShown ? selectedLabelOnly ? 'selected' : 'all' : 'off')
+  }, [labelsShown, ready, selectedLabelOnly])
   useEffect(() => { if (ready) renderer.current?.setLighting(theme) }, [theme, ready])
   useEffect(() => { if (ready) renderer.current?.setOperating(operating) }, [operating, ready])
   useEffect(() => {
@@ -206,6 +209,7 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
     choosePose(asset?.initialPose ?? 'assembled')
     setOperating('off')
     setLabelsShown(true)
+    setSelectedLabelOnly(false)
     setTheme('studio')
     renderer.current?.moveCamera('Reset camera')
   }
@@ -246,6 +250,11 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
             {theme === 'studio' ? <Moon size={17} aria-hidden="true" /> : <Sun size={17} aria-hidden="true" />}</button>}
           {ready && <button type="button" aria-label="Labels" aria-pressed={labelsShown} title={labelsShown ? 'Hide labels' : 'Show labels'}
             onClick={() => setLabelsShown(!labelsShown)}>{labelsShown ? <Eye size={17} aria-hidden="true" /> : <EyeOff size={17} aria-hidden="true" />}</button>}
+          {ready && <button type="button" aria-label="Selected label only" aria-pressed={selectedLabelOnly && labelsShown}
+            title={selectedLabelOnly && labelsShown ? 'Show all available callouts' : 'Show the selected component label'}
+            onClick={() => { setSelectedLabelOnly(!selectedLabelOnly || !labelsShown); setLabelsShown(true) }}>
+            <Crosshair size={17} aria-hidden="true" />
+          </button>}
           <button type="button" aria-label={open ? 'Exit fullscreen' : 'Fullscreen'} title={open ? 'Exit fullscreen' : 'Fullscreen'}
             onClick={() => void toggleFullscreen()}>{open ? <Minimize size={17} aria-hidden="true" /> : <Maximize size={17} aria-hidden="true" />}</button>
         </div>
@@ -265,7 +274,9 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
       </div>
       {ready && <div className="transformer-camera-tools machine-tools" role="group" aria-label="Camera and animation">
         {transformerCameraActions.map(command => <button className="button secondary" key={command} type="button"
-          onClick={() => renderer.current?.moveCamera(command)}>{command === 'Reset camera' && <RotateCcw size={13} aria-hidden="true" />}{command}</button>)}
+          title={command} onClick={() => renderer.current?.moveCamera(command)}>
+          {command === 'Reset camera' && <RotateCcw size={13} aria-hidden="true" />}{command}
+        </button>)}
         {pose !== 'cutaway' && <button className="button secondary transformer-play" type="button" onClick={togglePlayback}>
           {playback === 'playing' ? <><Pause size={14} aria-hidden="true" />Pause assembly animation</> :
             <><Play size={14} aria-hidden="true" />Play assembly animation</>}</button>}

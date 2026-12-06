@@ -799,3 +799,9 @@ Direct navigation to the induction motor loaded the GLB viewer but omitted the l
 The induction lesson now imports its own layout rules. The home-page procedural model owns a separate viewer stylesheet. Both lesson implementations use the same centered shell with breadcrumbs, category and progress, bookmark control, assessment entry and links to adjacent lessons. The interaction area has a wide model column and supporting lesson guidance beside it on desktop. At smaller widths the panels stack. The existing induction section history, explanations, equipment selection and assessment route remain in use.
 
 The layout regression test passed in Vite development and production preview. It covers all 40 direct lesson routes at 390 and 1440 px, plus representative routes at 360, 768, 1024 and 1920 px. The test checks the legacy stylesheet, centered widths, overflow, bookmark keyboard focus and persistence, and the induction assessment link.
+
+### D · Equipment framing and callouts
+
+The viewer frames the active model using its projected part bounds and the existing pose-specific camera presets. Component labels look for nearby free space along the projected equipment outline, skip crowded positions, and leave instrument screens clear. Students can show all available labels, pin the selected label, or hide labels. The GLB masters and exports retain their verified geometry.
+
+Desktop and mobile equipment checks passed for the induction motor, electrical generator, oscilloscope and substation, including fallbacks, camera controls, label limits and fullscreen. Emulated touch orbit and camera reset passed on the induction motor, transformer, PV panel, multimeter and oscilloscope.

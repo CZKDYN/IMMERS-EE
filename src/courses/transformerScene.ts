@@ -5,6 +5,7 @@ import { disposeMaterials, surfaceTexture } from '../modelDetails'
 import { configureStudioRenderer, lightStudio } from '../studio'
 import { operationInPose, readTransformerModel, transformerAssetPath, type TransformerManifest, type TransformerPose } from './transformerAsset'
 import { createTransformerCallouts } from './transformerCallouts'
+import { projectedEquipment } from './viewerFraming'
 import { mountInstrumentScreen, type InstrumentScreenMount, type InstrumentScreenReading } from './instrumentScreen'
 
 export type ViewerLighting = 'studio' | 'dark'
@@ -129,7 +130,9 @@ export async function createTransformerScene(options: Options) {
   controls.maxPolarAngle = Math.PI * 0.94
   controls.touches.ONE = THREE.TOUCH.ROTATE
   controls.touches.TWO = THREE.TOUCH.DOLLY_PAN
-  const overlay = createTransformerCallouts(labels, manifest, nodes, select, screenMount)
+  model.updateMatrixWorld(true)
+  const footprint = projectedEquipment(nodes, new Set(manifest.operation?.visibility))
+  const overlay = createTransformerCallouts(labels, manifest, nodes, select, footprint, screenMount)
   const screenPart = screenMount && nodes.get(screenMount.part)
   const updateScreen = screenMount && screenPart && mountInstrumentScreen(screenPart, screenMount)
   const selector = screenMount?.selectorPart && nodes.get(screenMount.selectorPart)
@@ -150,7 +153,7 @@ export async function createTransformerScene(options: Options) {
 
   let pose: TransformerPose = 'assembled'
   let selected = 'main_tank'
-  let labelVisibility = true
+  let labelVisibility: 'all' | 'selected' | 'off' = 'all'
   let playable = false
   let operating = false
   let operatingVisible = false
@@ -169,6 +172,7 @@ export async function createTransformerScene(options: Options) {
   let height = 0
   let pixelRatio = 0
   let viewSpan = manifest.states.assembled.cameraHint.verticalSpan
+  let framingDirty = true
   let visibleMeshes: THREE.Mesh[] = []
   const reducedQuality = window.matchMedia('(pointer: coarse)').matches || navigator.hardwareConcurrency <= 4
   const cameraPosition = new THREE.Vector3()
@@ -177,9 +181,9 @@ export async function createTransformerScene(options: Options) {
   const nextTarget = new THREE.Vector3()
   const worldUp = new THREE.Vector3(0, 1, 0)
 
-  function fitProjection() {
+  function fitProjection(correction = 1) {
     const aspect = width / height || 1
-    const span = viewSpan * Math.max(1, 1.17 / aspect)
+    const span = viewSpan * Math.max(1, 1.17 / aspect) * correction
     camera.top = span * 0.5
     camera.bottom = -camera.top
     camera.right = camera.top * aspect
@@ -199,6 +203,7 @@ export async function createTransformerScene(options: Options) {
     camera.zoom = 1
     fitProjection()
     camera.lookAt(controls.target)
+    framingDirty = true
   }
 
   function invalidate() {
@@ -231,6 +236,7 @@ export async function createTransformerScene(options: Options) {
       renderer.setPixelRatio(density)
       renderer.setSize(w, h, false)
       fitProjection()
+      framingDirty = true
     }
     return true
   }
@@ -258,6 +264,16 @@ export async function createTransformerScene(options: Options) {
       renderer.shadowMap.needsUpdate = true
       lastShadow = now
       shadowDirty = false
+    }
+    if (atHome && !playable && framingDirty) {
+      model.updateMatrixWorld(true)
+      camera.updateMatrixWorld()
+      const rect = footprint(camera, 2, 2)
+      if (rect) {
+        const extent = Math.max(1 - rect.left, rect.right - 1, 1 - rect.top, rect.bottom - 1)
+        fitProjection(THREE.MathUtils.clamp(extent / .86, .88, 1.45))
+      }
+      framingDirty = false
     }
     renderer.render(scene, camera)
     overlay.draw(camera, pose, selected, labelVisibility)
@@ -490,7 +506,7 @@ export async function createTransformerScene(options: Options) {
       }
       if (updateScreen && updateScreen(reading)) invalidate()
     },
-    setLabels(show: boolean) { labelVisibility = show; invalidate() },
+    setLabels(show: 'all' | 'selected' | 'off') { labelVisibility = show; invalidate() },
     setLighting(preset: ViewerLighting) {
       renderer.toneMappingExposure = preset === 'studio' ? 1.12 : 0.95
       scene.environmentIntensity = preset === 'studio' ? 0.78 : 0.58

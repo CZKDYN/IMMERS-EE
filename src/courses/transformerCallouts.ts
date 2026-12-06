@@ -1,9 +1,51 @@
 import { Vector3, type Camera, type Object3D } from 'three'
 import { transformerCalloutIds, type TransformerManifest, type TransformerPose } from './transformerAsset'
 import type { InstrumentScreenMount } from './instrumentScreen'
+import type { Rectangle } from './viewerFraming'
+
+type Point = { x: number; y: number }
+type LabelMode = 'all' | 'selected' | 'off'
+const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value))
+
+function overlap(a: Rectangle, b: Rectangle, gap = 0) {
+  return Math.max(0, Math.min(a.right + gap, b.right) - Math.max(a.left - gap, b.left))
+    * Math.max(0, Math.min(a.bottom + gap, b.bottom) - Math.max(a.top - gap, b.top))
+}
+
+function locateLabel(anchor: Point, viewport: Rectangle, model: Rectangle, screen: Rectangle | undefined,
+  occupied: readonly Rectangle[], width: number, height: number, maxLength: number) {
+  const gap = 10
+  const { x, y } = anchor
+  const shift = height + 7
+  const sides = [
+    [model.left - width - gap, y - height / 2, 0, shift],
+    [model.right + gap, y - height / 2, 0, shift],
+    [x - width / 2, model.top - height - gap, width / 2, 0],
+    [x - width / 2, model.bottom + gap, width / 2, 0],
+    [x - width - 22, y - height / 2, 0, shift],
+    [x + 22, y - height / 2, 0, shift],
+  ]
+  let best: { rect: Rectangle; end: Point; length: number; cost: number } | undefined
+  for (const [left, top, dx, dy] of sides) {
+    for (const slot of [0, -1, 1, -2, 2, -3, 3]) {
+      const l = clamp(left + dx * slot, viewport.left, viewport.right - width)
+      const t = clamp(top + dy * slot, viewport.top, viewport.bottom - height)
+      const rect = { left: l, top: t, right: l + width, bottom: t + height }
+      if (screen && overlap(rect, screen, 5) || occupied.some(other => overlap(rect, other, 5))) continue
+      const end = { x: clamp(x, rect.left, rect.right), y: clamp(y, rect.top, rect.bottom) }
+      const length = Math.hypot(end.x - x, end.y - y)
+      if (length < 10 || length > maxLength) continue
+      const cost = length + overlap(rect, model) / (width * height) * 92
+      if (!best || cost < best.cost) best = { rect, end, length, cost }
+    }
+  }
+  return best
+}
 
 export function createTransformerCallouts(layer: HTMLElement, manifest: TransformerManifest,
-  nodes: Map<string, Object3D>, select: (id: string) => void, screen?: InstrumentScreenMount) {
+  nodes: Map<string, Object3D>, select: (id: string) => void,
+  footprint: (camera: Camera, width: number, height: number) => Rectangle | undefined,
+  screen?: InstrumentScreenMount) {
   const screenNode = screen && nodes.get(screen.part)
   const labels = new Map(manifest.components.map(part => {
     const leader = document.createElement('span')
@@ -42,76 +84,43 @@ export function createTransformerCallouts(layer: HTMLElement, manifest: Transfor
     return { left, top, right, bottom }
   }
 
-  function draw(camera: Camera, pose: TransformerPose, selected: string, enabled: boolean) {
-    layer.hidden = !enabled
-    if (!enabled) return
+  function draw(camera: Camera, pose: TransformerPose, selected: string, mode: LabelMode) {
+    layer.hidden = mode === 'off'
+    if (mode === 'off') return
     const width = layer.clientWidth
     const height = layer.clientHeight
     if (!width || !height) return
     const compact = width < 580
     const inset = compact ? 7 : 12
-    const labelWidth = Math.round(Math.min(compact ? 115 : 154, width * (compact ? 0.30 : 0.24)))
-    const labelHeight = compact ? 36 : 38
-    const pitch = labelHeight + 7
+    const labelWidth = Math.round(Math.min(compact ? 118 : 151, width * (compact ? 0.34 : 0.22)))
+    const labelHeight = compact ? 42 : 38
+    const model = footprint(camera, width, height)
+    if (!model) return
+    const viewport = { left: inset, top: inset, right: width - inset, bottom: height - inset }
     const display = displayBounds(camera, width, height)
-    const left: { id: string; x: number; y: number }[] = []
-    const right: typeof left = []
+    const occupied: Rectangle[] = []
     const positioned = new Set<string>()
 
-    for (const id of transformerCalloutIds(pose, selected, compact, manifest.states[pose].callouts)) {
+    const ids = mode === 'selected' ? [selected] : transformerCalloutIds(pose, selected, compact, manifest.states[pose].callouts)
+    for (const id of ids) {
       const label = labels.get(id)
       if (!label?.node?.visible) continue
       label.node.localToWorld(projected.fromArray(label.anchor)).project(camera)
       if (Math.max(Math.abs(projected.x), Math.abs(projected.y), Math.abs(projected.z)) > 1) continue
       const x = (projected.x + 1) * width / 2
       const y = (1 - projected.y) * height / 2
-      const lane = x < width * 0.47 ? left : right
-      lane.push({ id, x, y })
+      const placement = locateLabel({ x, y }, viewport, model, display, occupied, labelWidth, labelHeight, id === selected ? 190 : 152)
+      if (!placement) continue
+      const { rect, end, length } = placement
+      Object.assign(label.button.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${labelWidth}px`, height: `${labelHeight}px` })
+      Object.assign(label.leader.style, { left: `${x}px`, top: `${y}px`,
+        width: `${length}px`, transform: `rotate(${Math.atan2(end.y - y, end.x - x)}rad)` })
+      label.button.setAttribute('aria-pressed', String(id === selected))
+      label.leader.dataset.selected = String(id === selected)
+      label.leader.hidden = label.button.hidden = false
+      occupied.push(rect)
+      positioned.add(id)
     }
-
-    function layout(points: typeof left, alignLeft: boolean) {
-      const capacity = Math.max(1, Math.floor((height - 2 * inset + 7) / pitch))
-      const active = points.slice(0, capacity).sort((a, b) => a.y - b.y)
-      const leftEdge = alignLeft ? inset : width - inset - labelWidth
-      const lineEnd = alignLeft ? leftEdge + labelWidth : leftEdge
-      function place(point: typeof left[number], top: number) {
-        const label = labels.get(point.id)!
-        Object.assign(label.button.style, { left: `${leftEdge}px`, top: `${top}px`,
-          width: `${labelWidth}px`, height: `${labelHeight}px` })
-        const dx = lineEnd - point.x
-        const dy = top + labelHeight / 2 - point.y
-        Object.assign(label.leader.style, { left: `${point.x}px`, top: `${point.y}px`,
-          width: `${Math.hypot(dx, dy)}px`, transform: `rotate(${Math.atan2(dy, dx)}rad)` })
-        label.button.setAttribute('aria-pressed', String(point.id === selected))
-        label.leader.dataset.selected = String(point.id === selected)
-        label.leader.hidden = label.button.hidden = false
-        positioned.add(point.id)
-      }
-      if (display && leftEdge <= display.right && leftEdge + labelWidth >= display.left) {
-        const slots: number[] = []
-        for (let top = Math.min(display.top - pitch, height - inset - labelHeight); top >= inset; top -= pitch) slots.push(top)
-        for (let top = Math.max(inset, display.bottom + 7); top <= height - inset - labelHeight; top += pitch) slots.push(top)
-        for (const point of points) {
-          if (!slots.length) break
-          const ideal = point.y - labelHeight / 2
-          let nearest = 0
-          for (const [index, slot] of slots.entries()) {
-            if (Math.abs(slot - ideal) < Math.abs(slots[nearest] - ideal)) nearest = index
-          }
-          place(point, slots.splice(nearest, 1)[0])
-        }
-        return
-      }
-      let previousTop = inset - pitch
-      for (const [i, point] of active.entries()) {
-        const lastSlot = height - inset - labelHeight - (active.length - 1 - i) * pitch
-        const top = Math.max(previousTop + pitch, Math.min(lastSlot, point.y - labelHeight / 2))
-        previousTop = top
-        place(point, top)
-      }
-    }
-    layout(left, true)
-    layout(right, false)
     for (const [id, label] of labels) {
       if (!positioned.has(id)) label.leader.hidden = label.button.hidden = true
     }

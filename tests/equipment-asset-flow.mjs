@@ -352,6 +352,22 @@ try {
     await button('Zoom in').click()
     await button('Pan left').click()
     await button('Reset camera').click()
+    const visibleCallouts = viewer.locator('button.transformer-callout:visible')
+    await visibleCallouts.first().waitFor()
+    assert.ok(await visibleCallouts.evaluateAll(labels => labels.every((label, index) => {
+      const a = label.getBoundingClientRect()
+      return labels.slice(index + 1).every(other => {
+        const b = other.getBoundingClientRect()
+        return a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom
+      })
+    })), 'visible component callouts do not overlap')
+    assert.ok(await viewer.locator('.transformer-leader:visible').evaluateAll(lines =>
+      lines.every(line => parseFloat(line.style.width) <= 190.1)), 'leader lines stay close to the equipment')
+    await button('Selected label only').click()
+    await page.waitForFunction(() => {
+      const labels = [...document.querySelectorAll('.transformer-callout')].filter(label => label.getClientRects().length)
+      return labels.length === 1 && labels[0].getAttribute('aria-pressed') === 'true'
+    })
     await button('Labels').click()
     await viewer.locator('button.transformer-callout:visible').first().waitFor({ state: 'hidden' })
     await button('Use dark viewer').click()
