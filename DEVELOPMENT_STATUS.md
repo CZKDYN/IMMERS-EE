@@ -668,3 +668,13 @@ The `/learn/wind-energy-systems` lesson uses a geared turbine with three swept c
 The 628,420-byte GLB contains 14 selectable meshes, 21,134 triangles, 11 materials and three clips. The editable model and three studio renders are in the Wind Energy Systems folder.
 
 Blender re-import, desktop and mobile Chromium, all pose fallbacks, rotor motion and the cubic readout passed. The original assessment and saved progress, linting, type-checking, the production build and the Wrangler dry run passed.
+
+Pushed as `07df2f2`.
+
+### B2 — Hydroelectric teaching unit
+
+The `/learn/hydroelectric-energy` activity uses a fictional teaching skid with a sectioned waterway, guide vanes, bronze runner, coupled shaft and generator rotor and windings. The final Blender revision opens the outlet and details the generator endplates. The original relative-flow slider synchronizes the water marker, runner, shaft and generator rotor with the lesson’s 0.7 × flow output.
+
+The 895,420-byte GLB contains 16 selectable meshes, 31,853 triangles, 15 materials and three clips. The native master, three studio renders and backups through v007 are in the Hydroelectric Energy folder.
+
+The final model passed independent Blender re-import. Desktop and mobile Chromium verified the water-flow response, three poses, output readout, viewer controls and WebGL fallbacks. The assessment, local progress, ESLint, TypeScript, production build and Wrangler dry run passed.

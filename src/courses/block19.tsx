@@ -3,7 +3,8 @@ import { FlowDiagram } from './FlowDiagram'
 import type { ActivityProps } from './types'
 
 const Viewer=lazy(()=>import('./HydroStorageViewer'))
-export const Hydro=(props:ActivityProps)=><Viewer {...props} kind="hydro"/>
+const HydroViewer=lazy(()=>import('./HydroAssetViewer'))
+export const Hydro=(props:ActivityProps)=><HydroViewer {...props}/>
 export const Storage=(props:ActivityProps)=><Viewer {...props} kind="storage"/>
 
 const notes=[

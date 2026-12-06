@@ -40,6 +40,8 @@ const assets = {
     component: 'junction', slider: 'Incident light', solarCell: true },
   'wind-energy-systems': { name: 'Wind turbine', slug: 'wind-energy-systems',
     component: 'gearset', slider: 'Relative wind speed', windControl: true },
+  'hydroelectric-energy': { name: 'Hydroelectric teaching unit', slug: 'hydroelectric-energy',
+    component: 'runner', slider: 'Relative water flow', hydroControl: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -79,7 +81,7 @@ try {
     let observedFrame
     const slider = asset.slider ? page.getByRole('slider', { name: asset.slider }) : null
     if (slider) {
-      await slider.press(asset.windControl ? 'Home' : 'End')
+      await slider.press(asset.windControl || asset.hydroControl ? 'Home' : 'End')
     } else if (asset.breakerControl) {
       await page.getByLabel('Observed state').selectOption('1')
       await page.getByText('Continuity = 0', { exact: true }).waitFor()
@@ -201,6 +203,25 @@ try {
         ?.getAttribute('transform') !== still, transform)
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
       assert.ok(!rest.equals(await canvas.screenshot()), 'rotor blades turn during playback')
+      await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    }
+    if (asset.hydroControl) {
+      const diagram = page.getByRole('img', { name: 'Hydroelectric conversion path and relative output' })
+      await diagram.getByText('Output · 0 pu', { exact: true }).waitFor()
+      assert.equal(await options.locator('option[value="water_marker"]').count(), 0)
+      await slider.fill('0.5')
+      await diagram.getByText('Output · 0.35 pu', { exact: true }).waitFor()
+      await options.locator('option[value="water_marker"]').waitFor({ state: 'attached' })
+      await slider.press('End')
+      await diagram.getByText('Output · 0.7 pu', { exact: true }).waitFor()
+      await canvas.scrollIntoViewIfNeeded()
+      const rest = await canvas.screenshot()
+      const turn = await diagram.locator('path[transform]').getAttribute('transform')
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await page.waitForFunction(still => document.querySelector('svg[aria-label="Hydroelectric conversion path and relative output"] path[transform]')
+        ?.getAttribute('transform') !== still, turn)
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      assert.ok(!rest.equals(await canvas.screenshot()), 'water markers and runner move during playback')
       await page.getByRole('button', { name: 'Pause', exact: true }).click()
     }
     if (asset.alternate) {
