@@ -728,3 +728,13 @@ The `/learn/digital-multimeter` lesson uses a handheld instrument with a ribbed 
 The GLB is 559,072 bytes with 13 selectable components, 19,567 triangles, 17 materials and three clips. The master, three studio renders and numbered backups are stored in the Digital Multimeter folder.
 
 Independent Blender re-import and studio review passed. Desktop and mobile Chromium verified the three mode readings, screen updates, poses, animation, WebGL fallbacks, assessment and learning progress. ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `6ea9fef`.
+
+### D2 — Digital storage oscilloscope
+
+The `/learn/oscilloscope` lesson uses a bench scope with a carrying grip, grouped channel controls, and sections for acquisition and timebase processing. The mounted waveform and accessible graph use the lesson's original periodic signal. Both respond to amplitude, frequency and playback over the same two-unit window.
+
+The 1,298,368-byte GLB contains 14 selectable components, 49,300 triangles, 17 materials and three clips. The editable Oscilloscope asset and three renders are saved with numbered checkpoints.
+
+Separate Blender re-import and multi-angle review passed. Desktop and mobile Chromium verified the embedded waveform, amplitude and frequency, playback, the three poses, the conceptual cutaway animation and the fallback images. The assessment, saved progress, ESLint, TypeScript, production build and Wrangler dry run passed.

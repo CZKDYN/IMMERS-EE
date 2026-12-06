@@ -7,10 +7,10 @@ The curriculum registry exposes **40 lessons** across **5 active categories**. 2
 | Electrical Machines | 8 | 8 | 0 | 8 |
 | Power Systems | 8 | 3 | 5 | 3 |
 | Electrical Protection | 8 | 4 | 4 | 4 |
-| Electrical Instrumentation | 8 | 6 | 2 | 4 |
+| Electrical Instrumentation | 8 | 6 | 2 | 5 |
 | Renewable Energy | 8 | 5 | 3 | 5 |
 
-Timed activities retain play, pause and reset controls. The inventory lists 24 Blender lessons across the MVP and three additional equipment studies inside the substation lesson. Power Systems and Electrical Protection cover seven equipment lessons with Blender models and nine lessons with upgraded scientific visualizations.
+Timed activities retain play, pause and reset controls. The inventory lists 25 Blender lessons across the MVP and three additional equipment studies inside the substation lesson. Power Systems and Electrical Protection cover seven equipment lessons with Blender models and nine lessons with upgraded scientific visualizations.
 
 ## Electrical Machines
 
@@ -60,7 +60,7 @@ Timed activities retain play, pause and reset controls. The inventory lists 24 B
 | Ammeter · `/learn/ammeter` | 3D equipment | Synthetic current sample | `/learn/ammeter/quiz` · 5 questions | [Blender digital current indicator](public/models/ammeter/ammeter.glb) (408,012 bytes) with a responsive screen, selectable shunt and conceptual sensing animation. |
 | Ohmmeter · `/learn/ohmmeter` | 3D equipment | Synthetic resistance sample | `/learn/ohmmeter/quiz` · 5 questions | [Blender resistance meter](public/models/ohmmeter/ohmmeter.glb) (863,280 bytes) with an indexed wheel, responsive resistance display and selectable reference network. |
 | Digital multimeter · `/learn/digital-multimeter` | 3D equipment | Simulated display example | `/learn/digital-multimeter/quiz` · 5 questions | [Blender handheld multimeter](public/models/digital-multimeter/digital-multimeter.glb) (559,072 bytes) with a moving mode selector, three synthetic units and an internal measurement study. |
-| Oscilloscope · `/learn/oscilloscope` | 3D equipment · timed | Peak amplitude, Frequency | `/learn/oscilloscope/quiz` · 5 questions | Oscilloscope housing and live synthetic waveform. Existing procedural activity. Browser lesson and assessment passed. Blender upgrade pending. |
+| Oscilloscope · `/learn/oscilloscope` | 3D equipment · timed | Peak amplitude, Frequency | `/learn/oscilloscope/quiz` · 5 questions | [Blender storage oscilloscope](public/models/oscilloscope/oscilloscope.glb) (1,298,368 bytes) with an embedded live waveform and a cutaway of sample acquisition and timebase stages. |
 | Wattmeter · `/learn/wattmeter` | 3D equipment | Synthetic RMS dataset | `/learn/wattmeter/quiz` · 5 questions | Shared meter housing with power display and mode-specific face. Existing procedural activity. Browser lesson and assessment passed. Blender upgrade pending. |
 | Measurement accuracy and uncertainty · `/learn/measurement-accuracy-and-uncertainty` | Scientific visualization | Noise scale, Sample count, Added offset | `/learn/measurement-accuracy-and-uncertainty/quiz` · 5 questions | Retain the interactive scientific visualization and review it in its assigned phase. Browser lesson and assessment passed. Further simulation review is scheduled. |
 

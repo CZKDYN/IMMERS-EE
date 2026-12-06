@@ -1,0 +1,615 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "oscilloscope",
+  "lessonRoute": "/learn/oscilloscope",
+  "title": "Oscilloscope",
+  "modelFile": "oscilloscope.glb",
+  "editableFile": "oscilloscope.blend",
+  "rootNodeName": "ImmersEE Oscilloscope",
+  "operation": {
+    "clip": "Sample acquisition and timebase",
+    "visibility": [
+      "signal_marker"
+    ],
+    "state": "cutaway",
+    "description": "The marker connects the fictional acquisition and timebase stages to the waveform display."
+  },
+  "obscuredInAssembled": [
+    "board",
+    "acquisition",
+    "timebase"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Digital Storage Oscilloscope",
+        "frame": 1,
+        "camera": "Camera | Assembled.026"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "acquisition",
+        "bezel",
+        "board",
+        "channels",
+        "cover",
+        "display",
+        "feet",
+        "handle",
+        "housing",
+        "knobs",
+        "timebase",
+        "vent"
+      ],
+      "callouts": [
+        "display",
+        "knobs",
+        "channels",
+        "cover",
+        "handle"
+      ],
+      "cameraHint": {
+        "position": [
+          6.0874924659729,
+          7.1988911628723145,
+          14.989039421081543
+        ],
+        "target": [
+          0.08749233186244965,
+          1.2988907098770142,
+          -0.010960614308714867
+        ],
+        "verticalSpan": 4.1402913792928056
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Digital Storage Oscilloscope",
+        "frame": 95,
+        "camera": "Camera | Exploded.026"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "acquisition",
+        "bezel",
+        "board",
+        "channels",
+        "cover",
+        "display",
+        "feet",
+        "handle",
+        "housing",
+        "knobs",
+        "timebase",
+        "vent"
+      ],
+      "callouts": [
+        "display",
+        "timebase",
+        "acquisition",
+        "board",
+        "knobs",
+        "handle"
+      ],
+      "cameraHint": {
+        "position": [
+          7.1423516273498535,
+          11.945956230163574,
+          15.037314414978027
+        ],
+        "target": [
+          -0.057648006826639175,
+          1.6459565162658691,
+          0.03731420636177063
+        ],
+        "verticalSpan": 6.397303268432617
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Digital Storage Oscilloscope Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.026"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "acquisition",
+        "board",
+        "display",
+        "feet",
+        "section_housing",
+        "timebase",
+        "vent"
+      ],
+      "callouts": [
+        "display",
+        "timebase",
+        "acquisition",
+        "board",
+        "section_housing"
+      ],
+      "cameraHint": {
+        "position": [
+          8.66202163696289,
+          18.62740707397461,
+          11.09426212310791
+        ],
+        "target": [
+          0.06202125549316406,
+          1.2274072170257568,
+          -0.10573815554380417
+        ],
+        "verticalSpan": 5.336795346577962
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "acquisition",
+      "nodeName": "OSCP | Conceptual input conversion module",
+      "educationalLabel": "Conceptual input conversion module",
+      "description": "This module represents conversion from a fictional continuous signal to discrete samples.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.21,
+        0.17,
+        0.1
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.055,
+          0.8884999623298645,
+          -0.41100000000000003
+        ],
+        "exploded": [
+          -1.895,
+          1.9784999623298645,
+          -0.791
+        ],
+        "cutaway": [
+          -1.055,
+          0.8884999623298645,
+          -0.41100000000000003
+        ]
+      }
+    },
+    {
+      "componentId": "bezel",
+      "nodeName": "OSCP | Recessed instrument face",
+      "educationalLabel": "Recessed instrument face",
+      "description": "The face separates the display, timebase controls and channel identifiers.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.315,
+          0.8727499999999999
+        ],
+        "exploded": [
+          -0.06,
+          1.085,
+          2.00275
+        ],
+        "cutaway": [
+          0,
+          1.315,
+          0.8727499999999999
+        ]
+      }
+    },
+    {
+      "componentId": "board",
+      "nodeName": "OSCP | Oscilloscope acquisition board",
+      "educationalLabel": "Oscilloscope acquisition board",
+      "description": "The shared board places conceptual acquisition and time-base stages in the same instrument.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        1.07,
+        0.052,
+        0.44
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.7132500009536743,
+          -0.16400000000000003
+        ],
+        "exploded": [
+          0.68,
+          1.2932500009536743,
+          -0.6940000000000001
+        ],
+        "cutaway": [
+          0,
+          0.7132500009536743,
+          -0.16400000000000003
+        ]
+      }
+    },
+    {
+      "componentId": "channels",
+      "nodeName": "OSCP | Function keys and channel wells",
+      "educationalLabel": "Function keys and channel wells",
+      "description": "The closed wells and keys identify controls on the fictional scope face.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.5071473734378815,
+          0.5669999867677689,
+          1.0205000000000002
+        ],
+        "exploded": [
+          -0.9871473734378815,
+          0.7169999867677689,
+          2.0505000000000004
+        ],
+        "cutaway": [
+          -0.5071473734378815,
+          0.5669999867677689,
+          1.0205000000000002
+        ]
+      }
+    },
+    {
+      "componentId": "cover",
+      "nodeName": "OSCP | Twin-vent top panel",
+      "educationalLabel": "Twin-vent top panel",
+      "description": "The removable top panel covers the model boards.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          2.305999997138977,
+          -0.06999999999999995
+        ],
+        "exploded": [
+          0.18,
+          3.495999997138977,
+          -0.37999999999999995
+        ],
+        "cutaway": [
+          0,
+          2.305999997138977,
+          -0.06999999999999995
+        ]
+      }
+    },
+    {
+      "componentId": "display",
+      "nodeName": "OSCP | Waveform screen and graticule",
+      "educationalLabel": "Waveform screen and graticule",
+      "description": "The screen plots the evolving normalized amplitude over a fixed two-unit time window.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.81,
+        0.26,
+        0.073
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.581,
+          1.424,
+          0.99
+        ],
+        "exploded": [
+          -1.391,
+          2.474,
+          1.55
+        ],
+        "cutaway": [
+          -0.581,
+          1.424,
+          0.99
+        ]
+      }
+    },
+    {
+      "componentId": "feet",
+      "nodeName": "OSCP | Molded bench feet",
+      "educationalLabel": "Molded bench feet",
+      "description": "The feet stabilize the teaching instrument.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.1245,
+          -0.04200000000000004
+        ],
+        "exploded": [
+          0,
+          -0.07550000000000001,
+          -0.30200000000000005
+        ],
+        "cutaway": [
+          0,
+          0.1245,
+          -0.04200000000000004
+        ]
+      }
+    },
+    {
+      "componentId": "handle",
+      "nodeName": "OSCP | Top carrying grip",
+      "educationalLabel": "Top carrying grip",
+      "description": "The top grip identifies the enclosure as a portable bench instrument.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          2.5708395795822145,
+          -0.293
+        ],
+        "exploded": [
+          0.11,
+          3.8008395795822145,
+          -0.45299999999999996
+        ],
+        "cutaway": [
+          0,
+          2.5708395795822145,
+          -0.293
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "OSCP | Cast bench enclosure",
+      "educationalLabel": "Cast bench enclosure",
+      "description": "The chassis supports the acquisition board and the virtual display.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.2285000000000001,
+          -0.056999999999999995
+        ],
+        "exploded": [
+          -0.56,
+          1.3485,
+          -0.607
+        ],
+        "cutaway": [
+          0,
+          1.2285000000000001,
+          -0.056999999999999995
+        ]
+      }
+    },
+    {
+      "componentId": "knobs",
+      "nodeName": "OSCP | Vertical and timebase knobs",
+      "educationalLabel": "Vertical and timebase knobs",
+      "description": "These controls represent the two distinct scope axes. The lesson sliders set their synthetic values.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.496999979019165,
+          1.273716,
+          1.12000000667572
+        ],
+        "exploded": [
+          2.336999979019165,
+          1.873716,
+          1.62000000667572
+        ],
+        "cutaway": [
+          1.496999979019165,
+          1.273716,
+          1.12000000667572
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "OSCP | Sectioned scope enclosure",
+      "educationalLabel": "Sectioned scope enclosure",
+      "description": "The chassis supports the acquisition board and the virtual display.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.2285000000000001,
+          -0.056999999999999995
+        ],
+        "exploded": [
+          0,
+          1.2285000000000001,
+          -0.056999999999999995
+        ],
+        "cutaway": [
+          0,
+          1.2285000000000001,
+          -0.056999999999999995
+        ]
+      }
+    },
+    {
+      "componentId": "signal_marker",
+      "nodeName": "OSCP | Conceptual data tracer",
+      "educationalLabel": "Conceptual data tracer",
+      "description": "The animated marker links the conceptual measurement stages.",
+      "group": "field",
+      "groupLabel": "Teaching overlay",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.006000034511089325,
+        -2.2351741790771484e-8,
+        0
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -1.18,
+          1.15,
+          -0.31
+        ],
+        "exploded": [
+          -1.18,
+          1.15,
+          -0.31
+        ],
+        "cutaway": [
+          -1.18,
+          1.15,
+          -0.31
+        ]
+      }
+    },
+    {
+      "componentId": "timebase",
+      "nodeName": "OSCP | Timebase and trace processor",
+      "educationalLabel": "Timebase and trace processor",
+      "description": "The timebase assigns a time position to each sample.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.22,
+        0.17,
+        0.19
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.0284999907016754,
+          0.9042499871253967,
+          -0.389
+        ],
+        "exploded": [
+          2.0484999907016754,
+          1.8442499871253966,
+          -0.659
+        ],
+        "cutaway": [
+          1.0284999907016754,
+          0.9042499871253967,
+          -0.389
+        ]
+      }
+    },
+    {
+      "componentId": "vent",
+      "nodeName": "OSCP | Rear ventilation grille",
+      "educationalLabel": "Rear ventilation grille",
+      "description": "The grilles define a heat-management area of the fictional scope housing.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.9100000000000001,
+          1.294,
+          -1.02325
+        ],
+        "exploded": [
+          1.29,
+          1.844,
+          -1.48325
+        ],
+        "cutaway": [
+          0.9100000000000001,
+          1.294,
+          -1.02325
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 1298368,
+    "componentNodes": 14,
+    "triangles": 49300,
+    "materials": 17
+  }
+}

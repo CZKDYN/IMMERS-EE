@@ -52,6 +52,7 @@ const assets = {
     reading: { control: 'Synthetic resistance sample', values: ['2.40 Ω', '4.70 Ω', '6.80 Ω', '8.20 Ω'] } },
   'digital-multimeter': { name: 'Digital multimeter', slug: 'digital-multimeter', component: 'sensing',
     reading: { control: 'Simulated display example', values: ['1.50 V', '0.60 A', '6.80 Ω'] } },
+  oscilloscope: { name: 'Oscilloscope', slug: 'oscilloscope', component: 'timebase', scopeControl: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -163,6 +164,33 @@ try {
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
       assert.ok(!pausedBalance.equals(await canvas.screenshot()), 'the energy indicator changes during replay')
       await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    } else if (asset.scopeControl) {
+      const trace = page.locator('[data-trace="oscilloscope"]')
+      const plot = page.getByRole('img', { name: 'Normalized oscilloscope trace' })
+      await button('Assembled').click()
+      await options.selectOption('display')
+      await canvas.scrollIntoViewIfNeeded()
+      const still = await canvas.screenshot()
+      const initialPath = await trace.getAttribute('d')
+      await page.getByRole('slider', { name: 'Peak amplitude' }).press('End')
+      await plot.getByText('Peak 1 pu', { exact: true }).waitFor()
+      const amplitudePath = await trace.getAttribute('d')
+      assert.notEqual(initialPath, amplitudePath)
+      await page.getByRole('slider', { name: 'Frequency' }).press('End')
+      await plot.getByText('Frequency 2 cycles / unit', { exact: true }).waitFor()
+      const frequencyPath = await trace.getAttribute('d')
+      assert.notEqual(amplitudePath, frequencyPath)
+      await canvas.scrollIntoViewIfNeeded()
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      observedFrame = await canvas.screenshot()
+      assert.ok(!still.equals(observedFrame), 'amplitude and frequency update the rendered waveform')
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await page.waitForFunction(path => document.querySelector('[data-trace="oscilloscope"]')?.getAttribute('d') !== path, frequencyPath)
+      await page.getByRole('button', { name: 'Pause', exact: true }).click()
+      await button('Play operating animation').click()
+      assert.equal(await button('Cutaway').getAttribute('aria-pressed'), 'true')
+      await options.locator('option[value="signal_marker"]').waitFor({ state: 'attached' })
+      await button('Pause operating animation').click()
     } else if (asset.reading) {
       const readout = page.getByRole('img', { name: asset.name + ' synthetic reading' })
       await button('Assembled').click()
