@@ -827,3 +827,21 @@ The category suite passed the nine Power Systems and Protection studies, all fiv
 Active activity implementations load by related lesson group. The lesson shell and assessment remain available while the lab loads. Standard playback has a labeled rate control, and pauses when the activity leaves the viewport or its tab is hidden. Interactive figures expose keyboard cursor movement and accessible values with units.
 
 The production check verified that the distribution transformer and oscilloscope still mount their separately lazy-loaded viewers. It also verified offscreen pause, resume, rate changes and reset. The local Wrangler Worker served direct and refreshed lesson and assessment routes with correct GLB responses. Wrangler finished its deployment dry run.
+
+### L · Browser acceptance and baseline comparison
+
+The production curriculum run passed all 40 lesson routes and assessments, search and navigation, archive handling, local progress, bookmark persistence, and 24 academic calculators. The science run passed all 14 standalone activities, generator synchronization and the playback lifecycle. The layout matrix exercised 360, 390, 768, 1024, 1440 and 1920 px and both site themes. The raw reports and paired browser captures use the verified Phase 3 build from `8af0647` as the baseline.
+
+Repeated solar-panel camera and pose changes uncovered a one-frame label collision caused by the site's reduced-motion rule starting CSS transitions on label position updates. Labels and leaders now update from a fixed origin with positional transitions disabled. The repeated solar test cleared both 390 and 1440 px. The viewer also reserves its camera and label controls during GLB loading. The mobile oscilloscope test held the GLB response and confirmed equal layout dimensions with the controls disabled and after they were enabled. Observed layout shift for that route fell from 0.197 to zero in the mobile benchmark.
+
+The main minified JavaScript chunk decreased from 586.9 kB to 551.2 kB. Median desktop induction-motor callout readiness improved from 5,955 to 4,661 ms and its longest observed callout decreased from 507 to 34 px. The tested 3D viewers all recorded zero idle draw calls. Mobile generator and oscilloscope callout readiness increased under software WebGL. The raw report retains load time, JavaScript heap, layout shifts and WebGL allocation counts for each sampled route.
+
+Blender MCP responded to a read-only scene check. The runtime audit found 29 distinct GLBs, including three additional substation studies, and all 202 local asset inventory entries matched their expected sizes. The runtime asset files and Cloudflare routing configuration match the Phase 3 Git tree. The original Blender files remain in their inventory locations.
+
+The equipment matrix passed desktop and mobile interaction and WebGL fallback on all 26 equipment lesson routes and the three substation studies. Five representative assets also passed emulated touch orbit and camera reset. The transformer tests validate rendered anchor locations and synchronized playback. The distribution-transformer check waits for its diagram to advance before sampling a model frame.
+
+### M · Release records and publication
+
+The local development logs contain the curriculum and asset audit, simulation inventory, browser test summary, raw benchmark, 12 pairs of screenshots and the Phase 4 delivery report. ESLint, TypeScript, the production build, local Workers routing and the Wrangler deployment dry run passed.
+
+GitHub requires reauthentication to publish `feature/blender-phase-04` and open its pull request. GitHub Actions and the hosted Cloudflare Workers preview will run after publication. Physical devices, Safari and Firefox, and independent instructional review remain part of preliminary evaluation.

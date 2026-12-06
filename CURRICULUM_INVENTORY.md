@@ -12,6 +12,8 @@ The curriculum registry exposes **40 lessons** across **5 active categories**. 2
 
 Timed activities retain play, pause and reset controls. All 26 equipment lesson routes use verified Blender assets. Three additional equipment studies share the substation route. All 14 science activities have reviewed interactive visualizations. Across the active curriculum, 29 distinct GLB assets support the 26 equipment routes and the three additional studies.
 
+Phase 4 uses a shared presentation on all 40 routes and audits both the 14 standalone science activities and the diagrams or readouts embedded in equipment lessons. The calculator inventory remains a separate set of 24 academic tools.
+
 ## Electrical Machines
 
 | Lesson and route | Activity | Lesson inputs | Assessment | Asset and next work |

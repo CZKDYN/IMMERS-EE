@@ -370,8 +370,15 @@ try {
     if (asset.housingControl) {
       await options.locator('option[value="energy_marker"]').waitFor({ state: 'attached' })
       const still = await canvas.screenshot()
+      const marker = page.getByRole('img', { name: 'Energy transfer through a distribution transformer' }).locator('circle[r="7"]')
+      const initialPosition = await marker.getAttribute('cx')
       await page.getByRole('button', { name: 'Play', exact: true }).click()
       await canvas.scrollIntoViewIfNeeded()
+      await page.waitForFunction(initial => {
+        const position = document.querySelector('svg[aria-label="Energy transfer through a distribution transformer"] circle[r="7"]')?.getAttribute('cx')
+        return position && position !== initial
+      }, initialPosition)
+      await canvas.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
       assert.ok(!still.equals(await canvas.screenshot()), 'the operating clip moves the energy marker')
       await page.getByRole('button', { name: 'Pause', exact: true }).click()
       await button('Cutaway').click()
