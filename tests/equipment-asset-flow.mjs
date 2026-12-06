@@ -28,6 +28,8 @@ const assets = {
     stageControl: 'Voltage transformer study stage', stageParts: ['feed', 'core', 'secondary'] },
   'disconnect-switch': { name: 'Disconnect switch', slug: 'disconnect-switch',
     component: 'link', route: 'electrical-substations', study: 'Disconnect switch', disconnectControl: true },
+  'electrical-substations': { name: 'Electrical substation', slug: 'electrical-substation',
+    component: 'secondary', energyPathControl: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -90,6 +92,17 @@ try {
       await page.getByRole('button', { name: 'Play', exact: true }).click()
       await canvas.scrollIntoViewIfNeeded()
       assert.ok(!pausedGap.equals(await canvas.screenshot()), 'playback rotates the arms')
+    } else if (asset.energyPathControl) {
+      const stage = page.getByLabel('Energy path segment')
+      for (const [value, part] of [[1, 'section_transformer'], [2, 'departure_bus'], [0, 'arrival_bus'], [1, 'section_transformer']]) {
+        await stage.selectOption(String(value))
+        await page.waitForFunction(id => document.querySelector('.transformer-inspector select')?.value === id, part)
+      }
+      await canvas.scrollIntoViewIfNeeded()
+      const pausedStage = await canvas.screenshot()
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await canvas.scrollIntoViewIfNeeded()
+      assert.ok(!pausedStage.equals(await canvas.screenshot()), 'playback moves the energy marker')
     } else if (asset.stageParts) {
       const stage = page.getByLabel(asset.stageControl)
       for (const value of [1, 2, 0, 1]) {
@@ -105,7 +118,8 @@ try {
     }
     await canvas.scrollIntoViewIfNeeded()
     assert.ok(!before.equals(await canvas.screenshot()), 'lesson modifies the model, not only the explanatory text')
-    if (asset.relayControl || asset.study) await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    if (asset.relayControl || asset.study || asset.energyPathControl)
+      await page.getByRole('button', { name: 'Pause', exact: true }).click()
     if (asset.alternate) {
       await options.selectOption('field_resultant')
       await page.getByLabel('Field representation').selectOption({ label: asset.alternate })

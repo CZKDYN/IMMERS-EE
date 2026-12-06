@@ -3,6 +3,7 @@ import { Frame } from './graphics'
 import type { ActivityProps } from './types'
 
 const GridViewer = lazy(() => import('./GridViewer'))
+const SubstationAssetViewer = lazy(() => import('./SubstationAssetViewer'))
 const SubstationStudy = lazy(() => import('./SubstationStudyViewer'))
 const DisconnectStudy = lazy(() => import('./SubstationStudyViewer').then(module => ({ default: module.DisconnectStudy })))
 const consumers = ['Homes', 'School', 'Workshops']
@@ -33,6 +34,6 @@ export function Substation(props: ActivityProps) {
   if (study === 1) return <SubstationStudy key="current" kind="current" stage={currentStage} time={props.time} />
   if (study === 2) return <SubstationStudy key="voltage" kind="voltage" stage={voltageStage} time={props.time} />
   if (study === 3) return <DisconnectStudy gap={contactState === 1} time={props.time} />
-  return <GridViewer {...props} kind="substation" />
+  return <SubstationAssetViewer {...props} />
 }
 export const Tower = (props: ActivityProps) => <GridViewer {...props} kind="tower" />

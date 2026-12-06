@@ -586,3 +586,13 @@ The **Disconnect switch** study in `/learn/electrical-substations` uses a fictio
 The 795,604-byte GLB contains 12 selectable meshes, 27,732 triangles, 14 materials and three clips. Separate Blender re-import passed, including both arm animation channels. The local Disconnect Switch folder includes the editable master, numbered Blender backups through v006, metadata and three studio PNGs.
 
 Desktop and mobile Chromium verified the contact geometry change, arm motion during playback, component selection, the studio modes and all three WebGL fallback images. The substation lesson assessment and browser-local progress passed, along with lint, type-check, production build and the local Wrangler dry run.
+
+Pushed as `e89f23a`.
+
+### C1 — Fictional electrical substation
+
+The `/learn/electrical-substations` overview uses a fictional teaching yard with selectable arrival and departure gantries, insulated buses, conductors, a voltage conversion transformer, sensing and isolation bays, and a separate teaching platform. The cutaway exposes the conversion transformer’s core and windings. The existing Arrival, Voltage conversion and Departure selector highlights the relevant component and moves the transfer marker through the matching stage.
+
+The native Blender master keeps full-detail original geometry and reuses appropriate source parts from the ImmersEE distribution transformer, voltage transformer and disconnect switch. The optimized GLB contains 17 selectable meshes and three clips. Selective simplification and shared materials reduced the export from 3,324,840 to 2,010,368 bytes, from 125,144 to 75,367 triangles and from 41 to 22 materials. The exploded view separates the center transformer and both windings above the site platform. The cutaway camera frames the transformer at a closer scale to reveal the core and windings.
+
+The final GLB passed independent Blender re-import. Desktop and mobile browser tests passed the three learning stages, selection, playback, fallback views, assessment and local progress. ESLint, TypeScript, production build and Wrangler dry run passed. The editable asset includes backups through v008 and the archived earlier exploded revision.
