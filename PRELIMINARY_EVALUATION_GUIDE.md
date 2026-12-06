@@ -1,32 +1,56 @@
 # ImmersEE preliminary evaluation
 
-Invite students and an electrical engineering instructor to try the current platform voluntarily. Record observed difficulties and the device/browser used. Collect identifying details only with a separate stated purpose and consent. Sample results belong to the evaluation and can be omitted from the browser export.
+Plan a voluntary session with approximately 25 students. Invite five institutions to consider a demonstration or follow-up review under their own approval process. Obtain any required consent and institutional approvals before recruitment. Explain the tasks, the data collected, who will see it, and how long it will be kept. Participants may skip questions or leave the session. The activity concerns the usability of a virtual learning tool.
 
-## Student tasks
+Assign a short participant code on the evaluator’s worksheet. Record broad device and browser details and relevant usability observations. Keep contact and consent records separate if the institution requires them. Use a fresh browser profile for the exercise and leave the optional report name blank. Share only participant-approved notes or anonymized exports.
 
-1. From the homepage, find the Power Systems pathway and open the suggested foundational lesson.
-2. In the transformer lab, predict the effect of changing the turns ratio. Collect two readings and explain the difference.
-3. In the circuit-breaker lab, locate the contacts and explain the visual difference between states of continuity.
-4. Identify a component by selecting its mesh. Repeat using the component list with WebGL disabled.
-5. Bookmark a lesson, finish an assessment, then resume the activity after refresh through My Learning.
-6. Compare the oscilloscope period with frequency and explain what the shaded interval represents.
+## Participant tasks
 
-## Interview prompts
+| Task | What completion looks like |
+| --- | --- |
+| Find a learning pathway | Open the Power Systems pathway and locate its suggested starting lesson. |
+| Run a transformer experiment | Make a prediction, record two distinct settings, explain the model relationship, and complete its assessment. |
+| Review a report | Find the completed experiment in My Learning. Open the report and download its observation CSV. Find the simulated results and limitations. |
+| Identify a component | Choose a motor component on the cutaway and read its feedback. Repeat a question using the component list or the studio-preview alternative. |
+| Inspect a waveform | Use the oscilloscope probe, change frequency, and explain what happens to the period at constant amplitude. |
+| Resume learning | Bookmark a lesson, refresh a direct link, and resume or review the saved task from My Learning. |
 
-- Which part of each task told you what to do next?
-- How did the graph, readout and model help you interpret the two trials?
-- Where did a label or hint cause confusion?
-- Can you explain the idealized assumption that makes the comparison possible?
-- Did the keyboard list, feedback and results make sense without the 3D annotations?
+Allow participants to refer to built-in hints, the glossary and the source panel. Log whether they completed each assigned task independently, completed it with help, left it incomplete, or skipped it. A task recorded as completed should meet the observable criterion in the table. Record only useful technical context and specific difficulties.
 
-## Instructor review
+## Questionnaire
 
-- Match objectives to the theory, guided tasks and scored questions. Check accepted component IDs against all visible equivalent variants.
-- Review the direction and units of generator emf, transformer voltage ratio, induction slip, transmission dissipation, synthetic measurement spread, and the PV and wind relationships.
-- Review the conceptual substation staging, contact and relay states. Confirm that the examples describe isolated classroom concepts.
-- Check that interpretations distinguish model assumptions from evidence about physical equipment. Mark examples that need an additional worked solution.
-- Compare existing references, answer keys and explanations using the local Phase 5 instructor inventory. Confirm any technical terminology that depends on the assigned course.
+Use a five-point scale from strongly disagree (1) to strongly agree (5), with a separate option to skip. Ask for one example or improvement in each section.
 
-## Device testing
+| Area | Prompts |
+| --- | --- |
+| Usability | I could find the next step. I could operate the model or its component list. I could recover my saved work after a refresh. |
+| Educational clarity | I could explain why a trial reading changed. I could distinguish synthetic observations from physical measurements. The component feedback helped me connect the part to its function. |
+| Satisfaction | I was satisfied with this session overall. I would use ImmersEE as a supplement to electrical engineering study. |
+| Technical performance | The model or fallback appeared in a reasonable time. The text and controls were readable on my screen. The graph and controls responded to my input. |
 
-Use an actual phone, tablet and desktop with touch, keyboard and pointer. Include Safari and Firefox where available. On each device verify direct navigation and refresh, visible focus at enlarged text, both themes, reduced motion, model load and fallback, lab and assessment progress, and export/import. Record first-callout readiness and responsiveness using three cold runs where possible. Software WebGL browser results describe the development environment. Instructional and physical-device validation remain pending.
+In follow-up notes, ask which control or explanation caused the most trouble, what the learner expected, and which screen helped them reach the correct interpretation. Avoid asking participants for unrelated personal details.
+
+## Proposed targets and reporting
+
+| Indicator | Calculation | Proposed target | Observed numerator | Observed denominator | Result |
+| --- | --- | --- | --- | --- | --- |
+| Product acceptance | Ratings of 4 or 5 for “I would use ImmersEE as a supplement” / valid responses to that item | ≥70% | | | |
+| Assigned activity completion | Assigned tasks that met the completion criterion / assigned tasks | ≥80% | | | |
+| Overall satisfaction | Ratings of 4 or 5 for “I was satisfied with this session overall” / valid responses to that item | ≥70% | | | |
+| Institutional interest | Institutions that request an agreed follow-up / institutions approached | ≥2 of 5 | | | |
+
+Record sample size, missing responses, device mix, assistance levels, recurring issues, and any departures from the plan. Treat these measures as early product feedback. The table contains targets and fields for future observations.
+
+## Physical-device checklist
+
+| Device | Browser and interaction to verify |
+| --- | --- |
+| Android phone | Chrome, one-finger orbit, pinch zoom, scrolling past the viewer, orientation change, CSV share |
+| iPhone | Safari, touch controls, viewport resizing, reduced motion, print or PDF through the system share flow |
+| Tablet | Portrait and landscape with touch and an external keyboard where available |
+| Windows laptop | Edge or Chrome and Firefox, keyboard focus order, pointer controls and file import/export |
+| Lower-performance device | WebGL fallback, label readability, playback responsiveness and progress persistence |
+
+On each device use Wi-Fi and a constrained connection when feasible. Record three cold starts for the homepage, generator, and oscilloscope. Note first visible lesson content, first callout or fallback, response to controls, and signs of memory pressure. Check refresh on a lesson, a lab and a report. Check keyboard focus, both themes, enlarged text, and reduced motion. Record the actual device and browser separately from any automated engine result.
+
+Independent instructor and physical-device reviews are pending. [Instructor review materials](INSTRUCTOR_REVIEW.md)
