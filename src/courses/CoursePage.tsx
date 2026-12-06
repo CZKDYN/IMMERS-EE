@@ -7,6 +7,7 @@ import { categoryUrl } from '../catalog'
 import { isCategoryAvailable } from '../categoryAvailability'
 import { assessmentPathForLesson } from '../labs/assessmentLinks'
 import FormulaPanel from '../education/FormulaPanel'
+import { LessonReferences, LessonTerms } from '../education/LessonReferences'
 import { courses, pathFor } from './registry'
 import type { Course, Progress } from './types'
 import { LearningObjectives, LessonPresentation } from './LessonPresentation'
@@ -30,6 +31,7 @@ function LessonView({course, progress, update, quiz}: Props & {course: Course}) 
         <section className="lesson-panel"><h2>Investigate</h2><p>{course.investigation}</p></section>
         {componentCheck && <section className="lesson-panel"><h2>Equipment check</h2>
           <Link className="text-link" to={componentCheck}>Try the component assessment</Link></section>}
+        <LessonTerms lesson={course.id} />
       </aside>
     </div>
     <FormulaPanel lesson={course.id} />
@@ -37,7 +39,7 @@ function LessonView({course, progress, update, quiz}: Props & {course: Course}) 
       <section className="lesson-panel"><h2>Worked example</h2><p>{course.example}</p></section>
       <section className="lesson-panel"><h2>Engineering application</h2><p>{course.application}</p></section>
       {principle.length > 0 && <section className="lesson-panel"><h2>Operating principle</h2><p>{principle.join(' ')}</p></section>}
-      <section className="lesson-panel"><h2>Further reading</h2><a className="text-link" href={course.reference.url}>{course.reference.title}</a></section>
+      <LessonReferences lesson={course.id} fallback={course.reference} />
     </div>
   </LessonPresentation>
 }

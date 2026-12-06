@@ -7,6 +7,7 @@ import { ActivityWorkspace } from '../courses/ActivityWorkspace'
 import { availableCurriculum, courses } from '../courses/registry'
 import type { Activity } from '../courses/types'
 import FormulaPanel from '../education/FormulaPanel'
+import { referencesByLesson } from '../education/sources'
 import { laboratories, laboratoryPath } from './catalog'
 import { additionalAssessments } from './additionalAssessments'
 import { formatSetting, labReading, ObservationGraph, ObservationTable, restoreLabDraft } from './LabObservations'
@@ -51,7 +52,7 @@ function GuidedLab({ lab, activity, saved, saveLab }: {
   const [hint, showHint] = useState(false)
   const [comparison, setComparison] = useState<number>()
   const detail = availableCurriculum.find(item => item.id === lab.lesson)!
-  const lesson = courses.find(item => item.id === lab.lesson)
+  const reference = referencesByLesson[lab.lesson]?.[0]
   const parameter = activity.controls[lab.parameter]
   const distinct = new Set(draft.samples.map(row => row[lab.parameter])).size
   const mayAdvance = [true, Boolean(draft.prediction.trim()), true, distinct >= 2,
@@ -201,7 +202,7 @@ function GuidedLab({ lab, activity, saved, saveLab }: {
         <section className="lab-card"><h2>Study notes</h2><p>{lab.theory}</p>
           <Link className="text-link" to={detail.path}>Related lesson <ArrowRight size={15} aria-hidden="true" /></Link>
           <Link className="text-link" to={laboratoryPath(lab.id) + '/assessment'}>Component assessment <ArrowRight size={15} aria-hidden="true" /></Link>
-          {lesson && <a className="text-link" href={lesson.reference.url}>{lesson.reference.title}</a>}
+          {reference && <a className="text-link" href={reference.url}>{reference.title} · {reference.section}</a>}
         </section>
         <section className="lab-card"><h2>Save your work</h2><p>Your experiment is saved in this browser.</p>
           <div className="lab-actions">

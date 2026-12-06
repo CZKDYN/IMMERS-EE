@@ -919,3 +919,7 @@ There are now 26 component assessments across the 26 equipment lessons. Thirteen
 ### E · Interactive formula explorers
 
 Nine formula explorers serve eleven lesson routes and seven guided labs. Each shares the relevant simulation or calculator relationship and shows assumptions, variable symbols and units, substitution, a calculated result and a keyboard-inspectable plot. The topics cover ideal transformer ratios, induced emf, rotor slip, real AC power, synthetic discrepancy, period, solar and wind conversion, and the line energy balance. Fixed-value, boundary, shared-model and mobile keyboard checks passed.
+
+### F · Glossary and educational sources
+
+The searchable glossary has 30 terms across the five active categories. It links definitions to lessons and visible components, and context panels expose common terms by keyboard or pointer. All 40 active lessons have structured references. The source audit corrected outdated instrument and geothermal links, validated the specialized protection references with their publishers, and preserves the pending instructor-review status. Chromium verified registry coverage, search, filtering, reload and contextual navigation.

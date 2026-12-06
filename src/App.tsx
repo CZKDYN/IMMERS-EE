@@ -13,6 +13,7 @@ const Laboratory = lazy(() => import('./labs/Laboratory'))
 const LabReport = lazy(() => import('./labs/LabReport'))
 const ComponentAssessment = lazy(() => import('./labs/ComponentAssessment'))
 const Pathways = lazy(() => import('./labs/Pathways'))
+const Glossary = lazy(() => import('./education/Glossary'))
 import RouteError from './RouteError'
 
 const Lesson = lazy(() => import('./Lesson'))
@@ -46,6 +47,7 @@ const searchable = [
   { title: 'Electrical Engineering Calculators', description: 'Academic tools', keywords: 'ohm power energy resistance capacitance inductance transformer wavelength conversion', url: '/calculators' },
   { title: 'Virtual Laboratory', description: 'Guided experiments', keywords: 'prediction synthetic observations experiment', url: '/laboratory' },
   { title: 'Learning Pathways', description: 'Suggested lesson sequences', keywords: 'study category order', url: '/pathways' },
+  { title: 'Electrical Engineering Glossary', description: 'Definitions and related lessons', keywords: 'terms dictionary reference', url: '/glossary' },
   ...courses.filter(c => isCategoryAvailable(c.category)).map(c => ({
     title: c.title, description: c.activity.mode + ' lesson', keywords: c.category + ' ' + c.objectives.join(' '), url: pathFor(c.id),
   })),
@@ -157,6 +159,7 @@ function Footer() {
         <div><Logo /><p>Experience Electrical Engineering.</p></div>
         <nav aria-label="Footer">
           <Link to="/about">About</Link>
+          <Link to="/glossary">Glossary</Link>
           <Link to="/support">Support ImmersEE</Link>
           <Link to="/feedback">Feedback</Link>
           <a href={repo}>GitHub <ArrowUpRight size={14} /></a>
@@ -185,7 +188,7 @@ function App() {
   }, [theme])
 
   useEffect(() => {
-    const pageName = [...navigation, ['My Learning', '/my-learning'], ['Induction Motor', lessonUrl], ['Knowledge Check', '/quiz'], ['DC Circuit Activity', '/activities/circuit'], ['Support', '/support'], ['Feedback', '/feedback']]
+    const pageName = [...navigation, ['My Learning', '/my-learning'], ['Glossary', '/glossary'], ['Induction Motor', lessonUrl], ['Knowledge Check', '/quiz'], ['DC Circuit Activity', '/activities/circuit'], ['Support', '/support'], ['Feedback', '/feedback']]
       .find(([, path]) => path === pathname)?.[0]
     document.title = pathname === '/' ? 'ImmersEE | Experience Electrical Engineering' : (pageName || 'Explore') + ' | ImmersEE'
     if (previousPath.current !== pathname) {
@@ -214,6 +217,7 @@ function App() {
               <Route path="/components/:id" element={<ComponentAssessment standalone records={snapshot.labs} saveLab={saveLab} />} />
               <Route path="/pathways" element={<Pathways progress={progress} labProgress={snapshot.labs} />} />
               <Route path="/pathways/:category" element={<Pathways progress={progress} labProgress={snapshot.labs} />} />
+              <Route path="/glossary" element={<Glossary />} />
               <Route path={lessonUrl} element={isCategoryAvailable('machines') ? <Lesson progress={snapshot.motorSections} saveProgress={saveMotorSections}
                 onVisit={() => update('induction-motor', { visited: true })} result={motor?.result}
                 bookmarked={!!motor?.bookmarked} onBookmark={() => update('induction-motor', { bookmarked: !motor?.bookmarked })} />
