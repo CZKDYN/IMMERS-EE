@@ -777,3 +777,11 @@ The five activities use SVG and reuse the original controls and mathematical rel
 The registry and inventory list 29 unique GLBs. Three assets share the substation lesson as additional studies covering the current transformer, voltage transformer and disconnect switch. The seven Coming Soon categories retain their archived material and current access rules. [Curriculum inventory](CURRICULUM_INVENTORY.md)
 
 The Phase 3 local asset root contains 11 editable Blender masters, three studio previews per equipment model, metadata, versioned backups and asset reports. Their runtime GLBs total 7,951,768 bytes and load by lesson. The local development logs hold before-and-after screenshots, asset SHA-256 verification and lesson-by-lesson test evidence. [Blender workflow](BLENDER_WORKFLOW.md)
+
+### Final validation
+
+All 11 equipment lessons passed desktop and mobile asset loading, pose transitions, component selection, playback, camera controls, labels, fullscreen and preview fallback. Real touch gestures were emulated for the photovoltaic module, multimeter and oscilloscope. The touch test waits for the viewer to restore the projected anchor positions before checking the oscilloscope reset.
+
+ESLint, TypeScript, the production build and Wrangler 4.171.0 deployment dry run passed. A local Wrangler Worker also served direct and refreshed lesson and quiz URLs, preserved lazy asset loading on the modules page and returned the tested GLBs as `model/gltf-binary` with the expected byte sizes.
+
+The browser audit used software WebGL and emulated touch. Physical-device performance, additional browsers and independent instructional review remain open. Vite reports the existing size advisory for the shared Three.js chunk.
