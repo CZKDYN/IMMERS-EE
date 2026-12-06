@@ -1,11 +1,12 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Navigate, useParams } from 'react-router-dom'
 import { Quiz } from '../Learning'
 import { MissingPage } from '../Home'
-import { categories, categoryUrl } from '../catalog'
+import { categoryUrl } from '../catalog'
 import { isCategoryAvailable } from '../categoryAvailability'
 import { courses, pathFor } from './registry'
 import type { Course, Progress, Activity } from './types'
+import { LearningObjectives, LessonPresentation } from './LessonPresentation'
 import './courses.css'
 
 function Lab({activity}: {activity: Activity}) {
@@ -52,19 +53,24 @@ function LessonView({course, progress, update, quiz}: Props & {course: Course}) 
   useEffect(()=>{visit.current(course.id,{visited:true})},[course.id])
   const state = progress[course.id]
   if (quiz) return <Quiz course={course} onComplete={(score,total) => update(course.id,{result:{score,total}})}/>
-  return <div className="learning-shell course-shell">
-    <header className="learning-heading"><Link className="learning-back" to={'/explore/'+course.category}>{categories.find(c=>c.id===course.category)?.title}</Link>
-      <h1>{course.title}</h1><p>Pending expert review</p>
-      <button className="button secondary" aria-pressed={!!state?.bookmarked} onClick={()=>update(course.id,{bookmarked:!state?.bookmarked})}>{state?.bookmarked ? 'Bookmarked' : 'Bookmark'}</button>
-    </header>
-    <section><h2>Learning objectives</h2><ul>{course.objectives.map(s=><li key={s}>{s}</li>)}</ul><p>{course.concept}</p></section>
-    <section><h2>Predict, interact, observe and explain</h2><p>{course.investigation}</p></section>
-    <Lab activity={course.activity}/>
-    <section><h2>Worked example</h2><p>{course.example}</p><h2>Engineering application</h2><p>{course.application}</p>
-      <p><a className="text-link" href={course.reference.url}>{course.reference.title}</a></p></section>
-    <Link className="button primary" to={pathFor(course.id)+'/quiz'}>Take quiz</Link>
-    {state?.result && <p>Latest quiz score · {state.result.score}/{state.result.total}</p>}
-  </div>
+  const [summary, ...principle] = course.concept.split(/(?<=[.!?])\s+(?=[A-Z])/)
+  return <LessonPresentation id={course.id} title={course.title} category={course.category}
+    summary={summary} quizPath={pathFor(course.id) + '/quiz'} result={state?.result}
+    bookmarked={!!state?.bookmarked} onBookmark={() => update(course.id, { bookmarked: !state?.bookmarked })}>
+    <div className="lesson-workspace">
+      <Lab activity={course.activity} />
+      <aside className="lesson-context" aria-label="Lesson guidance">
+        <LearningObjectives objectives={course.objectives} />
+        <section className="lesson-panel"><h2>Investigate</h2><p>{course.investigation}</p></section>
+      </aside>
+    </div>
+    <div className="lesson-reading">
+      <section className="lesson-panel"><h2>Worked example</h2><p>{course.example}</p></section>
+      <section className="lesson-panel"><h2>Engineering application</h2><p>{course.application}</p></section>
+      {principle.length > 0 && <section className="lesson-panel"><h2>Operating principle</h2><p>{principle.join(' ')}</p></section>}
+      <section className="lesson-panel"><h2>Further reading</h2><a className="text-link" href={course.reference.url}>{course.reference.title}</a></section>
+    </div>
+  </LessonPresentation>
 }
 export default function CoursePage(props: Props) {
   const {id} = useParams()

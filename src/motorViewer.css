@@ -1,0 +1,55 @@
+.motor-viewer {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  --motor-ink: #edf4ff;
+  --motor-muted: #b0c4df;
+  --motor-edge: #2d4667;
+  --motor-bg: #101e31;
+  background: var(--motor-bg);
+  color: var(--motor-ink);
+  overflow: hidden;
+  text-align: left;
+}
+.motor-viewport {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(335px, 34vw, 510px);
+  background: radial-gradient(ellipse at 46% 46%, #3c546d, #20344a 52%, #101d30 84%);
+}
+.motor-viewport canvas { position: absolute; inset: 0; display: block; z-index: -1; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.motor-viewport canvas:active { cursor: grabbing; }
+.motor-viewport canvas:focus-visible { outline-offset: -3px; }
+.motor-viewer-heading { position: absolute; top: 12px; inset-inline: 13px; display: flex; align-items: center; justify-content: space-between; gap: 6px; pointer-events: none; }
+.motor-viewer-heading > span { display: inline-flex; align-items: center; gap: 6px; color: var(--motor-muted); font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+.motor-viewer-heading .motor-live { color: #81e6d7; }
+.motor-live i { width: 6px; height: 6px; background: #2dd4bf; border-radius: 50%; }
+.motor-labels { position: absolute; inset: 0; pointer-events: none; }
+.motor-label { position: absolute; min-height: 24px; padding: 4px 7px; border: 1px solid #4874a7; border-radius: 4px; color: var(--motor-ink); background: #102443ef; font-size: 10px; font-weight: 650; white-space: nowrap; pointer-events: auto; transform: translate(-50%, -50%); }
+.motor-label:hover, .motor-label.is-selected { border-color: #55dcca; color: #a0f4e8; }
+.motor-camera-controls { position: absolute; right: 12px; top: 49px; display: grid; gap: 4px; }
+.motor-camera-controls button, .motor-toolbar button { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--motor-edge); border-radius: 5px; color: var(--motor-muted); background: var(--motor-bg); min-height: 33px; }
+.motor-camera-controls button { width: 33px; padding: 0; }
+.motor-camera-controls button:hover, .motor-toolbar button:not(:disabled):hover { color: var(--motor-ink); border-color: #7caaff; }
+.motor-camera-controls button[aria-pressed='true'], .motor-toolbar button[aria-pressed='true'] { background: #19375e; border-color: #4774b2; color: #d5e8ff; }
+.motor-viewer-caption { position: absolute; bottom: 9px; left: 12px; color: var(--motor-muted); display: flex; align-items: center; gap: 5px; font-size: 10px; pointer-events: none; }
+.motor-toolbar { display: flex; flex-wrap: wrap; gap: 5px; padding: 8px; border-top: 1px solid var(--motor-edge); }
+.motor-toolbar button { gap: 5px; padding-inline: 7px; font-size: 11px; font-weight: 650; }
+.motor-toolbar button:disabled { opacity: .65; }
+.motor-toolbar .motor-reset { margin-left: auto; }
+.motor-message { padding: 0 8px 8px; font-size: 12px; color: var(--motor-muted); }
+.motor-loading, .motor-fallback { position: absolute; inset: 35px 9px 9px; display: grid; align-content: center; justify-items: center; gap: 6px; color: var(--motor-muted); text-align: center; font-size: 12px; padding: 8px; overflow: auto; }
+.motor-fallback strong { color: var(--motor-ink); }
+.motor-fallback-diagram { width: min(100%, 350px); height: auto; max-height: 195px; margin: 0; }
+.motor-fallback-diagram svg { max-width: 100%; max-height: 170px; }
+.motor-viewer:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; }
+.motor-viewer:fullscreen .motor-viewport { flex: 1; height: auto; }
+#home-viewer:not(:empty) { margin-bottom: 12px; }
+
+@media (max-width: 640px) {
+  .motor-viewport { height: 315px; }
+  .motor-toolbar button { padding-inline: 6px; }
+  .motor-camera-controls { right: 8px; }
+}
+

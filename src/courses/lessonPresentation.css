@@ -1,0 +1,78 @@
+.lesson-presentation {
+  width: min(100% - clamp(28px, 6.2vw, 96px), 1336px);
+  margin-inline: auto;
+  padding-block: clamp(23px, 4vw, 52px) 54px;
+}
+
+.lesson-presentation :is(section, article, aside) { min-width: 0; }
+.lesson-trail, .lesson-status { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; color: var(--muted); }
+.lesson-trail { font-size: .83rem; }
+.lesson-trail a { padding-block: .22rem; }
+.lesson-trail a:hover { color: var(--accent); text-decoration: underline; }
+.lesson-intro { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin: 16px 0 13px; }
+.lesson-category { color: var(--accent); letter-spacing: .07em; text-transform: uppercase; font-size: .74rem; font-weight: 700; }
+.lesson-intro h1 {
+  max-width: 23ch;
+  margin-block: 5px 7px;
+  font: 700 clamp(2rem, 4vw, 3.5rem)/1.03 var(--display);
+  letter-spacing: -.048em;
+  text-wrap: balance;
+}
+.lesson-summary { max-width: 71ch; color: var(--muted); line-height: 1.58; font-size: clamp(.91rem, 1.15vw, 1.06rem); }
+.lesson-save { flex-shrink: 0; }
+.lesson-save[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
+.lesson-status { gap: 7px 21px; padding: 0 0 15px; border-bottom: 1px solid var(--line); margin-bottom: 20px; font-size: .8rem; }
+.lesson-status span + span { padding-inline-start: 17px; border-inline-start: 1px solid var(--line); }
+.lesson-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.lesson-context, .lesson-reading { display: grid; gap: 14px; }
+.lesson-reading { margin-top: 16px; }
+.lesson-panel {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 23px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+.lesson-panel h2, .lesson-workspace .lab h2 {
+  margin: 0 0 .48rem;
+  color: var(--text);
+  font: 700 clamp(1.04rem, 1.38vw, 1.25rem)/1.22 var(--display);
+  letter-spacing: -.012em;
+}
+.lesson-panel h2 svg { margin-right: .18rem; color: var(--accent); }
+.lesson-panel p, .lesson-panel li { color: var(--muted); font-size: .91rem; line-height: 1.65; }
+.lesson-panel ul { margin: .35rem 0 0; padding-inline-start: 1.15rem; }
+.lesson-panel li + li { margin-top: .45rem; }
+.lesson-panel .text-link { margin-top: 10px; }
+.lesson-assessment { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.lesson-assessment h2 { margin-bottom: 2px; }
+.lesson-route-nav { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; margin-top: 12px; }
+.lesson-route-nav a { display: flex; align-items: center; gap: 9px; padding: 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); font-size: .88rem; }
+.lesson-route-nav a:hover { border-color: var(--accent); }
+.lesson-route-nav a:has(svg:last-child) { grid-column: 2; justify-content: flex-end; text-align: end; }
+.lesson-route-nav small { display: block; color: var(--muted); margin-bottom: 3px; }
+.lesson-route-nav svg { color: var(--accent); }
+.lesson-review { margin-top: 15px; color: var(--muted); font-size: .79rem; }
+.lesson-workspace .lab { min-width: 0; padding: clamp(12px, 1.55vw, 23px); }
+.lesson-workspace .lab-controls { gap: 10px; margin-block: 10px 14px; }
+.lesson-workspace .lab-controls label { min-width: min(100%, 148px); max-width: 100%; flex: 1; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: var(--bg); font-weight: 550; }
+.lesson-workspace .lab-controls :is(select,input) { width: 100%; min-width: 0; min-height: 34px; accent-color: var(--accent); }
+.lesson-workspace :is(.lab-controls select,.transformer-info select) {
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px;
+  color: var(--text); background: var(--surface);
+}
+.lesson-workspace .lab-controls output { color: var(--muted); margin-top: 0; font-size: .81rem; }
+.lesson-workspace .hero-actions { margin-top: 10px; }
+
+@media (min-width: 970px) {
+  .lesson-workspace { grid-template-columns: minmax(0, 1fr) minmax(208px, 24%); }
+  .lesson-reading { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .lesson-intro { flex-direction: column; gap: 10px; }
+  .lesson-route-nav { grid-template-columns: minmax(0,1fr); }
+  .lesson-route-nav a:has(svg:last-child) { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-presentation .button { transition: none; transform: none; }
+}

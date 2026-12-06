@@ -785,3 +785,17 @@ All 11 equipment lessons passed desktop and mobile asset loading, pose transitio
 ESLint, TypeScript, the production build and Wrangler 4.171.0 deployment dry run passed. A local Wrangler Worker also served direct and refreshed lesson and quiz URLs, preserved lazy asset loading on the modules page and returned the tested GLBs as `model/gltf-binary` with the expected byte sizes.
 
 The browser audit used software WebGL and emulated touch. Physical-device performance, additional browsers and independent instructional review remain open. Vite reports the existing size advisory for the shared Three.js chunk.
+
+## Phase 4 — Final MVP refinement
+
+### A · Source and layout audit
+
+Phase 3 PR #9 passed GitHub Actions and Cloudflare Workers preview at `f5789fc` and merged into `main` at `8af0647`. Phase 4 begins from that merge on `feature/blender-phase-04`. The baseline inventory records 40 active lessons, 26 equipment routes, 14 science simulations and three extra substation equipment studies. [Phase 3 pull request](https://github.com/CZKDYN/IMMERS-EE/pull/9)
+
+Direct navigation to the induction motor loaded the GLB viewer but omitted the lesson stylesheet. The former procedural viewer owned that import after it moved out of the lesson. In the 1440 px baseline, the legacy wrapper filled the viewport and its bookmark had a browser-default square border. This depended on route history because the home page could load the procedural viewer and its shared stylesheet first.
+
+### B and C · Lesson stylesheet ownership and shared presentation
+
+The induction lesson now imports its own layout rules. The home-page procedural model owns a separate viewer stylesheet. Both lesson implementations use the same centered shell with breadcrumbs, category and progress, bookmark control, assessment entry and links to adjacent lessons. The interaction area has a wide model column and supporting lesson guidance beside it on desktop. At smaller widths the panels stack. The existing induction section history, explanations, equipment selection and assessment route remain in use.
+
+The layout regression test passed in Vite development and production preview. It covers all 40 direct lesson routes at 390 and 1440 px, plus representative routes at 360, 768, 1024 and 1920 px. The test checks the legacy stylesheet, centered widths, overflow, bookmark keyboard focus and persistence, and the induction assessment link.

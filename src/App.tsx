@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { ArrowUpRight, BookOpen, ChevronRight, Menu, Moon, Search, Sun, X, Zap } from 'lucide-react'
 import { Explore, Home, MissingPage } from './Home'
 import { categoryUrl, circuitUrl, lessonUrl, orderedCategories } from './catalog'
@@ -168,7 +168,6 @@ function App() {
   const progress = snapshot.lessons
   const motor = progress['induction-motor']
   const { pathname } = useLocation()
-  const navigate = useNavigate()
   const previousPath = useRef(pathname)
 
   useEffect(() => {
@@ -200,7 +199,7 @@ function App() {
               <Route path="/explore/:category" element={<CategoryPage />} />
               <Route path="/modules" element={<Modules />} />
               <Route path={lessonUrl} element={isCategoryAvailable('machines') ? <Lesson progress={snapshot.motorSections} saveProgress={saveMotorSections}
-                onVisit={() => update('induction-motor', { visited: true })} onQuiz={() => navigate('/quiz')}
+                onVisit={() => update('induction-motor', { visited: true })} result={motor?.result}
                 bookmarked={!!motor?.bookmarked} onBookmark={() => update('induction-motor', { bookmarked: !motor?.bookmarked })} />
                 : <Navigate to={categoryUrl('machines')} replace />} />
               <Route path="/learn/:id" element={<CoursePage progress={progress} update={update}/>} />
