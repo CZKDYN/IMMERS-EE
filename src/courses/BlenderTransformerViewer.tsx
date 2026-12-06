@@ -21,6 +21,7 @@ export type EquipmentViewerAsset = {
   viewerLabel: string
   preview: string
   defaultParts: Record<TransformerPose, string>
+  defaultLabel?: string
   initialPose?: TransformerPose
 }
 type AssetViewerProps = {
@@ -29,9 +30,10 @@ type AssetViewerProps = {
   initialPart?: string
   selectionRequest?: { id: string } | null
   onPart?: (id: string) => void
+  operationSample?: { seconds: number; visible: readonly string[] }
 }
 
-export default function BlenderTransformerViewer({ diagram, asset, initialPart, selectionRequest, onPart }: AssetViewerProps) {
+export default function BlenderTransformerViewer({ diagram, asset, initialPart, selectionRequest, onPart, operationSample }: AssetViewerProps) {
   const inspector = useRef<HTMLElement>(null)
   const host = useRef<HTMLDivElement>(null)
   const labels = useRef<HTMLDivElement>(null)
@@ -55,6 +57,10 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
   const base = asset?.base ?? transformerAssetPath
   const manifestName = asset?.manifest ?? 'transformer-components.json'
   const equipmentName = asset?.equipmentName ?? 'transformer'
+  const selectedPart = manifest?.components.find(component => component.componentId === selected)
+  const shownSelection = selectedPart?.visibleWhenOperating && operationSample &&
+    (pose !== manifest?.operation?.state || !operationSample.visible.includes(selected))
+    ? (asset?.defaultParts[pose] ?? defaultTransformerPart(pose)) : selected
 
   useEffect(() => {
     const target = inspector.current
@@ -96,11 +102,14 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
   }, [asset, base, equipmentName, manifest])
 
   useEffect(() => { if (ready) renderer.current?.setPose(pose, animatePose.current) }, [pose, ready])
-  useEffect(() => { if (ready) renderer.current?.setSelected(selected) }, [selected, ready])
+  useEffect(() => { if (ready) renderer.current?.setSelected(shownSelection) }, [shownSelection, ready])
   useEffect(() => { if (ready) renderer.current?.setLabels(labelsShown) }, [labelsShown, ready])
   useEffect(() => { if (ready) renderer.current?.setLighting(theme) }, [theme, ready])
   useEffect(() => { if (ready) renderer.current?.setOperating(operating) }, [operating, ready])
-  useEffect(() => { if (manifest) onPart?.(selected) }, [manifest, onPart, selected])
+  useEffect(() => {
+    if (ready && operationSample) renderer.current?.sampleOperation(operationSample.seconds, operationSample.visible)
+  }, [operationSample, pose, ready])
+  useEffect(() => { if (manifest) onPart?.(shownSelection) }, [manifest, onPart, shownSelection])
 
   useEffect(() => {
     if (!selectionRequest || !manifest || processedRequest.current === selectionRequest) return
@@ -141,11 +150,16 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
     animatePose.current = explicitPlayback || !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setPose(next)
     if (next !== manifest?.operation?.state) setOperating('off')
-    select(manifest && componentInPose(manifest, selected, next) || asset?.defaultParts[next] || defaultTransformerPart(next))
+    select(manifest && componentInPose(manifest, shownSelection, next) || asset?.defaultParts[next] || defaultTransformerPart(next))
   }
 
   function choosePart(id: string) {
     if (!manifest) return
+    if (pose === manifest.operation?.state && (operationSample?.visible ??
+      (operating === 'off' ? [] : manifest.operation.visibility)).includes(id)) {
+      select(id)
+      return
+    }
     const next = resolveTransformerSelection(manifest, id, pose)
     animatePose.current = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setPose(next.pose)
@@ -175,13 +189,14 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
     else choosePose('exploded', true)
   }
 
-  const part = manifest?.components.find(component => component.componentId === selected)
+  const part = shownSelection === selected ? selectedPart : manifest?.components.find(component => component.componentId === shownSelection)
   const visibleParts = new Set(manifest?.states[pose].visibleComponentIds)
   const replaced = new Set(manifest?.components.filter(component => visibleParts.has(component.componentId))
     .map(component => component.variantOf))
   const groups = new Map<string, TransformerPart[]>()
   for (const component of manifest?.components ?? []) {
-    if (component.visibleWhenOperating && operating === 'off') continue
+    if (component.visibleWhenOperating && (operationSample ?
+      pose !== manifest?.operation?.state || !operationSample.visible.includes(component.componentId) : operating === 'off')) continue
     if (component.variantOf ? !visibleParts.has(component.componentId) : replaced.has(component.componentId)) continue
     const group = groups.get(component.groupLabel) ?? []
     group.push(component)
@@ -226,14 +241,14 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
         {pose !== 'cutaway' && <button className="button secondary transformer-play" type="button" onClick={togglePlayback}>
           {playback === 'playing' ? <><Pause size={14} aria-hidden="true" />Pause assembly animation</> :
             <><Play size={14} aria-hidden="true" />Play assembly animation</>}</button>}
-        {manifest?.operation && <button className="button secondary transformer-play" type="button" onClick={toggleOperation}>
+        {manifest?.operation && !operationSample && <button className="button secondary transformer-play" type="button" onClick={toggleOperation}>
           {operating === 'playing' ? <><Pause size={14} aria-hidden="true" />Pause operating animation</> :
             <><Play size={14} aria-hidden="true" />Play operating animation</>}</button>}
         {asset && <button className="button secondary" type="button" onClick={resetEquipment} aria-label="Reset model controls and camera">
           <RotateCcw size={14} aria-hidden="true" />Reset viewer</button>}
       </div>}
       {manifest && <div className="transformer-info">
-        <label className="machine-part">Component <select aria-label="Component" value={selected} onChange={event => choosePart(event.target.value)}>
+        <label className="machine-part">Component <select aria-label="Component" value={shownSelection} onChange={event => choosePart(event.target.value)}>
           {[...groups].map(([group, components]) => <optgroup key={group} label={group}>
             {components.map(component => <option key={component.componentId} value={component.componentId}>{component.educationalLabel}</option>)}
           </optgroup>)}
@@ -244,7 +259,7 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
         </div>}
       </div>}
     </section>
-    {manifest?.operation && operating !== 'off' && <p className="equipment-operation-note">{manifest.operation.description}</p>}
-    {diagram?.(part?.educationalLabel ?? 'Main oil tank')}
+    {manifest?.operation && (operating !== 'off' || operationSample) && <p className="equipment-operation-note">{manifest.operation.description}</p>}
+    {diagram?.(part?.educationalLabel ?? asset?.defaultLabel ?? 'Main oil tank')}
   </>
 }

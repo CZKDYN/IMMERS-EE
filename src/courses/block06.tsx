@@ -1,16 +1,30 @@
+import { lazy } from 'react'
 import type { ActivityProps } from './types'
 import { MachineLab,commonParts } from './machineViews'
 import { Plot,fmt } from './graphics'
+import { MachineFieldDiagram } from './MachineFieldDiagram'
+import { equipmentAssetPath } from './transformerAsset'
+import type { EquipmentViewerAsset } from './BlenderTransformerViewer'
 const mint='#39c6ad', orange='#f59e47'
+const EquipmentAsset = lazy(() => import('./BlenderTransformerViewer'))
+const singlePhaseAsset: EquipmentViewerAsset = {
+  base: equipmentAssetPath('single-phase-induction-motor'), manifest: 'single-phase-induction-motor-components.json',
+  equipmentName: 'single-phase induction motor', viewerLabel: 'Single-phase induction motor viewer',
+  preview: 'assembled.webp', initialPose: 'cutaway',
+  defaultLabel: 'Laminated rotor core',
+  defaultParts: { assembled: 'housing', exploded: 'rotor', cutaway: 'rotor' },
+}
+const resultant = ['field_resultant']
+const decomposition = ['field_forward', 'field_reverse']
 
 export function SinglePhase({values:[mode,initial],time}:ActivityProps) {
   const phase=time+initial*Math.PI/180
   const b=Math.cos(phase)
   const fields=mode===0?[{angle:b>=0?0:Math.PI,magnitude:Math.abs(b),color:mint}]
     :[{angle:phase,magnitude:0.5,color:mint},{angle:-phase,magnitude:0.5,color:orange}]
-  return <MachineLab construction="cage" angle={0} fields={fields}
-    descriptions={{...commonParts,Stator:'One ideal sinusoidally excited winding establishes a pulsating field on a fixed axis.',Rotor:'At standstill the symmetric cage experiences equal and opposite average starting torques in this ideal single-winding model.'}}
-    summary={'Net horizontal field = '+fmt(b)+' per unit; transverse components cancel. '+(mode===0?'Teal shows the resultant.':'Teal and amber are equal counter-rotating components.')+' The rotor is held at standstill. Playback uses illustrative angular speed.'}/>
+  const summary='Net horizontal field = '+fmt(b)+' per unit; transverse components cancel. '+(mode===0?'Teal shows the resultant.':'Teal and amber are equal counter-rotating components.')+' The rotor is held at standstill. Playback uses illustrative angular speed.'
+  return <EquipmentAsset asset={singlePhaseAsset} operationSample={{seconds:phase,visible:mode===0?resultant:decomposition}}
+    diagram={selected => <MachineFieldDiagram angle={0} fields={fields} selected={selected} summary={summary}/>}/>
 }
 export function DirectMotor({values:[initial,current],time}:ActivityProps) {
   const angle=initial*Math.PI/180+time

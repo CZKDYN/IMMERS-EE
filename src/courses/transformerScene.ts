@@ -141,7 +141,7 @@ export async function createTransformerScene(options: Options) {
   const duration = Math.min(clip.duration, manifest.states.exploded.glb.sampleTimeSeconds)
   const sourceOperation = manifest.operation && THREE.AnimationClip.findByName(gltf.animations, manifest.operation.clip)
   const operator = sourceOperation ? mixer.clipAction(new THREE.AnimationClip(sourceOperation.name, sourceOperation.duration,
-    sourceOperation.tracks.filter(track => track.name.endsWith('.quaternion')))) : null
+    sourceOperation.tracks.filter(track => /\.(quaternion|scale)$/.test(track.name)))) : null
 
   let pose: TransformerPose = 'assembled'
   let selected = 'main_tank'
@@ -150,6 +150,7 @@ export async function createTransformerScene(options: Options) {
   let operating = false
   let operatingVisible = false
   let operatingTime = 0
+  let teachingIds: readonly string[] | undefined
   let time = 0
   let goal = 0
   let previousFrame = 0
@@ -261,7 +262,7 @@ export async function createTransformerScene(options: Options) {
   function applyVisibility(next: TransformerPose) {
     const visible = new Set(manifest.states[next].visibleComponentIds)
     if (operatingVisible && next === manifest.operation?.state) {
-      for (const id of manifest.operation.visibility) visible.add(id)
+      for (const id of teachingIds ?? manifest.operation.visibility) visible.add(id)
     }
     visibleMeshes = []
     for (const part of manifest.components) {
@@ -279,14 +280,18 @@ export async function createTransformerScene(options: Options) {
     if (pose === 'cutaway') time = 0
     pose = next
     atHome = true
-    applyVisibility(next)
     goal = next === 'exploded' ? duration : 0
     if (next === 'cutaway') {
+      action.stop()
       time = 0
+      applyVisibility(next)
       frameCamera()
       setPlaying('idle')
       return
     }
+    applyVisibility(next)
+    action.play()
+    action.paused = true
     if (!animate) time = goal
     sample()
     setPlaying(time === goal ? 'idle' : 'playing')
@@ -295,6 +300,7 @@ export async function createTransformerScene(options: Options) {
   function setOperating(state: 'off' | 'playing' | 'paused') {
     if (!operator) return
     operating = state === 'playing'
+    teachingIds = undefined
     operatingVisible = state !== 'off'
     previousFrame = 0
     if (operatingVisible) {
@@ -305,6 +311,20 @@ export async function createTransformerScene(options: Options) {
       operator.stop()
     }
     applyVisibility(pose)
+    invalidate()
+  }
+
+  function sampleOperation(seconds: number, visible: readonly string[]) {
+    if (!operator || !sourceOperation) return
+    const maskChanged = !operatingVisible || visible.length !== teachingIds?.length ||
+      visible.some((id, i) => id !== teachingIds?.[i])
+    operatingVisible = true
+    teachingIds = visible
+    if (maskChanged) applyVisibility(pose)
+    operator.play()
+    operator.paused = true
+    operator.time = THREE.MathUtils.euclideanModulo(seconds, sourceOperation.duration)
+    mixer.update(0)
     invalidate()
   }
 
@@ -450,7 +470,7 @@ export async function createTransformerScene(options: Options) {
   }
 
   return {
-    dispose, moveCamera, setPose, setSelected, setOperating,
+    dispose, moveCamera, setPose, setSelected, setOperating, sampleOperation,
     setLabels(show: boolean) { labelVisibility = show; invalidate() },
     setLighting(preset: ViewerLighting) {
       renderer.toneMappingExposure = preset === 'studio' ? 1.12 : 0.95

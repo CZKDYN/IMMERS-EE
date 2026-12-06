@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict'
+import process from 'node:process'
+import { chromium } from 'playwright-core'
+
+const base = process.env.BASE_URL || 'http://127.0.0.1:4173'
+const executablePath = process.env.CHROMIUM_PATH || '/usr/bin/chromium'
+const assets = {
+  'single-phase-induction-motor': { name: 'Single-phase induction motor', slug: 'single-phase-induction-motor',
+    component: 'section_winding_main', slider: 'Initial field phase', alternate: 'Counter-rotating components' },
+}
+const [id] = process.argv.slice(2)
+assert.ok(assets[id], 'Provide a registered asset lesson ID')
+const asset = assets[id]
+const url = `${base}/learn/${id}`
+const browser = await chromium.launch({ executablePath, args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+try {
+  for (const width of [1440, 390]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, isMobile: width === 390,
+      hasTouch: width === 390, reducedMotion: 'reduce' })
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    const load = page.waitForResponse(r => r.url().endsWith(`/${asset.slug}.glb`))
+    await page.goto(url)
+    const viewer = page.getByRole('region', { name: asset.name + ' viewer', exact: true })
+    await viewer.scrollIntoViewIfNeeded()
+    const canvas = viewer.locator('canvas')
+    await canvas.waitFor()
+    assert.equal((await load).status(), 200)
+    const button = name => viewer.getByRole('button', { name, exact: true })
+    await button('Cutaway').click()
+    const options = viewer.getByLabel('Component', { exact: true })
+    await options.selectOption(asset.component)
+    assert.equal(await options.inputValue(), asset.component)
+    const part = await viewer.locator('.transformer-description strong').textContent()
+    assert.ok(part?.length > 3)
+    await canvas.scrollIntoViewIfNeeded()
+    const before = await canvas.screenshot()
+    const slider = page.getByRole('slider', { name: asset.slider })
+    await slider.press('End')
+    await canvas.scrollIntoViewIfNeeded()
+    assert.ok(!before.equals(await canvas.screenshot()), 'lesson modifies the model, not only the explanatory text')
+    if (asset.alternate) {
+      await options.selectOption('field_resultant')
+      await page.getByLabel('Field representation').selectOption({ label: asset.alternate })
+      await page.getByText(/equal counter-rotating components/).waitFor()
+      assert.equal(await options.inputValue(), 'rotor', 'switching representations maps a hidden field selection to the rotor')
+    }
+    for (const state of ['Assembled', 'Exploded', 'Cutaway']) {
+      await button(state).click()
+      assert.equal(await button(state).getAttribute('aria-pressed'), 'true')
+    }
+    await button('Orbit').click()
+    await button('Zoom in').click()
+    await button('Pan left').click()
+    await button('Reset camera').click()
+    await button('Labels').click()
+    await viewer.locator('button.transformer-callout:visible').first().waitFor({ state: 'hidden' })
+    await button('Use dark viewer').click()
+    assert.equal(await viewer.getAttribute('data-lighting'), 'dark')
+    await button('Fullscreen').click()
+    await button('Exit fullscreen').click()
+    await button('Reset model controls and camera').click()
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    assert.deepEqual(errors, [])
+    console.log(`${id} at ${width}px: asset, scene modes, lesson-driven motion, camera, labels, theme and fullscreen passed`)
+    await page.close()
+  }
+} finally { await browser.close() }
+
+const fallback = await chromium.launch({ executablePath, args: ['--no-sandbox', '--disable-webgl'] })
+try {
+  const page = await fallback.newPage({ viewport: { width: 390, height: 844 } })
+  await page.goto(url)
+  const viewer = page.getByRole('region', { name: asset.name + ' viewer', exact: true })
+  await viewer.scrollIntoViewIfNeeded()
+  await viewer.getByText('3D unavailable. Showing a studio preview.').waitFor()
+  for (const state of ['Assembled', 'Exploded', 'Cutaway']) {
+    await viewer.getByRole('button', { name: state, exact: true }).click()
+    const preview = viewer.getByRole('img', { name: `${state} view of the ${asset.name.toLowerCase()}` })
+    assert.ok(await preview.evaluate(img => img.decode().then(() => img.naturalWidth > 0)))
+  }
+  console.log(`${id}: three WebGL fallback images decoded`)
+} finally { await fallback.close() }

@@ -18,6 +18,7 @@ const equipmentParts = {
   'electrical-substations': ['Bus', 'Support'],
   'transmission-towers-and-insulators': ['Tower', 'Conductors'],
   'single-phase-transformer': ['Primary', 'Secondary'],
+  'single-phase-induction-motor': ['Sectioned stator core', 'Laminated rotor core'],
   'three-phase-transformer': ['High-voltage bushing, Phase B', 'High-voltage bushing, Phase C'],
 }
 const browser=await chromium.launch(settings)
