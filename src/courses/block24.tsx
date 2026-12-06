@@ -3,9 +3,8 @@ import { Frame } from './graphics'
 import { quantities } from './instrumentData'
 import type { ActivityProps } from './types'
 
-const Meter=lazy(()=>import('./MeterViewer'))
-const VoltmeterAsset=lazy(()=>import('./MeterAssetViewer'))
-export const Voltmeter=(props:ActivityProps)=><VoltmeterAsset {...props}/>
+const Meter=lazy(()=>import('./MeterAssetViewer'))
+export const Voltmeter=(props:ActivityProps)=><Meter {...props} kind="voltmeter"/>
 export const Ammeter=(props:ActivityProps)=><Meter {...props} kind="ammeter"/>
 
 export function Measurement({values:[quantity,sample]}:ActivityProps){

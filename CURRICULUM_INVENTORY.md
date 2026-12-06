@@ -7,10 +7,10 @@ The curriculum registry exposes **40 lessons** across **5 active categories**. 2
 | Electrical Machines | 8 | 8 | 0 | 8 |
 | Power Systems | 8 | 3 | 5 | 3 |
 | Electrical Protection | 8 | 4 | 4 | 4 |
-| Electrical Instrumentation | 8 | 6 | 2 | 1 |
+| Electrical Instrumentation | 8 | 6 | 2 | 2 |
 | Renewable Energy | 8 | 5 | 3 | 5 |
 
-Timed activities retain play, pause and reset controls. The inventory lists 21 Blender lessons across the MVP and three additional equipment studies inside the substation lesson. Power Systems and Electrical Protection cover seven equipment lessons with Blender models and nine lessons with upgraded scientific visualizations.
+Timed activities retain play, pause and reset controls. The inventory lists 22 Blender lessons across the MVP and three additional equipment studies inside the substation lesson. Power Systems and Electrical Protection cover seven equipment lessons with Blender models and nine lessons with upgraded scientific visualizations.
 
 ## Electrical Machines
 
@@ -57,7 +57,7 @@ Timed activities retain play, pause and reset controls. The inventory lists 21 B
 | --- | --- | --- | --- | --- |
 | Electrical measurement fundamentals · `/learn/electrical-measurement-fundamentals` | Scientific visualization | Quantity, Synthetic sample | `/learn/electrical-measurement-fundamentals/quiz` · 5 questions | Retain the interactive scientific visualization and review it in its assigned phase. Browser lesson and assessment passed. Further simulation review is scheduled. |
 | Voltmeter · `/learn/voltmeter` | 3D equipment | Synthetic voltage sample | `/learn/voltmeter/quiz` · 5 questions | [Blender panel voltmeter](public/models/voltmeter/voltmeter.glb) (687,284 bytes) with a responsive voltage display and cutaway of the conceptual measurement path. |
-| Ammeter · `/learn/ammeter` | 3D equipment | Synthetic current sample | `/learn/ammeter/quiz` · 5 questions | Shared meter housing with current display and mode-specific face. Existing procedural activity. Browser lesson and assessment passed. Blender upgrade pending. |
+| Ammeter · `/learn/ammeter` | 3D equipment | Synthetic current sample | `/learn/ammeter/quiz` · 5 questions | [Blender digital current indicator](public/models/ammeter/ammeter.glb) (408,012 bytes) with a responsive screen, selectable shunt and conceptual sensing animation. |
 | Ohmmeter · `/learn/ohmmeter` | 3D equipment | Synthetic resistance sample | `/learn/ohmmeter/quiz` · 5 questions | Shared meter housing with resistance display and mode-specific face. Existing procedural activity. Browser lesson and assessment passed. Blender upgrade pending. |
 | Digital multimeter · `/learn/digital-multimeter` | 3D equipment | Simulated display example | `/learn/digital-multimeter/quiz` · 5 questions | Shared meter family with selectable mode controls. Existing procedural activity. Browser lesson and assessment passed. Blender upgrade pending. |
 | Oscilloscope · `/learn/oscilloscope` | 3D equipment · timed | Peak amplitude, Frequency | `/learn/oscilloscope/quiz` · 5 questions | Oscilloscope housing and live synthetic waveform. Existing procedural activity. Browser lesson and assessment passed. Blender upgrade pending. |

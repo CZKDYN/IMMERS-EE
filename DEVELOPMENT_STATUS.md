@@ -698,3 +698,13 @@ The `/learn/voltmeter` lesson uses a painted panel instrument with an inset disp
 The 687,284-byte GLB contains 12 selectable components, 24,712 triangles, 15 materials and three animation clips. The Voltmeter asset folder contains the Blender master, the three studio renders and backups through v010. Earlier exports and studio previews are retained in the visual review backups.
 
 Blender re-import and multi-angle visual inspection passed. Desktop and mobile Chromium verified all four readings, the screen update, three poses, operating animation and fallback previews. The original assessment and local progress passed, along with ESLint, TypeScript, the production build and the Wrangler dry run.
+
+Pushed as `74bc7d5`.
+
+### C2 — Digital current indicator
+
+The `/learn/ammeter` lesson presents an upright ammeter with a circular graphite bezel, amber indication and a visible copper shunt in cutaway. The model and accessible readout follow the original four readings in amperes. The operating clip traces the fictional measurement from the shunt to the processor and display.
+
+The 408,012-byte GLB has 11 selectable components, 14,317 triangles, 15 materials and three animation clips. The Ammeter folder contains the Blender master, three studio renders, component metadata and numbered backups.
+
+Blender re-import and studio review passed. Desktop and mobile Chromium verified the four current samples, 3D screen and pose changes, component controls and fallback images. Lint, type-checking, the production build, Workers dry run, assessment and saved progress passed.

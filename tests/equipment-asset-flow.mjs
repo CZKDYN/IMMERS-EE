@@ -46,6 +46,8 @@ const assets = {
     component: 'cells', storageControl: true },
   voltmeter: { name: 'Voltmeter', slug: 'voltmeter', component: 'digitizer',
     reading: { control: 'Synthetic voltage sample', values: ['1.50 V', '2.80 V', '4.20 V', '5.10 V'] } },
+  ammeter: { name: 'Ammeter', slug: 'ammeter', component: 'shunt',
+    reading: { control: 'Synthetic current sample', values: ['0.20 A', '0.60 A', '0.90 A', '1.30 A'] } },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
