@@ -18,6 +18,8 @@ const assets = {
   'circuit-breakers': { name: 'Circuit breaker', slug: 'circuit-breaker',
     component: 'fixed_contact', breakerControl: true },
   'fuses': { name: 'Fuse', slug: 'fuse', component: 'element', fuseControl: true },
+  'protective-relays': { name: 'Protective relay', slug: 'protective-relay',
+    component: 'decision', relayControl: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -56,12 +58,17 @@ try {
       await page.getByLabel('Observed element').selectOption('1')
       await options.locator('option[value="opened_bridge"]').waitFor({ state: 'attached' })
       assert.equal(await options.locator('option[value="intact_bridge"]').count(), 0)
+    } else if (asset.relayControl) {
+      await page.getByLabel('Observed signal').selectOption('1')
+      await page.getByText('Abnormal event recognized', { exact: true }).waitFor()
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
     } else if (asset.housingControl) {
       await page.getByLabel('Housing view').selectOption('1')
       await viewer.locator('button[aria-pressed="true"]').filter({ hasText: 'Assembled' }).waitFor()
     }
     await canvas.scrollIntoViewIfNeeded()
     assert.ok(!before.equals(await canvas.screenshot()), 'lesson modifies the model, not only the explanatory text')
+    if (asset.relayControl) await page.getByRole('button', { name: 'Pause', exact: true }).click()
     if (asset.alternate) {
       await options.selectOption('field_resultant')
       await page.getByLabel('Field representation').selectOption({ label: asset.alternate })

@@ -10,7 +10,7 @@ const equipmentParts = {
   'resistors': ['Resistive element', 'Leads'],
   'capacitors': ['Dielectric', 'Plates'],
   'inductors': ['Core', 'Coil'],
-  'protective-relays': ['Decision', 'Response signal'],
+  'protective-relays': ['Decision logic board', 'Response signal board'],
   'surge-protection-devices': ['Path symbol', 'Housing'],
   'circuit-breakers': ['Fixed contacts and straps', 'Pole dividers and bearing support'],
   'fuses': ['Left ferrule and terminal', 'Sectioned ceramic cartridge'],

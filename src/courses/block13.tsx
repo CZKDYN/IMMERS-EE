@@ -3,7 +3,8 @@ import { Frame, Plot } from './graphics'
 import type { ActivityProps } from './types'
 
 const SignalProtectionViewer = lazy(() => import('./SignalProtectionViewer'))
-export const Relay = (props: ActivityProps) => <SignalProtectionViewer {...props} kind="relay"/>
+const RelayAssetViewer = lazy(() => import('./RelayAssetViewer'))
+export const Relay = (props: ActivityProps) => <RelayAssetViewer {...props}/>
 
 export function Surge(props: ActivityProps) {
   const mode = props.values[0]

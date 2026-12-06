@@ -550,3 +550,9 @@ The 654,444-byte GLB contains 14 selectable nodes, 24,678 triangles and three cl
 The `/learn/fuses` lesson uses an original ceramic cartridge with metallic ferrules, separately selectable element sections and a conceptual mineral filler. The existing selector changes the actual center-element geometry and the continuity diagram together. The 484,052-byte GLB contains 10 selectable nodes, 21,243 triangles and three clips, all verified through Blender re-import. The local master, six backups and three studio PNGs are in the Fuse equipment folder.
 
 The 1440 px and 390 px Chromium suites passed the visual-state switch, selection, camera controls and the WebGL-disabled preview of each state. Assessment and progress persistence, ESLint, TypeScript, production build and Wrangler dry run passed.
+
+### A3 — Panel-mounted protective relay
+
+The `/learn/protective-relays` lesson uses an original industrial chassis with a read-only face, terminal banks, board supports and separately selectable sensing, decision and response boards. The reference case keeps the marker in sensing. A recognized fictional event extends the same marker through decision to the response stage. The lesson retains its original distinction between a response signal and physical interruption.
+
+The 896,476-byte GLB contains 14 selectable nodes, 33,611 triangles and three clips. The local Blender master, numbered backups through v008 and assembled, exploded and cutaway PNGs include the improved board supports. Separate Blender re-import verified the named nodes and the signal animation.
