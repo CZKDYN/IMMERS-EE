@@ -949,3 +949,9 @@ The shared viewer begins model transfer once a WebGL context is available, overl
 ### L · Instructor and preliminary user evaluation
 
 The review package includes data for 40 lesson objectives and knowledge checks, 29 asset component inventories, ten guided trials and reports, nine formula examples, 30 glossary terms and 52 equipment questions. The guide defines six evaluation tasks for approximately 25 voluntary participants, a questionnaire, a device matrix and an aggregate result template. It records the proposed 70% acceptance, 80% task completion, 70% satisfaction and two-of-five institutional interest targets. Independent review and participant evaluation remain pending.
+
+### M · Release verification
+
+The production candidate passes ESLint, TypeScript, Vite build and the Wrangler deployment dry run. Direct navigation through local Workers serves the SPA for lessons, laboratory and report routes, component assessments, glossary, pathways and My Learning. The oscilloscope GLB retains its binary content type and byte size. The Blender assets, fallback images, manifests and Workers routing files match main.
+
+The production Chromium matrix covers all 40 lessons and assessments, 26 equipment routes, three substation studies, 14 scientific simulations, and 24 calculators. The learning suite also covers all ten laboratory workflows, 26 component checks, formula accuracy, glossary navigation, all five pathways, progress migration, and Chromium, Firefox and Playwright WebKit. The production print recheck verified two readable one-page A4 examples and their CSVs. Local reports hold the detailed results and screenshots. The pull request tracks GitHub Actions and the hosted Workers branch preview.

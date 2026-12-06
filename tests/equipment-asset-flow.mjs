@@ -60,6 +60,16 @@ const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
 const asset = assets[id]
 const url = `${base}/learn/${asset.route ?? id}`
+
+async function canvasChanges(canvas, pausedFrame) {
+  const deadline = Date.now() + 8000
+  do {
+    if (!pausedFrame.equals(await canvas.screenshot())) return true
+    await canvas.page().waitForTimeout(110)
+  } while (Date.now() < deadline)
+  return false
+}
+
 const browser = await chromium.launch({ executablePath, args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 try {
   for (const width of [1440, 390]) {
@@ -146,7 +156,7 @@ try {
       const pausedGap = await canvas.screenshot()
       await page.getByRole('button', { name: 'Play', exact: true }).click()
       await canvas.scrollIntoViewIfNeeded()
-      assert.ok(!pausedGap.equals(await canvas.screenshot()), 'playback rotates the arms')
+      assert.ok(await canvasChanges(canvas, pausedGap), 'playback rotates the arms')
     } else if (asset.energyPathControl) {
       const stage = page.getByLabel('Energy path segment')
       for (const [value, part] of [[1, 'section_transformer'], [2, 'departure_bus'], [0, 'arrival_bus'], [1, 'section_transformer']]) {
@@ -157,7 +167,7 @@ try {
       const pausedStage = await canvas.screenshot()
       await page.getByRole('button', { name: 'Play', exact: true }).click()
       await canvas.scrollIntoViewIfNeeded()
-      assert.ok(!pausedStage.equals(await canvas.screenshot()), 'playback moves the energy marker')
+      assert.ok(await canvasChanges(canvas, pausedStage), 'playback moves the energy marker')
     } else if (asset.towerOverlay) {
       await page.getByLabel('Overlay').selectOption('1')
       await options.locator('option[value="field_curves"]').waitFor({ state: 'attached' })
@@ -165,7 +175,7 @@ try {
       const pausedField = await canvas.screenshot()
       await page.getByRole('button', { name: 'Play', exact: true }).click()
       await canvas.scrollIntoViewIfNeeded()
-      assert.ok(!pausedField.equals(await canvas.screenshot()), 'playback moves the field tracer')
+      assert.ok(await canvasChanges(canvas, pausedField), 'playback moves the field tracer')
     } else if (asset.surgeControl) {
       const pulse = page.getByLabel('Trace scenario')
       assert.equal(await options.locator('option[value="shunt_path"]').count(), 0)
@@ -176,7 +186,7 @@ try {
       observedFrame = pausedPulse
       await page.getByRole('button', { name: 'Play', exact: true }).click()
       await canvas.scrollIntoViewIfNeeded()
-      assert.ok(!pausedPulse.equals(await canvas.screenshot()), 'the waveform cursor advances the model tracer')
+      assert.ok(await canvasChanges(canvas, pausedPulse), 'the waveform cursor advances the model tracer')
     } else if (asset.storageControl) {
       const scenario = page.getByLabel('Fictional energy balance')
       const balance = page.getByRole('img', { name: 'Stored energy and synthetic transfer balance' })

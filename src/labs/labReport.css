@@ -18,14 +18,14 @@
 @media print {
   body:has(.lab-report) { background: white; }
   body:has(.lab-report) :is(.site-header, .site-footer, .skip-link, .lab-report-tools) { display: none !important; }
-  .lab-report-page { page: laboratory-report; padding: 0; margin: 0; max-width: none; width: auto; }
-  .lab-report {
+  .laboratory-shell.lab-report-page { page: laboratory-report; padding: 0; margin: 0; max-width: none; width: auto; }
+  article.lab-report {
     --text: #142037; --muted: #354359; --line: #a9b5c2; --accent: #075b75; --teal: #08786e;
     background: white; padding: 0; border: 0; color: var(--text); font-family: system-ui,sans-serif;
   }
   .lab-report-header h1 { font: 720 21pt/1.12 system-ui,sans-serif; }
   .lab-report h2 { font: 680 12pt/1.16 system-ui,sans-serif; break-after: avoid; }
-  .lab-report p, .lab-report table, .lab-report footer { font-size: 9.5pt; line-height: 1.35; max-width: none; }
+  article.lab-report p, article.lab-report table, article.lab-report footer { font-size: 9.5pt; line-height: 1.35; max-width: none; }
   .lab-report p { orphans: 3; widows: 3; }
   .lab-report section { margin-top: 10px; }
   .lab-report .lab-data-scroll { overflow: visible; }

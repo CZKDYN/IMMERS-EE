@@ -6,6 +6,10 @@ ImmersEE is a free learning platform for electrical engineering students. The MV
 
 ## What’s inside
 
+Phase 6 gives each guided experiment seven learning steps and a saved completion summary. Completed attempts can be compared and exported through an A4 print layout or as observation CSV. All 26 equipment lessons have component checks. Nine formula explorers, structured lesson references and a 30-term glossary connect the models to concepts and worked examples. The dashboard links directly to saved experiments and reports.
+
+[Lab and assessment routes](LABORATORY_INVENTORY.md) · [Formula and reference inventory](EDUCATIONAL_REFERENCE_INVENTORY.md) · [Instructor review](INSTRUCTOR_REVIEW.md)
+
 | Page | What you can do |
 | --- | --- |
 | `/` | Browse platform features, featured learning content, and links to core tools. |
@@ -13,7 +17,9 @@ ImmersEE is a free learning platform for electrical engineering students. The MV
 | `/modules` | Find the active interactive lessons. |
 | `/pathways` and `/pathways/:category` | Follow a suggested lesson sequence and see completed assessments by category. |
 | `/laboratory` and `/laboratory/:id` | Work through ten guided activities with predictions, synthetic data, reflection and feedback. |
+| `/laboratory/:id/report` | Review a completed attempt, print an A4 report, or export observation CSV. |
 | `/laboratory/:id/assessment` and `/components/:id` | Identify equipment by selecting its mesh or using a component list. |
+| `/glossary` | Search definitions, equipment components and related lessons. |
 | `/learn/induction-motor` | Inspect labeled Blender components, compare equipment states, and explore the rotating field and rotor slip. |
 | `/learn/electrical-substations` | Trace three energy-transfer stages, inspect the conversion transformer, and open the current transformer, voltage transformer, or disconnect switch study. |
 | `/learn/oscilloscope` | Compare synthetic amplitude and frequency on a modeled instrument screen and an accessible waveform graph. |
@@ -35,7 +41,7 @@ git clone https://github.com/CZKDYN/IMMERS-EE.git
 cd IMMERS-EE
 ```
 
-Phase 5 development uses `feature/phase-05-learning-experience`. See the [Blender workflow](BLENDER_WORKFLOW.md) for checkpoints, the [laboratory inventory](LABORATORY_INVENTORY.md) for activities, and the [evaluation guide](PRELIMINARY_EVALUATION_GUIDE.md) for preliminary review.
+Phase 6 development uses `feature/phase-06-product-readiness`. See the [Blender workflow](BLENDER_WORKFLOW.md) for checkpoints, the [laboratory inventory](LABORATORY_INVENTORY.md) for activities, and the [evaluation guide](PRELIMINARY_EVALUATION_GUIDE.md) for preliminary review.
 
 ```sh
 npm ci
@@ -67,13 +73,24 @@ node tests/lesson-layout-flow.mjs
 node tests/generator-dashboard-flow.mjs
 node tests/lesson-playback-flow.mjs
 node tests/guided-lab-flow.mjs
+node tests/laboratory-report-flow.mjs
 node tests/component-assessment-flow.mjs
+node tests/formula-explorer-flow.mjs
+node tests/glossary-reference-flow.mjs
+node tests/scope-probe-flow.mjs
 node tests/pathway-dashboard-flow.mjs
 node tests/calculator-flow.mjs
 node tests/progress-flow.mjs
 ```
 
 The course, machine and equipment scripts accept lesson IDs. The equipment test also accepts `current-transformer`, `voltage-transformer` and `disconnect-switch` for substation studies. The simulation suites cover all 14 science activities. Phase 4 adds regression checks for direct induction styling, six responsive widths, generator waveform and power relationships, and offscreen playback. See the [curriculum inventory](CURRICULUM_INVENTORY.md) for lesson-by-lesson coverage, [development status](DEVELOPMENT_STATUS.md) for checkpoints, and [release notes](RELEASE_NOTES.md) for the release checks.
+
+For the representative engine matrix, install the Playwright browsers and run the cross-browser test against the same server. A Chromium executable set through `CHROMIUM_PATH` can replace the bundled Chromium. Playwright WebKit is an automated browser-engine test. Use the evaluation guide for Safari and physical-device review.
+
+```sh
+npx playwright-core install chromium firefox webkit
+node tests/cross-browser-flow.mjs
+```
 
 ## Project layout
 

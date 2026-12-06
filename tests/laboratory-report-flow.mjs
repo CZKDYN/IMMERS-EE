@@ -53,6 +53,8 @@ try {
   await page.emulateMedia({ media: 'print' })
   assert.equal(await page.locator('.site-header').isVisible(), false)
   assert.equal(await page.getByRole('button', { name: 'Print or save PDF', exact: true }).isVisible(), false)
+  assert.equal(await page.locator('.lab-report-page').evaluate(element => getComputedStyle(element).paddingBlockStart), '0px')
+  assert.equal(await report.evaluate(element => getComputedStyle(element).borderTopWidth), '0px')
   if (output) {
     await mkdir(output, { recursive: true })
     await file.saveAs(join(output, file.suggestedFilename()))

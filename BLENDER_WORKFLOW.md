@@ -10,6 +10,8 @@ Store any Phase 4 asset revisions under `C:\Users\Tiel\Downloads\TIEL FILES\BLEN
 
 Store any Phase 5 revisions in `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\05 - Learning Experience Enhancement`. Guided experiments and assessments reuse the published geometry, metadata and still previews. Accepted answers refer to manifest component IDs and explicitly list appropriate equivalent variants. [Laboratory inventory](LABORATORY_INVENTORY.md)
 
+Store any Phase 6 revisions in `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\06 - Product Readiness`. Phase 6 reuses the 29 published Blender assets. The 26 equipment checks verify accepted IDs against the pose-specific manifest and studio fallbacks. No new asset revision was required.
+
 Store the running progress log and asset inventory in `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\00 - Development Logs`. Record milestone timestamps, actual files, verification results, source references, lesson paths, commit IDs and blockers. Keep `DEVELOPMENT_STATUS.md` synchronized with completed website work.
 
 ## Checkpoint procedure

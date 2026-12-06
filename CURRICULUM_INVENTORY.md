@@ -16,6 +16,8 @@ Phase 4 uses a shared presentation on all 40 routes and audits both the 14 stand
 
 Phase 5 adds five suggested learning pathways, ten guided experiments and thirteen component assessments using the existing models and simulations. [Laboratory and assessment inventory](LABORATORY_INVENTORY.md)
 
+Phase 6 extends component identification to all 26 equipment lessons, publishes structured references for all 40 lessons, and adds nine interactive formulas and 30 glossary terms. These checks and resources sit alongside the existing curriculum. [Reference and formula inventory](EDUCATIONAL_REFERENCE_INVENTORY.md)
+
 ## Electrical Machines
 
 | Lesson and route | Activity | Lesson inputs | Assessment | Asset and next work |
