@@ -14,7 +14,7 @@ const equipmentParts = {
   'surge-protection-devices': ['Path symbol', 'Housing'],
   'circuit-breakers': ['Fixed contact', 'Support'],
   'fuses': ['End caps', 'Housing'],
-  'distribution-transformers': ['Core', 'Housing'],
+  'distribution-transformers': ['Laminated rectangular magnetic core', 'Sectioned steel oil tank'],
   'electrical-substations': ['Bus', 'Support'],
   'transmission-towers-and-insulators': ['Tower', 'Conductors'],
   'single-phase-transformer': ['Primary copper winding', 'Secondary copper winding'],

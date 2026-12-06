@@ -514,3 +514,11 @@ The `/learn/single-phase-transformer` lesson now uses an original dry-type trans
 The 1,068,956-byte GLB has 15 selectable components and three clips. The refined master, numbered revisions through v008, and three PNG studio renders are in the Single-Phase Transformer equipment folder. A separate Blender re-import preserved all component IDs and the assembly, cutaway and flux clips.
 
 Lint, type checking, production build and Wrangler dry run passed. The desktop and mobile browser checks verified flux reversal, turns ratio, model modes, selection and all fallback images. Assessment and learning progress passed.
+
+### C2 — Distribution transformer
+
+The existing `/learn/distribution-transformers` lesson uses a cylindrical pole-mount transformer with a domed steel cover, ribbed porcelain bushings, pressed cooling surfaces, sectional oil region, a laminated core and paper-wrapped winding groups. The housing selector and viewer controls stay synchronized across all three views. The existing energy-transfer animation moves the diagram cursor and a selectable 3D indicator in the enclosed and cutaway views.
+
+The GLB is 1,411,620 bytes with 20 selectable nodes and three clips. The stand-alone Blender master, six versioned backups and all three PNG renders are in the Distribution Transformer equipment folder. The re-import preserved the named meshes and all clips.
+
+ESLint, TypeScript, production build and Wrangler dry run passed. Chromium verified energy motion, view synchronization, component selection, desktop and mobile controls, all three fallback images, assessment and persisted progress. The existing three-phase transformer passed the full viewer regression, including no idle renders and mobile touch interaction.

@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { disposeMaterials, surfaceTexture } from '../modelDetails'
 import { configureStudioRenderer, lightStudio } from '../studio'
-import { readTransformerModel, transformerAssetPath, type TransformerManifest, type TransformerPose } from './transformerAsset'
+import { operationInPose, readTransformerModel, transformerAssetPath, type TransformerManifest, type TransformerPose } from './transformerAsset'
 import { createTransformerCallouts } from './transformerCallouts'
 
 export type ViewerLighting = 'studio' | 'dark'
@@ -141,7 +141,7 @@ export async function createTransformerScene(options: Options) {
   const duration = Math.min(clip.duration, manifest.states.exploded.glb.sampleTimeSeconds)
   const sourceOperation = manifest.operation && THREE.AnimationClip.findByName(gltf.animations, manifest.operation.clip)
   const operator = sourceOperation ? mixer.clipAction(new THREE.AnimationClip(sourceOperation.name, sourceOperation.duration,
-    sourceOperation.tracks.filter(track => /\.(quaternion|scale)$/.test(track.name)))) : null
+    sourceOperation.tracks.filter(track => /\.(position|quaternion|scale)$/.test(track.name)))) : null
 
   let pose: TransformerPose = 'assembled'
   let selected = 'main_tank'
@@ -261,8 +261,9 @@ export async function createTransformerScene(options: Options) {
 
   function applyVisibility(next: TransformerPose) {
     const visible = new Set(manifest.states[next].visibleComponentIds)
-    if (operatingVisible && next === manifest.operation?.state) {
-      for (const id of teachingIds ?? manifest.operation.visibility) visible.add(id)
+    const operation = manifest.operation
+    if (operatingVisible && operationInPose(operation, next)) {
+      for (const id of teachingIds ?? operation.visibility) visible.add(id)
     }
     visibleMeshes = []
     for (const part of manifest.components) {

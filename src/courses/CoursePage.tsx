@@ -39,7 +39,7 @@ function Lab({activity}: {activity: Activity}) {
       {c.choices ? <select value={values[i]} onChange={e => change(i, +e.target.value)}>{c.choices.map((name,j) => <option key={name} value={j}>{name}</option>)}</select>
       : <><input type="range" min={c.min} max={c.max} step={c.step} value={values[i]} onChange={e=>change(i,+e.target.value)}/><span>{values[i]} {c.unit}</span></>}
     </label>)}</div>
-    <Suspense fallback={<p>Loading visualization…</p>}><View key={revision} values={values} time={time}/></Suspense>
+    <Suspense fallback={<p>Loading visualization…</p>}><View key={revision} values={values} time={time} changeValue={change}/></Suspense>
     <div className="hero-actions">{activity.timed && <button className="button secondary" onClick={()=>play(!playing)}>{playing ? 'Pause' : 'Play'}</button>}
     <button className="button secondary" onClick={reset}>Reset activity</button></div>
   </section>

@@ -1,0 +1,824 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "distribution-transformer",
+  "title": "Distribution Transformer",
+  "modelFile": "distribution-transformer.glb",
+  "editableFile": "distribution-transformer.blend",
+  "rootNodeName": "ImmersEE Pole-Mount Distribution Transformer",
+  "operation": {
+    "clip": "Conceptual energy transfer",
+    "visibility": [
+      "energy_marker"
+    ],
+    "state": "cutaway",
+    "additionalStates": [
+      "assembled"
+    ],
+    "description": "The moving marker follows the conceptual transfer of energy from input to output in the enclosed and cutaway views."
+  },
+  "obscuredInAssembled": [
+    "core",
+    "primary",
+    "secondary",
+    "clamps"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Distribution Transformer",
+        "frame": 1,
+        "camera": "Camera | Assembled.007"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "base",
+        "brackets",
+        "clamps",
+        "cooling_left",
+        "cooling_right",
+        "core",
+        "cover",
+        "housing",
+        "input_bushing",
+        "lugs",
+        "nameplate",
+        "output_bushings",
+        "pressure_relief",
+        "primary",
+        "secondary"
+      ],
+      "callouts": [
+        "housing",
+        "cover",
+        "input_bushing",
+        "output_bushings",
+        "cooling_right",
+        "brackets"
+      ],
+      "cameraHint": {
+        "position": [
+          7.281050682067871,
+          9.736659049987793,
+          14.885220527648926
+        ],
+        "target": [
+          0.08105093985795975,
+          1.836659550666809,
+          -0.21477992832660675
+        ],
+        "verticalSpan": 5.651257657423252
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Distribution Transformer",
+        "frame": 95,
+        "camera": "Camera | Exploded.007"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "base",
+        "brackets",
+        "clamps",
+        "cooling_left",
+        "cooling_right",
+        "core",
+        "cover",
+        "housing",
+        "input_bushing",
+        "lugs",
+        "nameplate",
+        "output_bushings",
+        "pressure_relief",
+        "primary",
+        "secondary"
+      ],
+      "callouts": [
+        "core",
+        "primary",
+        "secondary",
+        "cover",
+        "input_bushing",
+        "output_bushings",
+        "brackets"
+      ],
+      "cameraHint": {
+        "position": [
+          -5.504652500152588,
+          10.206916809082031,
+          18.787452697753906
+        ],
+        "target": [
+          0.0953475683927536,
+          3.0069167613983154,
+          -0.012545399367809296
+        ],
+        "verticalSpan": 7.515662565463927
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Distribution Transformer Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.007"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "base",
+        "brackets",
+        "clamps",
+        "core",
+        "input_bushing",
+        "oil",
+        "pressure_relief",
+        "primary",
+        "secondary",
+        "section_cooling_right",
+        "section_cover",
+        "section_housing"
+      ],
+      "callouts": [
+        "core",
+        "primary",
+        "secondary",
+        "oil",
+        "section_cover",
+        "section_housing"
+      ],
+      "cameraHint": {
+        "position": [
+          6.1163811683654785,
+          8.958680152893066,
+          15.18982982635498
+        ],
+        "target": [
+          0.31638103723526,
+          1.858680009841919,
+          -0.31017017364501953
+        ],
+        "verticalSpan": 5.51764348076611
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "base",
+      "nodeName": "DT | Reinforced tank bottom",
+      "educationalLabel": "Reinforced tank bottom",
+      "description": "The recessed base supports the internal core and tank.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.123,
+          0
+        ],
+        "exploded": [
+          0,
+          0.123,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.123,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "brackets",
+      "nodeName": "DT | Rear utility mounting brackets",
+      "educationalLabel": "Rear utility mounting brackets",
+      "description": "These cast brackets represent the support for the pole-mounted enclosure.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.52,
+          -1.552499997138977
+        ],
+        "exploded": [
+          2.380000114440918,
+          2.430000066757202,
+          -2.382499933242798
+        ],
+        "cutaway": [
+          0,
+          1.52,
+          -1.552499997138977
+        ]
+      }
+    },
+    {
+      "componentId": "clamps",
+      "nodeName": "DT | Active-assembly support frames",
+      "educationalLabel": "Active-assembly support frames",
+      "description": "These steel frames hold the core and winding assembly inside the tank.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.4570000591278076,
+          0
+        ],
+        "exploded": [
+          -2.380000114440918,
+          2.5869998931884766,
+          -0.44999998807907104
+        ],
+        "cutaway": [
+          0,
+          1.4570000591278076,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "cooling_left",
+      "nodeName": "DT | Left tank cooling surface",
+      "educationalLabel": "Left tank cooling surface",
+      "description": "Pressed-steel channels increase the surface area for heat transfer to the surrounding air.",
+      "group": "cooling",
+      "groupLabel": "Cooling system",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.3853586316108704,
+          1.4520001113414764,
+          -0.009274780750274658
+        ],
+        "exploded": [
+          -3.5253586316108705,
+          1.9020001113414764,
+          0.000725219249725342
+        ],
+        "cutaway": [
+          -1.3853586316108704,
+          1.4520001113414764,
+          -0.009274780750274658
+        ]
+      }
+    },
+    {
+      "componentId": "cooling_right",
+      "nodeName": "DT | Right tank cooling surface",
+      "educationalLabel": "Right tank cooling surface",
+      "description": "Pressed-steel channels increase the surface area for heat transfer to the surrounding air.",
+      "group": "cooling",
+      "groupLabel": "Cooling system",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.375201404094696,
+          1.4520001113414764,
+          -0.04922965168952942
+        ],
+        "exploded": [
+          3.715201404094696,
+          1.9620001113414764,
+          -0.05922965168952942
+        ],
+        "cutaway": [
+          1.375201404094696,
+          1.4520001113414764,
+          -0.04922965168952942
+        ]
+      }
+    },
+    {
+      "componentId": "core",
+      "nodeName": "DT | Laminated rectangular magnetic core",
+      "educationalLabel": "Laminated rectangular magnetic core",
+      "description": "The magnetic core provides a shared path for flux linking the primary and secondary windings.",
+      "group": "stator",
+      "groupLabel": "Magnetic core and windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.13,
+        0.92,
+        0.48
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.4105,
+          0
+        ],
+        "exploded": [
+          0,
+          4.010499954223633,
+          -0.05999999865889549
+        ],
+        "cutaway": [
+          0,
+          1.4105,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "cover",
+      "nodeName": "DT | Domed tank cover",
+      "educationalLabel": "Domed tank cover",
+      "description": "The domed cover holds the main bushing and closes the oil enclosure.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          2.974,
+          0
+        ],
+        "exploded": [
+          0.019999999552965164,
+          5.473999977111816,
+          -0.8700000047683716
+        ],
+        "cutaway": [
+          0,
+          2.974,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "energy_marker",
+      "nodeName": "DT | Energy transfer indicator",
+      "educationalLabel": "Energy transfer indicator",
+      "description": "The moving marker illustrates transfer from the input toward the output in the idealized power path.",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        7.450580596923828e-9,
+        -3.725290298461914e-8,
+        -2.2351741790771484e-8
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -0.82,
+          3.29,
+          0.9
+        ],
+        "exploded": [
+          -0.82,
+          3.29,
+          0.9
+        ],
+        "cutaway": [
+          -0.82,
+          3.29,
+          0.9
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "DT | Cylindrical steel oil tank",
+      "educationalLabel": "Cylindrical steel oil tank",
+      "description": "The sealed steel enclosure holds insulating oil and protects the active assembly.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.42,
+        0.23,
+        1.25
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.522,
+          0
+        ],
+        "exploded": [
+          0,
+          1.522,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.522,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "input_bushing",
+      "nodeName": "DT | Primary porcelain bushing",
+      "educationalLabel": "Primary porcelain bushing",
+      "description": "The ribbed bushing insulates the primary terminal where it passes through the steel cover.",
+      "group": "electrical",
+      "groupLabel": "Insulation and bushings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.5830000042915344,
+          3.656999945640564,
+          -0.23999999463558197
+        ],
+        "exploded": [
+          -2.0230000019073486,
+          5.956999778747559,
+          -0.44999998807907104
+        ],
+        "cutaway": [
+          -0.5830000042915344,
+          3.656999945640564,
+          -0.23999999463558197
+        ]
+      }
+    },
+    {
+      "componentId": "lugs",
+      "nodeName": "DT | Cover lifting lugs",
+      "educationalLabel": "Cover lifting lugs",
+      "description": "These ears represent the lifting points of the compact cover assembly.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          2.936750058174133,
+          -0.33
+        ],
+        "exploded": [
+          0.05999999865889549,
+          5.426750183105469,
+          -1.2699999809265137
+        ],
+        "cutaway": [
+          0,
+          2.936750058174133,
+          -0.33
+        ]
+      }
+    },
+    {
+      "componentId": "nameplate",
+      "nodeName": "DT | Tank identification plate",
+      "educationalLabel": "Tank identification plate",
+      "description": "Identifies this illustrative pole-mount transformer.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.32699999999999996,
+          1.845,
+          1.3735
+        ],
+        "exploded": [
+          -0.32699999999999996,
+          1.845,
+          1.3735
+        ],
+        "cutaway": [
+          -0.32699999999999996,
+          1.845,
+          1.3735
+        ]
+      }
+    },
+    {
+      "componentId": "oil",
+      "nodeName": "DT | Sectioned insulating oil volume",
+      "educationalLabel": "Sectioned insulating oil volume",
+      "description": "The amber band indicates the conceptual oil fill region. Oil provides insulation and transfers heat to the tank.",
+      "group": "electrical",
+      "groupLabel": "Insulation and bushings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.00006201576825526356,
+          1.3715,
+          -0.6110438347422521
+        ],
+        "exploded": [
+          -0.00006201576825526356,
+          1.3715,
+          -0.6110438347422521
+        ],
+        "cutaway": [
+          -0.00006201576825526356,
+          1.3715,
+          -0.6110438347422521
+        ]
+      }
+    },
+    {
+      "componentId": "output_bushings",
+      "nodeName": "DT | Secondary output bushings",
+      "educationalLabel": "Secondary output bushings",
+      "description": "The shorter bushings carry the modeled lower-voltage output through the tank wall.",
+      "group": "electrical",
+      "groupLabel": "Insulation and bushings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.6681187599897385,
+          2.195000112056732,
+          1.3978264927864075
+        ],
+        "exploded": [
+          2.288118839263916,
+          4.675000190734863,
+          2.0878264904022217
+        ],
+        "cutaway": [
+          0.6681187599897385,
+          2.195000112056732,
+          1.3978264927864075
+        ]
+      }
+    },
+    {
+      "componentId": "pressure_relief",
+      "nodeName": "DT | Cover pressure relief",
+      "educationalLabel": "Cover pressure-relief device",
+      "description": "The cover carries a conceptual safety fitting for pressure inside the tank.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          3.1519999504089355,
+          0
+        ],
+        "exploded": [
+          -0.02,
+          5.6119999504089355,
+          -0.3
+        ],
+        "cutaway": [
+          0,
+          3.1519999504089355,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "primary",
+      "nodeName": "DT | Paper-wrapped primary coil",
+      "educationalLabel": "Paper-wrapped primary coil",
+      "description": "The primary winding links the same core flux as the other coil. The turn ratio changes the modeled voltage.",
+      "group": "stator",
+      "groupLabel": "Magnetic core and windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.02,
+        0.25,
+        0.41
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.6069999784231186,
+          1.6517771780490875,
+          -0.0003890097141265869
+        ],
+        "exploded": [
+          -2.7269997596740723,
+          4.301777362823486,
+          0.18961098790168762
+        ],
+        "cutaway": [
+          -0.6069999784231186,
+          1.6517771780490875,
+          -0.0003890097141265869
+        ]
+      }
+    },
+    {
+      "componentId": "secondary",
+      "nodeName": "DT | Paper-wrapped secondary coil",
+      "educationalLabel": "Paper-wrapped secondary coil",
+      "description": "The secondary winding links the same core flux as the other coil. The turn ratio changes the modeled voltage.",
+      "group": "stator",
+      "groupLabel": "Magnetic core and windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.06,
+        0.12,
+        0.41
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.6069999784231186,
+          1.6517771780490875,
+          -0.0003890097141265869
+        ],
+        "exploded": [
+          2.736999988555908,
+          4.221776962280273,
+          0.34961098432540894
+        ],
+        "cutaway": [
+          0.6069999784231186,
+          1.6517771780490875,
+          -0.0003890097141265869
+        ]
+      }
+    },
+    {
+      "componentId": "section_cooling_right",
+      "nodeName": "DT | Sectioned right cooling surface",
+      "educationalLabel": "Sectioned right cooling surface",
+      "description": "Pressed-steel channels increase the surface area for heat transfer to the surrounding air.",
+      "group": "cooling",
+      "groupLabel": "Cooling system",
+      "variantOf": "cooling_right",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.374783992767334,
+          1.4520001113414764,
+          -0.45487917587161064
+        ],
+        "exploded": [
+          1.374783992767334,
+          1.4520001113414764,
+          -0.45487917587161064
+        ],
+        "cutaway": [
+          1.374783992767334,
+          1.4520001113414764,
+          -0.45487917587161064
+        ]
+      }
+    },
+    {
+      "componentId": "section_cover",
+      "nodeName": "DT | Sectioned tank cover",
+      "educationalLabel": "Sectioned tank cover",
+      "description": "The domed cover holds the main bushing and closes the oil enclosure.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": "cover",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.00006969391099176381,
+          2.974,
+          -0.6866968809484357
+        ],
+        "exploded": [
+          -0.00006969391099176381,
+          2.974,
+          -0.6866968809484357
+        ],
+        "cutaway": [
+          -0.00006969391099176381,
+          2.974,
+          -0.6866968809484357
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "DT | Sectioned steel oil tank",
+      "educationalLabel": "Sectioned steel oil tank",
+      "description": "The sealed steel enclosure holds insulating oil and protects the active assembly.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.00008772285129088342,
+          1.522,
+          -0.6643558107192753
+        ],
+        "exploded": [
+          -0.00008772285129088342,
+          1.522,
+          -0.6643558107192753
+        ],
+        "cutaway": [
+          -0.00008772285129088342,
+          1.522,
+          -0.6643558107192753
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 1411620,
+    "componentNodes": 20,
+    "triangles": 55845,
+    "materials": 15
+  }
+}

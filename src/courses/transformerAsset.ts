@@ -18,7 +18,7 @@ export type CameraHint = { position: Vector3Tuple; target: Vector3Tuple; vertica
 export type TransformerManifest = {
   schemaVersion: number
   modelFile: string
-  operation?: { clip: string; visibility: string[]; state: TransformerPose; description: string }
+  operation?: { clip: string; visibility: string[]; state: TransformerPose; additionalStates?: TransformerPose[]; description: string }
   obscuredInAssembled?: string[]
   exportStats: { bytes: number }
   components: TransformerPart[]
@@ -33,6 +33,11 @@ export type TransformerManifest = {
 
 export const transformerAssetPath = `${import.meta.env.BASE_URL}models/transformer/`
 export const equipmentAssetPath = (directory: string) => `${import.meta.env.BASE_URL}models/${directory}/`
+
+export function operationInPose(operation: TransformerManifest['operation'], pose: TransformerPose):
+  operation is NonNullable<TransformerManifest['operation']> {
+  return !!operation && (operation.state === pose || !!operation.additionalStates?.includes(pose))
+}
 
 export async function loadTransformerManifest(signal: AbortSignal, base = transformerAssetPath, file = 'transformer-components.json'): Promise<TransformerManifest> {
   const response = await fetch(base + file, { signal })

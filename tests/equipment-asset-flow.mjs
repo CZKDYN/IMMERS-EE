@@ -13,6 +13,8 @@ const assets = {
   'alternator': { name: 'Alternator', slug: 'alternator', component: 'section_phase_c', slider: 'Initial rotor angle' },
   'single-phase-transformer': { name: 'Single-phase transformer', slug: 'single-phase-transformer',
     component: 'secondary', slider: 'Initial phase', fluxTest: true },
+  'distribution-transformers': { name: 'Distribution transformer', slug: 'distribution-transformer',
+    component: 'oil', housingControl: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -41,8 +43,13 @@ try {
     assert.ok(part?.length > 3)
     await canvas.scrollIntoViewIfNeeded()
     const before = await canvas.screenshot()
-    const slider = page.getByRole('slider', { name: asset.slider })
-    await slider.press('End')
+    const slider = asset.slider ? page.getByRole('slider', { name: asset.slider }) : null
+    if (slider) {
+      await slider.press('End')
+    } else if (asset.housingControl) {
+      await page.getByLabel('Housing view').selectOption('1')
+      await viewer.locator('button[aria-pressed="true"]').filter({ hasText: 'Assembled' }).waitFor()
+    }
     await canvas.scrollIntoViewIfNeeded()
     assert.ok(!before.equals(await canvas.screenshot()), 'lesson modifies the model, not only the explanatory text')
     if (asset.alternate) {
@@ -72,6 +79,16 @@ try {
       assert.equal(await options.locator('option[value^="flux_"]').count(), 0)
       await slider.fill('0')
       await options.locator('option[value="flux_positive"]').waitFor({ state: 'attached' })
+    }
+    if (asset.housingControl) {
+      await options.locator('option[value="energy_marker"]').waitFor({ state: 'attached' })
+      const still = await canvas.screenshot()
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await canvas.scrollIntoViewIfNeeded()
+      assert.ok(!still.equals(await canvas.screenshot()), 'the operating clip moves the energy marker')
+      await page.getByRole('button', { name: 'Pause', exact: true }).click()
+      await button('Cutaway').click()
+      assert.equal(await page.getByLabel('Housing view').inputValue(), '0')
     }
     for (const state of ['Assembled', 'Exploded', 'Cutaway']) {
       await button(state).click()
