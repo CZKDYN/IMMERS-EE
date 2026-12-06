@@ -1,0 +1,574 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "solar-cell-operating-principles",
+  "lessonRoute": "/learn/solar-cell-operating-principles",
+  "title": "Solar cell",
+  "modelFile": "solar-cell-operating-principles.glb",
+  "editableFile": "solar-cell-operating-principles.blend",
+  "rootNodeName": "ImmersEE Solar Cell Operating Principles",
+  "operation": {
+    "clip": "Photon absorption and carrier separation",
+    "visibility": [
+      "photon",
+      "electron",
+      "hole"
+    ],
+    "state": "cutaway",
+    "description": "Amber illustrates absorbed light. Teal and copper trace an electron and a hole separating toward opposite collection sides."
+  },
+  "obscuredInAssembled": [
+    "junction"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Photovoltaic Cell Cross-Section",
+        "frame": 1,
+        "camera": "Camera | Assembled.018"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "absorber",
+        "base",
+        "coating",
+        "emitter",
+        "grid",
+        "junction",
+        "rear"
+      ],
+      "callouts": [
+        "grid",
+        "coating",
+        "absorber",
+        "rear",
+        "base"
+      ],
+      "cameraHint": {
+        "position": [
+          8.122200965881348,
+          9.213440895080566,
+          13.021754264831543
+        ],
+        "target": [
+          0.1222011148929596,
+          0.6134400367736816,
+          0.021754354238510132
+        ],
+        "verticalSpan": 4.8911344365375795
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Photovoltaic Cell Cross-Section",
+        "frame": 95,
+        "camera": "Camera | Exploded.018"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "absorber",
+        "base",
+        "coating",
+        "emitter",
+        "grid",
+        "junction",
+        "rear"
+      ],
+      "callouts": [
+        "grid",
+        "coating",
+        "emitter",
+        "junction",
+        "absorber",
+        "rear"
+      ],
+      "cameraHint": {
+        "position": [
+          7.705795764923096,
+          5.9111433029174805,
+          13.818275451660156
+        ],
+        "target": [
+          0.3057958483695984,
+          1.311143398284912,
+          -0.1817249357700348
+        ],
+        "verticalSpan": 5.466673316025153
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Photovoltaic Cell Cross-Section Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.018"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "absorber",
+        "base",
+        "junction",
+        "rear",
+        "section_coating",
+        "section_emitter",
+        "section_grid"
+      ],
+      "callouts": [
+        "section_grid",
+        "section_coating",
+        "section_emitter",
+        "junction",
+        "absorber",
+        "rear"
+      ],
+      "cameraHint": {
+        "position": [
+          7.502599239349365,
+          7.921356201171875,
+          14.038919448852539
+        ],
+        "target": [
+          0.10259903967380524,
+          0.6213558316230774,
+          0.03891925886273384
+        ],
+        "verticalSpan": 4.765184949084026
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "absorber",
+      "nodeName": "SC | P-type silicon absorber",
+      "educationalLabel": "P-type silicon absorber",
+      "description": "The thicker silicon region absorbs light. Generated holes are collected on the p-type side in this simplified cross-section.",
+      "group": "semiconductor",
+      "groupLabel": "Semiconductor structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.21,
+        0.05,
+        1.13
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.735,
+          0
+        ],
+        "exploded": [
+          -0.38,
+          1.195,
+          0.24
+        ],
+        "cutaway": [
+          0,
+          0.735,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "base",
+      "nodeName": "SC | Insulated exhibit support",
+      "educationalLabel": "Insulated exhibit support",
+      "description": "This support presents the enlarged cell cross-section for observation.",
+      "group": "structure",
+      "groupLabel": "Exhibit support",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.26850000500679017,
+          0.016000000000000014
+        ],
+        "exploded": [
+          0,
+          0.26850000500679017,
+          0.016000000000000014
+        ],
+        "cutaway": [
+          0,
+          0.26850000500679017,
+          0.016000000000000014
+        ]
+      }
+    },
+    {
+      "componentId": "coating",
+      "nodeName": "SC | Antireflection surface",
+      "educationalLabel": "Antireflection surface",
+      "description": "The front coating reduces optical reflection so more incident light reaches the silicon.",
+      "group": "semiconductor",
+      "groupLabel": "Semiconductor structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.166,
+          0
+        ],
+        "exploded": [
+          0.39,
+          2.336,
+          -0.28
+        ],
+        "cutaway": [
+          0,
+          1.166,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "electron",
+      "nodeName": "SC | Electron tracer",
+      "educationalLabel": "Electron tracer",
+      "description": "The marker shows one stage of the idealized collection process.",
+      "group": "field",
+      "groupLabel": "Illustrative particles",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        3.725290298461914e-9,
+        0.0004999712109565735,
+        0
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0.05,
+          0.96,
+          1.22
+        ],
+        "exploded": [
+          0.05,
+          0.96,
+          1.22
+        ],
+        "cutaway": [
+          0.05,
+          0.96,
+          1.22
+        ]
+      }
+    },
+    {
+      "componentId": "emitter",
+      "nodeName": "SC | N-type silicon emitter",
+      "educationalLabel": "N-type silicon emitter",
+      "description": "The thin emitter represents the n-type side. The built-in field separates electrons toward this side.",
+      "group": "semiconductor",
+      "groupLabel": "Semiconductor structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.026,
+          0
+        ],
+        "exploded": [
+          0.39,
+          1.986,
+          0.04
+        ],
+        "cutaway": [
+          0,
+          1.026,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "grid",
+      "nodeName": "SC | Front collection grid",
+      "educationalLabel": "Front collection grid",
+      "description": "The silver fingers and busbars collect charge at the front surface while leaving much of the silicon exposed to light.",
+      "group": "contacts",
+      "groupLabel": "Collection contacts",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.06925000000000003,
+          1.244,
+          -0.07374999999999998
+        ],
+        "exploded": [
+          -0.24925000000000003,
+          2.7039999999999997,
+          0.18625000000000003
+        ],
+        "cutaway": [
+          -0.06925000000000003,
+          1.244,
+          -0.07374999999999998
+        ]
+      }
+    },
+    {
+      "componentId": "hole",
+      "nodeName": "SC | Hole tracer",
+      "educationalLabel": "Hole tracer",
+      "description": "The marker shows one stage of the idealized collection process.",
+      "group": "field",
+      "groupLabel": "Illustrative particles",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        3.725290298461914e-9,
+        0.0005000531673431396,
+        -2.9802322387695312e-8
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0.05,
+          0.91,
+          1.25
+        ],
+        "exploded": [
+          0.05,
+          0.91,
+          1.25
+        ],
+        "cutaway": [
+          0.05,
+          0.91,
+          1.25
+        ]
+      }
+    },
+    {
+      "componentId": "junction",
+      "nodeName": "SC | P–N junction region",
+      "educationalLabel": "P–N junction region",
+      "description": "The junction region has a built-in electric field that helps separate the generated electron–hole pairs.",
+      "group": "semiconductor",
+      "groupLabel": "Semiconductor structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.27,
+        0.015,
+        1.16
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.918,
+          -0.029749999999999943
+        ],
+        "exploded": [
+          0.2,
+          1.658,
+          0.23025000000000007
+        ],
+        "cutaway": [
+          0,
+          0.918,
+          -0.029749999999999943
+        ]
+      }
+    },
+    {
+      "componentId": "photon",
+      "nodeName": "SC | Incident photon",
+      "educationalLabel": "Incident photon",
+      "description": "The marker shows one stage of the idealized collection process.",
+      "group": "field",
+      "groupLabel": "Illustrative particles",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        3.725290298461914e-9,
+        -0.13499987840652494,
+        1.4901161193847656e-8
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0.16,
+          2.89,
+          0.67
+        ],
+        "exploded": [
+          0.16,
+          2.89,
+          0.67
+        ],
+        "cutaway": [
+          0.16,
+          2.89,
+          0.67
+        ]
+      }
+    },
+    {
+      "componentId": "rear",
+      "nodeName": "SC | Rear metal contact",
+      "educationalLabel": "Rear metal contact",
+      "description": "The rear electrode represents the collection contact on the p-type side.",
+      "group": "contacts",
+      "groupLabel": "Collection contacts",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.61,
+        0.015,
+        1.05
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.08325000000000005,
+          0.5377500081062316,
+          0
+        ],
+        "exploded": [
+          0.81325,
+          0.6277500081062316,
+          -0.38
+        ],
+        "cutaway": [
+          0.08325000000000005,
+          0.5377500081062316,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_coating",
+      "nodeName": "SC | Sectioned antireflection surface",
+      "educationalLabel": "Sectioned antireflection surface",
+      "description": "The front coating reduces optical reflection so more incident light reaches the silicon.",
+      "group": "semiconductor",
+      "groupLabel": "Semiconductor structure",
+      "variantOf": "coating",
+      "labelAnchorLocal": [
+        0.91,
+        0.051,
+        0.61
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.166,
+          -0.5130000000000001
+        ],
+        "exploded": [
+          0,
+          1.166,
+          -0.5130000000000001
+        ],
+        "cutaway": [
+          0,
+          1.166,
+          -0.5130000000000001
+        ]
+      }
+    },
+    {
+      "componentId": "section_emitter",
+      "nodeName": "SC | Sectioned n-type silicon emitter",
+      "educationalLabel": "Sectioned n-type silicon emitter",
+      "description": "The thin emitter represents the n-type side. The built-in field separates electrons toward this side.",
+      "group": "semiconductor",
+      "groupLabel": "Semiconductor structure",
+      "variantOf": "emitter",
+      "labelAnchorLocal": [
+        0.51,
+        0.025,
+        0.82
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.026,
+          -0.33599999999999997
+        ],
+        "exploded": [
+          0,
+          1.026,
+          -0.33599999999999997
+        ],
+        "cutaway": [
+          0,
+          1.026,
+          -0.33599999999999997
+        ]
+      }
+    },
+    {
+      "componentId": "section_grid",
+      "nodeName": "SC | Sectioned front collection grid",
+      "educationalLabel": "Sectioned front collection grid",
+      "description": "The silver fingers and busbars collect charge at the front surface while leaving much of the silicon exposed to light.",
+      "group": "contacts",
+      "groupLabel": "Collection contacts",
+      "variantOf": "grid",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.06925000000000003,
+          1.244,
+          -0.67875
+        ],
+        "exploded": [
+          -0.06925000000000003,
+          1.244,
+          -0.67875
+        ],
+        "cutaway": [
+          -0.06925000000000003,
+          1.244,
+          -0.67875
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 302460,
+    "componentNodes": 13,
+    "triangles": 10569,
+    "materials": 15
+  }
+}

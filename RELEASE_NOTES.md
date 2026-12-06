@@ -1,4 +1,17 @@
-# ImmersEE Phase 2
+# ImmersEE Phase 3
+
+Phase 3 covers Renewable Energy and Electrical Instrumentation. It adds 11 original Blender models and upgrades five lessons built around scientific diagrams and graphs.
+
+- Renewable Energy includes a photovoltaic panel and cell cross-section, geared wind turbine, fictional hydroelectric teaching skid and battery storage cabinet.
+- Electrical Instrumentation includes separate voltage, current and resistance meters, a handheld multimeter with a moving mode selector, a live oscilloscope and a wattmeter that compares watts with volt-amperes.
+- The existing viewer provides selectable parts, studio and dark themes, animated assembled and exploded modes, cutaways and fallback previews. On instrument routes, callouts leave the projected reading area clear.
+- The five science lessons show geothermal heat transfer, proportional conversion balances, ideal inverter waveforms, unit-aware sample comparisons and an interactive spread and uncertainty study.
+
+The five active categories contain 40 lessons. This phase brings the MVP to 26 Blender equipment routes, 14 reviewed scientific simulations and three additional equipment studies in the substation lesson. Seven categories remain Coming Soon. [Curriculum inventory](CURRICULUM_INVENTORY.md)
+
+Blender re-imports, desktop and mobile Chromium, all 40 lesson assessments, browser-local progress, ESLint, TypeScript, the production build and a Wrangler dry run passed. Direct navigation and refresh passed on a local Worker. The production release awaits owner approval.
+
+## ImmersEE Phase 2
 
 Phase 2 covers all 16 Power Systems and Electrical Protection lessons. Six existing equipment lessons received original Blender assets. Three additional equipment studies share the substation route and assessment. The existing distribution transformer completes coverage of the seven equipment lesson routes in these categories.
 
@@ -9,7 +22,7 @@ Phase 2 covers all 16 Power Systems and Electrical Protection lessons. Six exist
 
 The active curriculum still contains 40 lessons across five categories, with 26 equipment activities and 14 scientific simulations. It now has 15 verified Blender lesson routes and three additional equipment studies within the substation lesson. Seven categories remain Coming Soon. [Curriculum inventory](CURRICULUM_INVENTORY.md)
 
-The Phase 2 branch targets `main` for owner review. Chromium coverage uses software WebGL and emulated touch. Physical-device performance and independent instructional review remain open.
+Phase 2 was merged in [PR #8](https://github.com/CZKDYN/IMMERS-EE/pull/8) before Phase 3 began. Chromium coverage used software WebGL and emulated touch. Physical-device performance and independent instructional review remain open.
 
 ## ImmersEE Phase 1
 

@@ -1,0 +1,692 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "hydroelectric-energy",
+  "lessonRoute": "/learn/hydroelectric-energy",
+  "title": "Hydroelectric teaching unit",
+  "modelFile": "hydroelectric-energy.glb",
+  "editableFile": "hydroelectric-energy.blend",
+  "rootNodeName": "ImmersEE Hydroelectric Energy",
+  "operation": {
+    "clip": "Water flow and turbine rotation",
+    "visibility": [
+      "water_marker",
+      "exit_marker"
+    ],
+    "state": "cutaway",
+    "additionalStates": [
+      "assembled"
+    ],
+    "description": "The blue markers illustrate water crossing the runner region. Rotation continues through the shaft to the generator."
+  },
+  "obscuredInAssembled": [
+    "runner",
+    "vanes",
+    "shaft",
+    "bearing",
+    "stator",
+    "rotor"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Hydroelectric Teaching Unit",
+        "frame": 1,
+        "camera": "Camera | Assembled.020"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "bearing",
+        "exit",
+        "generator",
+        "housing",
+        "intake",
+        "rotor",
+        "runner",
+        "shaft",
+        "skid",
+        "stator",
+        "vanes"
+      ],
+      "callouts": [
+        "skid",
+        "intake",
+        "housing",
+        "generator",
+        "exit"
+      ],
+      "cameraHint": {
+        "position": [
+          -6.8352155685424805,
+          8.476751327514648,
+          13.087465286254883
+        ],
+        "target": [
+          0.06478454917669296,
+          1.076751708984375,
+          0.08746545016765594
+        ],
+        "verticalSpan": 6.608346811154994
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Hydroelectric Teaching Unit",
+        "frame": 95,
+        "camera": "Camera | Exploded.020"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "bearing",
+        "exit",
+        "generator",
+        "housing",
+        "intake",
+        "rotor",
+        "runner",
+        "shaft",
+        "skid",
+        "stator",
+        "vanes"
+      ],
+      "callouts": [
+        "intake",
+        "vanes",
+        "runner",
+        "shaft",
+        "bearing",
+        "stator",
+        "rotor",
+        "generator"
+      ],
+      "cameraHint": {
+        "position": [
+          -4.800567150115967,
+          9.173009872436523,
+          13.940072059631348
+        ],
+        "target": [
+          -0.0005670506507158279,
+          1.7730093002319336,
+          -0.05992791801691055
+        ],
+        "verticalSpan": 7.246758519149408
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Hydroelectric Teaching Unit Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.020"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "bearing",
+        "exit",
+        "rotor",
+        "runner",
+        "section_generator",
+        "section_housing",
+        "section_intake",
+        "shaft",
+        "skid",
+        "stator",
+        "vanes"
+      ],
+      "callouts": [
+        "section_intake",
+        "runner",
+        "shaft",
+        "stator",
+        "rotor",
+        "exit",
+        "section_generator"
+      ],
+      "cameraHint": {
+        "position": [
+          -6.057030200958252,
+          7.828126907348633,
+          13.115296363830566
+        ],
+        "target": [
+          0.0429697148501873,
+          1.02812659740448,
+          0.11529651284217834
+        ],
+        "verticalSpan": 6.556036978233151
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "bearing",
+      "nodeName": "HY | Shaft support bearings",
+      "educationalLabel": "Shaft support bearings",
+      "description": "The bearing supports the shared shaft while allowing it to turn.",
+      "group": "drive",
+      "groupLabel": "Rotating drivetrain",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.785,
+          1.4885000000000002,
+          0
+        ],
+        "exploded": [
+          0.995,
+          1.8685,
+          -0.69
+        ],
+        "cutaway": [
+          0.785,
+          1.4885000000000002,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "exit",
+      "nodeName": "HY | Water exit bend",
+      "educationalLabel": "Water exit bend",
+      "description": "The outlet represents water leaving the turbine region after energy transfer.",
+      "group": "water",
+      "groupLabel": "Waterway and guide components",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.010929927229881287,
+        0,
+        0.003500014543533325
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.05736654996871948,
+          0.9047766280174255,
+          0.6051778346300125
+        ],
+        "exploded": [
+          0.08736654996871948,
+          1.3047766280174256,
+          1.1151778346300125
+        ],
+        "cutaway": [
+          0.05736654996871948,
+          0.9047766280174255,
+          0.6051778346300125
+        ]
+      }
+    },
+    {
+      "componentId": "exit_marker",
+      "nodeName": "HY | Outlet flow marker",
+      "educationalLabel": "Outlet flow marker",
+      "description": "A qualitative marker follows the water path for this teaching example.",
+      "group": "field",
+      "groupLabel": "Conceptual water flow",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -3.725290298461914e-9,
+        0.002000078558921814,
+        7.450580596923828e-9
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -0.11,
+          1.33,
+          0.68
+        ],
+        "exploded": [
+          -0.11,
+          1.33,
+          0.68
+        ],
+        "cutaway": [
+          -0.11,
+          1.33,
+          0.68
+        ]
+      }
+    },
+    {
+      "componentId": "generator",
+      "nodeName": "HY | Finned generator enclosure",
+      "educationalLabel": "Finned generator enclosure",
+      "description": "This enclosure protects the rotor and stationary windings in the conceptual generator.",
+      "group": "electrical",
+      "groupLabel": "Generator",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.034999966621398926,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          2.173000018596649,
+          1.7015002965927124,
+          0
+        ],
+        "exploded": [
+          2.913000018596649,
+          2.7415002965927124,
+          -0.71
+        ],
+        "cutaway": [
+          2.173000018596649,
+          1.7015002965927124,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "HY | Axial turbine casing",
+      "educationalLabel": "Axial turbine casing",
+      "description": "The turbine casing guides the water through the illustrated runner region.",
+      "group": "water",
+      "groupLabel": "Waterway and guide components",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.715,
+          1.64,
+          0
+        ],
+        "exploded": [
+          -0.965,
+          2.79,
+          -0.75
+        ],
+        "cutaway": [
+          -0.715,
+          1.64,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "intake",
+      "nodeName": "HY | Water inlet conduit",
+      "educationalLabel": "Water inlet conduit",
+      "description": "The inlet represents moving water reaching the turbine runner.",
+      "group": "water",
+      "groupLabel": "Waterway and guide components",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.24,
+        0.23,
+        0.15
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -2.6124999465942382,
+          1.64,
+          0
+        ],
+        "exploded": [
+          -3.532499946594238,
+          2.09,
+          0.27
+        ],
+        "cutaway": [
+          -2.6124999465942382,
+          1.64,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "rotor",
+      "nodeName": "HY | Generator rotor",
+      "educationalLabel": "Generator rotor",
+      "description": "The generator rotor turns with the shaft and produces the changing field used in the teaching model.",
+      "group": "electrical",
+      "groupLabel": "Generator",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.02,
+        0.25,
+        0.25
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          2.24,
+          1.64,
+          0
+        ],
+        "exploded": [
+          3.3500000000000005,
+          2.13,
+          0.7
+        ],
+        "cutaway": [
+          2.24,
+          1.64,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "runner",
+      "nodeName": "HY | Curved turbine runner",
+      "educationalLabel": "Curved turbine runner",
+      "description": "The runner turns as the modeled water transfers energy to it.",
+      "group": "drive",
+      "groupLabel": "Rotating drivetrain",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.02,
+        0.3,
+        0.38
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.7,
+          1.64,
+          0
+        ],
+        "exploded": [
+          -1.26,
+          2.03,
+          0.76
+        ],
+        "cutaway": [
+          -0.7,
+          1.64,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_generator",
+      "nodeName": "HY | Sectioned generator enclosure",
+      "educationalLabel": "Sectioned generator enclosure",
+      "description": "This enclosure protects the rotor and stationary windings in the conceptual generator.",
+      "group": "electrical",
+      "groupLabel": "Generator",
+      "variantOf": "generator",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          2.215,
+          1.641696586395267,
+          -0.20906007458747838
+        ],
+        "exploded": [
+          2.215,
+          1.641696586395267,
+          -0.20906007458747838
+        ],
+        "cutaway": [
+          2.215,
+          1.641696586395267,
+          -0.20906007458747838
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "HY | Sectioned axial turbine casing",
+      "educationalLabel": "Sectioned axial turbine casing",
+      "description": "The turbine casing guides the water through the illustrated runner region.",
+      "group": "water",
+      "groupLabel": "Waterway and guide components",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        0.13,
+        0.55,
+        0.16
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.715,
+          1.648511406171437,
+          -0.21364704201844759
+        ],
+        "exploded": [
+          -0.715,
+          1.648511406171437,
+          -0.21364704201844759
+        ],
+        "cutaway": [
+          -0.715,
+          1.648511406171437,
+          -0.21364704201844759
+        ]
+      }
+    },
+    {
+      "componentId": "section_intake",
+      "nodeName": "HY | Sectioned inlet conduit",
+      "educationalLabel": "Sectioned inlet conduit",
+      "description": "The inlet represents moving water reaching the turbine runner.",
+      "group": "water",
+      "groupLabel": "Waterway and guide components",
+      "variantOf": "intake",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -2.6025,
+          1.6452080226614205,
+          -0.1310422800625088
+        ],
+        "exploded": [
+          -2.6025,
+          1.6452080226614205,
+          -0.1310422800625088
+        ],
+        "cutaway": [
+          -2.6025,
+          1.6452080226614205,
+          -0.1310422800625088
+        ]
+      }
+    },
+    {
+      "componentId": "shaft",
+      "nodeName": "HY | Coupled turbine-generator shaft",
+      "educationalLabel": "Coupled turbine-generator shaft",
+      "description": "The shaft carries mechanical rotation from the turbine to the generator.",
+      "group": "drive",
+      "groupLabel": "Rotating drivetrain",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.14,
+        0.13,
+        0.11
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.49,
+          1.64,
+          0
+        ],
+        "exploded": [
+          0.52,
+          2.25,
+          0.75
+        ],
+        "cutaway": [
+          0.49,
+          1.64,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "skid",
+      "nodeName": "HY | Teaching skid and support saddles",
+      "educationalLabel": "Teaching skid and support saddles",
+      "description": "The skid supports the fictional cutaway assembly.",
+      "group": "structure",
+      "groupLabel": "Teaching support",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.569281644821167,
+          0.02749999999999997
+        ],
+        "exploded": [
+          0,
+          0.569281644821167,
+          0.02749999999999997
+        ],
+        "cutaway": [
+          0,
+          0.569281644821167,
+          0.02749999999999997
+        ]
+      }
+    },
+    {
+      "componentId": "stator",
+      "nodeName": "HY | Stationary generator windings",
+      "educationalLabel": "Stationary generator windings",
+      "description": "The stationary windings represent the generator output side of the conversion.",
+      "group": "electrical",
+      "groupLabel": "Generator",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.06,
+        0.31,
+        0.24
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          2.259999990463257,
+          1.646267704464409,
+          -0.14567613554000852
+        ],
+        "exploded": [
+          2.8099999904632567,
+          2.826267704464409,
+          -0.6356761355400085
+        ],
+        "cutaway": [
+          2.259999990463257,
+          1.646267704464409,
+          -0.14567613554000852
+        ]
+      }
+    },
+    {
+      "componentId": "vanes",
+      "nodeName": "HY | Stationary guide vane ring",
+      "educationalLabel": "Stationary guide vane ring",
+      "description": "The guide vanes represent a stationary boundary that directs flow toward the runner.",
+      "group": "water",
+      "groupLabel": "Waterway and guide components",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.4500000000000002,
+          1.64,
+          0
+        ],
+        "exploded": [
+          -2.0100000000000002,
+          2.5999999999999996,
+          -0.18
+        ],
+        "cutaway": [
+          -1.4500000000000002,
+          1.64,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "water_marker",
+      "nodeName": "HY | Inlet flow marker",
+      "educationalLabel": "Inlet flow marker",
+      "description": "A qualitative marker follows the water path for this teaching example.",
+      "group": "field",
+      "groupLabel": "Conceptual water flow",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -4.470348358154297e-8,
+        0.0020000021904706955,
+        -7.450580596923828e-9
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -3.2,
+          1.66,
+          0.48
+        ],
+        "exploded": [
+          -3.2,
+          1.66,
+          0.48
+        ],
+        "cutaway": [
+          -3.2,
+          1.66,
+          0.48
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 895420,
+    "componentNodes": 16,
+    "triangles": 31853,
+    "materials": 15
+  }
+}

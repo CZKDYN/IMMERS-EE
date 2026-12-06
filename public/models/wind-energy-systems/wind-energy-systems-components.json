@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "wind-energy-systems",
+  "lessonRoute": "/learn/wind-energy-systems",
+  "title": "Wind turbine",
+  "modelFile": "wind-energy-systems.glb",
+  "editableFile": "wind-energy-systems.blend",
+  "rootNodeName": "ImmersEE Wind Energy Systems",
+  "operation": {
+    "clip": "Rotor rotation and electrical output",
+    "visibility": [
+      "output_marker"
+    ],
+    "state": "cutaway",
+    "additionalStates": [
+      "assembled"
+    ],
+    "description": "Wind speed changes rotor motion. The teal marker illustrates conversion to electrical output, which follows the lesson’s cubic relationship."
+  },
+  "obscuredInAssembled": [
+    "shaft",
+    "bearing",
+    "gearcase",
+    "gearset",
+    "generator"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Geared Wind Turbine",
+        "frame": 1,
+        "camera": "Camera | Assembled.019"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "bearing",
+        "blades",
+        "door",
+        "foundation",
+        "gearcase",
+        "gearset",
+        "generator",
+        "housing",
+        "hub",
+        "shaft",
+        "tower",
+        "yaw"
+      ],
+      "callouts": [
+        "blades",
+        "hub",
+        "housing",
+        "tower",
+        "door",
+        "foundation"
+      ],
+      "cameraHint": {
+        "position": [
+          -12.454824447631836,
+          8.970287322998047,
+          9.526095390319824
+        ],
+        "target": [
+          -0.454824298620224,
+          4.970288276672363,
+          -0.4739043712615967
+        ],
+        "verticalSpan": 11.473854739491532
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Geared Wind Turbine",
+        "frame": 95,
+        "camera": "Camera | Exploded.019"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "bearing",
+        "blades",
+        "door",
+        "foundation",
+        "gearcase",
+        "gearset",
+        "generator",
+        "housing",
+        "hub",
+        "shaft",
+        "tower",
+        "yaw"
+      ],
+      "callouts": [
+        "blades",
+        "hub",
+        "shaft",
+        "bearing",
+        "gearcase",
+        "gearset",
+        "generator",
+        "yaw"
+      ],
+      "cameraHint": {
+        "position": [
+          -10.747583389282227,
+          10.541400909423828,
+          15.704412460327148
+        ],
+        "target": [
+          -0.7475833296775818,
+          5.1414008140563965,
+          -0.2955875098705292
+        ],
+        "verticalSpan": 12.174818760011254
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Geared Wind Turbine Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.019"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "bearing",
+        "blades",
+        "door",
+        "foundation",
+        "gearcase",
+        "gearset",
+        "generator",
+        "hub",
+        "section_housing",
+        "shaft",
+        "tower",
+        "yaw"
+      ],
+      "callouts": [
+        "section_housing",
+        "shaft",
+        "bearing",
+        "gearset",
+        "generator",
+        "yaw"
+      ],
+      "cameraHint": {
+        "position": [
+          -5.810060024261475,
+          14.069846153259277,
+          13.69773006439209
+        ],
+        "target": [
+          -0.010060019791126251,
+          7.469846248626709,
+          -0.1022704541683197
+        ],
+        "verticalSpan": 3.411814340730993
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "bearing",
+      "nodeName": "WT | Main rolling bearing",
+      "educationalLabel": "Main rolling bearing",
+      "description": "The bearing supports the rotating main shaft.",
+      "group": "drive",
+      "groupLabel": "Mechanical drivetrain",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.83,
+          7.388587586241508,
+          0
+        ],
+        "exploded": [
+          -1.21,
+          7.558587586241508,
+          -0.54
+        ],
+        "cutaway": [
+          -0.83,
+          7.388587586241508,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "blades",
+      "nodeName": "WT | Three tapered composite blades",
+      "educationalLabel": "Three tapered composite blades",
+      "description": "The blades transfer some of the moving air’s energy into rotor motion.",
+      "group": "rotor",
+      "groupLabel": "Rotor assembly",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.04,
+        1.08,
+        2.08
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.53,
+          7.42,
+          0
+        ],
+        "exploded": [
+          -2.51,
+          7.59,
+          0.13
+        ],
+        "cutaway": [
+          -1.53,
+          7.42,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "door",
+      "nodeName": "WT | Tower access panel and steps",
+      "educationalLabel": "Tower access panel and steps",
+      "description": "The exterior panel identifies the tower enclosure in this conceptual model.",
+      "group": "structure",
+      "groupLabel": "Tower and enclosure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.9117500000000001,
+          0.708
+        ],
+        "exploded": [
+          0.57,
+          0.9717500000000001,
+          0.878
+        ],
+        "cutaway": [
+          0,
+          0.9117500000000001,
+          0.708
+        ]
+      }
+    },
+    {
+      "componentId": "foundation",
+      "nodeName": "WT | Foundation and anchor ring",
+      "educationalLabel": "Foundation and anchor ring",
+      "description": "The foundation supports the tower at the base.",
+      "group": "structure",
+      "groupLabel": "Tower and enclosure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.22850000858306885,
+          0
+        ],
+        "exploded": [
+          0,
+          0.22850000858306885,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.22850000858306885,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "gearcase",
+      "nodeName": "WT | Gearbox casing and saddle",
+      "educationalLabel": "Gearbox casing and saddle",
+      "description": "The casing supports the conceptual speed conversion gears.",
+      "group": "drive",
+      "groupLabel": "Mechanical drivetrain",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.08800000000000002,
+          7.379,
+          -0.1265
+        ],
+        "exploded": [
+          0.34199999999999997,
+          8.088999999999999,
+          -0.5565
+        ],
+        "cutaway": [
+          -0.08800000000000002,
+          7.379,
+          -0.1265
+        ]
+      }
+    },
+    {
+      "componentId": "gearset",
+      "nodeName": "WT | Speed-conversion gear train",
+      "educationalLabel": "Speed-conversion gear train",
+      "description": "The gears illustrate conversion from slower rotor motion to a faster generator shaft.",
+      "group": "drive",
+      "groupLabel": "Mechanical drivetrain",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.01,
+        0.13,
+        0.15
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.020999997854232788,
+          7.429999828338623,
+          0.14308376610279083
+        ],
+        "exploded": [
+          0.3309999978542328,
+          7.789999828338623,
+          0.8830837661027908
+        ],
+        "cutaway": [
+          0.020999997854232788,
+          7.429999828338623,
+          0.14308376610279083
+        ]
+      }
+    },
+    {
+      "componentId": "generator",
+      "nodeName": "WT | Finned generator and high-speed shaft",
+      "educationalLabel": "Finned generator and high-speed shaft",
+      "description": "The generator represents conversion from shaft motion to electrical output.",
+      "group": "electrical",
+      "groupLabel": "Electrical conversion",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.14,
+        0.17,
+        0.3
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.02,
+          7.42,
+          0
+        ],
+        "exploded": [
+          1.9100000000000001,
+          7.8,
+          0.38
+        ],
+        "cutaway": [
+          1.02,
+          7.42,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "WT | Aerodynamic nacelle enclosure",
+      "educationalLabel": "Aerodynamic nacelle enclosure",
+      "description": "The nacelle houses the mechanical drivetrain and the generator.",
+      "group": "structure",
+      "groupLabel": "Tower and enclosure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.52,
+        0.28,
+        0.52
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.2955000400543213,
+          7.5335001945495605,
+          0
+        ],
+        "exploded": [
+          0.6855000400543213,
+          8.07350019454956,
+          -0.98
+        ],
+        "cutaway": [
+          0.2955000400543213,
+          7.5335001945495605,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "hub",
+      "nodeName": "WT | Rotor hub and pitch roots",
+      "educationalLabel": "Rotor hub and pitch roots",
+      "description": "The rotor hub transfers turning motion from the blades to the main shaft.",
+      "group": "rotor",
+      "groupLabel": "Rotor assembly",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.02000001072883606,
+        -0.014652907848358154,
+        -0.040434032678604126
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.52,
+          7.42,
+          0
+        ],
+        "exploded": [
+          -1.97,
+          7.85,
+          0.16
+        ],
+        "cutaway": [
+          -1.52,
+          7.42,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "output_marker",
+      "nodeName": "WT | Relative output marker",
+      "educationalLabel": "Relative electrical output marker",
+      "description": "The marker illustrates energy leaving the generator in the synthetic wind scenario.",
+      "group": "field",
+      "groupLabel": "Conceptual output",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        2.2351741790771484e-8,
+        0.0020002052187919617,
+        -1.4901161193847656e-8
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          1.1,
+          7.63,
+          0.42
+        ],
+        "exploded": [
+          1.1,
+          7.63,
+          0.42
+        ],
+        "cutaway": [
+          1.1,
+          7.63,
+          0.42
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "WT | Sectioned nacelle enclosure",
+      "educationalLabel": "Sectioned nacelle enclosure",
+      "description": "The nacelle houses the mechanical drivetrain and the generator.",
+      "group": "structure",
+      "groupLabel": "Tower and enclosure",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.29000000000000004,
+          7.435087628430498,
+          -0.12469722637168956
+        ],
+        "exploded": [
+          0.29000000000000004,
+          7.435087628430498,
+          -0.12469722637168956
+        ],
+        "cutaway": [
+          0.29000000000000004,
+          7.435087628430498,
+          -0.12469722637168956
+        ]
+      }
+    },
+    {
+      "componentId": "shaft",
+      "nodeName": "WT | Main low-speed shaft",
+      "educationalLabel": "Main low-speed shaft",
+      "description": "The shaft carries rotor motion to the gearbox.",
+      "group": "drive",
+      "groupLabel": "Mechanical drivetrain",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.32,
+        0.11,
+        0.18
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.75,
+          7.42,
+          0
+        ],
+        "exploded": [
+          -1.48,
+          7.7299999999999995,
+          0.66
+        ],
+        "cutaway": [
+          -0.75,
+          7.42,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "tower",
+      "nodeName": "WT | Tapered tubular tower",
+      "educationalLabel": "Tapered tubular tower",
+      "description": "The tower raises the rotor and nacelle above the foundation.",
+      "group": "structure",
+      "groupLabel": "Tower and enclosure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.11,
+        0.54,
+        0.36
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          3.730000153183937,
+          0
+        ],
+        "exploded": [
+          0,
+          3.730000153183937,
+          0
+        ],
+        "cutaway": [
+          0,
+          3.730000153183937,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "yaw",
+      "nodeName": "WT | Yaw bearing assembly",
+      "educationalLabel": "Yaw bearing assembly",
+      "description": "The bearing represents orientation of the nacelle relative to the tower.",
+      "group": "drive",
+      "groupLabel": "Mechanical drivetrain",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          7.121000289916992,
+          0
+        ],
+        "exploded": [
+          0,
+          7.7310002899169925,
+          -0.37
+        ],
+        "cutaway": [
+          0,
+          7.121000289916992,
+          0
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 628420,
+    "componentNodes": 14,
+    "triangles": 21134,
+    "materials": 11
+  }
+}

@@ -1,10 +1,10 @@
 # ImmersEE Blender workflow
 
-Phase 2 uses `feature/blender-phase-02` and the existing lesson registry. Finish and verify one equipment model before starting the next. Use the completed three-phase transformer and synchronous motor as visual and interaction references.
+Phase 3 uses `feature/blender-phase-03` and the existing lesson registry. Finish and verify one equipment model before starting the next. Use the existing transformer, electrical machines, protection equipment and substation as visual and interaction references.
 
 ## Local storage
 
-Save Phase 2 source assets under `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\02 - Protection and Power Systems\<Equipment>`. Use a descriptive lowercase slug for the BLEND, GLB and component JSON. Keep `assembled.png`, `exploded.png`, `cutaway.png`, `asset-report.md` and a `Backups` folder alongside the equipment files. Save a new numbered revision when returning to a completed master.
+Save Phase 3 source assets under `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\03 - Renewable Energy and Instruments\<Equipment>`. Use a descriptive lowercase slug for the BLEND, GLB and component JSON. Keep `assembled.png`, `exploded.png`, `cutaway.png`, `asset-report.md` and a `Backups` folder alongside the equipment files. Save a new numbered revision when returning to a completed master.
 
 Store the running progress log and asset inventory in `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\00 - Development Logs`. Record milestone timestamps, actual files, verification results, source references, lesson paths, commit IDs and blockers. Keep `DEVELOPMENT_STATUS.md` synchronized with completed website work.
 
@@ -19,6 +19,8 @@ Store the running progress log and asset inventory in `C:\Users\Tiel\Downloads\T
 7. Commit and push the completed equipment change. Record its remote commit and continue from the first unfinished item in the inventory. Open or update the phase PR targeting `main` after the equipment and curriculum checks pass. Production rollout requires owner approval.
 
 For the Phase 2 substation lesson, use the overview GLB for the three-stage transfer path. The current transformer, voltage transformer and disconnect switch share that lesson and assessment. They load individually when selected. Keep the existing distribution transformer lesson and its native asset as the detailed distribution study.
+
+For instrument models, give the display its own component ID and origin on the viewing face. The shared GLB viewer can mount a canvas texture on that node, so a synthetic reading follows the display through camera movement and the three model poses. Its callout layout reserves the projected display area when the screen faces the camera. Keep an equivalent accessible reading alongside the viewer and preserve a representative reading in the offline studio previews. Verify that the web screen sits in front of the static lettering.
 
 On resume, use the asset inventory and the remote branch tip to establish the last checkpoint. A saved export or a packaged runtime asset may still need browser validation and a commit. Re-import the existing export before considering any modeling changes. Preserve earlier geometry and renders in a numbered backup when a visual correction requires a revised export.
 

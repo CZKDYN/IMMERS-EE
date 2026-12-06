@@ -1,0 +1,716 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "solar-photovoltaic-systems",
+  "lessonRoute": "/learn/solar-photovoltaic-systems",
+  "title": "Solar photovoltaic module",
+  "modelFile": "solar-photovoltaic-systems.glb",
+  "editableFile": "solar-photovoltaic-systems.blend",
+  "rootNodeName": "ImmersEE Solar Photovoltaic Systems",
+  "operation": {
+    "clip": "Incident light to the cell array",
+    "visibility": [
+      "light_1",
+      "light_2",
+      "light_3",
+      "light_4"
+    ],
+    "state": "cutaway",
+    "additionalStates": [
+      "assembled"
+    ],
+    "description": "Amber arrows represent incoming light. The relative output follows the selected light level in the idealized example."
+  },
+  "obscuredInAssembled": [
+    "rear_film"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Crystalline Photovoltaic Module",
+        "frame": 1,
+        "camera": "Camera | Assembled.017"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "backsheet",
+        "busbars",
+        "cells",
+        "fingers",
+        "frame",
+        "front_film",
+        "glass",
+        "junction",
+        "rear_film",
+        "support"
+      ],
+      "callouts": [
+        "frame",
+        "glass",
+        "cells",
+        "support",
+        "junction"
+      ],
+      "cameraHint": {
+        "position": [
+          6.429527282714844,
+          8.160329818725586,
+          9.365812301635742
+        ],
+        "target": [
+          0.12952685356140137,
+          1.0603302717208862,
+          -0.03418766334652901
+        ],
+        "verticalSpan": 5.866347144289715
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Crystalline Photovoltaic Module",
+        "frame": 95,
+        "camera": "Camera | Exploded.017"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "backsheet",
+        "busbars",
+        "cells",
+        "fingers",
+        "frame",
+        "front_film",
+        "glass",
+        "junction",
+        "rear_film",
+        "support"
+      ],
+      "callouts": [
+        "glass",
+        "front_film",
+        "cells",
+        "busbars",
+        "rear_film",
+        "backsheet",
+        "frame"
+      ],
+      "cameraHint": {
+        "position": [
+          6.523256778717041,
+          8.634882926940918,
+          11.340113639831543
+        ],
+        "target": [
+          -0.07674330472946167,
+          1.8348830938339233,
+          -0.0598859041929245
+        ],
+        "verticalSpan": 6.08976118448304
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Crystalline Photovoltaic Module Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.017"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "backsheet",
+        "busbars",
+        "cells",
+        "fingers",
+        "junction",
+        "rear_film",
+        "section_film",
+        "section_frame",
+        "section_glass",
+        "support"
+      ],
+      "callouts": [
+        "section_glass",
+        "section_film",
+        "cells",
+        "fingers",
+        "busbars",
+        "section_frame"
+      ],
+      "cameraHint": {
+        "position": [
+          7.096395492553711,
+          9.364699363708496,
+          10.78770637512207
+        ],
+        "target": [
+          0.09639553725719452,
+          1.0646991729736328,
+          -0.012293733656406403
+        ],
+        "verticalSpan": 5.806078692761863
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "backsheet",
+      "nodeName": "PV | Rear protective backsheet",
+      "educationalLabel": "Rear protective backsheet",
+      "description": "The rear sheet protects the back of the laminated cell assembly.",
+      "group": "laminate",
+      "groupLabel": "Protective laminate",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.0490314611286942,
+          -0.032745103846457235
+        ],
+        "exploded": [
+          0,
+          1.4890314611286941,
+          -0.35274510384645724
+        ],
+        "cutaway": [
+          0,
+          1.0490314611286942,
+          -0.032745103846457235
+        ]
+      }
+    },
+    {
+      "componentId": "busbars",
+      "nodeName": "PV | Conductive ribbons and busbars",
+      "educationalLabel": "Conductive ribbons and busbars",
+      "description": "The ribbons collect the output from the repeating cell groups.",
+      "group": "collection",
+      "groupLabel": "Cells and conductors",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        1.93,
+        0.15,
+        0.58
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.1489556056008756,
+          -0.007761802393234318
+        ],
+        "exploded": [
+          0.4,
+          2.4189556056008756,
+          0.34223819760676566
+        ],
+        "cutaway": [
+          0,
+          1.1489556056008756,
+          -0.007761802393234318
+        ]
+      }
+    },
+    {
+      "componentId": "cells",
+      "nodeName": "PV | Crystalline photovoltaic cell array",
+      "educationalLabel": "Crystalline photovoltaic cell array",
+      "description": "Illuminated cells convert part of the incident light into electrical output.",
+      "group": "collection",
+      "groupLabel": "Cells and conductors",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.24,
+        0.15,
+        0.61
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.1276125844514775,
+          -0.01309804153858285
+        ],
+        "exploded": [
+          0.16,
+          2.1676125844514775,
+          0.17690195846141715
+        ],
+        "cutaway": [
+          0,
+          1.1276125844514775,
+          -0.01309804153858285
+        ]
+      }
+    },
+    {
+      "componentId": "fingers",
+      "nodeName": "PV | Fine collection fingers",
+      "educationalLabel": "Fine collection fingers",
+      "description": "Conductive fingers collect charge across the cell surface.",
+      "group": "collection",
+      "groupLabel": "Cells and conductors",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -1.45,
+        0.02,
+        0.53
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.1505078781053408,
+          -0.009847575648379903
+        ],
+        "exploded": [
+          0,
+          2.3205078781053405,
+          0.5101524243516201
+        ],
+        "cutaway": [
+          0,
+          1.1505078781053408,
+          -0.009847575648379903
+        ]
+      }
+    },
+    {
+      "componentId": "frame",
+      "nodeName": "PV | Anodized aluminum perimeter",
+      "educationalLabel": "Anodized aluminum perimeter",
+      "description": "The edge extrusion stiffens the laminate and protects its perimeter.",
+      "group": "structure",
+      "groupLabel": "Frame and support",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -2.66,
+        -0.33,
+        1.28
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.0957705335225012,
+          -0.03695186803657402
+        ],
+        "exploded": [
+          -0.42,
+          1.8557705335225012,
+          -0.18695186803657401
+        ],
+        "cutaway": [
+          0,
+          1.0957705335225012,
+          -0.03695186803657402
+        ]
+      }
+    },
+    {
+      "componentId": "front_film",
+      "nodeName": "PV | Front encapsulant film",
+      "educationalLabel": "Front encapsulant film",
+      "description": "The transparent upper film bonds the cell faces to the protective cover.",
+      "group": "laminate",
+      "groupLabel": "Protective laminate",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.166418077450383,
+          -0.003395788547040035
+        ],
+        "exploded": [
+          0.27,
+          2.586418077450383,
+          -0.15339578854704003
+        ],
+        "cutaway": [
+          0,
+          1.166418077450383,
+          -0.003395788547040035
+        ]
+      }
+    },
+    {
+      "componentId": "glass",
+      "nodeName": "PV | Protective cover glass",
+      "educationalLabel": "Protective cover glass",
+      "description": "The protective front layer admits light and shields the fragile cells.",
+      "group": "laminate",
+      "groupLabel": "Protective laminate",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        1.46,
+        0.04,
+        0.31
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.2023131584743707,
+          0.005578795470137177
+        ],
+        "exploded": [
+          0.49,
+          3.2823131584743708,
+          -0.0044212045298628235
+        ],
+        "cutaway": [
+          0,
+          1.2023131584743707,
+          0.005578795470137177
+        ]
+      }
+    },
+    {
+      "componentId": "junction",
+      "nodeName": "PV | Rear junction housing",
+      "educationalLabel": "Rear junction housing",
+      "description": "The junction housing groups the module output contacts in this conceptual assembly.",
+      "group": "collection",
+      "groupLabel": "Cells and conductors",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.1718158159650613,
+          -1.2490329161107483
+        ],
+        "exploded": [
+          0.3,
+          1.3218158159650613,
+          -2.2690329161107483
+        ],
+        "cutaway": [
+          0,
+          1.1718158159650613,
+          -1.2490329161107483
+        ]
+      }
+    },
+    {
+      "componentId": "light_1",
+      "nodeName": "PV | Incident light 1",
+      "educationalLabel": "Incident light 1",
+      "description": "The arrows illustrate light reaching the cell faces.",
+      "group": "field",
+      "groupLabel": "Illustrative light",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.037860685028135777,
+        -0.14880668767727911,
+        -0.010529669001698494
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -1.62,
+          2.18,
+          0.55
+        ],
+        "exploded": [
+          -1.62,
+          2.18,
+          0.55
+        ],
+        "cutaway": [
+          -1.62,
+          2.18,
+          0.55
+        ]
+      }
+    },
+    {
+      "componentId": "light_2",
+      "nodeName": "PV | Incident light 2",
+      "educationalLabel": "Incident light 2",
+      "description": "The arrows illustrate light reaching the cell faces.",
+      "group": "field",
+      "groupLabel": "Illustrative light",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.037860690616071224,
+        -0.14880687347613275,
+        -0.010529696941375732
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -0.56,
+          2.32,
+          -0.07
+        ],
+        "exploded": [
+          -0.56,
+          2.32,
+          -0.07
+        ],
+        "cutaway": [
+          -0.56,
+          2.32,
+          -0.07
+        ]
+      }
+    },
+    {
+      "componentId": "light_3",
+      "nodeName": "PV | Incident light 3",
+      "educationalLabel": "Incident light 3",
+      "description": "The arrows illustrate light reaching the cell faces.",
+      "group": "field",
+      "groupLabel": "Illustrative light",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.037860714830458164,
+        -0.14880681387148798,
+        -0.010529691353440285
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0.6,
+          2.07,
+          0.37
+        ],
+        "exploded": [
+          0.6,
+          2.07,
+          0.37
+        ],
+        "cutaway": [
+          0.6,
+          2.07,
+          0.37
+        ]
+      }
+    },
+    {
+      "componentId": "light_4",
+      "nodeName": "PV | Incident light 4",
+      "educationalLabel": "Incident light 4",
+      "description": "The arrows illustrate light reaching the cell faces.",
+      "group": "field",
+      "groupLabel": "Illustrative light",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.03786067105829716,
+        -0.14880689326673746,
+        -0.010529687628149986
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          1.52,
+          2.33,
+          -0.26
+        ],
+        "exploded": [
+          1.52,
+          2.33,
+          -0.26
+        ],
+        "cutaway": [
+          1.52,
+          2.33,
+          -0.26
+        ]
+      }
+    },
+    {
+      "componentId": "rear_film",
+      "nodeName": "PV | Rear encapsulant film",
+      "educationalLabel": "Rear encapsulant film",
+      "description": "This insulating film cushions and binds the lower face of the cell assembly.",
+      "group": "laminate",
+      "groupLabel": "Protective laminate",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.0917175034274902,
+          -0.02207262555576006
+        ],
+        "exploded": [
+          -0.12,
+          1.8317175034274902,
+          -0.6720726255557601
+        ],
+        "cutaway": [
+          0,
+          1.0917175034274902,
+          -0.02207262555576006
+        ]
+      }
+    },
+    {
+      "componentId": "section_film",
+      "nodeName": "PV | Sectioned front encapsulant",
+      "educationalLabel": "Sectioned front encapsulant",
+      "description": "The transparent upper film bonds the cell faces to the protective cover.",
+      "group": "laminate",
+      "groupLabel": "Protective laminate",
+      "variantOf": "front_film",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.3068581895029663,
+          -0.5651052997061958
+        ],
+        "exploded": [
+          0,
+          1.3068581895029663,
+          -0.5651052997061958
+        ],
+        "cutaway": [
+          0,
+          1.3068581895029663,
+          -0.5651052997061958
+        ]
+      }
+    },
+    {
+      "componentId": "section_frame",
+      "nodeName": "PV | Sectioned aluminum perimeter",
+      "educationalLabel": "Sectioned aluminum perimeter",
+      "description": "The edge extrusion stiffens the laminate and protects its perimeter.",
+      "group": "structure",
+      "groupLabel": "Frame and support",
+      "variantOf": "frame",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.096922676065247,
+          -0.03695186803657402
+        ],
+        "exploded": [
+          0,
+          1.096922676065247,
+          -0.03695186803657402
+        ],
+        "cutaway": [
+          0,
+          1.096922676065247,
+          -0.03695186803657402
+        ]
+      }
+    },
+    {
+      "componentId": "section_glass",
+      "nodeName": "PV | Sectioned cover glass",
+      "educationalLabel": "Sectioned cover glass",
+      "description": "The protective front layer admits light and shields the fragile cells.",
+      "group": "laminate",
+      "groupLabel": "Protective laminate",
+      "variantOf": "glass",
+      "labelAnchorLocal": [
+        0.66,
+        0.06,
+        0.25
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.4067881402711369,
+          -0.8122469694817944
+        ],
+        "exploded": [
+          0,
+          1.4067881402711369,
+          -0.8122469694817944
+        ],
+        "cutaway": [
+          0,
+          1.4067881402711369,
+          -0.8122469694817944
+        ]
+      }
+    },
+    {
+      "componentId": "support",
+      "nodeName": "PV | Display support and crossrails",
+      "educationalLabel": "Display support and crossrails",
+      "description": "The support holds this classroom model at an angle for inspection.",
+      "group": "structure",
+      "groupLabel": "Frame and support",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -1.6,
+        0.29,
+        0.74
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.6690361872256763,
+          0
+        ],
+        "exploded": [
+          0,
+          0.6690361872256763,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.6690361872256763,
+          0
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 917320,
+    "componentNodes": 17,
+    "triangles": 34400,
+    "materials": 14
+  }
+}

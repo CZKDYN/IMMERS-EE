@@ -634,3 +634,154 @@ The final audit reopened every Phase 2 Blender master in background mode, re-imp
 Chromium used software WebGL and emulated touch. Physical-device performance, cross-browser validation and independent educational review remain open. The build retains Vite’s size advisory for the shared Three.js chunk. Phase 2 is on `feature/blender-phase-02` for owner review.
 
 Wrangler’s local Worker served direct and refreshed lesson and quiz URLs. The surge arrester’s GLB served as `model/gltf-binary` with its expected size and component metadata.
+
+## Phase 3 — Renewable Energy and Electrical Instrumentation
+
+[PR #8](https://github.com/CZKDYN/IMMERS-EE/pull/8) is merged. Phase 3 starts from `main` at `0c2049c` on `feature/blender-phase-03`. The prior phase’s 16 lesson audits and its nine Blender exports are recorded in the local inventory. GitHub Actions and the Workers preview passed on the verified Phase 2 head. [GitHub Actions](https://github.com/CZKDYN/IMMERS-EE/actions/runs/47655639258/job/146101277620) · [Cloudflare Workers](https://github.com/CZKDYN/IMMERS-EE/runs/146101214421)
+
+The opening registry audit confirmed five active and seven Coming Soon categories, 40 active lessons, 26 equipment activities and 14 science activities. Fifteen lesson routes start Phase 3 with verified Blender integrations, alongside three additional substation studies. Renewable Energy and Electrical Instrumentation contain the 11 remaining equipment routes and five scientific simulations. Existing category availability, assessments and learning progress are retained.
+
+### A1 — Crystalline photovoltaic module
+
+The `/learn/solar-photovoltaic-systems` lesson uses a 60-cell crystalline module on an angled teaching support, with separate glass, encapsulant films, backsheet, cell array, collection fingers, busbars and junction housing. The original light input controls an incident-light overlay and a relative-output readout. Assembled, exploded and cutaway modes share the same reusable viewer and metadata structure.
+
+The 917,320-byte GLB contains 17 named meshes, 34,400 triangles, 14 materials and three clips. The final revision adjusts the glazing so the silicon cells and collection grid remain visible through the cover. The standalone Blender master, studio renders and numbered backups are stored in the Solar Photovoltaic Systems equipment folder.
+
+The final GLB passed independent Blender re-import, desktop and mobile viewer tests, touch orbit and camera reset, and three WebGL fallbacks. The activity’s existing assessment and browser-local progress passed alongside ESLint, TypeScript, the production build and Wrangler dry run.
+
+Pushed as `9efcf82`.
+
+### A2 — Photovoltaic cell cross-section
+
+The `/learn/solar-cell-operating-principles` lesson examines an enlarged conceptual silicon cell with separate absorber, emitter, junction, front and rear contacts, and antireflection surface. The three model states expose the layers at different levels of detail. The incident-light input drives the original ideal relative output and the photon, electron and hole illustration.
+
+The 302,460-byte GLB contains 13 named meshes, 10,569 triangles, 15 materials and three clips. Its editable source and previews are stored in the Solar Cell Operating Principles folder.
+
+Independent Blender re-import passed. Desktop and mobile Chromium verified the three poses, selection, the incident-light response and moving carrier traces. The studio fallbacks, assessment, local progress, ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `06d2abc`.
+
+### B1 — Geared wind turbine
+
+The `/learn/wind-energy-systems` lesson uses a geared turbine with three swept composite blades, a bolted tubular tower and a sectioned nacelle. The cutaway exposes the main shaft and bearing, speed-conversion gears and finned generator. The original speed parameter controls rotor motion, while the graph and cursor show the ideal cubic relationship between relative wind speed and relative power.
+
+The 628,420-byte GLB contains 14 selectable meshes, 21,134 triangles, 11 materials and three clips. The editable model and three studio renders are in the Wind Energy Systems folder.
+
+Blender re-import, desktop and mobile Chromium, all pose fallbacks, rotor motion and the cubic readout passed. The original assessment and saved progress, linting, type-checking, the production build and the Wrangler dry run passed.
+
+Pushed as `07df2f2`.
+
+### B2 — Hydroelectric teaching unit
+
+The `/learn/hydroelectric-energy` activity uses a fictional teaching skid with a sectioned waterway, guide vanes, bronze runner, coupled shaft and generator rotor and windings. The final Blender revision opens the outlet and details the generator endplates. The original relative-flow slider synchronizes the water marker, runner, shaft and generator rotor with the lesson’s 0.7 × flow output.
+
+The 895,420-byte GLB contains 16 selectable meshes, 31,853 triangles, 15 materials and three clips. The native master, three studio renders and backups through v007 are in the Hydroelectric Energy folder.
+
+The final model passed independent Blender re-import. Desktop and mobile Chromium verified the water-flow response, three poses, output readout, viewer controls and WebGL fallbacks. The assessment, local progress, ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `8bb72d6`.
+
+### B3 — Battery energy storage cabinet
+
+The `/learn/battery-energy-storage-concepts` lesson uses a rack-mounted teaching cabinet with a ventilated shell, three storage modules, separate monitoring electronics and a sectioned cell sample. The display follows the original fictional energy balance. The inward and outward markers show the direction of energy transfer in the selected study.
+
+The 703,524-byte GLB contains 25 selectable meshes, 25,036 triangles, 16 materials and three clips. The Battery Energy Storage Concepts folder contains the editable master, three studio renders and six numbered backups. The exported model passed independent Blender re-import.
+
+Desktop and mobile Chromium verified the three poses, energy readings, animated transfer, viewer controls and fallback images. The assessment, browser-local progress, ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `62e6741`.
+
+### C1 — Digital panel voltmeter
+
+The `/learn/voltmeter` lesson uses a painted panel instrument with an inset display, membrane buttons, vented cover, conditioning group and conversion package. All four original synthetic samples update the embedded screen and accessible readout. The cutaway animation follows a virtual reading through the measurement stages.
+
+The 687,284-byte GLB contains 12 selectable components, 24,712 triangles, 15 materials and three animation clips. The Voltmeter asset folder contains the Blender master, the three studio renders and backups through v010. Earlier exports and studio previews are retained in the visual review backups.
+
+Blender re-import and multi-angle visual inspection passed. Desktop and mobile Chromium verified all four readings, the screen update, three poses, operating animation and fallback previews. The original assessment and local progress passed, along with ESLint, TypeScript, the production build and the Wrangler dry run.
+
+Pushed as `74bc7d5`.
+
+### C2 — Digital current indicator
+
+The `/learn/ammeter` lesson presents an upright ammeter with a circular graphite bezel, amber indication and a visible copper shunt in cutaway. The model and accessible readout follow the original four readings in amperes. The operating clip traces the fictional measurement from the shunt to the processor and display.
+
+The 408,012-byte GLB has 11 selectable components, 14,317 triangles, 15 materials and three animation clips. The Ammeter folder contains the Blender master, three studio renders, component metadata and numbered backups.
+
+Blender re-import and studio review passed. Desktop and mobile Chromium verified the four current samples, 3D screen and pose changes, component controls and fallback images. Lint, type-checking, the production build, Workers dry run, assessment and saved progress passed.
+
+Pushed as `3522ec3`.
+
+### C3 — Bench resistance meter
+
+The `/learn/ohmmeter` lesson uses a violet bench enclosure with an indexed control wheel, transport grip and blue resistance display. The cutaway exposes the reference resistor network and conversion processor. The embedded and accessible displays present the same four original synthetic samples in ohms.
+
+The 863,280-byte GLB has 13 selectable components, 31,497 triangles, 16 materials and three animation clips. The Ohmmeter folder contains the master, metadata, three studio renders and six numbered backups.
+
+Independent Blender re-import and visual review passed. The shared viewer now reserves the screen area when laying out component labels. Desktop and mobile Chromium verified all four readings and the viewport updates. The three poses, fallback previews, assessment, saved progress, ESLint, TypeScript, build and Wrangler dry run passed.
+
+Pushed as `46461a0`.
+
+### D1 — Handheld digital multimeter
+
+The `/learn/digital-multimeter` lesson uses a handheld instrument with a ribbed elastomer overmold, kickstand, soft keys and a rotary selector. The selector and embedded screen follow the original voltage, current and resistance modes. The cutaway exposes a shared board, conceptual sensing blocks and display encoding processor.
+
+The GLB is 559,072 bytes with 13 selectable components, 19,567 triangles, 17 materials and three clips. The master, three studio renders and numbered backups are stored in the Digital Multimeter folder.
+
+Independent Blender re-import and studio review passed. Desktop and mobile Chromium verified the three mode readings, screen updates, poses, animation, WebGL fallbacks, assessment and learning progress. ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `6ea9fef`.
+
+### D2 — Digital storage oscilloscope
+
+The `/learn/oscilloscope` lesson uses a bench scope with a carrying grip, grouped channel controls, and sections for acquisition and timebase processing. The mounted waveform and accessible graph use the lesson's original periodic signal. Both respond to amplitude, frequency and playback over the same two-unit window.
+
+The 1,298,368-byte GLB contains 14 selectable components, 49,300 triangles, 17 materials and three clips. The editable Oscilloscope asset and three renders are saved with numbered checkpoints.
+
+Separate Blender re-import and multi-angle review passed. Desktop and mobile Chromium verified the embedded waveform, amplitude and frequency, playback, the three poses, the conceptual cutaway animation and the fallback images. The assessment, saved progress, ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `afa8f7a`.
+
+### D3 — Digital bench wattmeter
+
+The `/learn/wattmeter` lesson uses a green industrial power meter with distinct conceptual voltage and current stages and a real-power computation module. The model display follows all three fictional RMS datasets. The accessible comparison uses the same RMS product and power factor to distinguish watts from volt-amperes.
+
+The 688,608-byte GLB has 14 selectable components, 25,254 triangles, 16 materials and three clips. The Wattmeter folder contains the editable asset, metadata, assembled, exploded and cutaway renders, and numbered backups.
+
+Independent Blender re-import passed. Desktop and mobile Chromium verified all three watts and volt-ampere comparisons, the cabinet poses, operating clip and fallback renders. Assessment, browser-local progress, ESLint, TypeScript, production build and the Wrangler dry run passed. A separate file audit matched all 11 Phase 3 web GLBs to their native exports and verified component metadata, preview files and backup presence.
+
+Pushed as `7d113bd`.
+
+### E and F — Scientific simulations
+
+| Lesson route | Updated activity |
+| --- | --- |
+| `/learn/geothermal-energy` | Animated heat-source, transfer and useful-output stages with a description of the energy at the selected stage. |
+| `/learn/renewable-energy-conversion` | Input, converted output and remainder are shown as proportional branches and synchronized readouts against the existing fictional fractions. |
+| `/learn/introduction-to-inverters` | Live cursor voltage, steady DC and alternating AC traces, and visible extrema in normalized units. |
+| `/learn/electrical-measurement-fundamentals` | Unit-aware comparisons of four samples per quantity, with the selected reading and sample range. |
+| `/learn/measurement-accuracy-and-uncertainty` | Ordered samples, a binned distribution, signed mean error, sample spread and an illustrative standard-error band. |
+
+The five activities use SVG and reuse the original controls and mathematical relationships. Desktop and mobile Chromium exercised every scenario and unit, including conservation of the fictional energy balance, signed waveform extrema, and the separate effects of noise, count and offset. The 39 registered lesson flows and legacy induction assessment passed, including navigation, bookmarks, quiz feedback and browser-local progress. The nine Phase 2 science tests, curriculum navigation, progress migration, import/export and reset also passed.
+
+### Active MVP coverage
+
+| Category | Active lessons | Verified Blender lesson routes | Reviewed science lessons |
+| --- | ---: | ---: | ---: |
+| Electrical Machines | 8 | 8 | 0 |
+| Power Systems | 8 | 3 | 5 |
+| Electrical Protection | 8 | 4 | 4 |
+| Electrical Instrumentation | 8 | 6 | 2 |
+| Renewable Energy | 8 | 5 | 3 |
+| **Total** | **40** | **26** | **14** |
+
+The registry and inventory list 29 unique GLBs. Three assets share the substation lesson as additional studies covering the current transformer, voltage transformer and disconnect switch. The seven Coming Soon categories retain their archived material and current access rules. [Curriculum inventory](CURRICULUM_INVENTORY.md)
+
+The Phase 3 local asset root contains 11 editable Blender masters, three studio previews per equipment model, metadata, versioned backups and asset reports. Their runtime GLBs total 7,951,768 bytes and load by lesson. The local development logs hold before-and-after screenshots, asset SHA-256 verification and lesson-by-lesson test evidence. [Blender workflow](BLENDER_WORKFLOW.md)
+
+### Final validation
+
+All 11 equipment lessons passed desktop and mobile asset loading, pose transitions, component selection, playback, camera controls, labels, fullscreen and preview fallback. Real touch gestures were emulated for the photovoltaic module, multimeter and oscilloscope. The touch test waits for the viewer to restore the projected anchor positions before checking the oscilloscope reset.
+
+ESLint, TypeScript, the production build and Wrangler 4.171.0 deployment dry run passed. A local Wrangler Worker also served direct and refreshed lesson and quiz URLs, preserved lazy asset loading on the modules page and returned the tested GLBs as `model/gltf-binary` with the expected byte sizes.
+
+The browser audit used software WebGL and emulated touch. Physical-device performance, additional browsers and independent instructional review remain open. Vite reports the existing size advisory for the shared Three.js chunk.

@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "ammeter",
+  "lessonRoute": "/learn/ammeter",
+  "title": "Ammeter",
+  "modelFile": "ammeter.glb",
+  "editableFile": "ammeter.blend",
+  "rootNodeName": "ImmersEE Ammeter",
+  "operation": {
+    "clip": "Synthetic current sensing path",
+    "visibility": [
+      "signal_marker"
+    ],
+    "state": "cutaway",
+    "description": "Follow a synthetic current sample from the conceptual shunt through the reading electronics to the display."
+  },
+  "obscuredInAssembled": [
+    "board",
+    "shunt",
+    "driver"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Digital Current Indicator",
+        "frame": 1,
+        "camera": "Camera | Assembled.023"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "bezel",
+        "board",
+        "buttons",
+        "cover",
+        "display",
+        "driver",
+        "feet",
+        "housing",
+        "shunt"
+      ],
+      "callouts": [
+        "display",
+        "bezel",
+        "buttons",
+        "cover",
+        "feet"
+      ],
+      "cameraHint": {
+        "position": [
+          6.271846771240234,
+          6.681066989898682,
+          13.971627235412598
+        ],
+        "target": [
+          0.0718468502163887,
+          1.2810670137405396,
+          -0.02837233990430832
+        ],
+        "verticalSpan": 3.621868255661755
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Digital Current Indicator",
+        "frame": 95,
+        "camera": "Camera | Exploded.023"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "bezel",
+        "board",
+        "buttons",
+        "cover",
+        "display",
+        "driver",
+        "feet",
+        "housing",
+        "shunt"
+      ],
+      "callouts": [
+        "display",
+        "cover",
+        "board",
+        "shunt",
+        "driver",
+        "bezel"
+      ],
+      "cameraHint": {
+        "position": [
+          7.383850574493408,
+          9.111067771911621,
+          15.062078475952148
+        ],
+        "target": [
+          -0.016149619594216347,
+          1.51106858253479,
+          -0.037921492010354996
+        ],
+        "verticalSpan": 4.8364388273983465
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Digital Current Indicator Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.023"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "board",
+        "display",
+        "driver",
+        "feet",
+        "section_housing",
+        "shunt"
+      ],
+      "callouts": [
+        "display",
+        "board",
+        "shunt",
+        "driver",
+        "section_housing"
+      ],
+      "cameraHint": {
+        "position": [
+          9.1818265914917,
+          9.634790420532227,
+          14.869874954223633
+        ],
+        "target": [
+          0.08182615786790848,
+          1.2347900867462158,
+          -0.030124451965093613
+        ],
+        "verticalSpan": 3.770778946760224
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "bezel",
+      "nodeName": "AM | Round faceplate and scale trim",
+      "educationalLabel": "Round faceplate and scale trim",
+      "description": "The round faceplate surrounds the digital current indication.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.40025,
+          0.568
+        ],
+        "exploded": [
+          0.26,
+          1.21025,
+          1.488
+        ],
+        "cutaway": [
+          0,
+          1.40025,
+          0.568
+        ]
+      }
+    },
+    {
+      "componentId": "board",
+      "nodeName": "AM | Current-sample processing board",
+      "educationalLabel": "Current-sample processing board",
+      "description": "The fictional board converts the sensed quantity into a numerical result.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.63,
+        -0.54,
+        0.06
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.282,
+          -0.15725000001490116
+        ],
+        "exploded": [
+          0.79,
+          1.432,
+          -0.4172500000149012
+        ],
+        "cutaway": [
+          0,
+          1.282,
+          -0.15725000001490116
+        ]
+      }
+    },
+    {
+      "componentId": "buttons",
+      "nodeName": "AM | Front sample keys",
+      "educationalLabel": "Front sample keys",
+      "description": "The keys represent the controls on an instrument face. The lesson chooses the virtual samples.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.73,
+          0.63325
+        ],
+        "exploded": [
+          0.82,
+          0.78,
+          1.56325
+        ],
+        "cutaway": [
+          0,
+          0.73,
+          0.63325
+        ]
+      }
+    },
+    {
+      "componentId": "cover",
+      "nodeName": "AM | Ventilated cap",
+      "educationalLabel": "Ventilated cap",
+      "description": "The cap covers the current-sensing assembly.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          2.4822500047683715,
+          -0.03300000000000003
+        ],
+        "exploded": [
+          0.2,
+          3.1422500047683717,
+          -0.43300000000000005
+        ],
+        "cutaway": [
+          0,
+          2.4822500047683715,
+          -0.03300000000000003
+        ]
+      }
+    },
+    {
+      "componentId": "display",
+      "nodeName": "AM | Recessed current display",
+      "educationalLabel": "Recessed current display",
+      "description": "The display reports a virtual current sample in amperes.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.36,
+        0.106,
+        0.028
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.593,
+          0.765
+        ],
+        "exploded": [
+          -0.59,
+          2.153,
+          1.415
+        ],
+        "cutaway": [
+          0,
+          1.593,
+          0.765
+        ]
+      }
+    },
+    {
+      "componentId": "driver",
+      "nodeName": "AM | Digitizer and readout driver",
+      "educationalLabel": "Digitizer and readout driver",
+      "description": "The driver presents the converted synthetic current as a number.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.2,
+        0.13,
+        0.12
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.000500023365020752,
+          1.8045,
+          -0.059249994337558745
+        ],
+        "exploded": [
+          0.7705000233650208,
+          2.3945,
+          0.29075000566244125
+        ],
+        "cutaway": [
+          0.000500023365020752,
+          1.8045,
+          -0.059249994337558745
+        ]
+      }
+    },
+    {
+      "componentId": "feet",
+      "nodeName": "AM | Wide support base",
+      "educationalLabel": "Wide support base",
+      "description": "The broad base keeps the upright teaching instrument stable.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.13699999999999998,
+          -0.052000000000000046
+        ],
+        "exploded": [
+          0,
+          -0.03300000000000003,
+          -0.3320000000000001
+        ],
+        "cutaway": [
+          0,
+          0.13699999999999998,
+          -0.052000000000000046
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "AM | Graphite meter housing",
+      "educationalLabel": "Graphite meter housing",
+      "description": "The molded housing supports and protects the conceptual meter stages.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.3719999999999999,
+          -0.07200000000000006
+        ],
+        "exploded": [
+          -0.57,
+          1.5219999999999998,
+          -0.42200000000000004
+        ],
+        "cutaway": [
+          0,
+          1.3719999999999999,
+          -0.07200000000000006
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "AM | Sectioned current meter housing",
+      "educationalLabel": "Sectioned current meter housing",
+      "description": "The molded housing supports and protects the conceptual meter stages.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.3719999999999999,
+          -0.07200000000000006
+        ],
+        "exploded": [
+          0,
+          1.3719999999999999,
+          -0.07200000000000006
+        ],
+        "cutaway": [
+          0,
+          1.3719999999999999,
+          -0.07200000000000006
+        ]
+      }
+    },
+    {
+      "componentId": "shunt",
+      "nodeName": "AM | Conceptual current-sense shunt",
+      "educationalLabel": "Conceptual current-sense shunt",
+      "description": "The shunt illustrates how a small voltage signal can represent current in a fictional instrument.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.4,
+        0.02,
+        0.12
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.783,
+          0.15125000357627869
+        ],
+        "exploded": [
+          -0.42,
+          1.5030000000000001,
+          0.6412500035762787
+        ],
+        "cutaway": [
+          0,
+          0.783,
+          0.15125000357627869
+        ]
+      }
+    },
+    {
+      "componentId": "signal_marker",
+      "nodeName": "AM | Conceptual data tracer",
+      "educationalLabel": "Conceptual data tracer",
+      "description": "The animated marker links the conceptual measurement stages.",
+      "group": "field",
+      "groupLabel": "Teaching overlay",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.006000027060508728,
+        7.450580596923828e-9,
+        7.450580596923828e-9
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -0.59,
+          0.74,
+          0.4
+        ],
+        "exploded": [
+          -0.59,
+          0.74,
+          0.4
+        ],
+        "cutaway": [
+          -0.59,
+          0.74,
+          0.4
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 408012,
+    "componentNodes": 11,
+    "triangles": 14317,
+    "materials": 15
+  }
+}

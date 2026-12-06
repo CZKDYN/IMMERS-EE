@@ -34,6 +34,27 @@ const assets = {
     component: 'section_insulator', towerOverlay: true },
   'surge-protection-devices': { name: 'Surge protection device', slug: 'surge-protection-device',
     component: 'discs', surgeControl: true },
+  'solar-photovoltaic-systems': { name: 'Solar photovoltaic module', slug: 'solar-photovoltaic-systems',
+    component: 'cells', slider: 'Relative light', solarPanel: true },
+  'solar-cell-operating-principles': { name: 'Solar cell', slug: 'solar-cell-operating-principles',
+    component: 'junction', slider: 'Incident light', solarCell: true },
+  'wind-energy-systems': { name: 'Wind turbine', slug: 'wind-energy-systems',
+    component: 'gearset', slider: 'Relative wind speed', windControl: true },
+  'hydroelectric-energy': { name: 'Hydroelectric teaching unit', slug: 'hydroelectric-energy',
+    component: 'runner', slider: 'Relative water flow', hydroControl: true },
+  'battery-energy-storage-concepts': { name: 'Battery storage cabinet', slug: 'battery-energy-storage-concepts',
+    component: 'cells', storageControl: true },
+  voltmeter: { name: 'Voltmeter', slug: 'voltmeter', component: 'digitizer',
+    reading: { control: 'Synthetic voltage sample', values: ['1.50 V', '2.80 V', '4.20 V', '5.10 V'] } },
+  ammeter: { name: 'Ammeter', slug: 'ammeter', component: 'shunt',
+    reading: { control: 'Synthetic current sample', values: ['0.20 A', '0.60 A', '0.90 A', '1.30 A'] } },
+  ohmmeter: { name: 'Ohmmeter', slug: 'ohmmeter', component: 'reference',
+    reading: { control: 'Synthetic resistance sample', values: ['2.40 Ω', '4.70 Ω', '6.80 Ω', '8.20 Ω'] } },
+  'digital-multimeter': { name: 'Digital multimeter', slug: 'digital-multimeter', component: 'sensing',
+    reading: { control: 'Simulated display example', values: ['1.50 V', '0.60 A', '6.80 Ω'] } },
+  oscilloscope: { name: 'Oscilloscope', slug: 'oscilloscope', component: 'timebase', scopeControl: true },
+  wattmeter: { name: 'Wattmeter', slug: 'wattmeter', component: 'compute',
+    reading: { control: 'Synthetic RMS dataset', values: ['2.00 W', '1.00 W', '1.50 W'], apparent: ['2 VA', '2 VA', '3 VA'] } },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -73,7 +94,7 @@ try {
     let observedFrame
     const slider = asset.slider ? page.getByRole('slider', { name: asset.slider }) : null
     if (slider) {
-      await slider.press('End')
+      await slider.press(asset.windControl || asset.hydroControl ? 'Home' : 'End')
     } else if (asset.breakerControl) {
       await page.getByLabel('Observed state').selectOption('1')
       await page.getByText('Continuity = 0', { exact: true }).waitFor()
@@ -127,6 +148,75 @@ try {
       await page.getByRole('button', { name: 'Play', exact: true }).click()
       await canvas.scrollIntoViewIfNeeded()
       assert.ok(!pausedPulse.equals(await canvas.screenshot()), 'the waveform cursor advances the model tracer')
+    } else if (asset.storageControl) {
+      const scenario = page.getByLabel('Fictional energy balance')
+      const balance = page.getByRole('img', { name: 'Stored energy and synthetic transfer balance' })
+      await balance.getByText('Stored energy · 50%', { exact: true }).waitFor()
+      await scenario.selectOption('2')
+      await balance.getByText('Stored energy · 44%', { exact: true }).waitFor()
+      await options.locator('option[value="outward"]').waitFor({ state: 'attached' })
+      assert.equal(await options.locator('option[value="inward"]').count(), 0)
+      await scenario.selectOption('1')
+      await balance.getByText('Stored energy · 56%', { exact: true }).waitFor()
+      await options.locator('option[value="inward"]').waitFor({ state: 'attached' })
+      await canvas.scrollIntoViewIfNeeded()
+      const pausedBalance = await canvas.screenshot()
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await balance.getByText('Stored energy · 56%', { exact: true }).waitFor({ state: 'hidden' })
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      assert.ok(!pausedBalance.equals(await canvas.screenshot()), 'the energy indicator changes during replay')
+      await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    } else if (asset.scopeControl) {
+      const trace = page.locator('[data-trace="oscilloscope"]')
+      const plot = page.getByRole('img', { name: 'Normalized oscilloscope trace' })
+      await button('Assembled').click()
+      await options.selectOption('display')
+      await canvas.scrollIntoViewIfNeeded()
+      const still = await canvas.screenshot()
+      const initialPath = await trace.getAttribute('d')
+      await page.getByRole('slider', { name: 'Peak amplitude' }).press('End')
+      await plot.getByText('Peak 1 pu', { exact: true }).waitFor()
+      const amplitudePath = await trace.getAttribute('d')
+      assert.notEqual(initialPath, amplitudePath)
+      await page.getByRole('slider', { name: 'Frequency' }).press('End')
+      await plot.getByText('Frequency 2 cycles / unit', { exact: true }).waitFor()
+      const frequencyPath = await trace.getAttribute('d')
+      assert.notEqual(amplitudePath, frequencyPath)
+      await canvas.scrollIntoViewIfNeeded()
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      observedFrame = await canvas.screenshot()
+      assert.ok(!still.equals(observedFrame), 'amplitude and frequency update the rendered waveform')
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await page.waitForFunction(path => document.querySelector('[data-trace="oscilloscope"]')?.getAttribute('d') !== path, frequencyPath)
+      await page.getByRole('button', { name: 'Pause', exact: true }).click()
+      await button('Play operating animation').click()
+      assert.equal(await button('Cutaway').getAttribute('aria-pressed'), 'true')
+      await options.locator('option[value="signal_marker"]').waitFor({ state: 'attached' })
+      await button('Pause operating animation').click()
+    } else if (asset.reading) {
+      const readout = page.getByRole('img', { name: asset.name + ' synthetic reading' })
+      await button('Assembled').click()
+      await options.selectOption('display')
+      await readout.getByText(asset.reading.values[0], { exact: true }).waitFor()
+      await canvas.scrollIntoViewIfNeeded()
+      const initialReadout = await canvas.screenshot()
+      for (const [index, reading] of asset.reading.values.entries()) {
+        await page.getByLabel(asset.reading.control).selectOption(String(index))
+        await readout.getByText(reading, { exact: true }).waitFor()
+        if (asset.reading.apparent) await readout.getByText(asset.reading.apparent[index], { exact: true }).waitFor()
+      }
+      await canvas.scrollIntoViewIfNeeded()
+      // Mobile scrolling can resume the viewer after the sample's DOM update.
+      for (let frame = 0; frame < 8; frame++) {
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+        observedFrame = await canvas.screenshot()
+        if (!initialReadout.equals(observedFrame)) break
+      }
+      assert.ok(!initialReadout.equals(observedFrame), 'the mounted instrument screen changes with the selected sample')
+      await button('Play operating animation').click()
+      await options.locator('option[value="signal_marker"]').waitFor({ state: 'attached' })
+      assert.equal(await button('Cutaway').getAttribute('aria-pressed'), 'true')
+      await button('Pause operating animation').click()
     } else if (asset.stageParts) {
       const stage = page.getByLabel(asset.stageControl)
       for (const value of [1, 2, 0, 1]) {
@@ -144,6 +234,78 @@ try {
     assert.ok(!before.equals(observedFrame ?? await canvas.screenshot()), 'the scenario changes the model')
     if (asset.relayControl || asset.study || asset.energyPathControl || asset.towerOverlay || asset.surgeControl)
       await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    if (asset.solarPanel) {
+      await options.locator('option[value="light_4"]').waitFor({ state: 'attached' })
+      await page.getByText('1 pu', { exact: true }).last().waitFor()
+      await slider.press('Home')
+      assert.equal(await options.locator('option[value^="light_"]').count(), 0)
+      await page.getByLabel('Panel view').selectOption('1')
+      await button('Exploded').waitFor()
+      await page.waitForFunction(() => document.querySelector('.transformer-inspector')?.dataset.pose === 'exploded')
+      await button('Cutaway').click()
+      assert.equal(await page.getByLabel('Panel view').inputValue(), '2')
+      await slider.press('End')
+      await canvas.scrollIntoViewIfNeeded()
+      const rest = await canvas.screenshot()
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      assert.ok(!rest.equals(await canvas.screenshot()), 'incident-light arrows move during playback')
+      await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    }
+    if (asset.solarCell) {
+      await options.locator('option[value="electron"]').waitFor({ state: 'attached' })
+      await options.locator('option[value="hole"]').waitFor({ state: 'attached' })
+      await slider.press('Home')
+      assert.equal(await options.locator('option[value="electron"], option[value="hole"]').count(), 0)
+      await slider.press('End')
+      await canvas.scrollIntoViewIfNeeded()
+      const carriers = await canvas.screenshot()
+      const marker = page.getByRole('img', { name: 'Solar cell carrier separation and normalized output' }).locator('circle').first()
+      const restingX = await marker.getAttribute('cx')
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await page.waitForFunction(x => document.querySelector('svg[aria-label="Solar cell carrier separation and normalized output"] circle')
+        ?.getAttribute('cx') !== x, restingX)
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      assert.ok(!carriers.equals(await canvas.screenshot()), 'the carrier traces move during playback')
+      await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    }
+    if (asset.windControl) {
+      const output = page.getByRole('img', { name: 'Wind turbine rotor and relative output' })
+      await output.getByText('Relative output · 0 pu', { exact: true }).waitFor()
+      assert.equal(await options.locator('option[value="output_marker"]').count(), 0)
+      await slider.fill('0.5')
+      await output.getByText('Relative output · 0.125 pu', { exact: true }).waitFor()
+      await slider.press('End')
+      await output.getByText('Relative output · 1 pu', { exact: true }).waitFor()
+      await button('Assembled').click()
+      await canvas.scrollIntoViewIfNeeded()
+      const rest = await canvas.screenshot()
+      const transform = await output.locator('g').getAttribute('transform')
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await page.waitForFunction(still => document.querySelector('svg[aria-label="Wind turbine rotor and relative output"] g')
+        ?.getAttribute('transform') !== still, transform)
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      assert.ok(!rest.equals(await canvas.screenshot()), 'rotor blades turn during playback')
+      await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    }
+    if (asset.hydroControl) {
+      const diagram = page.getByRole('img', { name: 'Hydroelectric conversion path and relative output' })
+      await diagram.getByText('Output · 0 pu', { exact: true }).waitFor()
+      assert.equal(await options.locator('option[value="water_marker"]').count(), 0)
+      await slider.fill('0.5')
+      await diagram.getByText('Output · 0.35 pu', { exact: true }).waitFor()
+      await options.locator('option[value="water_marker"]').waitFor({ state: 'attached' })
+      await slider.press('End')
+      await diagram.getByText('Output · 0.7 pu', { exact: true }).waitFor()
+      await canvas.scrollIntoViewIfNeeded()
+      const rest = await canvas.screenshot()
+      const turn = await diagram.locator('path[transform]').getAttribute('transform')
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await page.waitForFunction(still => document.querySelector('svg[aria-label="Hydroelectric conversion path and relative output"] path[transform]')
+        ?.getAttribute('transform') !== still, turn)
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      assert.ok(!rest.equals(await canvas.screenshot()), 'water markers and runner move during playback')
+      await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    }
     if (asset.alternate) {
       await options.selectOption('field_resultant')
       await page.getByLabel('Field representation').selectOption({ label: asset.alternate })

@@ -19,7 +19,11 @@ try {
   page.on('pageerror', error => errors.push(error.message))
   const cdp = await context.newCDPSession(page)
   const canvas = page.locator('canvas[role="img"]')
-  const pixels = () => canvas.screenshot({ timeout: 25000 })
+  const pixels = async () => {
+    await canvas.scrollIntoViewIfNeeded()
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    return canvas.screenshot({ timeout: 25000 })
+  }
   const button = name => page.getByRole('button', { name, exact: true })
   const transformerAnchors = () => page.locator('.transformer-leader:visible').evaluateAll(lines => lines.map(line =>
     [line.style.left, line.style.top].map(value => Math.round(parseFloat(value)))))
@@ -46,15 +50,23 @@ try {
     assert.ok(dimensions.pixels <= dimensions.width * 1.36, id + ' mobile pixel ratio is capped')
     await button('Reset camera').tap()
     const home = await pixels()
-    const homeAnchors = id === 'three-phase-transformer' ? await transformerAnchors() : []
+    const verifyAnchors = id === 'three-phase-transformer' || id === 'oscilloscope'
+    const homeAnchors = verifyAnchors ? await transformerAnchors() : []
+    if (verifyAnchors) assert.ok(homeAnchors.length > 0, id + ' projected anchors')
     await swipe()
     const orbited = await pixels()
     assert.ok(!home.equals(orbited), id + ' mobile orbit')
     await button('Reset camera').tap()
+    if (verifyAnchors) {
+      await page.waitForFunction(expected => {
+        const lines = [...document.querySelectorAll('.transformer-leader:not([hidden])')]
+        const projected = lines.map(line => [line.style.left, line.style.top].map(value => Math.round(parseFloat(value))))
+        return JSON.stringify(projected) === JSON.stringify(expected)
+      }, homeAnchors)
+    }
     const reset = await pixels()
     assert.ok(!orbited.equals(reset), id + ' reset camera')
     if (id === 'three-phase-transformer') {
-      assert.ok(homeAnchors.length > 0, 'projected transformer anchors are available')
       assert.deepEqual(await transformerAnchors(), homeAnchors, id + ' restored camera pose')
     } else if (id !== 'induction-motor') assert.ok(home.equals(reset), id + ' restored camera pose')
 
@@ -73,7 +85,7 @@ try {
       assert.equal(await button('Cutaway').getAttribute('aria-pressed'), 'true')
     } else if (id === 'solar-photovoltaic-systems') {
       await page.getByLabel('Panel view').selectOption({ label: 'Exploded layers' })
-      await page.getByText(/The exploded view separates the layers/).waitFor()
+      await page.locator('.transformer-inspector[data-pose="exploded"]').waitFor()
       assert.ok(!home.equals(await pixels()), 'panel layers move apart in 3D')
       await button('Reset activity').tap()
       assert.equal(await page.getByLabel('Panel view').inputValue(), '0')

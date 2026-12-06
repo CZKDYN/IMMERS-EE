@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "digital-multimeter",
+  "lessonRoute": "/learn/digital-multimeter",
+  "title": "Digital multimeter",
+  "modelFile": "digital-multimeter.glb",
+  "editableFile": "digital-multimeter.blend",
+  "rootNodeName": "ImmersEE Digital Multimeter",
+  "operation": {
+    "clip": "Shared multimeter display path",
+    "visibility": [
+      "signal_marker"
+    ],
+    "state": "cutaway",
+    "description": "The tracer links the fictional sensing stage to the display processor. The screen and selector use the active synthetic measurement mode."
+  },
+  "obscuredInAssembled": [
+    "board",
+    "sensing",
+    "processor"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Handheld Digital Multimeter",
+        "frame": 1,
+        "camera": "Camera | Assembled.025"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "bezel",
+        "board",
+        "buttons",
+        "dial",
+        "display",
+        "grip",
+        "housing",
+        "interface",
+        "processor",
+        "sensing",
+        "stand"
+      ],
+      "callouts": [
+        "display",
+        "dial",
+        "buttons",
+        "grip",
+        "stand"
+      ],
+      "cameraHint": {
+        "position": [
+          5.266499996185303,
+          7.465500354766846,
+          13.964917182922363
+        ],
+        "target": [
+          0.0665002390742302,
+          1.7655006647109985,
+          -0.035082507878541946
+        ],
+        "verticalSpan": 4.076715322494507
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Handheld Digital Multimeter",
+        "frame": 95,
+        "camera": "Camera | Exploded.025"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "bezel",
+        "board",
+        "buttons",
+        "dial",
+        "display",
+        "grip",
+        "housing",
+        "interface",
+        "processor",
+        "sensing",
+        "stand"
+      ],
+      "callouts": [
+        "display",
+        "processor",
+        "sensing",
+        "board",
+        "dial",
+        "grip"
+      ],
+      "cameraHint": {
+        "position": [
+          5.655548572540283,
+          8.607063293457031,
+          14.474228858947754
+        ],
+        "target": [
+          0.05554867908358574,
+          1.807063341140747,
+          0.07422894239425659
+        ],
+        "verticalSpan": 5.498277075449626
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Handheld Digital Multimeter Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.025"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "board",
+        "display",
+        "processor",
+        "section_housing",
+        "sensing",
+        "stand"
+      ],
+      "callouts": [
+        "display",
+        "processor",
+        "sensing",
+        "board",
+        "section_housing"
+      ],
+      "cameraHint": {
+        "position": [
+          6.40375280380249,
+          8.1095609664917,
+          13.917509078979492
+        ],
+        "target": [
+          0.10375240445137024,
+          1.8095602989196777,
+          -0.0824907049536705
+        ],
+        "verticalSpan": 3.944082571665446
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "bezel",
+      "nodeName": "DM | Control face and mode markings",
+      "educationalLabel": "Control face and mode markings",
+      "description": "The face identifies the three synthetic quantities and supports the display and buttons.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.7519999999999998,
+          0.328
+        ],
+        "exploded": [
+          0.38,
+          1.4819999999999998,
+          1.218
+        ],
+        "cutaway": [
+          0,
+          1.7519999999999998,
+          0.328
+        ]
+      }
+    },
+    {
+      "componentId": "board",
+      "nodeName": "DM | Shared measurement board",
+      "educationalLabel": "Shared measurement board",
+      "description": "The board illustrates how different measurement modes share a display subsystem.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.54,
+        -0.57,
+        0.05
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.759,
+          -0.06575000002980233
+        ],
+        "exploded": [
+          0.43,
+          2.199,
+          -0.6857500000298024
+        ],
+        "cutaway": [
+          0,
+          1.759,
+          -0.06575000002980233
+        ]
+      }
+    },
+    {
+      "componentId": "buttons",
+      "nodeName": "DM | Soft function keys",
+      "educationalLabel": "Soft function keys",
+      "description": "The keys identify common controls on a handheld instrument face.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          2.098,
+          0.44425
+        ],
+        "exploded": [
+          0.8,
+          2.658,
+          0.9842500000000001
+        ],
+        "cutaway": [
+          0,
+          2.098,
+          0.44425
+        ]
+      }
+    },
+    {
+      "componentId": "dial",
+      "nodeName": "DM | Rotary mode selector",
+      "educationalLabel": "Rotary mode selector",
+      "description": "The selector indicates which synthetic quantity is shown.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        2.9802322387695312e-8,
+        0.1205000004172323
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.363,
+          0.48
+        ],
+        "exploded": [
+          0.83,
+          1.773,
+          1.13
+        ],
+        "cutaway": [
+          0,
+          1.363,
+          0.48
+        ]
+      }
+    },
+    {
+      "componentId": "display",
+      "nodeName": "DM | Multimeter mode display",
+      "educationalLabel": "Multimeter mode display",
+      "description": "The display shows a value and a unit for the selected virtual measurement mode.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.37,
+        0.14,
+        0.036
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          2.624,
+          0.487
+        ],
+        "exploded": [
+          -0.67,
+          3.114,
+          1.167
+        ],
+        "cutaway": [
+          0,
+          2.624,
+          0.487
+        ]
+      }
+    },
+    {
+      "componentId": "grip",
+      "nodeName": "DM | Ribbed protective overmold",
+      "educationalLabel": "Ribbed protective overmold",
+      "description": "The textured overmold protects the teaching instrument and makes the hand grip recognizable.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.7575,
+          -0.03275
+        ],
+        "exploded": [
+          0.44,
+          2.2975000000000003,
+          -0.33275
+        ],
+        "cutaway": [
+          0,
+          1.7575,
+          -0.03275
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "DM | Molded rear enclosure",
+      "educationalLabel": "Molded rear enclosure",
+      "description": "The rear enclosure supports the handheld electronics.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.7599999999999998,
+          -0.16824999940395355
+        ],
+        "exploded": [
+          -0.53,
+          1.8599999999999999,
+          -0.5382499994039536
+        ],
+        "cutaway": [
+          0,
+          1.7599999999999998,
+          -0.16824999940395355
+        ]
+      }
+    },
+    {
+      "componentId": "interface",
+      "nodeName": "DM | Conceptual interface wells",
+      "educationalLabel": "Conceptual interface wells",
+      "description": "The closed wells identify the interface area of a fictional teaching instrument.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.477,
+          0.44925000500679013
+        ],
+        "exploded": [
+          0.43,
+          0.5369999999999999,
+          1.4492500050067902
+        ],
+        "cutaway": [
+          0,
+          0.477,
+          0.44925000500679013
+        ]
+      }
+    },
+    {
+      "componentId": "processor",
+      "nodeName": "DM | Display encoding processor",
+      "educationalLabel": "Display encoding processor",
+      "description": "The encoding stage turns the virtual measurement into a displayed value and its unit.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.19,
+        0.09,
+        0.16
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          2.4749999999999996,
+          0.06899999999999999
+        ],
+        "exploded": [
+          0.69,
+          3.2749999999999995,
+          0.379
+        ],
+        "cutaway": [
+          0,
+          2.4749999999999996,
+          0.06899999999999999
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "DM | Sectioned rear enclosure",
+      "educationalLabel": "Sectioned rear enclosure",
+      "description": "The rear enclosure supports the handheld electronics.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.7599999999999998,
+          -0.16824999940395355
+        ],
+        "exploded": [
+          0,
+          1.7599999999999998,
+          -0.16824999940395355
+        ],
+        "cutaway": [
+          0,
+          1.7599999999999998,
+          -0.16824999940395355
+        ]
+      }
+    },
+    {
+      "componentId": "sensing",
+      "nodeName": "DM | Three conceptual sensing blocks",
+      "educationalLabel": "Three conceptual sensing blocks",
+      "description": "The blocks stand for the different quantities that share the same display.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.3,
+        0.07,
+        0.13
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.898,
+          0.03699999999999999
+        ],
+        "exploded": [
+          -0.81,
+          1.328,
+          0.527
+        ],
+        "cutaway": [
+          0,
+          0.898,
+          0.03699999999999999
+        ]
+      }
+    },
+    {
+      "componentId": "signal_marker",
+      "nodeName": "DM | Conceptual data tracer",
+      "educationalLabel": "Conceptual data tracer",
+      "description": "The animated marker links the conceptual measurement stages.",
+      "group": "field",
+      "groupLabel": "Teaching overlay",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.006000004708766937,
+        -2.2351741790771484e-8,
+        -7.450580596923828e-9
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -0.46,
+          0.914,
+          0.21
+        ],
+        "exploded": [
+          -0.46,
+          0.914,
+          0.21
+        ],
+        "cutaway": [
+          -0.46,
+          0.914,
+          0.21
+        ]
+      }
+    },
+    {
+      "componentId": "stand",
+      "nodeName": "DM | Rear bench kickstand",
+      "educationalLabel": "Rear bench kickstand",
+      "description": "The kickstand holds the virtual instrument upright for viewing.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.0004999935626983643,
+          0.8254999985694885,
+          -0.6777640073299408
+        ],
+        "exploded": [
+          0.18049999356269836,
+          1.2354999985694886,
+          -1.2577640073299408
+        ],
+        "cutaway": [
+          0.0004999935626983643,
+          0.8254999985694885,
+          -0.6777640073299408
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 559072,
+    "componentNodes": 13,
+    "triangles": 19567,
+    "materials": 17
+  }
+}

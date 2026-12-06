@@ -5,6 +5,7 @@ import { disposeMaterials, surfaceTexture } from '../modelDetails'
 import { configureStudioRenderer, lightStudio } from '../studio'
 import { operationInPose, readTransformerModel, transformerAssetPath, type TransformerManifest, type TransformerPose } from './transformerAsset'
 import { createTransformerCallouts } from './transformerCallouts'
+import { mountInstrumentScreen, type InstrumentScreenMount, type InstrumentScreenReading } from './instrumentScreen'
 
 export type ViewerLighting = 'studio' | 'dark'
 export type Playback = 'idle' | 'playing' | 'paused'
@@ -43,11 +44,12 @@ type Options = {
   contextLost: () => void
   base?: string
   canvasLabel?: string
+  screenMount?: InstrumentScreenMount
 }
 
 export async function createTransformerScene(options: Options) {
   const { host, labels, manifest, signal, progress, select, playback, contextLost, base = transformerAssetPath,
-    canvasLabel = 'Interactive three-phase oil-immersed transformer' } = options
+    canvasLabel = 'Interactive three-phase oil-immersed transformer', screenMount } = options
   const canvas = document.createElement('canvas')
   const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' })
   if (!context) throw new TransformerWebGLError('WebGL 2 is unavailable')
@@ -127,7 +129,10 @@ export async function createTransformerScene(options: Options) {
   controls.maxPolarAngle = Math.PI * 0.94
   controls.touches.ONE = THREE.TOUCH.ROTATE
   controls.touches.TWO = THREE.TOUCH.DOLLY_PAN
-  const overlay = createTransformerCallouts(labels, manifest, nodes, select)
+  const overlay = createTransformerCallouts(labels, manifest, nodes, select, screenMount)
+  const screenPart = screenMount && nodes.get(screenMount.part)
+  const updateScreen = screenMount && screenPart && mountInstrumentScreen(screenPart, screenMount)
+  const selector = screenMount?.selectorPart && nodes.get(screenMount.selectorPart)
 
   // The asset includes discrete scale tracks for generic glTF players. Here the
   // manifest drives visibility, keeping omitted parts out of rendering and picking.
@@ -478,6 +483,13 @@ export async function createTransformerScene(options: Options) {
 
   return {
     dispose, moveCamera, setPose, setSelected, setOperating, sampleOperation,
+    setScreen(reading: InstrumentScreenReading) {
+      if (selector && reading.selectorAngle !== undefined && selector.rotation.z !== reading.selectorAngle) {
+        selector.rotation.z = reading.selectorAngle
+        shadowDirty = true
+      }
+      if (updateScreen && updateScreen(reading)) invalidate()
+    },
     setLabels(show: boolean) { labelVisibility = show; invalidate() },
     setLighting(preset: ViewerLighting) {
       renderer.toneMappingExposure = preset === 'studio' ? 1.12 : 0.95

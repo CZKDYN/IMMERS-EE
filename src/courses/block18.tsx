@@ -1,6 +1,8 @@
 import { lazy } from 'react'
 import type { ActivityProps } from './types'
-const Viewer=lazy(()=>import('./RenewableViewer'))
-export const SolarPanel=(props:ActivityProps)=><Viewer {...props} kind="panel"/>
-export const SolarCell=(props:ActivityProps)=><Viewer {...props} kind="cell"/>
-export const Wind=(props:ActivityProps)=><Viewer {...props} kind="wind"/>
+const SolarPanelViewer=lazy(()=>import('./SolarPanelAssetViewer'))
+const SolarCellViewer=lazy(()=>import('./SolarCellAssetViewer'))
+const WindViewer=lazy(()=>import('./WindAssetViewer'))
+export const SolarPanel=(props:ActivityProps)=><SolarPanelViewer {...props}/>
+export const SolarCell=(props:ActivityProps)=><SolarCellViewer {...props}/>
+export const Wind=(props:ActivityProps)=><WindViewer {...props}/>
