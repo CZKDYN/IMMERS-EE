@@ -1,6 +1,5 @@
 import { lazy } from 'react'
 import type { ActivityProps } from './types'
-import { MachineLab,commonParts } from './machineViews'
 import { Plot,fmt } from './graphics'
 import { MachineFieldDiagram } from './MachineFieldDiagram'
 import { equipmentAssetPath } from './transformerAsset'
@@ -16,6 +15,12 @@ const singlePhaseAsset: EquipmentViewerAsset = {
 }
 const resultant = ['field_resultant']
 const decomposition = ['field_forward', 'field_reverse']
+const dcAsset: EquipmentViewerAsset = {
+  base: equipmentAssetPath('dc-motor'), manifest: 'dc-motor-components.json',
+  equipmentName: 'DC motor', viewerLabel: 'DC motor viewer', preview: 'assembled.webp', initialPose: 'cutaway',
+  defaultParts: { assembled: 'housing', exploded: 'rotor', cutaway: 'rotor' }, defaultLabel: 'Laminated armature core',
+}
+const fixedField = [{ angle: 0, magnitude: 1, color: mint }]
 
 export function SinglePhase({values:[mode,initial],time}:ActivityProps) {
   const phase=time+initial*Math.PI/180
@@ -29,9 +34,11 @@ export function SinglePhase({values:[mode,initial],time}:ActivityProps) {
 export function DirectMotor({values:[initial,current],time}:ActivityProps) {
   const angle=initial*Math.PI/180+time
   const torque=(a:number)=>current*Math.abs(Math.sin(a))
-  return <><MachineLab construction="armature" angle={angle} fields={[{angle:0,magnitude:1,color:mint}]}
-    descriptions={{...commonParts,Stator:'Opposed stationary poles create an ideal uniform air-gap field.',Rotor:'The armature carries a loop whose magnetic moment interacts with the field.',Commutator:'Two copper segments exchange the loop connections every half-turn. The ideal model neglects the duration of reversal.'}}
-    summary={'Teal shows the stationary field. With NB·area = 1 N·m/A, instantaneous ideal torque is '+fmt(torque(angle))+' N·m. Angle is swept at an imposed illustrative rate; the torque calculation does not determine the speed.'}/>
+  const signedTorque = torque(angle)
+  const visible = Math.abs(signedTorque) < 0.001 ? ['fixed_field'] : ['fixed_field', signedTorque > 0 ? 'torque_positive' : 'torque_negative']
+  const summary='Teal shows the stationary field. With NB·area = 1 N·m/A, instantaneous ideal torque is '+fmt(signedTorque)+' N·m. Angle is swept at an imposed illustrative rate; the torque calculation does not determine the speed.'
+  return <><EquipmentAsset asset={dcAsset} operationSample={{seconds:angle,visible}}
+    diagram={selected => <MachineFieldDiagram angle={angle} fields={fixedField} selected={selected} summary={summary}/>}/>
     <Plot label="Ideal commutated torque versus angle" xLabel="Rotor angle (degrees)" yLabel="Torque (N·m)" xMax={360} yMin={-2} yMax={2} marker={(angle*180/Math.PI)%360} fn={d=>torque(d*Math.PI/180)} summary="Commutation reverses loop current each half-turn so the torque retains its sign for a given signed supply current."/>
   </>
 }

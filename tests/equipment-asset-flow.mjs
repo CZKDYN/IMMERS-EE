@@ -7,6 +7,7 @@ const executablePath = process.env.CHROMIUM_PATH || '/usr/bin/chromium'
 const assets = {
   'single-phase-induction-motor': { name: 'Single-phase induction motor', slug: 'single-phase-induction-motor',
     component: 'section_winding_main', slider: 'Initial field phase', alternate: 'Counter-rotating components' },
+  'dc-motor': { name: 'DC motor', slug: 'dc-motor', component: 'commutator', slider: 'Initial rotor angle', signedCurrent: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -44,6 +45,12 @@ try {
       await page.getByLabel('Field representation').selectOption({ label: asset.alternate })
       await page.getByText(/equal counter-rotating components/).waitFor()
       assert.equal(await options.inputValue(), 'rotor', 'switching representations maps a hidden field selection to the rotor')
+    }
+    if (asset.signedCurrent) {
+      assert.ok(await options.locator('option[value="torque_positive"]').count())
+      await page.getByRole('slider', { name: /Signed current/ }).press('Home')
+      assert.ok(await options.locator('option[value="torque_negative"]').count())
+      assert.equal(await options.locator('option[value="torque_positive"]').count(), 0)
     }
     for (const state of ['Assembled', 'Exploded', 'Cutaway']) {
       await button(state).click()

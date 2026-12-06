@@ -476,3 +476,9 @@ Verified lint, type checking, production build and Wrangler 4.171.0 dry run. Sof
 The `/learn/single-phase-induction-motor` lesson uses a compact capacitor-run motor with individually selectable main and auxiliary windings and a frame-mounted capacitor. The existing lesson isolates the main winding and keeps the cage stationary. Its phase slider and representation selector drive the GLB's pulsating resultant or counter-rotating component vectors and the original end-view diagram. The 2,492,612-byte GLB contains 26 selectable nodes and three clips. The editable master, three studio renders and six backups are in the designated equipment folder.
 
 The model was re-imported into a separate Blender scene. The desktop and mobile checks exercised lesson-driven motion and view controls. All three fallback images decoded. The existing five-question assessment, bookmarks and local progress passed, along with the three-phase induction viewer regression. Lint, type checking, production build and Wrangler dry run passed.
+
+### A3 — Brushed DC motor
+
+The `/learn/dc-motor` lesson uses an original motor with a cast oxide-enamel frame, stationary field poles, armature core and windings, copper split ring, and stationary graphite brushes. The existing angle input turns the armature. The signed current input changes the direction of the conceptual torque arrow and the original torque plot and calculation. The 1,666,952-byte GLB has 22 selectable nodes and three clips. A separate Blender import preserved the component IDs and clips. The native master, versioned backups and all three studio renders are in the DC Motor equipment folder.
+
+ESLint, TypeScript, production build and Wrangler dry run passed. The 1440 px and 390 px browser checks passed for part selection, scene modes, motion, signed torque reversal, camera, theme, labels and fullscreen. All three fallbacks decoded. The original five-question assessment and local progress checks passed in Chromium.
