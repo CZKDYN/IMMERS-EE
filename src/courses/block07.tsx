@@ -1,6 +1,5 @@
 import { lazy } from 'react'
 import type { ActivityProps } from './types'
-import { MachineLab, commonParts } from './machineViews'
 import { Plot, fmt } from './graphics'
 import { MachineFieldDiagram } from './MachineFieldDiagram'
 import { equipmentAssetPath } from './transformerAsset'
@@ -21,13 +20,15 @@ const generatorAsset: EquipmentViewerAsset = {
   defaultParts: { assembled: 'housing', exploded: 'loop', cutaway: 'loop' }, defaultLabel: 'Rotating copper loop',
 }
 const generatorField = [{ angle: 0, magnitude: 1, color: '#39c6ad' }]
+const alternatorAsset: EquipmentViewerAsset = {
+  base: equipmentAssetPath('alternator'), manifest: 'alternator-components.json',
+  equipmentName: 'alternator', viewerLabel: 'Alternator viewer',
+  preview: 'assembled.webp', initialPose: 'cutaway',
+  defaultParts: { assembled: 'housing', exploded: 'rotor', cutaway: 'rotor' }, defaultLabel: 'Two-pole field rotor',
+}
+const revolvingField = ['field_rotor']
 
 const rad = Math.PI / 180
-const phaseWindings = {
-  'Phase A': 'Blue winding group. Its magnetic axis defines the zero-angle reference.',
-  'Phase B': 'Teal winding group. Its axis is 120 electrical degrees ahead of the reference.',
-  'Phase C': 'Amber winding group. Its axis is 240 electrical degrees ahead of the reference.',
-}
 
 export function Synchronous({ values: [lag], time }: ActivityProps) {
   const rotor = time - lag * rad
@@ -67,13 +68,11 @@ export function Alternator({ values: [initial, speed], time }: ActivityProps) {
   const theta = initial * rad + speed * time
   const phase = (offset: number) => (degrees: number) => speed * Math.sin((degrees - offset) * rad)
   const degrees = theta / rad
+  const fields = [{ angle: theta, magnitude: 1, color: '#ef9b5c' }]
+  const summary = 'Open-circuit phase emfs: A = ' + fmt(phase(0)(degrees)) + ' V, B = ' + fmt(phase(120)(degrees)) + ' V, C = ' + fmt(phase(240)(degrees)) + ' V. With balanced unit peak linkage, the three unrounded voltages sum to zero.'
   return <>
-    <MachineLab construction="alternator" angle={theta} fields={[{ angle: theta, magnitude: 1, color: '#ef9b5c' }]}
-      descriptions={{ ...commonParts, ...phaseWindings,
-        Rotor: 'The two-pole field magnet rotates past all three stationary windings. Amber shows the rotor magnetic axis.',
-        Stator: 'The six fixed pole pieces support three pairs of opposite coil groups. Each pair senses a different projection of the moving field.',
-      }}
-      summary={'Open-circuit phase emfs: A = ' + fmt(phase(0)(degrees)) + ' V, B = ' + fmt(phase(120)(degrees)) + ' V, C = ' + fmt(phase(240)(degrees)) + ' V. With balanced unit peak linkage, the three unrounded voltages sum to zero.'} />
+    <EquipmentAsset asset={alternatorAsset} operationSample={{ seconds: theta, visible: revolvingField }}
+      diagram={selected => <MachineFieldDiagram angle={theta} fields={fields} selected={selected} summary={summary} />} />
     <Plot label="Three phase-displaced output voltages" xLabel="Electrical angle (degrees)" yLabel="Phase emf (V)"
       xMax={360} yMin={-3} yMax={3} fn={phase(0)} second={phase(120)} third={phase(240)} marker={degrees%360}
       summary="Blue solid: A. Teal dashed: B. Amber dotted: C. Each crest arrives one third of a cycle after the preceding phase." />

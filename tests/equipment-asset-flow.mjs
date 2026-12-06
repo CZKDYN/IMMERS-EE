@@ -10,6 +10,7 @@ const assets = {
   'dc-motor': { name: 'DC motor', slug: 'dc-motor', component: 'commutator', slider: 'Initial rotor angle', signedCurrent: true },
   'synchronous-motor': { name: 'Synchronous motor', slug: 'synchronous-motor', component: 'section_phase_b', slider: 'Rotor lag' },
   'electrical-generator': { name: 'Electrical generator', slug: 'electrical-generator', component: 'slip_rings', slider: 'Initial loop angle', outputCircuit: true },
+  'alternator': { name: 'Alternator', slug: 'alternator', component: 'section_phase_c', slider: 'Initial rotor angle' },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')

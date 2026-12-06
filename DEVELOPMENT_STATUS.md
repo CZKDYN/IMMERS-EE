@@ -498,3 +498,11 @@ The `/learn/electrical-generator` cutaway exposes a rotating copper loop, oppose
 The 945,068-byte GLB has 21 selectable nodes and three clips. Separate Blender re-import preserved the nodes and clips. The editable master, six backups and the three studio renders are in the Electrical Generator asset folder.
 
 ESLint, TypeScript, production build and Wrangler dry run passed. Software Chromium passed both viewport sizes, the three WebGL fallback previews, load-current reversal, the 90° voltage and power readings, component controls, the assessment and persisted learning progress.
+
+### B3 — Alternator
+
+The `/learn/alternator` lesson now uses an original industrial alternator with an ochre barrel, ventilation grille, drive flange and output enclosure. Its sectioned stator exposes all three winding groups and the revolving two-pole rotor, excitation windings and brushless exciter. The existing angle and speed controls drive the rotor and the moving field marker alongside the three phase-displaced waveforms.
+
+The 2,234,856-byte GLB has 24 selectable components and three clips. A separate Blender import preserved each component and the clips. The native master, six revision backups and assembled, exploded and cutaway PNGs remain in the Alternator equipment folder.
+
+Lint, type checking, production build, Wrangler dry run, 1440 px and 390 px interaction checks, WebGL fallback and the existing assessment and progress checks passed.

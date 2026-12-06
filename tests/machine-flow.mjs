@@ -22,6 +22,7 @@ const equipmentParts = {
   'dc-motor': ['Split-ring copper commutator', 'Graphite brushes and holders'],
   'synchronous-motor': ['Salient-pole rotor', 'Phase B stator winding (section)'],
   'electrical-generator': ['Far field pole', 'Continuous copper slip rings'],
+  'alternator': ['Two-pole field rotor', 'Phase C stator winding (section)'],
   'three-phase-transformer': ['High-voltage bushing, Phase B', 'High-voltage bushing, Phase C'],
 }
 const browser=await chromium.launch(settings)
@@ -115,8 +116,8 @@ try {
       } else if (id === 'alternator') {
         await region.getByRole('slider',{name:/Initial rotor angle/}).fill('90')
         await region.getByText(/A = 2 V, B = -1 V, C = -1 V/).waitFor()
-        await page.getByLabel('Component',{exact:true}).selectOption('Phase C')
-        await region.getByText(/Amber winding group/).waitFor()
+        await page.getByLabel('Component',{exact:true}).selectOption('section_phase_c')
+        await region.getByText(/its own electrical angle/).first().waitFor()
         const plot = region.getByRole('img',{name:'Three phase-displaced output voltages'})
         assert.equal(await plot.locator('path[stroke-width]').count(),3)
       }
