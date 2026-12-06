@@ -21,6 +21,8 @@ try {
   const canvas = page.locator('canvas[role="img"]')
   const pixels = () => canvas.screenshot({ timeout: 25000 })
   const button = name => page.getByRole('button', { name, exact: true })
+  const transformerAnchors = () => page.locator('.transformer-leader:visible').evaluateAll(lines => lines.map(line =>
+    [line.style.left, line.style.top].map(value => Math.round(parseFloat(value)))))
 
   async function swipe() {
     const bounds = await canvas.boundingBox()
@@ -44,13 +46,17 @@ try {
     assert.ok(dimensions.pixels <= dimensions.width * 1.36, id + ' mobile pixel ratio is capped')
     await button('Reset camera').tap()
     const home = await pixels()
+    const homeAnchors = id === 'three-phase-transformer' ? await transformerAnchors() : []
     await swipe()
     const orbited = await pixels()
     assert.ok(!home.equals(orbited), id + ' mobile orbit')
     await button('Reset camera').tap()
     const reset = await pixels()
     assert.ok(!orbited.equals(reset), id + ' reset camera')
-    if (id !== 'induction-motor') assert.ok(home.equals(reset), id + ' restored camera pose')
+    if (id === 'three-phase-transformer') {
+      assert.ok(homeAnchors.length > 0, 'projected transformer anchors are available')
+      assert.deepEqual(await transformerAnchors(), homeAnchors, id + ' restored camera pose')
+    } else if (id !== 'induction-motor') assert.ok(home.equals(reset), id + ' restored camera pose')
 
     if (id === 'induction-motor') {
       assert.ok(await page.locator('.motor-labels button:visible').count() > 0)

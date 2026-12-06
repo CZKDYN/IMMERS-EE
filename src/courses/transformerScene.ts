@@ -1,0 +1,427 @@
+import * as THREE from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { disposeMaterials, surfaceTexture } from '../modelDetails'
+import { configureStudioRenderer, lightStudio } from '../studio'
+import { readTransformerModel, transformerAssetPath, type TransformerManifest, type TransformerPose } from './transformerAsset'
+import { createTransformerCallouts } from './transformerCallouts'
+
+export type ViewerLighting = 'studio' | 'dark'
+export type Playback = 'idle' | 'playing' | 'paused'
+export const transformerCameraActions = ['Orbit', 'Zoom in', 'Zoom out', 'Pan left', 'Pan right', 'Reset camera'] as const
+type CameraAction = typeof transformerCameraActions[number]
+
+export class TransformerWebGLError extends Error {}
+
+function componentId(object: THREE.Object3D) {
+  for (let node: THREE.Object3D | null = object; node; node = node.parent) {
+    if (typeof node.userData.component_id === 'string') return node.userData.component_id as string
+  }
+  return undefined
+}
+
+function disposeModel(model: THREE.Group) {
+  const materials = new Set<THREE.Material>()
+  const geometries = new Set<THREE.BufferGeometry>()
+  model.traverse(object => {
+    if (!(object instanceof THREE.Mesh)) return
+    geometries.add(object.geometry)
+    for (const material of Array.isArray(object.material) ? object.material : [object.material]) materials.add(material)
+  })
+  for (const geometry of geometries) geometry.dispose()
+  disposeMaterials(materials)
+}
+
+type Options = {
+  host: HTMLDivElement
+  labels: HTMLDivElement
+  manifest: TransformerManifest
+  signal: AbortSignal
+  progress: (percent: number) => void
+  select: (component: string) => void
+  playback: (state: Playback) => void
+  contextLost: () => void
+}
+
+export async function createTransformerScene(options: Options) {
+  const { host, labels, manifest, signal, progress, select, playback, contextLost } = options
+  const canvas = document.createElement('canvas')
+  const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' })
+  if (!context) throw new TransformerWebGLError('WebGL 2 is unavailable')
+  let renderer: THREE.WebGLRenderer
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true })
+  } catch {
+    throw new TransformerWebGLError('WebGL initialization failed')
+  }
+
+  let gltf: Awaited<ReturnType<GLTFLoader['parseAsync']>>
+  try {
+    const bytes = await readTransformerModel(manifest, signal, progress)
+    signal.throwIfAborted()
+    gltf = await new GLTFLoader().parseAsync(bytes, new URL(transformerAssetPath, document.baseURI).href)
+  } catch (error) {
+    renderer.dispose()
+    renderer.forceContextLoss()
+    throw error
+  }
+  const model = gltf.scene
+  const nodes = new Map<string, THREE.Object3D>()
+  const meshes = new Map<string, THREE.Mesh[]>()
+  model.traverse(object => {
+    const own = object.userData.component_id
+    if (typeof own === 'string') nodes.set(own, object)
+    if (object instanceof THREE.Mesh) {
+      const id = componentId(object)
+      if (!id) return
+      const group = meshes.get(id) ?? []
+      group.push(object)
+      meshes.set(id, group)
+    }
+  })
+  const assemblyClip = THREE.AnimationClip.findByName(gltf.animations, manifest.states.exploded.glb.clip ?? '')
+  const tracks = assemblyClip?.tracks.filter(track => track.name.endsWith('.position')) ?? []
+  if (signal.aborted || !assemblyClip || !tracks.length ||
+      manifest.components.some(part => !nodes.has(part.componentId) || !meshes.has(part.componentId))) {
+    disposeModel(model)
+    renderer.dispose()
+    renderer.forceContextLoss()
+    signal.throwIfAborted()
+    throw new Error('Transformer model and component metadata do not match')
+  }
+
+  canvas.setAttribute('role', 'img')
+  canvas.setAttribute('aria-label', 'Interactive three-phase oil-immersed transformer')
+  host.append(canvas)
+  const scene = new THREE.Scene()
+  scene.add(model)
+  configureStudioRenderer(renderer)
+  const lighting = lightStudio(renderer, scene, model)
+  lighting.key.shadow.intensity = 0.44
+  lighting.key.shadow.radius = 5
+  lighting.key.position.y += lighting.radius * 1.4
+  lighting.floor.material.opacity = 0.29
+  const contactTexture = surfaceTexture(128, 128, ctx => {
+    const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64)
+    gradient.addColorStop(0, '#172b42cc')
+    gradient.addColorStop(0.47, '#172b4273')
+    gradient.addColorStop(1, '#172b4200')
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, 128, 128)
+  })
+  const modelSize = lighting.box.getSize(new THREE.Vector3())
+  const contact = new THREE.Mesh(new THREE.PlaneGeometry(modelSize.x * 1.36, modelSize.z * 2.0),
+    new THREE.MeshBasicMaterial({ map: contactTexture, opacity: 0.44, transparent: true, depthWrite: false }))
+  contact.rotation.x = -Math.PI / 2
+  contact.position.copy(lighting.floor.position)
+  contact.position.y += 0.008
+  scene.add(contact)
+  const camera = new THREE.OrthographicCamera(-4, 4, 4, -4, 0.05, 150)
+  const controls = new OrbitControls(camera, canvas)
+  controls.minZoom = 0.5
+  controls.maxZoom = 3.25
+  controls.maxPolarAngle = Math.PI * 0.94
+  controls.touches.ONE = THREE.TOUCH.ROTATE
+  controls.touches.TWO = THREE.TOUCH.DOLLY_PAN
+  const overlay = createTransformerCallouts(labels, manifest.components, nodes, select)
+
+  // The asset includes discrete scale tracks for generic glTF players. Here the
+  // manifest drives visibility, keeping omitted parts out of rendering and picking.
+  const clip = new THREE.AnimationClip(assemblyClip.name, assemblyClip.duration, tracks)
+  const mixer = new THREE.AnimationMixer(model)
+  const action = mixer.clipAction(clip)
+  action.setLoop(THREE.LoopOnce, 1)
+  action.clampWhenFinished = true
+  action.play()
+  action.paused = true
+  const duration = Math.min(clip.duration, manifest.states.exploded.glb.sampleTimeSeconds)
+
+  let pose: TransformerPose = 'assembled'
+  let selected = 'main_tank'
+  let labelVisibility = true
+  let playable = false
+  let time = 0
+  let goal = 0
+  let previousFrame = 0
+  let lastShadow = 0
+  let shadowDirty = true
+  let atHome = true
+  let onscreen = true
+  let disposed = false
+  let frame = 0
+  let width = 0
+  let height = 0
+  let pixelRatio = 0
+  let viewSpan = manifest.states.assembled.cameraHint.verticalSpan
+  let visibleMeshes: THREE.Mesh[] = []
+  const reducedQuality = window.matchMedia('(pointer: coarse)').matches || navigator.hardwareConcurrency <= 4
+  const cameraPosition = new THREE.Vector3()
+  const cameraTarget = new THREE.Vector3()
+  const nextPosition = new THREE.Vector3()
+  const nextTarget = new THREE.Vector3()
+  const worldUp = new THREE.Vector3(0, 1, 0)
+
+  function fitProjection() {
+    const aspect = width / height || 1
+    const span = viewSpan * Math.max(1, 1.17 / aspect)
+    camera.top = span * 0.5
+    camera.bottom = -camera.top
+    camera.right = camera.top * aspect
+    camera.left = -camera.right
+    camera.updateProjectionMatrix()
+  }
+
+  function frameCamera() {
+    const first = manifest.states[pose === 'cutaway' ? 'cutaway' : 'assembled'].cameraHint
+    const last = manifest.states.exploded.cameraHint
+    const blend = pose === 'cutaway' ? 0 : THREE.MathUtils.smoothstep(time / duration, 0.07, 0.86)
+    viewSpan = THREE.MathUtils.lerp(first.verticalSpan, last.verticalSpan, blend)
+    cameraPosition.fromArray(first.position).lerp(nextPosition.fromArray(last.position), blend)
+    cameraTarget.fromArray(first.target).lerp(nextTarget.fromArray(last.target), blend)
+    camera.position.copy(cameraPosition)
+    controls.target.copy(cameraTarget)
+    camera.zoom = 1
+    fitProjection()
+    camera.lookAt(controls.target)
+  }
+
+  function invalidate() {
+    if (!frame && !disposed && onscreen && !document.hidden) frame = requestAnimationFrame(draw)
+  }
+
+  function setPlaying(state: Playback) {
+    if (playable && state !== 'playing') shadowDirty = true
+    playable = state === 'playing'
+    previousFrame = 0
+    playback(state)
+    invalidate()
+  }
+
+  function sample() {
+    action.time = time
+    mixer.update(0)
+    if (atHome) frameCamera()
+  }
+
+  function sizeRenderer() {
+    const w = host.clientWidth
+    const h = host.clientHeight
+    if (!w || !h) return false
+    const density = Math.min(window.devicePixelRatio, playable ? 0.9 : reducedQuality ? 1.25 : 1.65)
+    if (w !== width || h !== height || density !== pixelRatio) {
+      width = w
+      height = h
+      pixelRatio = density
+      renderer.setPixelRatio(density)
+      renderer.setSize(w, h, false)
+      fitProjection()
+    }
+    return true
+  }
+
+  function draw(now: number) {
+    frame = 0
+    if (!sizeRenderer()) return
+    if (playable) {
+      const elapsed = previousFrame ? (now - previousFrame) / 1000 : 0
+      previousFrame = now
+      const remaining = goal - time
+      time = Math.abs(remaining) <= elapsed ? goal : time + Math.sign(remaining) * elapsed
+      sample()
+      if (time === goal) {
+        shadowDirty = true
+        setPlaying('idle')
+      }
+    }
+    if (shadowDirty || (playable && now - lastShadow > 230)) {
+      renderer.shadowMap.needsUpdate = true
+      lastShadow = now
+      shadowDirty = false
+    }
+    renderer.render(scene, camera)
+    overlay.draw(camera, pose, selected, labelVisibility)
+    if (playable) invalidate()
+  }
+
+  function applyVisibility(next: TransformerPose) {
+    const visible = new Set(manifest.states[next].visibleComponentIds)
+    visibleMeshes = []
+    for (const part of manifest.components) {
+      const node = nodes.get(part.componentId)!
+      node.visible = visible.has(part.componentId)
+      node.scale.setScalar(1)
+      if (node.visible) visibleMeshes.push(...meshes.get(part.componentId)!)
+      if (next === 'cutaway') node.position.fromArray(part.translations.cutaway)
+    }
+    shadowDirty = true
+  }
+
+  function setPose(next: TransformerPose, animate: boolean) {
+    if (pose === next) return
+    if (pose === 'cutaway') time = 0
+    pose = next
+    atHome = true
+    applyVisibility(next)
+    goal = next === 'exploded' ? duration : 0
+    if (next === 'cutaway') {
+      time = 0
+      frameCamera()
+      setPlaying('idle')
+      return
+    }
+    if (!animate) time = goal
+    sample()
+    setPlaying(time === goal ? 'idle' : 'playing')
+  }
+
+  const originalMaterials = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>()
+  const highlightMaterials = new Map<THREE.Material, THREE.Material>()
+  function clearHighlight() {
+    for (const [mesh, material] of originalMaterials) mesh.material = material
+    originalMaterials.clear()
+    // Highlight clones reference the original textures.
+    for (const material of highlightMaterials.values()) material.dispose()
+    highlightMaterials.clear()
+  }
+  function highlight(material: THREE.Material) {
+    const cached = highlightMaterials.get(material)
+    if (cached) return cached
+    const copy = material.clone()
+    if (copy instanceof THREE.MeshStandardMaterial) {
+      copy.emissive.setHex(0x187b71)
+      copy.emissiveIntensity = 0.38
+      copy.color.lerp(new THREE.Color(0x52e0c6), 0.12)
+    }
+    highlightMaterials.set(material, copy)
+    return copy
+  }
+  function setSelected(next: string) {
+    if (selected === next && originalMaterials.size) return
+    clearHighlight()
+    selected = next
+    for (const mesh of meshes.get(next) ?? []) {
+      originalMaterials.set(mesh, mesh.material)
+      mesh.material = Array.isArray(mesh.material) ? mesh.material.map(highlight) : highlight(mesh.material)
+    }
+    invalidate()
+  }
+
+  const leaveHome = () => { atHome = false }
+  controls.addEventListener('change', invalidate)
+  controls.addEventListener('start', leaveHome)
+  function moveCamera(command: CameraAction) {
+    if (command === 'Reset camera') {
+      atHome = true
+      frameCamera()
+    } else {
+      leaveHome()
+      if (command === 'Orbit') {
+        camera.position.sub(controls.target).applyAxisAngle(worldUp, 0.25).add(controls.target)
+      } else if (command === 'Zoom in' || command === 'Zoom out') {
+        camera.zoom = THREE.MathUtils.clamp(camera.zoom * (command === 'Zoom in' ? 1.22 : 1 / 1.22), controls.minZoom, controls.maxZoom)
+        camera.updateProjectionMatrix()
+      } else {
+        const shift = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0)
+          .multiplyScalar(viewSpan * (command === 'Pan right' ? 0.085 : -0.085) / camera.zoom)
+        controls.target.add(shift)
+        camera.position.add(shift)
+      }
+    }
+    controls.update()
+    invalidate()
+  }
+
+  const ray = new THREE.Raycaster()
+  const pointer = new THREE.Vector2()
+  let press: { id: number; x: number; y: number } | undefined
+  const down = (event: PointerEvent) => {
+    press = event.isPrimary && event.button === 0 ? { id: event.pointerId, x: event.clientX, y: event.clientY } : undefined
+  }
+  const cancelPick = () => { press = undefined }
+  function pick(event: PointerEvent) {
+    const start = press
+    cancelPick()
+    if (!start || event.pointerId !== start.id || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6) return
+    const rect = canvas.getBoundingClientRect()
+    pointer.set(2 * (event.clientX - rect.left) / rect.width - 1, 1 - 2 * (event.clientY - rect.top) / rect.height)
+    ray.setFromCamera(pointer, camera)
+    const nearest = ray.intersectObjects(visibleMeshes, false)[0]
+    const id = nearest && componentId(nearest.object)
+    if (id) select(id)
+  }
+  const resize = new ResizeObserver(invalidate)
+  resize.observe(host)
+  const intersection = new IntersectionObserver(([entry]) => {
+    onscreen = entry.isIntersecting
+    previousFrame = 0
+    if (!onscreen) { cancelAnimationFrame(frame); frame = 0 }
+    else invalidate()
+  })
+  intersection.observe(host)
+  function visibility() {
+    previousFrame = 0
+    if (document.hidden) { cancelAnimationFrame(frame); frame = 0 }
+    else invalidate()
+  }
+
+  function lost(event: Event) {
+    event.preventDefault()
+    dispose()
+    contextLost()
+  }
+  document.addEventListener('visibilitychange', visibility)
+  canvas.addEventListener('pointerdown', down)
+  canvas.addEventListener('pointerup', pick)
+  canvas.addEventListener('pointercancel', cancelPick)
+  canvas.addEventListener('webglcontextlost', lost)
+  applyVisibility(pose)
+  sample()
+  invalidate()
+
+  function dispose() {
+    if (disposed) return
+    disposed = true
+    cancelAnimationFrame(frame)
+    resize.disconnect()
+    intersection.disconnect()
+    document.removeEventListener('visibilitychange', visibility)
+    canvas.removeEventListener('pointerdown', down)
+    canvas.removeEventListener('pointerup', pick)
+    canvas.removeEventListener('pointercancel', cancelPick)
+    canvas.removeEventListener('webglcontextlost', lost)
+    controls.dispose()
+    mixer.stopAllAction()
+    mixer.uncacheRoot(model)
+    overlay.dispose()
+    clearHighlight()
+    disposeModel(model)
+    lighting.dispose()
+    contactTexture.dispose()
+    contact.geometry.dispose()
+    contact.material.dispose()
+    renderer.dispose()
+    renderer.forceContextLoss()
+    canvas.remove()
+  }
+
+  return {
+    dispose, moveCamera, setPose, setSelected,
+    setLabels(show: boolean) { labelVisibility = show; invalidate() },
+    setLighting(preset: ViewerLighting) {
+      renderer.toneMappingExposure = preset === 'studio' ? 1.12 : 0.95
+      scene.environmentIntensity = preset === 'studio' ? 0.78 : 0.58
+      invalidate()
+    },
+    pause() { if (playable) setPlaying('paused') },
+    resume() { if (time !== goal) setPlaying('playing') },
+    replay() {
+      if (pose !== 'exploded') return
+      time = 0
+      atHome = true
+      sample()
+      setPlaying('playing')
+    },
+  }
+}
+
+export type TransformerScene = Awaited<ReturnType<typeof createTransformerScene>>
