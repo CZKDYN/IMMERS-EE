@@ -927,3 +927,7 @@ The searchable glossary has 30 terms across the five active categories. It links
 ### G · Waveform inspection
 
 The oscilloscope includes a keyboard and touch range probe. Its time coordinate, numeric reading and plot marker use the same trace function as the virtual screen. The waveform, timebase and probe remain available in WebGL fallback. The mobile test checked the probe at a known peak, changed frequency to move that point to a zero crossing and verified the plot and numeric readout agreed.
+
+### H · My Learning and report history
+
+My Learning recommends the current unfinished experiment or the next guided lab for the learner’s category. Each pathway tracks its lesson assessments and guided labs. Recent activity shows lessons, quiz attempts, component checks and saved experiments. Completed reports can reopen the original attempt, and export activity appears in the same browser-local record. Migration, bookmarks, achievements and round-trip progress exports passed.

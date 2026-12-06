@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Award, Bookmark, BookOpen, Check, FlaskConical, GraduationCap, History } from 'lucide-react'
+import { ArrowRight, Award, Bookmark, BookOpen, Check, FileText, FlaskConical, GraduationCap, History } from 'lucide-react'
 import { activeCategories, categoryUrl } from './catalog'
 import { availableCurriculum as curriculum } from './courses/registry'
 import type { Progress } from './courses/types'
@@ -8,6 +8,7 @@ import { downloadFile, downloadJson } from './download'
 import { emptyProgress, parseProgress, type Snapshot } from './progress'
 import { laboratories, laboratoryPath } from './labs/catalog'
 import { additionalAssessments } from './labs/additionalAssessments'
+import { labReportPath, summaryStep } from './labs/labProgress'
 import './learning.css'
 
 type Props = {
@@ -35,12 +36,25 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
   const labs = snapshot.labs ?? {}
   const finishedLabs = laboratories.filter(lab => labs[lab.id]?.result)
   const recentLabs = laboratories.filter(lab => labs[lab.id]?.draft).sort((a, b) => (labs[b.id].updatedAt ?? 0) - (labs[a.id].updatedAt ?? 0))
-  const activeLab = recentLabs.find(lab => labs[lab.id].draft?.step !== 4)
+  const activeLab = recentLabs.find(lab => (labs[lab.id].draft?.step ?? summaryStep) < summaryStep)
+  const nextLab = activeLab ?? laboratories.find(lab => lab.category === next?.category && !labs[lab.id]?.result)
+    ?? laboratories.find(lab => !labs[lab.id]?.result)
+  const reports = laboratories.flatMap(lab => (labs[lab.id]?.attempts ?? []).map((attempt, i) => ({
+    key: lab.id + '-' + i, title: lab.title, number: i + 1, completed: attempt.result.at, exported: attempt.reportedAt,
+    route: labReportPath(lab.id, attempt.result.at),
+  }))).sort((left, right) => right.completed - left.completed)
   const componentScores = [
     ...laboratories.map(lab => ({ title: lab.title, route: laboratoryPath(lab.id) + '/assessment', result: labs[lab.id]?.component })),
     ...curriculum.filter(lesson => Object.hasOwn(additionalAssessments, lesson.id)).map(lesson =>
       ({ title: lesson.title, route: '/components/' + lesson.id, result: labs['components-' + lesson.id]?.component })),
   ].filter(entry => entry.result).sort((a, b) => (b.result?.at ?? 0) - (a.result?.at ?? 0))
+  const recent = [
+    ...visited.map(item => ({ key: 'study-' + item.id, title: item.title, route: item.path, action: 'Lesson viewed', at: progress[item.id].visitedAt })),
+    ...attempts.slice(0, 8).map(item => ({ key: 'quiz-' + item.key, title: item.title, route: item.path, action: 'Knowledge check', at: item.at })),
+    ...recentLabs.map(lab => ({ key: 'lab-' + lab.id, title: lab.title, route: laboratoryPath(lab.id),
+      action: labs[lab.id].draft?.step === summaryStep ? 'Lab completed' : 'Lab progress saved', at: labs[lab.id].updatedAt })),
+    ...componentScores.map(item => ({ key: item.route, title: item.title, route: item.route, action: 'Component assessment', at: item.result?.at })),
+  ].sort((a, b) => (b.at ?? 0) - (a.at ?? 0)).slice(0, 8)
   const allInCategory = (category: string) => curriculum.filter(item => item.category === category).every(item => Boolean(progress[item.id]?.result))
   const perfect = (id: string) => {
     const result = labs[id]?.component
@@ -62,6 +76,7 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
       'Academic credit and professional qualifications are outside the scope of this record.', '',
       `Lessons completed: ${completed}/${curriculum.length}`,
       `Guided laboratories completed: ${finishedLabs.length}/${laboratories.length}`,
+      `Completed laboratory reports available: ${reports.length}`,
       `Knowledge-check attempts: ${attempts.length}`,
       ...componentScores.map(entry => `${entry.title} · Component assessment ${entry.result?.score}/${entry.result?.total}`),
       '', 'Achievements', ...achievements.filter(item => item.earned).map(item => item.title),
@@ -77,7 +92,7 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
     setConfirmReset(false)
     setStatus('')
     try {
-      if (file.size > 1_000_000) throw new Error('Progress files must be smaller than 1 MB.')
+      if (file.size > 8_000_000) throw new Error('Progress files must be smaller than 8 MB.')
       const incoming = parseProgress(JSON.parse(await file.text()))
       setPendingImport(incoming)
     } catch (error) {
@@ -90,7 +105,7 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
     <header className="learning-heading">
       <p className="learning-eyebrow"><GraduationCap size={17} /> Student dashboard</p>
       <h1>My Learning</h1>
-      <p>Resume a lesson, open a bookmark, or review your quiz attempts. Progress is stored in this browser.</p>
+      <p>Resume a lesson or virtual lab, open a bookmark, and review your results. Progress is stored in this browser.</p>
     </header>
     <div className="learning-stat-grid phase-five-stats">
       <section className="learning-card learning-stat"><span className="learning-icon"><BookOpen size={21} /></span>
@@ -107,6 +122,9 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
       {next && <section className="learning-card learning-dashboard-main">
         <h2>{visited.includes(next) && !progress[next.id]?.result ? 'Continue learning' : 'Explore a lesson'}</h2>
         <Link to={next.path} className="learning-inline-link">{next.title} <ArrowRight size={16}/></Link>
+        {nextLab && <div className="learning-next-lab"><p>{activeLab ? 'Resume experiment' : 'Suggested experiment'}</p>
+          <Link to={laboratoryPath(nextLab.id)} className="learning-inline-link">{nextLab.title} <ArrowRight size={16} /></Link>
+        </div>}
         <div className="learning-dashboard-progress">
           <p><strong>Learning progress</strong><span>{completed} of {curriculum.length} completed</span></p>
           <progress aria-label="Lessons completed" max={curriculum.length} value={completed}/>
@@ -115,9 +133,14 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
         {activeCategories.map(category => {
           const lessons = curriculum.filter(item => item.category === category.id)
           const done = lessons.filter(item => progress[item.id]?.result).length
+          const categoryLabs = laboratories.filter(lab => lab.category === category.id)
+          const doneLabs = categoryLabs.filter(lab => labs[lab.id]?.result).length
           return <div className="learning-dashboard-progress" key={category.id}>
             <p><Link to={categoryUrl(category.id)}>{category.title}</Link><span>{done} of {lessons.length} completed</span></p>
             <progress aria-label={category.title + ' completed'} max={lessons.length} value={done}/>
+            <p className="learning-pathway-count"><Link to={'/pathways/' + category.id}>Study pathway</Link>
+              <span>{doneLabs} of {categoryLabs.length} labs{done === lessons.length && doneLabs === categoryLabs.length ? ' · Complete' : ''}</span>
+            </p>
           </div>
         })}
         <Link to="/pathways" className="learning-inline-link">Review learning pathways <ArrowRight size={16} /></Link>
@@ -132,12 +155,14 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
           </div>) : <p>No bookmarks yet.</p>}
         </section>
         <section>
-          <h2><History size={19}/>Recently viewed</h2>
-          {visited.length ? visited.slice(0, 8).map(item => <Link className="learning-dashboard-row" key={item.id}
-            to={item.path}>{item.title}</Link>) : <p>No lessons viewed yet.</p>}
+          <h2><History size={19}/>Recent activity</h2>
+          {recent.length ? <ul className="learning-history">{recent.map(item => <li key={item.key}>
+            <div className="learning-dashboard-row"><Link to={item.route}>{item.title}</Link></div>
+            <small>{item.action}{item.at !== undefined && ' · ' + dateDisplay.format(item.at)}</small>
+          </li>)}</ul> : <p>Open a lesson or experiment to begin your activity history.</p>}
         </section>
-        <section>
-          <h2><Check size={19}/>Quiz history</h2>
+        <section aria-labelledby="quiz-history-heading">
+          <h2 id="quiz-history-heading"><Check size={19}/>Quiz history</h2>
           {attempts.length ? <ol className="learning-history">{attempts.map(attempt => <li key={attempt.key}>
             <div className="learning-dashboard-row"><Link to={attempt.path}>{attempt.title}</Link>
               <strong>{attempt.score}/{attempt.total}</strong></div>
@@ -168,11 +193,18 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
           </li>)}</ul>
           <button className="button secondary" type="button" onClick={downloadSummary}>Download learning summary</button>
         </section>
+        <section><h2><FileText size={19} aria-hidden="true" /> Laboratory report history</h2>
+          {reports.length ? <ol className="learning-history">{reports.slice(0, 8).map(report => <li key={report.key}>
+            <div className="learning-dashboard-row"><Link to={report.route}>{report.title} · Attempt {report.number}</Link></div>
+            <small>Completed {dateDisplay.format(report.completed)}{report.exported !== undefined && ' · Export opened ' + dateDisplay.format(report.exported)}</small>
+          </li>)}</ol> : <p>Complete a guided experiment to open its printable report and download observation data.</p>}
+          {reports.length > 8 && <p>Older reports are available in each experiment’s completed attempts.</p>}
+        </section>
       </section>
     </div>
     <section className="learning-card learning-data">
       <h2>Progress data</h2>
-      <p>Your export includes bookmarks, lesson progress, lab notes, component assessment results and up to 50 quiz attempts per lesson.</p>
+      <p>Your export includes bookmarks, progress, component results, report history and up to 50 attempts per lesson or lab.</p>
       <div className="learning-data-actions">
         <button className="button secondary" type="button"
           onClick={() => downloadJson('immersee-progress.json', snapshot)}>Export progress</button>

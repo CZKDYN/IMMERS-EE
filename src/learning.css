@@ -921,6 +921,9 @@ button.learning-marker:not(:disabled) {
   margin-block-end: 0.75rem;
 }
 .phase-five-dashboard { margin-top: 14px; }
+.learning-next-lab { padding: 8px 12px; margin-top: 12px; border-inline-start: 3px solid var(--teal); background: var(--surface); }
+.learning-next-lab p { margin: 0; }
+.learning-dashboard-progress .learning-pathway-count { margin-top: 5px; font-size: 12px; }
 .learning-achievements { padding: 0; margin: 9px 0 13px; list-style: none; display: grid; gap: 6px; }
 .learning-achievements li { display: grid; gap: 3px; padding: 8px 10px; border-inline-start: 3px solid var(--line); background: var(--surface); font-size: 13px; }
 .learning-achievements li span { color: var(--muted); line-height: 1.35; }
