@@ -738,3 +738,13 @@ The `/learn/oscilloscope` lesson uses a bench scope with a carrying grip, groupe
 The 1,298,368-byte GLB contains 14 selectable components, 49,300 triangles, 17 materials and three clips. The editable Oscilloscope asset and three renders are saved with numbered checkpoints.
 
 Separate Blender re-import and multi-angle review passed. Desktop and mobile Chromium verified the embedded waveform, amplitude and frequency, playback, the three poses, the conceptual cutaway animation and the fallback images. The assessment, saved progress, ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `afa8f7a`.
+
+### D3 — Digital bench wattmeter
+
+The `/learn/wattmeter` lesson uses a green industrial power meter with distinct conceptual voltage and current stages and a real-power computation module. The model display follows all three fictional RMS datasets. The accessible comparison uses the same RMS product and power factor to distinguish watts from volt-amperes.
+
+The 688,608-byte GLB has 14 selectable components, 25,254 triangles, 16 materials and three clips. The Wattmeter folder contains the editable asset, metadata, assembled, exploded and cutaway renders, and numbered backups.
+
+Independent Blender re-import passed. Desktop and mobile Chromium verified all three watts and volt-ampere comparisons, the cabinet poses, operating clip and fallback renders. Assessment, browser-local progress, ESLint, TypeScript, production build and the Wrangler dry run passed. A separate file audit matched all 11 Phase 3 web GLBs to their native exports and verified component metadata, preview files and backup presence.

@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "wattmeter",
+  "lessonRoute": "/learn/wattmeter",
+  "title": "Wattmeter",
+  "modelFile": "wattmeter.glb",
+  "editableFile": "wattmeter.blend",
+  "rootNodeName": "ImmersEE Wattmeter",
+  "operation": {
+    "clip": "Synthetic real-power stages",
+    "visibility": [
+      "signal_marker"
+    ],
+    "state": "cutaway",
+    "description": "The animated marker follows the fictional voltage and current terms through the calculation to the real-power readout."
+  },
+  "obscuredInAssembled": [
+    "board",
+    "voltage",
+    "current",
+    "compute"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Digital Power Wattmeter",
+        "frame": 1,
+        "camera": "Camera | Assembled.027"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "bezel",
+        "board",
+        "buttons",
+        "compute",
+        "cover",
+        "current",
+        "display",
+        "feet",
+        "housing",
+        "legend",
+        "vent",
+        "voltage"
+      ],
+      "callouts": [
+        "display",
+        "legend",
+        "buttons",
+        "cover",
+        "feet"
+      ],
+      "cameraHint": {
+        "position": [
+          6.169670581817627,
+          7.729519844055176,
+          13.640304565429688
+        ],
+        "target": [
+          0.06967059522867203,
+          1.1295198202133179,
+          -0.059694960713386536
+        ],
+        "verticalSpan": 3.549243236541748
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Digital Power Wattmeter",
+        "frame": 95,
+        "camera": "Camera | Exploded.027"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "bezel",
+        "board",
+        "buttons",
+        "compute",
+        "cover",
+        "current",
+        "display",
+        "feet",
+        "housing",
+        "legend",
+        "vent",
+        "voltage"
+      ],
+      "callouts": [
+        "display",
+        "voltage",
+        "current",
+        "compute",
+        "board",
+        "cover"
+      ],
+      "cameraHint": {
+        "position": [
+          7.101943492889404,
+          10.613525390625,
+          14.138433456420898
+        ],
+        "target": [
+          0.0019434820860624313,
+          1.413526177406311,
+          -0.06156611442565918
+        ],
+        "verticalSpan": 5.70889430363973
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Digital Power Wattmeter Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.027"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "board",
+        "compute",
+        "current",
+        "display",
+        "feet",
+        "section_housing",
+        "vent",
+        "voltage"
+      ],
+      "callouts": [
+        "display",
+        "voltage",
+        "current",
+        "compute",
+        "board",
+        "section_housing"
+      ],
+      "cameraHint": {
+        "position": [
+          8.447813987731934,
+          16.37047004699707,
+          10.865468978881836
+        ],
+        "target": [
+          0.04781452938914299,
+          1.0704703330993652,
+          -0.13453072309494019
+        ],
+        "verticalSpan": 4.550366198857625
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "bezel",
+      "nodeName": "WMTR | Reinforced instrument fascia",
+      "educationalLabel": "Reinforced instrument fascia",
+      "description": "The fascia surrounds the power reading and lists the conceptual RMS quantities.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.145,
+          0.81975
+        ],
+        "exploded": [
+          0.1,
+          0.865,
+          1.85975
+        ],
+        "cutaway": [
+          0,
+          1.145,
+          0.81975
+        ]
+      }
+    },
+    {
+      "componentId": "board",
+      "nodeName": "WMTR | Combined-signal backplane",
+      "educationalLabel": "Combined-signal backplane",
+      "description": "The board brings the virtual voltage and current samples together for comparison.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.71,
+        0.042,
+        0.47
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.7580000004768371,
+          -0.11499999999999999
+        ],
+        "exploded": [
+          0.59,
+          1.248000000476837,
+          -0.605
+        ],
+        "cutaway": [
+          0,
+          0.7580000004768371,
+          -0.11499999999999999
+        ]
+      }
+    },
+    {
+      "componentId": "buttons",
+      "nodeName": "WMTR | Low-profile function keys",
+      "educationalLabel": "Low-profile function keys",
+      "description": "The keys represent a bench display interface. The lesson menu chooses the virtual scenarios.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.5855,
+          0.651,
+          0.9095
+        ],
+        "exploded": [
+          -0.8355,
+          0.851,
+          2.1195
+        ],
+        "cutaway": [
+          -0.5855,
+          0.651,
+          0.9095
+        ]
+      }
+    },
+    {
+      "componentId": "compute",
+      "nodeName": "WMTR | Real-power computation module",
+      "educationalLabel": "Real-power computation module",
+      "description": "The processor represents the product of RMS voltage, RMS current and the fictional power factor.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.18,
+        0.11,
+        0.16
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.977,
+          0.929,
+          -0.379
+        ],
+        "exploded": [
+          1.907,
+          1.8490000000000002,
+          -0.869
+        ],
+        "cutaway": [
+          0.977,
+          0.929,
+          -0.379
+        ]
+      }
+    },
+    {
+      "componentId": "cover",
+      "nodeName": "WMTR | Reinforced top cover",
+      "educationalLabel": "Reinforced top cover",
+      "description": "The cover closes the instrument over the processing board.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.9985000257492067,
+          -0.08299999999999996
+        ],
+        "exploded": [
+          0.24,
+          3.098500025749207,
+          -0.44299999999999995
+        ],
+        "cutaway": [
+          0,
+          1.9985000257492067,
+          -0.08299999999999996
+        ]
+      }
+    },
+    {
+      "componentId": "current",
+      "nodeName": "WMTR | Conceptual current stage",
+      "educationalLabel": "Conceptual current stage",
+      "description": "The current stage represents the RMS current term in the synthetic calculation.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.1,
+        0.12,
+        0.13
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.01200000000000001,
+          0.9160000000000001,
+          -0.437
+        ],
+        "exploded": [
+          0.12200000000000001,
+          2.1660000000000004,
+          -1.007
+        ],
+        "cutaway": [
+          0.01200000000000001,
+          0.9160000000000001,
+          -0.437
+        ]
+      }
+    },
+    {
+      "componentId": "display",
+      "nodeName": "WMTR | Real-power display",
+      "educationalLabel": "Real-power display",
+      "description": "The number shows the calculated synthetic average power in watts.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.62,
+        0.16,
+        0.055
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.29,
+          1.325,
+          0.934
+        ],
+        "exploded": [
+          -0.95,
+          2.245,
+          1.6440000000000001
+        ],
+        "cutaway": [
+          -0.29,
+          1.325,
+          0.934
+        ]
+      }
+    },
+    {
+      "componentId": "feet",
+      "nodeName": "WMTR | Shock-absorbing base feet",
+      "educationalLabel": "Shock-absorbing base feet",
+      "description": "The molded equipment feet steady the bench model.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.1855,
+          -0.04199999999999998
+        ],
+        "exploded": [
+          0,
+          -0.004500000000000004,
+          -0.272
+        ],
+        "cutaway": [
+          0,
+          0.1855,
+          -0.04199999999999998
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "WMTR | Powder-coated wattmeter chassis",
+      "educationalLabel": "Powder-coated wattmeter chassis",
+      "description": "The industrial enclosure supports the paired sensing and computation stages.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.1012499999999998,
+          -0.08099999999999996
+        ],
+        "exploded": [
+          -0.47,
+          1.18125,
+          -0.711
+        ],
+        "cutaway": [
+          0,
+          1.1012499999999998,
+          -0.08099999999999996
+        ]
+      }
+    },
+    {
+      "componentId": "legend",
+      "nodeName": "WMTR | Quantity legend panel",
+      "educationalLabel": "Quantity legend panel",
+      "description": "The markers identify voltage, current and dimensionless power factor as distinct terms.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.154,
+          1.134,
+          0.90875
+        ],
+        "exploded": [
+          1.9939999999999998,
+          1.644,
+          1.5587499999999999
+        ],
+        "cutaway": [
+          1.154,
+          1.134,
+          0.90875
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "WMTR | Sectioned wattmeter chassis",
+      "educationalLabel": "Sectioned wattmeter chassis",
+      "description": "The industrial enclosure supports the paired sensing and computation stages.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.1012499999999998,
+          -0.08099999999999996
+        ],
+        "exploded": [
+          0,
+          1.1012499999999998,
+          -0.08099999999999996
+        ],
+        "cutaway": [
+          0,
+          1.1012499999999998,
+          -0.08099999999999996
+        ]
+      }
+    },
+    {
+      "componentId": "signal_marker",
+      "nodeName": "WMTR | Conceptual data tracer",
+      "educationalLabel": "Conceptual data tracer",
+      "description": "The animated marker links the conceptual measurement stages.",
+      "group": "field",
+      "groupLabel": "Teaching overlay",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.005999960005283356,
+        2.2351741790771484e-8,
+        -7.450580596923828e-9
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -1.054,
+          1.123,
+          -0.4
+        ],
+        "exploded": [
+          -1.054,
+          1.123,
+          -0.4
+        ],
+        "cutaway": [
+          -1.054,
+          1.123,
+          -0.4
+        ]
+      }
+    },
+    {
+      "componentId": "vent",
+      "nodeName": "WMTR | Rear ventilation guard",
+      "educationalLabel": "Rear ventilation guard",
+      "description": "The rear grille illustrates a thermal-management surface.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.159,
+          -0.9975
+        ],
+        "exploded": [
+          0.43,
+          1.709,
+          -1.4275
+        ],
+        "cutaway": [
+          0,
+          1.159,
+          -0.9975
+        ]
+      }
+    },
+    {
+      "componentId": "voltage",
+      "nodeName": "WMTR | Conceptual voltage stage",
+      "educationalLabel": "Conceptual voltage stage",
+      "description": "The voltage stage represents the RMS voltage term in the synthetic calculation.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.18,
+        0.12,
+        0.14
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.932,
+          0.9160000000000001,
+          -0.437
+        ],
+        "exploded": [
+          -1.812,
+          1.826,
+          -0.677
+        ],
+        "cutaway": [
+          -0.932,
+          0.9160000000000001,
+          -0.437
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 688608,
+    "componentNodes": 14,
+    "triangles": 25254,
+    "materials": 16
+  }
+}

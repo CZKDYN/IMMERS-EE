@@ -53,6 +53,8 @@ const assets = {
   'digital-multimeter': { name: 'Digital multimeter', slug: 'digital-multimeter', component: 'sensing',
     reading: { control: 'Simulated display example', values: ['1.50 V', '0.60 A', '6.80 Ω'] } },
   oscilloscope: { name: 'Oscilloscope', slug: 'oscilloscope', component: 'timebase', scopeControl: true },
+  wattmeter: { name: 'Wattmeter', slug: 'wattmeter', component: 'compute',
+    reading: { control: 'Synthetic RMS dataset', values: ['2.00 W', '1.00 W', '1.50 W'], apparent: ['2 VA', '2 VA', '3 VA'] } },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -201,6 +203,7 @@ try {
       for (const [index, reading] of asset.reading.values.entries()) {
         await page.getByLabel(asset.reading.control).selectOption(String(index))
         await readout.getByText(reading, { exact: true }).waitFor()
+        if (asset.reading.apparent) await readout.getByText(asset.reading.apparent[index], { exact: true }).waitFor()
       }
       await canvas.scrollIntoViewIfNeeded()
       // Mobile scrolling can resume the viewer after the sample's DOM update.

@@ -2,7 +2,7 @@ import { lazy } from 'react'
 import { Frame, fmt } from './graphics'
 import type { ActivityProps } from './types'
 
-const Meter=lazy(()=>import('./MeterViewer'))
+const Meter=lazy(()=>import('./MeterAssetViewer'))
 export const Wattmeter=(props:ActivityProps)=><Meter {...props} kind="wattmeter"/>
 
 const deviations=[0.25,-0.73,0.35,-0.19,0.79,-0.52,0.08,0.46,-0.66,0.22,-0.91,0.66,-0.34,0.41,0.97,-0.63]
