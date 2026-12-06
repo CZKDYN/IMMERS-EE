@@ -91,6 +91,18 @@
 .lesson-quick-options button.is-correct { color: var(--teal); border-color: var(--teal); }
 .lesson-quick-options button.is-incorrect { color: var(--text); border-color: var(--text); }
 .lesson-quick-check [role='status'] { margin-top: 6px; }
+.lesson-quick-assessment { margin-top: 10px; }
+.lesson-viewer-loading {
+  min-height: calc(clamp(344px, 54vw, 554px) + 96px);
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--muted);
+}
 
 .lesson-detail-card { display: flex; align-items: flex-start; gap: 11px; padding: 14px; margin-top: 10px; }
 .lesson-stage-icon { display: grid; place-items: center; flex: 0 0 36px; height: 36px; background: var(--surface); color: var(--accent); border-radius: 6px; }

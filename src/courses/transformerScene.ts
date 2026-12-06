@@ -51,19 +51,28 @@ type Options = {
 export async function createTransformerScene(options: Options) {
   const { host, labels, manifest, signal, progress, select, playback, contextLost, base = transformerAssetPath,
     canvasLabel = 'Interactive three-phase oil-immersed transformer', screenMount } = options
+  signal.throwIfAborted()
   const canvas = document.createElement('canvas')
   const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' })
   if (!context) throw new TransformerWebGLError('WebGL 2 is unavailable')
+  const transfer = new AbortController()
+  const cancelTransfer = () => transfer.abort()
+  signal.addEventListener('abort', cancelTransfer, { once: true })
+  const modelBytes = readTransformerModel(manifest, transfer.signal, progress, base)
+    .finally(() => signal.removeEventListener('abort', cancelTransfer))
   let renderer: THREE.WebGLRenderer
   try {
     renderer = new THREE.WebGLRenderer({ canvas, context, alpha: true, antialias: true })
   } catch {
+    transfer.abort()
+    void modelBytes.catch(() => {})
+    context.getExtension('WEBGL_lose_context')?.loseContext()
     throw new TransformerWebGLError('WebGL initialization failed')
   }
 
   let gltf: Awaited<ReturnType<GLTFLoader['parseAsync']>>
   try {
-    const bytes = await readTransformerModel(manifest, signal, progress, base)
+    const bytes = await modelBytes
     signal.throwIfAborted()
     gltf = await new GLTFLoader().parseAsync(bytes, new URL(base, document.baseURI).href)
   } catch (error) {

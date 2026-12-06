@@ -146,6 +146,7 @@ function QuickCheck() {
             : 'The fan moves air over the motor housing. Think about where alternating current enters the motor.'}
         </p>
       )}
+      <Link className="text-link lesson-quick-assessment" to="/laboratory/induction-motor-speed/assessment">Try the component assessment</Link>
     </section>
   )
 }
@@ -225,7 +226,7 @@ export default function Lesson({ onVisit, bookmarked, onBookmark, progress, save
         </aside>
 
         <section className="lesson-center" aria-label="Motor visualization">
-          <Suspense fallback={<p role="status">Loading induction motor viewer</p>}>
+          <Suspense fallback={<p className="lesson-viewer-loading" role="status">Loading induction motor viewer…</p>}>
             <MotorAssetViewer asset={inductionAsset} initialPart={selected === 'stator' || selected === 'housing' ? `section_${selected}` : selected}
               selectionRequest={selectionRequest} onPart={modelSelection} />
           </Suspense>
@@ -263,7 +264,6 @@ export default function Lesson({ onVisit, bookmarked, onBookmark, progress, save
             )}
           </div>
           <QuickCheck />
-          <div className="lesson-side-section"><Link className="text-link" to="/laboratory/induction-motor-speed/assessment">Try the component assessment</Link></div>
         </aside>
       </div>
 
