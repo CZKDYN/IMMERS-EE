@@ -29,7 +29,7 @@ git clone https://github.com/CZKDYN/IMMERS-EE.git
 cd IMMERS-EE
 ```
 
-The Blender electrical machines review branch is `feature/blender-phase-01`.
+The Power Systems and Electrical Protection work is on `feature/blender-phase-02`. See the [Blender workflow](BLENDER_WORKFLOW.md) for checkpoint and asset locations.
 
 ```sh
 npm ci

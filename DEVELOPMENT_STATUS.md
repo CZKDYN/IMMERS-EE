@@ -532,3 +532,15 @@ The registry exposes 40 lessons across Electrical Machines, Power Systems, Elect
 Chromium verified input response, reset, assessment and progress across all 40 active lessons, including the dedicated induction motor assessment. It also verified archived routes, search, mobile width, progress import and export, and all 24 calculators. Lint, TypeScript, Vite production build and Wrangler 4.171.0 dry run passed. A local Worker served direct lesson and quiz paths, the component manifest and the GLB with its expected MIME type. Shared Three.js code remains above Vite’s 600 kB advisory by about 3 kB minified. Physical-device performance and instructional expert review remain open.
 
 Phase 2 work is scoped in the inventory. The phase branch targets `main` for review.
+
+## Phase 2 — Electrical Protection and Power Systems
+
+`feature/blender-phase-02` starts from `main` at `9dfd906`, the merged Phase 1 baseline. Runtime registry inspection confirmed five active categories, seven Coming Soon categories, 40 active lessons and 26 equipment-based 3D lessons. Nine Blender integrations are present. Phase 2 covers 16 lessons, with six procedural equipment lessons to upgrade, nine scientific simulations to refine and the distribution transformer already verified. The current transformer, voltage transformer and disconnect switch will be study components in the existing substation lesson, with dedicated Blender assets.
+
+PR #6's hosted failure occurred after the site build, when the preview command rejected the missing Wrangler `previews` block. The one-file preview fix passed the hosted check in [PR #7](https://github.com/CZKDYN/IMMERS-EE/pull/7). Phase 2 carries the same verified preview configuration so its branch can run the hosted check.
+
+### A1 — Molded-case circuit breaker
+
+The existing `/learn/circuit-breakers` activity uses an original molded three-pole assembly with separately selectable fixed and moving contacts, terminal wells, insulating barriers, mechanical linkage and arc chambers. The normal and protective options synchronize the contact-bank clip, continuity marker and SVG readout. The simulation models the ideal gap.
+
+The 654,444-byte GLB contains 14 selectable nodes, 24,678 triangles and three clips. The local equipment folder includes the editable master, six numbered backups and the assembled, exploded and cutaway PNGs. Separate Blender re-import, desktop and mobile Chromium, all fallback views, assessment, progress, ESLint, TypeScript, production build and local Wrangler dry run passed.

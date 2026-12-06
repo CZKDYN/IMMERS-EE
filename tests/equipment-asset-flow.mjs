@@ -15,6 +15,8 @@ const assets = {
     component: 'secondary', slider: 'Initial phase', fluxTest: true },
   'distribution-transformers': { name: 'Distribution transformer', slug: 'distribution-transformer',
     component: 'oil', housingControl: true },
+  'circuit-breakers': { name: 'Circuit breaker', slug: 'circuit-breaker',
+    component: 'fixed_contact', breakerControl: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -46,6 +48,9 @@ try {
     const slider = asset.slider ? page.getByRole('slider', { name: asset.slider }) : null
     if (slider) {
       await slider.press('End')
+    } else if (asset.breakerControl) {
+      await page.getByLabel('Observed state').selectOption('1')
+      await page.getByText('Continuity = 0', { exact: true }).waitFor()
     } else if (asset.housingControl) {
       await page.getByLabel('Housing view').selectOption('1')
       await viewer.locator('button[aria-pressed="true"]').filter({ hasText: 'Assembled' }).waitFor()
