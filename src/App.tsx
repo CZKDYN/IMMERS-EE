@@ -2,13 +2,13 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { ArrowUpRight, BookOpen, ChevronRight, Menu, Moon, Search, Sun, X, Zap } from 'lucide-react'
 import { Explore, MissingPage } from './Home'
+import Home from './HomeLanding'
 import { categoryUrl, circuitUrl, lessonUrl, orderedCategories } from './catalog'
 import { isCategoryAvailable } from './categoryAvailability'
 import { useStoredState } from './storage'
 import { courses, pathFor } from './courses/registry'
 import { useProgress } from './progress'
 const CoursePage = lazy(() => import('./courses/CoursePage'))
-const Home = lazy(() => import('./HomeLanding'))
 const Laboratory = lazy(() => import('./labs/Laboratory'))
 const ComponentAssessment = lazy(() => import('./labs/ComponentAssessment'))
 const Pathways = lazy(() => import('./labs/Pathways'))

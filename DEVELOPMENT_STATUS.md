@@ -886,7 +886,7 @@ The oscilloscope highlights a period in the displayed time window. Guided sample
 
 The guided workspace places sample capture next to the numerical readings and retains each trial’s supporting settings. Component check controls follow the model and equivalent list. The workspace shares the lesson control styling. The generator and oscilloscope load their viewer dependencies without an intermediate activity request. An offline prototype is deferred until cache revisioning, update behavior and browser storage can be tested together.
 
-The main minified JavaScript chunk measures 545.9 kB compared with 551.2 kB in the deployed Phase 4 build. The homepage requests a GLB only when its equipment preview opens. The before-and-after report records cold-route software WebGL timing, idle draws and JavaScript heap separately from hardware behavior.
+The homepage renders with the initial app bundle and requests a GLB only when its equipment preview opens. This reduced the candidate’s measured desktop startup layout shift from 0.119 to 0.001. Median cold homepage readiness was 189 ms in Phase 5 and 181 ms in Phase 4. The main minified chunk is 557.0 kB, up from 551.2 kB. Generator and oscilloscope callouts took 2.47 s and 2.28 s in the final mobile viewport samples, up from 2.38 s and 2.25 s. The local report records encoded JavaScript transfer, idle draws and JavaScript heap for software WebGL.
 
 ### N · Instructor review readiness
 
