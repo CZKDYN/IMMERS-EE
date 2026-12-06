@@ -6,7 +6,7 @@ The curriculum registry exposes **40 lessons** across **5 active categories**. 2
 | --- | ---: | ---: | ---: | ---: |
 | Electrical Machines | 8 | 8 | 0 | 8 |
 | Power Systems | 8 | 3 | 5 | 1 |
-| Electrical Protection | 8 | 4 | 4 | 1 |
+| Electrical Protection | 8 | 4 | 4 | 2 |
 | Electrical Instrumentation | 8 | 6 | 2 | 0 |
 | Renewable Energy | 8 | 5 | 3 | 0 |
 
@@ -44,7 +44,7 @@ Timed activities retain the lesson’s play, pause and reset controls. Phase 1 v
 | --- | --- | --- | --- | --- |
 | Fundamentals of electrical protection · `/learn/fundamentals-of-electrical-protection` | Scientific visualization | Study scenario | `/learn/fundamentals-of-electrical-protection/quiz` · 5 questions | Retain the interactive scientific visualization and review it in its assigned phase. Browser lesson and assessment passed. Further simulation review is scheduled. |
 | Circuit breakers · `/learn/circuit-breakers` | 3D equipment · timed | Observed state | `/learn/circuit-breakers/quiz` · 5 questions | [Blender GLB](public/models/circuit-breaker/circuit-breaker.glb) · 654,444 bytes. Sectioned contacts and synchronized interruption state. Blender re-import, viewer and lesson tests passed. |
-| Fuses · `/learn/fuses` | 3D equipment | Observed element | `/learn/fuses/quiz` · 5 questions | Fuse cross-section with intact and interrupted paths. Existing procedural activity. Browser lesson and assessment passed. Blender upgrade pending. |
+| Fuses · `/learn/fuses` | 3D equipment | Observed element | `/learn/fuses/quiz` · 5 questions | [Blender GLB](public/models/fuse/fuse.glb) · 484,052 bytes. Ceramic cross-section with independently selectable intact and interrupted element geometry. |
 | Protective relays · `/learn/protective-relays` | 3D equipment · timed | Observed signal | `/learn/protective-relays/quiz` · 5 questions | Relay housing and selectable sensing, decision and output stages. Existing procedural activity. Browser lesson and assessment passed. Blender upgrade pending. |
 | Surge protection devices · `/learn/surge-protection-devices` | 3D equipment | Trace scenario | `/learn/surge-protection-devices/quiz` · 5 questions | Protective enclosure and distinct path states. Existing procedural activity. Browser lesson and assessment passed. Blender upgrade pending. |
 | Grounding and bonding concepts · `/learn/grounding-and-bonding-concepts` | Scientific visualization | Purpose overlay | `/learn/grounding-and-bonding-concepts/quiz` · 5 questions | Retain the interactive scientific visualization and review it in its assigned phase. Browser lesson and assessment passed. Further simulation review is scheduled. |

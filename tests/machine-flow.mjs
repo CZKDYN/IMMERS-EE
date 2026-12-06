@@ -13,7 +13,7 @@ const equipmentParts = {
   'protective-relays': ['Decision', 'Response signal'],
   'surge-protection-devices': ['Path symbol', 'Housing'],
   'circuit-breakers': ['Fixed contacts and straps', 'Pole dividers and bearing support'],
-  'fuses': ['End caps', 'Housing'],
+  'fuses': ['Left ferrule and terminal', 'Sectioned ceramic cartridge'],
   'distribution-transformers': ['Laminated rectangular magnetic core', 'Sectioned steel oil tank'],
   'electrical-substations': ['Bus', 'Support'],
   'transmission-towers-and-insulators': ['Tower', 'Conductors'],

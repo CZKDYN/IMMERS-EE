@@ -2,8 +2,8 @@ import { lazy } from 'react'
 import { Frame } from './graphics'
 import type { ActivityProps } from './types'
 
-const ProtectionViewer = lazy(() => import('./ProtectionViewer'))
 const BreakerAssetViewer = lazy(() => import('./BreakerAssetViewer'))
+const FuseAssetViewer = lazy(() => import('./FuseAssetViewer'))
 
 const scenarios = ['Localized fault example','Overload example','Abnormal-condition example']
 const effects = [
@@ -30,4 +30,4 @@ export function ProtectionConcept({ values: [caseIndex] }: ActivityProps) {
 }
 
 export const Breaker = (props: ActivityProps) => <BreakerAssetViewer {...props}/>
-export const Fuse = (props: ActivityProps) => <ProtectionViewer {...props} kind="fuse"/>
+export const Fuse = (props: ActivityProps) => <FuseAssetViewer {...props}/>

@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "fuse",
+  "lessonRoute": "/learn/fuses",
+  "title": "Ceramic cartridge fuse",
+  "modelFile": "fuse.glb",
+  "editableFile": "fuse.blend",
+  "rootNodeName": "ImmersEE Ceramic Cartridge Fuse",
+  "operation": {
+    "clip": "Element continuity",
+    "visibility": [
+      "intact_bridge",
+      "opened_bridge"
+    ],
+    "state": "cutaway",
+    "description": "The cutaway switches between a continuous center element and an element with an interrupted path."
+  },
+  "obscuredInAssembled": [
+    "element",
+    "filler",
+    "intact_bridge",
+    "opened_bridge"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Ceramic Cartridge Fuse",
+        "frame": 1,
+        "camera": "Camera | Assembled.009"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "cradle",
+        "element",
+        "housing",
+        "input_cap",
+        "nameplate",
+        "output_cap"
+      ],
+      "callouts": [
+        "housing",
+        "input_cap",
+        "output_cap",
+        "nameplate"
+      ],
+      "cameraHint": {
+        "position": [
+          -8.589706420898438,
+          7.345062732696533,
+          12.489605903625488
+        ],
+        "target": [
+          0.010294195264577866,
+          0.7450629472732544,
+          0.08960595726966858
+        ],
+        "verticalSpan": 3.0731279094044757
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Ceramic Cartridge Fuse",
+        "frame": 95,
+        "camera": "Camera | Exploded.009"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "cradle",
+        "element",
+        "housing",
+        "input_cap",
+        "nameplate",
+        "output_cap"
+      ],
+      "callouts": [
+        "housing",
+        "element",
+        "input_cap",
+        "output_cap",
+        "nameplate"
+      ],
+      "cameraHint": {
+        "position": [
+          -3.9410927295684814,
+          9.719100952148438,
+          15.40209674835205
+        ],
+        "target": [
+          -0.1410926878452301,
+          1.7191016674041748,
+          0.6020966172218323
+        ],
+        "verticalSpan": 4.933195881727265
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Ceramic Cartridge Fuse Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.009"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "cradle",
+        "element",
+        "filler",
+        "input_cap",
+        "output_cap",
+        "section_housing"
+      ],
+      "callouts": [
+        "element",
+        "section_housing",
+        "filler",
+        "input_cap",
+        "output_cap"
+      ],
+      "cameraHint": {
+        "position": [
+          -6.458223819732666,
+          8.141769409179688,
+          13.187515258789062
+        ],
+        "target": [
+          0.04177601635456085,
+          0.7417694926261902,
+          0.08751526474952698
+        ],
+        "verticalSpan": 3.1106940071757245
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "cradle",
+      "nodeName": "FU | Educational display cradle",
+      "educationalLabel": "Educational display cradle",
+      "description": "The cradle supports the cartridge in the studio view.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.21200001072883606,
+          0
+        ],
+        "exploded": [
+          0,
+          0.21200001072883606,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.21200001072883606,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "element",
+      "nodeName": "FU | Fuse element end straps",
+      "educationalLabel": "Fuse element end straps",
+      "description": "The conducting straps connect the central fusible element to the two end ferrules.",
+      "group": "electrical",
+      "groupLabel": "Conductive and interruption assembly",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.51,
+        0.069,
+        0.09
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.8797500190734864,
+          0
+        ],
+        "exploded": [
+          0,
+          2.649749994277954,
+          0.5400000214576721
+        ],
+        "cutaway": [
+          0,
+          0.8797500190734864,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "filler",
+      "nodeName": "FU | Sectioned mineral filler",
+      "educationalLabel": "Sectioned mineral filler",
+      "description": "Granular mineral filler represents the medium surrounding and separating the internal element.",
+      "group": "electrical",
+      "groupLabel": "Conductive and interruption assembly",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.722631850310233,
+          -0.0008577521242577602
+        ],
+        "exploded": [
+          0,
+          0.722631850310233,
+          -0.0008577521242577602
+        ],
+        "cutaway": [
+          0,
+          0.722631850310233,
+          -0.0008577521242577602
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "FU | Ceramic cartridge body",
+      "educationalLabel": "Ceramic cartridge body",
+      "description": "The ceramic body encloses the interruption region and insulates the two conductive ferrules.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.56,
+        0.33,
+        0.441
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.86,
+          0
+        ],
+        "exploded": [
+          0,
+          1.2899999618530273,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.86,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "input_cap",
+      "nodeName": "FU | Left ferrule and terminal",
+      "educationalLabel": "Left ferrule and terminal",
+      "description": "The alloy ferrule connects the element to the conceptual series path.",
+      "group": "electrical",
+      "groupLabel": "Conductive and interruption assembly",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.02150002121925354,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.42,
+          0.86,
+          0
+        ],
+        "exploded": [
+          -2.5399999618530273,
+          1.2899999618530273,
+          0
+        ],
+        "cutaway": [
+          -1.42,
+          0.86,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "intact_bridge",
+      "nodeName": "FU | Intact center element",
+      "educationalLabel": "Intact center element",
+      "description": "The center section provides a continuous conductive path between the end straps.",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.035,
+        0.054
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0,
+          0.86,
+          0
+        ],
+        "exploded": [
+          0,
+          0.86,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.86,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "nameplate",
+      "nodeName": "FU | Cartridge identification band",
+      "educationalLabel": "Cartridge identification band",
+      "description": "Identifies the illustrative ceramic cartridge.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.0020000000000000018,
+          0.8684512713341568,
+          0.39688351905595554
+        ],
+        "exploded": [
+          0.0020000000949949026,
+          2.4184513092041016,
+          -0.3931165039539337
+        ],
+        "cutaway": [
+          0.0020000000000000018,
+          0.8684512713341568,
+          0.39688351905595554
+        ]
+      }
+    },
+    {
+      "componentId": "opened_bridge",
+      "nodeName": "FU | Interrupted center element",
+      "educationalLabel": "Interrupted center element",
+      "description": "A gap through the center breaks the conceptual conductive path.",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.19,
+        0.032,
+        0.058
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0,
+          0.86,
+          0
+        ],
+        "exploded": [
+          0,
+          0.86,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.86,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "output_cap",
+      "nodeName": "FU | Right ferrule and terminal",
+      "educationalLabel": "Right ferrule and terminal",
+      "description": "The alloy ferrule connects the element to the conceptual series path.",
+      "group": "electrical",
+      "groupLabel": "Conductive and interruption assembly",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.008000046014785767,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.42,
+          0.86,
+          0
+        ],
+        "exploded": [
+          2.5399999618530273,
+          1.2899999618530273,
+          0
+        ],
+        "cutaway": [
+          1.42,
+          0.86,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "FU | Sectioned ceramic cartridge",
+      "educationalLabel": "Sectioned ceramic cartridge",
+      "description": "The ceramic body encloses the interruption region and insulates the two conductive ferrules.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        0,
+        -0.1763695701956749,
+        -0.0010978281497955322
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.86,
+          0
+        ],
+        "exploded": [
+          0,
+          0.86,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.86,
+          0
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 484052,
+    "componentNodes": 10,
+    "triangles": 21243,
+    "materials": 12
+  }
+}

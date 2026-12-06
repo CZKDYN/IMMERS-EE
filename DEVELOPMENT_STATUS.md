@@ -544,3 +544,9 @@ PR #6's hosted failure occurred after the site build, when the preview command r
 The existing `/learn/circuit-breakers` activity uses an original molded three-pole assembly with separately selectable fixed and moving contacts, terminal wells, insulating barriers, mechanical linkage and arc chambers. The normal and protective options synchronize the contact-bank clip, continuity marker and SVG readout. The simulation models the ideal gap.
 
 The 654,444-byte GLB contains 14 selectable nodes, 24,678 triangles and three clips. The local equipment folder includes the editable master, six numbered backups and the assembled, exploded and cutaway PNGs. Separate Blender re-import, desktop and mobile Chromium, all fallback views, assessment, progress, ESLint, TypeScript, production build and local Wrangler dry run passed.
+
+### A2 — Ceramic cartridge fuse
+
+The `/learn/fuses` lesson uses an original ceramic cartridge with metallic ferrules, separately selectable element sections and a conceptual mineral filler. The existing selector changes the actual center-element geometry and the continuity diagram together. The 484,052-byte GLB contains 10 selectable nodes, 21,243 triangles and three clips, all verified through Blender re-import. The local master, six backups and three studio PNGs are in the Fuse equipment folder.
+
+The 1440 px and 390 px Chromium suites passed the visual-state switch, selection, camera controls and the WebGL-disabled preview of each state. Assessment and progress persistence, ESLint, TypeScript, production build and Wrangler dry run passed.

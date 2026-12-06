@@ -17,6 +17,7 @@ const assets = {
     component: 'oil', housingControl: true },
   'circuit-breakers': { name: 'Circuit breaker', slug: 'circuit-breaker',
     component: 'fixed_contact', breakerControl: true },
+  'fuses': { name: 'Fuse', slug: 'fuse', component: 'element', fuseControl: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -51,6 +52,10 @@ try {
     } else if (asset.breakerControl) {
       await page.getByLabel('Observed state').selectOption('1')
       await page.getByText('Continuity = 0', { exact: true }).waitFor()
+    } else if (asset.fuseControl) {
+      await page.getByLabel('Observed element').selectOption('1')
+      await options.locator('option[value="opened_bridge"]').waitFor({ state: 'attached' })
+      assert.equal(await options.locator('option[value="intact_bridge"]').count(), 0)
     } else if (asset.housingControl) {
       await page.getByLabel('Housing view').selectOption('1')
       await viewer.locator('button[aria-pressed="true"]').filter({ hasText: 'Assembled' }).waitFor()
