@@ -1,6 +1,11 @@
 import { select, type Course } from './types'
 import { questions } from './questions'
-import { Measurement, Voltmeter, Ammeter } from './block24'
+import { lazyActivity } from './lazyActivity'
+
+const loadLab = () => import('./block24')
+const Measurement = lazyActivity(loadLab, 'Measurement')
+const Voltmeter = lazyActivity(loadLab, 'Voltmeter')
+const Ammeter = lazyActivity(loadLab, 'Ammeter')
 
 export const block24: Course[] = [
   {

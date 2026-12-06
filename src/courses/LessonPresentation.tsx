@@ -49,10 +49,10 @@ export function LessonPresentation({ id, title, category, summary, quizPath, boo
     </header>
     <div className="lesson-status">
       <span>Lesson {position + 1} of {lessons.length} in this category</span>
-      <span>{result ? `Latest quiz score · ${result.score}/${result.total}` : 'Assessment available'}</span>
+      <a href="#lesson-assessment">{result ? `Latest quiz score · ${result.score}/${result.total}` : 'Jump to assessment'}</a>
     </div>
     {children}
-    <section className="lesson-assessment lesson-panel" aria-label="Lesson assessment">
+    <section id="lesson-assessment" className="lesson-assessment lesson-panel" aria-label="Lesson assessment">
       <div><h2>Knowledge check</h2><p>{result ? `Latest score ${result.score}/${result.total}` : 'Five questions with feedback after each answer.'}</p></div>
       <Link to={quizPath} className="button primary"><ClipboardCheck size={17} aria-hidden="true" /> Take quiz</Link>
     </section>

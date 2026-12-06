@@ -34,6 +34,7 @@ export function Plot({label,summary,xLabel,yLabel,xMax,xMin=0,yMax,yMin=0,fn,mar
   const path=(f:(v:number)=>number,limit=xMax)=>Array.from({length:181},(_,i)=>{const v=xMin+(limit-xMin)*i/180;return (i?'L':'M')+fmt(x(v))+' '+fmt(y(f(v)))}).join(' ')
   const series = [fn,second,third]
   const names = legend ?? ['Signal','Reference','Comparison']
+  const xUnit = xLabel.match(/\(([^)]+)\)$/)?.[1]
   const ticks = [0,.25,.5,.75,1]
   return <Frame label={label} heading={label} summary={summary}
     interaction={{
@@ -59,8 +60,9 @@ export function Plot({label,summary,xLabel,yLabel,xMax,xMin=0,yMax,yMin=0,fn,mar
       <ul className="science-legend" aria-label="Series">
         {series.map((f,i)=>f && <li key={i}><i data-line={i} aria-hidden="true" />{names[i]}</li>)}
       </ul>
-      <output className="science-cursor" aria-label={inspection===null?'Live chart values':'Inspected chart values'}>
-        {cursor!==undefined && <><span>{inspection===null?'Cursor':'Inspect'} · {fmt(cursor)}</span>
+      <output className="science-cursor" aria-live={inspection===null?'off':'polite'}
+        aria-label={inspection===null?'Live chart values':'Inspected chart values'}>
+        {cursor!==undefined && <><span>{inspection===null?'Cursor':'Inspect'} · {fmt(cursor)}{xUnit ? ' '+xUnit : ''}</span>
           {series.map((f,i)=>f && <span key={i}>{names[i]} {fmt(f(cursor))}{yUnit ? ' '+yUnit : ''}</span>)}</>}
       </output>
       <span className="science-chart-key">Use the arrow keys to inspect values.</span>

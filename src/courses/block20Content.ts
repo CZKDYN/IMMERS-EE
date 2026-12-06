@@ -1,6 +1,10 @@
 import { slider, select, type Course } from './types'
 import { questions } from './questions'
-import { RenewableConversion, Inverter } from './block20'
+import { lazyActivity } from './lazyActivity'
+
+const loadLab = () => import('./block20')
+const RenewableConversion = lazyActivity(loadLab, 'RenewableConversion')
+const Inverter = lazyActivity(loadLab, 'Inverter')
 
 export const block20: Course[] = [
   {

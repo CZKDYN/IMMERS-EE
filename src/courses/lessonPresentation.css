@@ -22,7 +22,8 @@
 .lesson-save { flex-shrink: 0; }
 .lesson-save[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
 .lesson-status { gap: 7px 21px; padding: 0 0 15px; border-bottom: 1px solid var(--line); margin-bottom: 20px; font-size: .8rem; }
-.lesson-status span + span { padding-inline-start: 17px; border-inline-start: 1px solid var(--line); }
+.lesson-status a { padding-inline-start: 17px; border-inline-start: 1px solid var(--line); color: var(--accent); }
+.lesson-status a:hover { text-decoration: underline; }
 .lesson-workspace { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
 .lesson-context, .lesson-reading { display: grid; gap: 14px; }
 .lesson-reading { margin-top: 16px; }
@@ -63,6 +64,12 @@
 }
 .lesson-workspace .lab-controls output { color: var(--muted); margin-top: 0; font-size: .81rem; }
 .lesson-workspace .hero-actions { margin-top: 10px; }
+.simulation-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin: 0 0 12px; }
+.simulation-toolbar .button { min-height: 42px; }
+.simulation-toolbar label { display: inline-flex; align-items: center; gap: 6px; font-size: .83rem; color: var(--muted); }
+.simulation-toolbar select { min-height: 42px; padding: 4px 8px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; }
+.simulation-loading { padding: 16px; color: var(--muted); }
+.lab[data-activity-mode='3D'] .simulation-loading { min-height: clamp(344px, 54vw, 554px); }
 
 @media (min-width: 970px) {
   .lesson-workspace { grid-template-columns: minmax(0, 1fr) minmax(208px, 24%); }

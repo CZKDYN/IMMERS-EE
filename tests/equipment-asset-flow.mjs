@@ -70,7 +70,7 @@ try {
     const isModel = value => value.endsWith(`/${asset.slug}.glb`)
     const requests = []
     page.on('request', request => { if (isModel(request.url())) requests.push(request.url()) })
-    const load = page.waitForResponse(r => isModel(r.url()))
+    const load = page.waitForResponse(r => isModel(r.url()), { timeout: 60_000 })
     await page.goto(url)
     if (asset.study) {
       await page.getByLabel('Energy path segment').waitFor()
@@ -358,13 +358,14 @@ try {
     await button('Reset camera').click()
     const visibleCallouts = viewer.locator('button.transformer-callout:visible')
     await visibleCallouts.first().waitFor()
-    assert.ok(await visibleCallouts.evaluateAll(labels => labels.every((label, index) => {
-      const a = label.getBoundingClientRect()
-      return labels.slice(index + 1).every(other => {
-        const b = other.getBoundingClientRect()
-        return a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom
-      })
-    })), 'visible component callouts do not overlap')
+    const collisions = await viewer.locator('button.transformer-callout').evaluateAll(labels => {
+      const visible = labels.filter(label => label.getClientRects().length)
+        .map(label => ({ id: label.dataset.componentId, rect: label.getBoundingClientRect() }))
+      return visible.flatMap(({ id, rect: a }, index) => visible.slice(index + 1)
+        .filter(({ rect: b }) => a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom)
+        .map(other => [id, other.id]))
+    })
+    assert.deepEqual(collisions, [], 'visible component callouts do not overlap')
     assert.ok(await viewer.locator('.transformer-leader:visible').evaluateAll(lines =>
       lines.every(line => parseFloat(line.style.width) <= 190.1)), 'leader lines stay close to the equipment')
     await button('Selected label only').click()

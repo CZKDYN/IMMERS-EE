@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
+import { Pause, Play, RotateCcw } from 'lucide-react'
 import { Navigate, useParams } from 'react-router-dom'
 import { Quiz } from '../Learning'
 import { MissingPage } from '../Home'
@@ -10,41 +11,74 @@ import { LearningObjectives, LessonPresentation } from './LessonPresentation'
 import './courses.css'
 
 function Lab({activity}: {activity: Activity}) {
+  const surface = useRef<HTMLElement>(null)
   const [values, setValues] = useState(() => activity.controls.map(c => c.initial))
   const [playing, play] = useState(false)
   const [time, setTime] = useState(0)
   const [revision, resetView] = useState(0)
+  const [rate, setRate] = useState(1)
   const canAnimate = activity.timed && (activity.animateWhen?.(values) ?? true)
   useEffect(() => {
-    if (!playing || !canAnimate) return
-    let last = performance.now()
-    const timer = window.setInterval(() => {
-      const now = performance.now()
-      const dt = Math.min((now-last)/1000, 0.15)
-      last = now
-      setTime(t => t + dt)
-    }, 80)
-    return () => clearInterval(timer)
-  }, [canAnimate, playing])
+    const element = surface.current
+    if (!element || !playing || !canAnimate) return
+    let visible = false
+    let timer: number | undefined
+    function synchronize() {
+      if (timer !== undefined) window.clearInterval(timer)
+      timer = undefined
+      if (!visible || document.hidden) return
+      let last = performance.now()
+      timer = window.setInterval(() => {
+        const now = performance.now()
+        const dt = Math.min((now-last)/1000, .15)
+        last = now
+        setTime(t => t + dt*rate)
+      }, 80)
+    }
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; synchronize() })
+    observer.observe(element)
+    document.addEventListener('visibilitychange', synchronize)
+    return () => {
+      if (timer !== undefined) window.clearInterval(timer)
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', synchronize)
+    }
+  }, [canAnimate, playing, rate])
   function reset() {
     play(false)
     setTime(0)
     setValues(activity.controls.map(c => c.initial))
+    setRate(1)
     resetView(v => v+1)
   }
   function change(index: number, value: number) {
     setValues(previous => previous.map((v,i) => i === index ? value : v))
   }
   const View = activity.View
-  return <section className="learning-card lab" aria-label="Interactive laboratory" data-activity={activity.id}>
+  return <section ref={surface} className="learning-card lab" aria-label="Interactive laboratory" data-activity={activity.id}
+    data-activity-mode={activity.mode}>
     <h2>Interactive {activity.mode === '3D' ? 'model' : 'simulation'}</h2>
     <div className="lab-controls">{activity.controls.map((c,i) => (!c.visibleWhen || c.visibleWhen(values)) && <label key={c.label}>{c.label}
       {c.choices ? <select value={values[i]} onChange={e => change(i, +e.target.value)}>{c.choices.map((name,j) => <option key={name} value={j}>{name}</option>)}</select>
-      : <><input type="range" min={c.min} max={c.max} step={c.step} value={values[i]} onChange={e=>change(i,+e.target.value)}/><span>{values[i]} {c.unit}</span></>}
+      : <><input type="range" aria-label={c.label} aria-valuetext={`${values[i]} ${c.unit}`.trim()} min={c.min} max={c.max}
+        step={c.step} value={values[i]} onChange={e=>change(i,+e.target.value)}/><output aria-hidden="true">{values[i]} {c.unit}</output></>}
     </label>)}</div>
-    <Suspense fallback={<p>Loading visualization…</p>}><View key={revision} values={values} time={time} changeValue={change}/></Suspense>
-    <div className="hero-actions">{canAnimate && <button className="button secondary" onClick={()=>play(!playing)}>{playing ? 'Pause' : 'Play'}</button>}
-    <button className="button secondary" onClick={reset}>Reset activity</button></div>
+    <div className="simulation-toolbar" role="group" aria-label="Simulation playback">
+      {canAnimate && <>
+        <button type="button" className="button secondary" onClick={()=>play(!playing)}>
+          {playing ? <><Pause size={15} aria-hidden="true" /> Pause</> : <><Play size={15} aria-hidden="true" /> Play</>}
+        </button>
+        <label>Playback rate <select value={rate} onChange={event=>setRate(Number(event.target.value))}>
+          <option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option>
+        </select></label>
+      </>}
+      <button type="button" className="button secondary" onClick={reset}>
+        <RotateCcw size={15} aria-hidden="true" /> Reset activity
+      </button>
+    </div>
+    <Suspense fallback={<p className="simulation-loading" role="status">Loading visualization…</p>}>
+      <View key={revision} values={values} time={time} changeValue={change}/>
+    </Suspense>
   </section>
 }
 type Props = { progress: Progress; update: (id: string, patch: Progress[string]) => void; quiz?: boolean }

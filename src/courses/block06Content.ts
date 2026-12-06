@@ -1,7 +1,11 @@
 import type { Course } from './types'
 import { slider, select } from './types'
 import { questions } from './questions'
-import { SinglePhase, DirectMotor } from './block06'
+import { lazyActivity } from './lazyActivity'
+
+const loadLab = () => import('./block06')
+const SinglePhase = lazyActivity(loadLab, 'SinglePhase')
+const DirectMotor = lazyActivity(loadLab, 'DirectMotor')
 
 export const block06: Course[] = [
   {

@@ -821,3 +821,9 @@ Chromium verified ±3 V at 90° and 270° with the speed set to 3 rad/s. The ope
 - Renewable Energy labels the steady and alternating inverter traces, identifies the wind power curve and pairs the hydroelectric flow and output indicators with the fixed-head relationship.
 
 The category suite passed the nine Power Systems and Protection studies, all five Phase 3 science studies, and focused equipment and lesson flows for the DC motor, single-phase motor, relay, scope and hydro unit.
+
+### K · Loading, playback and accessibility
+
+Active activity implementations load by related lesson group. The lesson shell and assessment remain available while the lab loads. Standard playback has a labeled rate control, and pauses when the activity leaves the viewport or its tab is hidden. Interactive figures expose keyboard cursor movement and accessible values with units.
+
+The production check verified that the distribution transformer and oscilloscope still mount their separately lazy-loaded viewers. It also verified offscreen pause, resume, rate changes and reset. The local Wrangler Worker served direct and refreshed lesson and assessment routes with correct GLB responses. Wrangler finished its deployment dry run.
