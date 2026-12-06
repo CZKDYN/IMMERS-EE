@@ -2,6 +2,12 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import process from 'node:process'
 import { chromium } from 'playwright-core'
+import { createServer } from 'vite'
+
+const vite = await createServer({ server: { middlewareMode: true, watch: null, ws: false } })
+const { availableCurriculum } = await vite.ssrLoadModule('/src/courses/registry.ts')
+await vite.close()
+const total = availableCurriculum.length
 
 const base = process.env.BASE_URL || 'http://127.0.0.1:5173'
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
@@ -9,7 +15,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, acceptDownloads: true })
 const errors = []
 page.on('pageerror', error => errors.push(error.message))
-const id = 'ohms-law'
+const id = 'synchronous-motor'
 const data = () => page.evaluate(() => JSON.parse(localStorage.getItem('immersee.progress.v2')))
 const button = (name) => page.getByRole('button', { name, exact: true })
 const status = (name) => page.getByText(name, { exact: true })
@@ -24,9 +30,9 @@ try {
     localStorage.setItem('immersee.motor.progress', '{"step":1,"viewed":[0,1]}')
   }, id)
   await page.goto(base + '/my-learning')
-  await page.getByText('2 / 95', { exact: true }).waitFor()
-  await button('Remove bookmark for Ohm’s Law').waitFor()
-  assert.equal(await page.getByRole('progressbar', { name: 'Electrical Fundamentals completed' }).getAttribute('value'), '1')
+  await page.getByText(`2 / ${total}`, { exact: true }).waitFor()
+  await button('Remove bookmark for Synchronous motor').waitFor()
+  assert.equal(await page.getByRole('progressbar', { name: 'Electrical Machines completed' }).getAttribute('value'), '2')
   assert.deepEqual((await data()).motorSections, { step: 1, viewed: [0, 1] })
   assert.equal((await data()).lessons[id].attempts[0].score, 3)
   await page.goto(base + '/learn/induction-motor')
@@ -46,10 +52,10 @@ try {
   assert.equal(await page.locator('.learning-history li').count(), 4)
   assert.equal((await data()).lessons[id].attempts.length, 3)
   assert.ok((await data()).lessons[id].attempts[2].at > 0)
-  await button('Remove bookmark for Ohm’s Law').click()
+  await button('Remove bookmark for Synchronous motor').click()
   await page.reload()
   await button('Export progress').waitFor()
-  assert.equal(await button('Remove bookmark for Ohm’s Law').count(), 0)
+  assert.equal(await button('Remove bookmark for Synchronous motor').count(), 0)
 
   const exportEvent = page.waitForEvent('download')
   await button('Export progress').click()
@@ -73,7 +79,7 @@ try {
   await button('Clear saved progress').click()
   await status('Progress cleared.').waitFor()
   await page.reload()
-  await page.getByText('0 / 95', { exact: true }).waitFor()
+  await page.getByText(`0 / ${total}`, { exact: true }).waitFor()
   await fileInput.setInputFiles({ name: 'progress.json', mimeType: 'application/json', buffer: contents })
   await button('Cancel import').click()
   assert.deepEqual((await data()).lessons, {})
@@ -81,7 +87,7 @@ try {
   await button('Replace progress').click()
   await status('Progress imported.').waitFor()
   await page.reload()
-  await page.getByText('2 / 95', { exact: true }).waitFor()
+  await page.getByText(`2 / ${total}`, { exact: true }).waitFor()
   assert.equal((await data()).lessons[id].attempts.length, 3)
 
   await page.goto(base + '/feedback')

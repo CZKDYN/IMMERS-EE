@@ -1,26 +1,29 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
 import process from 'node:process'
 import { chromium } from 'playwright-core'
+import { createServer } from 'vite'
 
-const status = await readFile(new URL('../DEVELOPMENT_STATUS.md', import.meta.url), 'utf8')
-const documentedPaths = [...new Set(Array.from(status.matchAll(/`(\/learn\/[\w-]+)`/g), match => match[1]))].sort()
+const vite = await createServer({ server: { middlewareMode: true, watch: null, ws: false } })
+const { availableCurriculum, curriculum, courses } = await vite.ssrLoadModule('/src/courses/registry.ts')
+const { activeCategories, upcomingCategories } = await vite.ssrLoadModule('/src/catalog.ts')
+await vite.close()
+
 const base = process.env.BASE_URL || 'http://127.0.0.1:5173'
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium',
   args: ['--no-sandbox', '--disable-webgl'] })
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
 const errors = []
 page.on('pageerror', error => errors.push(error.message))
+const links = scope => scope.locator('.course-list a[href^="/learn/"]').evaluateAll(items =>
+  items.map(link => ({ path: link.getAttribute('href'), mode: link.querySelector('small').textContent })))
 
 try {
   await page.goto(base + '/modules')
-  await page.getByRole('heading', { name: 'Learning library · 95 lessons' }).waitFor()
-  const lessons = await page.locator('.course-list a[href^="/learn/"]').evaluateAll(links => links.map(link =>
-    ({ path: link.getAttribute('href'), title: link.firstChild.textContent, mode: link.querySelector('small').textContent })))
-  assert.equal(lessons.length, 95)
-  assert.deepEqual(lessons.map(item => item.path).sort(), documentedPaths)
-  assert.equal(lessons.filter(item => item.mode === '3D lesson').length, 42)
-  assert.equal(lessons.filter(item => item.mode === 'VIS lesson').length, 53)
+  await page.getByRole('heading', { name: `Learning library · ${availableCurriculum.length} lessons` }).waitFor()
+  const expected = availableCurriculum.map(item => ({ path: item.path, mode: item.level }))
+  assert.deepEqual(await links(page), expected)
+  assert.equal(await page.locator('a[href="/activities/circuit"]').count(), 0)
+
   await page.keyboard.press('Tab')
   assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), 'Skip to content')
   await page.keyboard.press('Enter')
@@ -30,55 +33,77 @@ try {
   const search = dialog.getByRole('searchbox')
   await page.keyboard.press('/')
   assert.equal(await search.evaluate(input => document.activeElement === input), true)
-  for (const item of lessons) {
+  for (const item of availableCurriculum) {
     await search.fill(item.title)
     await dialog.locator('a[href="' + item.path + '"]').waitFor()
   }
-  await search.fill('unrelated-nonexistent-topic')
-  await dialog.getByRole('status').waitFor()
+  await search.fill('PID controller fundamentals')
+  assert.equal(await dialog.locator('a[href="/learn/pid-controller-fundamentals"]').count(), 0)
+  await search.fill('Control Systems')
+  await dialog.locator('a[href="/explore/control"]').getByText('Category · Coming soon').waitFor()
   await page.keyboard.press('Escape')
   await dialog.waitFor({ state: 'hidden' })
-  await page.keyboard.press('/')
-  await search.fill('PID controller fundamentals')
-  await dialog.locator('a[href="/learn/pid-controller-fundamentals"]').focus()
-  await page.keyboard.press('Enter')
-  await page.getByRole('heading', { name: 'PID controller fundamentals' }).waitFor()
 
-  const categoryPaths = ['/explore/fundamentals', '/explore/circuits', '/explore/machines', '/explore/power',
-    '/explore/protection', '/explore/electronics', '/explore/renewables', '/explore/automation',
-    '/explore/instrumentation', '/explore/magnetism', '/explore/design', '/explore/control']
-  const categorized = []
-  for (const path of categoryPaths) {
-    assert.equal((await page.goto(base + path)).status(), 200)
-    await page.locator('.course-list a[href^="/learn/"]').first().waitFor()
-    categorized.push(...await page.locator('.course-list a[href^="/learn/"]').evaluateAll(links =>
-      links.map(link => link.getAttribute('href'))))
+  await page.goto(base + '/')
+  assert.equal(await page.locator('.home-categories .category-card').count(), activeCategories.length)
+  assert.equal(await page.locator('a[href="/activities/circuit"]').count(), 0)
+
+  await page.goto(base + '/explore')
+  await page.getByRole('button', { name: 'Available now' }).click()
+  assert.equal(await page.locator('.category-card').count(), activeCategories.length)
+  await page.getByRole('button', { name: /Coming soon/i }).click()
+  assert.equal(await page.locator('.category-card.category-upcoming').count(), upcomingCategories.length)
+  for (const item of activeCategories) {
+    assert.equal((await page.goto(base + '/explore/' + item.id)).status(), 200)
+    await page.getByRole('heading', { name: item.title, exact: true }).waitFor()
+    assert.deepEqual(await links(page), availableCurriculum.filter(topic => topic.category === item.id)
+      .map(topic => ({ path: topic.path, mode: topic.level })))
   }
-  assert.deepEqual(categorized.sort(), documentedPaths)
+  for (const item of upcomingCategories) {
+    for (const url of ['/explore/' + item.id, courses.find(course => course.category === item.id)?.id]
+      .filter(Boolean).map(value => value.startsWith('/') ? value : '/learn/' + value + '/quiz')) {
+      assert.equal((await page.goto(base + url)).status(), 200)
+      await page.getByRole('heading', { name: item.title, exact: true }).waitFor()
+      await page.getByText('Coming Soon', { exact: true }).waitFor()
+      assert.equal((await links(page)).length, 0)
+      assert.equal(await page.locator('[data-activity]').count(), 0)
+    }
+  }
+  assert.ok(curriculum.length > availableCurriculum.length, 'The full registry retains archived lessons')
 
-  await page.goto(base + '/activities/circuit')
-  const circuit = page.getByRole('img', { name: /closed switch/ })
-  await circuit.waitFor()
-  assert.equal(await circuit.locator('.learning-circuit-current path').first()
-    .evaluate(path => getComputedStyle(path).animationName), 'none')
-  await page.getByRole('switch', { name: 'Circuit switch' }).click()
-  await page.getByRole('img', { name: /open switch/ }).waitFor()
-
-  for (const [path, heading] of [
-    ['/learn/pid-controller-fundamentals', 'PID controller fundamentals'],
-    ['/learn/leds/quiz', 'LEDs'],
+  for (const [url, heading] of [
+    ['/learn/electrical-generator', 'Electrical generator'],
+    ['/learn/alternator/quiz', 'Alternator'],
+    ['/activities/circuit', 'Electrical Circuits'],
     ['/calculators', 'EE Calculators'],
     ['/my-learning', 'My Learning'],
     ['/unknown', 'Page not found'],
   ]) {
-    assert.equal((await page.goto(base + path)).status(), 200)
+    assert.equal((await page.goto(base + url)).status(), 200)
     await page.getByRole('heading', { name: heading, exact: true }).waitFor()
     await page.reload()
     await page.getByRole('heading', { name: heading, exact: true }).waitFor()
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), path + ' mobile fit')
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), url + ' mobile fit')
   }
+
+  const archived = { visited: true, bookmarked: true, result: { score: 4, total: 5 }, attempts: [{ score: 4, total: 5, at: 10 }] }
+  await page.evaluate(entry => localStorage.setItem('immersee.progress.v2', JSON.stringify({
+    version: 2, lessons: { 'ohms-law': entry }, motorSections: { step: 0, viewed: [0] },
+  })), archived)
+  await page.goto(base + '/my-learning')
+  await page.getByRole('progressbar', { name: 'Lessons completed' }).waitFor()
+  assert.equal(await page.getByRole('progressbar', { name: 'Lessons completed' }).getAttribute('max'),
+    String(availableCurriculum.length))
+  assert.equal(await page.locator('a[href^="/learn/ohms-law"]').count(), 0)
+  assert.equal(await page.getByRole('progressbar', { name: 'Electrical Fundamentals completed' }).count(), 0)
+  const downloading = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export progress' }).click()
+  const stream = await (await downloading).createReadStream()
+  const buffers = []
+  for await (const chunk of stream) buffers.push(chunk)
+  assert.deepEqual(JSON.parse(Buffer.concat(buffers)).lessons['ohms-law'], archived)
   assert.deepEqual(errors, [])
-  console.log('Curriculum: 95 documented paths, 42 3D, 53 VIS, search, categories, mobile width, keyboard, reduced motion and deep links passed')
+  console.log(`Curriculum: ${availableCurriculum.length} active lessons, ${activeCategories.length} active categories, ${upcomingCategories.length} archived categories, navigation and progress export verified`)
 } finally {
   await browser.close()
 }

@@ -1,8 +1,9 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { ArrowUpRight, BookOpen, ChevronRight, Menu, Moon, Search, Sun, X, Zap } from 'lucide-react'
 import { Explore, Home, MissingPage } from './Home'
-import { categories, categoryUrl, getCategoryTopic, lessonUrl } from './catalog'
+import { categoryUrl, circuitUrl, lessonUrl, orderedCategories } from './catalog'
+import { isCategoryAvailable } from './categoryAvailability'
 import { useStoredState } from './storage'
 import { courses, pathFor } from './courses/registry'
 import { useProgress } from './progress'
@@ -28,14 +29,20 @@ const navigation = [
 ]
 
 const searchable = [
-  { title: 'Three-Phase Induction Motor', description: 'Interactive 3D lesson', keywords: 'stator rotor slip motor machine', url: lessonUrl },
-  { title: 'DC Circuit Activity', description: 'Interactive activity', keywords: 'electric circuit resistor current voltage simulation', url: '/activities/circuit' },
+  ...(isCategoryAvailable('machines') ? [
+    { title: 'Three-Phase Induction Motor', description: 'Interactive 3D lesson', keywords: 'stator rotor slip motor machine', url: lessonUrl },
+    { title: 'Induction Motor Knowledge Check', description: 'Assessment', keywords: 'quiz identify components', url: '/quiz' },
+  ] : []),
+  ...(isCategoryAvailable('circuits') ? [
+    { title: 'DC Circuit Activity', description: 'Interactive activity', keywords: 'electric circuit resistor current voltage simulation', url: circuitUrl },
+  ] : []),
   { title: 'Electrical Engineering Calculators', description: 'Academic tools', keywords: 'ohm power energy resistance capacitance inductance transformer wavelength conversion', url: '/calculators' },
-  { title: 'Induction Motor Knowledge Check', description: 'Assessment', keywords: 'quiz identify components', url: '/quiz' },
-  ...courses.map(c => ({title:c.title, description:c.activity.mode+" lesson", keywords:c.category+" "+c.objectives.join(" "), url:pathFor(c.id)})),
-  ...categories.map((category) => ({
+  ...courses.filter(c => isCategoryAvailable(c.category)).map(c => ({
+    title: c.title, description: c.activity.mode + ' lesson', keywords: c.category + ' ' + c.objectives.join(' '), url: pathFor(c.id),
+  })),
+  ...orderedCategories.map((category) => ({
     title: category.title,
-    description: getCategoryTopic(category.id) ? 'Category · Available now' : 'Category · Coming soon',
+    description: isCategoryAvailable(category.id) ? 'Category · Available now' : 'Category · Coming soon',
     keywords: category.topics,
     url: categoryUrl(category.id),
   })),
@@ -192,14 +199,17 @@ function App() {
               <Route path="/explore" element={<Explore />} />
               <Route path="/explore/:category" element={<CategoryPage />} />
               <Route path="/modules" element={<Modules />} />
-              <Route path={lessonUrl} element={<Lesson progress={snapshot.motorSections} saveProgress={saveMotorSections}
+              <Route path={lessonUrl} element={isCategoryAvailable('machines') ? <Lesson progress={snapshot.motorSections} saveProgress={saveMotorSections}
                 onVisit={() => update('induction-motor', { visited: true })} onQuiz={() => navigate('/quiz')}
-                bookmarked={!!motor?.bookmarked} onBookmark={() => update('induction-motor', { bookmarked: !motor?.bookmarked })} />} />
+                bookmarked={!!motor?.bookmarked} onBookmark={() => update('induction-motor', { bookmarked: !motor?.bookmarked })} />
+                : <Navigate to={categoryUrl('machines')} replace />} />
               <Route path="/learn/:id" element={<CoursePage progress={progress} update={update}/>} />
               <Route path="/learn/:id/quiz" element={<CoursePage progress={progress} update={update} quiz/>} />
               <Route path="/calculators" element={<Calculators />} />
-              <Route path="/quiz" element={<Quiz onComplete={(score, total) => update('induction-motor', { visited: true, result: { score, total } })} />} />
-              <Route path="/activities/circuit" element={<Circuit />} />
+              <Route path="/quiz" element={isCategoryAvailable('machines')
+                ? <Quiz onComplete={(score, total) => update('induction-motor', { visited: true, result: { score, total } })} />
+                : <Navigate to={categoryUrl('machines')} replace />} />
+              <Route path={circuitUrl} element={isCategoryAvailable('circuits') ? <Circuit /> : <Navigate to={categoryUrl('circuits')} replace />} />
               <Route path="/my-learning" element={<Dashboard snapshot={snapshot} saveProgress={setSnapshot} update={update} />} />
               <Route path="/about" element={<About />} />
               <Route path="/support" element={<Support />} />

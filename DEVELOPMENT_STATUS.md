@@ -522,3 +522,13 @@ The existing `/learn/distribution-transformers` lesson uses a cylindrical pole-m
 The GLB is 1,411,620 bytes with 20 selectable nodes and three clips. The stand-alone Blender master, six versioned backups and all three PNG renders are in the Distribution Transformer equipment folder. The re-import preserved the named meshes and all clips.
 
 ESLint, TypeScript, production build and Wrangler dry run passed. Chromium verified energy motion, view synchronization, component selection, desktop and mobile controls, all three fallback images, assessment and persisted progress. The existing three-phase transformer passed the full viewer regression, including no idle renders and mobile touch interaction.
+
+### Revised MVP catalog and curriculum audit
+
+The registry exposes 40 lessons across Electrical Machines, Power Systems, Electrical Protection, Electrical Instrumentation and Renewable Energy. Each category has eight lessons. There are 26 lessons registered as 3D and 14 as scientific visualizations or simulations. All eight Electrical Machines lessons have verified Blender assets. The distribution transformer under Power Systems is the ninth verified Blender lesson across the five categories. The [curriculum and interactive simulation inventory](CURRICULUM_INVENTORY.md) records actual routes, controls, assessments, asset sizes, test coverage and remaining equipment work.
+
+`src/categoryAvailability.ts` governs category access. Electrical Fundamentals, Electrical Circuits, Electronics, Industrial Automation, Electromagnetism, Electrical Design and Control Systems are Coming Soon. Their lessons stay in the source registry. Previous lesson, assessment and circuit-practice links open the matching category page. Active counts, recommendations, search and dashboard omit archived lessons, and progress import and export retain their records.
+
+Chromium verified input response, reset, assessment and progress across all 40 active lessons, including the dedicated induction motor assessment. It also verified archived routes, search, mobile width, progress import and export, and all 24 calculators. Lint, TypeScript, Vite production build and Wrangler 4.171.0 dry run passed. A local Worker served direct lesson and quiz paths, the component manifest and the GLB with its expected MIME type. Shared Three.js code remains above Vite’s 600 kB advisory by about 3 kB minified. Physical-device performance and instructional expert review remain open.
+
+Phase 2 work is scoped in the inventory. The phase branch targets `main` for review.

@@ -1,6 +1,6 @@
 # ImmersEE Blender workflow
 
-Phase 1 uses `feature/blender-phase-01` and the existing lesson registry. Finish and verify one equipment model before starting the next. The completed three-phase transformer is the visual and interaction baseline.
+Phase 1 uses `feature/blender-phase-01` and the existing lesson registry. Finish and verify one equipment model before starting the next. Use the completed three-phase transformer and synchronous motor as visual and interaction references.
 
 ## Local storage
 
@@ -16,4 +16,10 @@ Store the running progress log and asset inventory in `C:\Users\Tiel\Downloads\T
 4. Inspect the assembled, exploded and cutaway scenes from multiple angles. Use neutral lighting, preserve contact shadows and reserve space for labels. Make a separate GLB with its component IDs, poses and clips intact, and re-import it into an isolated test scene.
 5. Mount the shared GLB viewer on the existing route. Reuse the current lesson parameters and keep lesson text, assessments and progress intact. Publish only the GLB, metadata and lightweight fallback imagery needed by the site.
 6. Run lint, type checking, production build, focused desktop and mobile browser coverage, assessment and progress checks, and the Wrangler deployment dry run. Record what ran and any remaining limits.
-7. Commit and push the completed equipment changes. Update the inventory and continue from the first unfinished item. Open a PR targeting `main` once all eight items are complete. Production rollout requires owner approval.
+7. Commit and push the completed equipment change. Record its remote commit and continue from the first unfinished item in the inventory. Open or update the Phase 1 PR targeting `main` after the equipment and MVP availability checks pass. Production rollout requires owner approval.
+
+## Curriculum scope
+
+Read the complete registry before each phase. Use [the curriculum and simulation inventory](CURRICULUM_INVENTORY.md) to decide which physical equipment needs a Blender asset and which abstract concepts should retain procedural diagrams. The category availability configuration controls access and discovery. Keep the full registry available to progress import, export and migration.
+
+Phase 1 covers Electrical Machines and the distribution transformer. Phase 2 covers Power Systems and Electrical Protection. Phase 3 covers Renewable Energy and Electrical Instrumentation. Phase 4 covers simulation refinement, shared viewer optimization and final checks. Start the next phase after owner approval.

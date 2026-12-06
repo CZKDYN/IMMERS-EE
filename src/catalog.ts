@@ -1,4 +1,4 @@
-import { categoryTopics } from './courses/registry'
+import { categoryAvailability, isCategoryAvailable } from './categoryAvailability'
 export const lessonUrl = '/learn/induction-motor'
 
 export const circuitUrl = '/activities/circuit'
@@ -16,10 +16,13 @@ export const categories = [
   { id: 'magnetism', title: 'Electromagnetism', description: 'Visualize magnetic fields and the principles of electromagnetic induction.', topics: 'Magnetic fields · Induction' },
   { id: 'design', title: 'Electrical Design', description: 'Read engineering symbols, diagrams, and conceptual electrical layouts.', topics: 'Symbols · Diagrams · System layouts' },
   { id: 'control', title: 'Control Systems', description: 'Explore how feedback, sensors, and controllers shape the behavior of a system.', topics: 'Feedback · Stability · Controllers' },
-]
+] as const
 
 export const categoryUrl = (id: string) => '/explore/' + id
 
-export function getCategoryTopic(id: string) {
-  return categoryTopics(id)[0]
-}
+type Category = typeof categories[number]
+const categoryOrder = Object.keys(categoryAvailability)
+export const activeCategories = categories.filter(item => isCategoryAvailable(item.id))
+  .sort((a, b) => categoryOrder.indexOf(a.id) - categoryOrder.indexOf(b.id))
+export const upcomingCategories = categories.filter(item => !isCategoryAvailable(item.id))
+export const orderedCategories: readonly Category[] = [...activeCategories, ...upcomingCategories]

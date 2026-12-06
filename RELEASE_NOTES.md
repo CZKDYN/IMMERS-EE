@@ -1,4 +1,13 @@
-# ImmersEE curriculum release
+# ImmersEE Phase 1
+
+- Eight new Blender models cover the induction motors, DC and synchronous motors, rotating-loop generator, alternator, dry-type single-phase transformer and oil-filled distribution transformer. The previously integrated three-phase transformer remains available.
+- Machine lesson controls drive rotor motion, rotating fields, signed flux, collector current and the distribution transformer’s energy marker. The GLB viewer provides selectable parts, camera controls, callouts, studio and dark backgrounds, and rendered fallbacks.
+- The MVP lists five active categories and seven Coming Soon categories. Archived lessons and user progress are retained. Older lesson or assessment URLs open the relevant category’s Coming Soon page. [Active curriculum and simulation inventory](CURRICULUM_INVENTORY.md)
+- Verified the Blender exports by re-importing them, ran focused desktop and mobile Chromium tests with WebGL and fallback paths, checked assessments and saved progress, and ran ESLint, TypeScript, the production build and the Wrangler dry run.
+
+Browser verification used Chromium with software WebGL and emulated touch. Expert review of the instructional content and physical-device performance testing remain open. Phase 2 work is recorded in the curriculum inventory.
+
+## Previous curriculum release
 
 - 95 free interactive lessons across 12 categories, with 42 3D activities and 53 visual simulations. The DC circuit practice remains available as a separate activity.
 - Five-question lesson assessments with explanations, bookmarks, category progress, recent lessons and local quiz history.

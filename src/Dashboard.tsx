@@ -1,8 +1,8 @@
 import { useState, type ChangeEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Bookmark, BookOpen, Check, GraduationCap, History } from 'lucide-react'
-import { categories, categoryUrl } from './catalog'
-import { curriculum } from './courses/registry'
+import { activeCategories, categoryUrl } from './catalog'
+import { availableCurriculum as curriculum } from './courses/registry'
 import type { Progress } from './courses/types'
 import { downloadJson } from './download'
 import { emptyProgress, parseProgress, type Snapshot } from './progress'
@@ -63,7 +63,7 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
       </section>
     </div>
     <div className="learning-dashboard-grid">
-      <section className="learning-card learning-dashboard-main">
+      {next && <section className="learning-card learning-dashboard-main">
         <h2>{visited.includes(next) && !progress[next.id]?.result ? 'Continue learning' : 'Explore a lesson'}</h2>
         <Link to={next.path} className="learning-inline-link">{next.title} <ArrowRight size={16}/></Link>
         <div className="learning-dashboard-progress">
@@ -71,7 +71,7 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
           <progress aria-label="Lessons completed" max={curriculum.length} value={completed}/>
         </div>
         <h2>Category progress</h2>
-        {categories.map(category => {
+        {activeCategories.map(category => {
           const lessons = curriculum.filter(item => item.category === category.id)
           const done = lessons.filter(item => progress[item.id]?.result).length
           return <div className="learning-dashboard-progress" key={category.id}>
@@ -79,7 +79,7 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
             <progress aria-label={category.title + ' completed'} max={lessons.length} value={done}/>
           </div>
         })}
-      </section>
+      </section>}
       <section className="learning-card learning-dashboard-side">
         <section>
           <h2><Bookmark size={19}/>Bookmarks</h2>
