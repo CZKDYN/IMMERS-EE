@@ -8,6 +8,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
   args: ['--no-sandbox', '--disable-webgl'] })
 const page = await browser.newPage({ viewport:{width:390,height:844}, reducedMotion:'reduce' })
 const errors = []
+const normalize = markup => markup.replace(/id="[^"]*"|clip-path="url\(#[^)]+\)"/g, '')
 page.on('pageerror', error => errors.push(error.message))
 try {
   await page.goto(base+'/modules')
@@ -45,7 +46,7 @@ try {
       await lab.getByRole('button',{name:'Pause',exact:true}).click()
     }
     await lab.getByRole('button',{name:'Reset activity'}).click()
-    assert.equal(await graphic.innerHTML(),original,id+' reset')
+    assert.equal(normalize(await graphic.innerHTML()),normalize(original),id+' reset')
     await page.getByRole('button',{name:'Bookmark',exact:true}).click()
     await page.getByRole('link',{name:'Take quiz'}).click()
     let score=0

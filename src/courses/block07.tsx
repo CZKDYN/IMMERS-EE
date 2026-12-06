@@ -1,9 +1,11 @@
-import { lazy } from 'react'
+import { lazy, useMemo, useState } from 'react'
 import type { ActivityProps } from './types'
 import { Plot, fmt } from './graphics'
 import { MachineFieldDiagram } from './MachineFieldDiagram'
 import { equipmentAssetPath } from './transformerAsset'
 import type { EquipmentViewerAsset } from './BlenderTransformerViewer'
+import { generatorCurves, generatorPoint } from './generatorMath'
+import SystemStudyReadout from './SystemStudyReadout'
 
 const EquipmentAsset = lazy(() => import('./BlenderTransformerViewer'))
 const synchronousAsset: EquipmentViewerAsset = {
@@ -19,7 +21,7 @@ const generatorAsset: EquipmentViewerAsset = {
   preview: 'assembled.webp', initialPose: 'cutaway',
   defaultParts: { assembled: 'housing', exploded: 'loop', cutaway: 'loop' }, defaultLabel: 'Rotating copper loop',
 }
-const generatorField = [{ angle: 0, magnitude: 1, color: '#39c6ad' }]
+const generatorField = [{ angle: 0, magnitude: 1, color: 'var(--teal)', label: 'Fixed magnetic field B' }]
 const alternatorAsset: EquipmentViewerAsset = {
   base: equipmentAssetPath('alternator'), manifest: 'alternator-components.json',
   equipmentName: 'alternator', viewerLabel: 'Alternator viewer',
@@ -40,27 +42,48 @@ export function Synchronous({ values: [lag], time }: ActivityProps) {
 }
 
 export function Generator({ values: [initial, speed, load], time }: ActivityProps) {
-  const theta = initial * rad + speed * time
-  const degrees = theta / rad
-  const emf = (angle: number) => speed * Math.sin(angle * rad)
-  const power = (angle: number) => load === 0 ? 0 : emf(angle)**2 / 2
+  const closed = load !== 0
+  const [inspection, inspect] = useState<number | null>(null)
+  const { theta, degrees, linkage } = generatorPoint(initial, speed, time)
+  const { voltage: emf, power } = useMemo(() => generatorCurves(speed, closed), [closed, speed])
   const voltage = emf(degrees)
+  const delivered = power(degrees)
   const visible = ['fixed_field', 'loop_normal']
-  if (load !== 0 && Math.abs(voltage) >= 0.001) {
+  if (closed && Math.abs(voltage) >= 0.001) {
     visible.push(voltage > 0 ? 'output_positive' : 'output_negative')
   }
-  const summary = 'For a peak flux linkage of 1 Wb-turn, λ = cos θ = ' + fmt(Math.cos(theta)) + ' Wb-turn. Rotation changes the linkage and induces ' + fmt(voltage) + ' V. ' + (load === 0 ? 'The open circuit delivers zero load power.' : 'The ideal load absorbs ' + fmt(power(degrees)) + ' W. At this prescribed speed the drive supplies equal mechanical power against an opposing torque of magnitude ' + fmt(power(degrees)/speed) + ' N·m.')
   return <>
     <EquipmentAsset asset={generatorAsset} operationSample={{ seconds: theta, visible }}
-      diagram={selected => <MachineFieldDiagram angle={theta} fields={generatorField} selected={selected} summary={summary} />} />
-    <Plot label="Induced voltage over one revolution" xLabel="Loop normal angle (degrees)" yLabel="Induced emf (V)"
-      xMax={360} yMax={3} yMin={-3} fn={emf} marker={degrees%360}
-      summary={'The dot follows the shaft angle. Peak emf is ' + speed + ' V because peak linkage is fixed and the angular speed is ' + speed + ' rad/s.'} />
-    <Plot label="Mechanical input and load power" xLabel="Loop normal angle (degrees)" yLabel="Power (W)"
-      xMax={360} yMax={4.5} fn={power} marker={degrees%360}
-      summary={load === 0
-        ? 'No current flows in the open circuit, so transferred power is zero at every angle.'
-        : 'The overlap represents equal mechanical input and electrical output in this lossless model. Power is positive on both half-cycles because voltage and current reverse together.'} />
+      diagram={selected => <div className="engineering-dashboard">
+        <SystemStudyReadout title="Generator operating point" metrics={[
+          { label: 'Rotor angle', value: fmt(degrees)+'°' },
+          { label: 'Angular speed', value: fmt(speed)+' rad/s' },
+          { label: 'Induced voltage', value: fmt(voltage)+' V', emphasis: true },
+          { label: 'Delivered load power', value: fmt(delivered)+' W', emphasis: true },
+          { label: 'Output circuit', value: closed?'Ideal 2 Ω load':'Open circuit' },
+          { label: 'Flux linkage', value: fmt(linkage)+' Wb-turn' },
+        ]} />
+        <MachineFieldDiagram angle={theta} fields={generatorField} selected={selected} axisLabel="Loop normal"
+          summary="The loop normal rotates while the magnetic field stays fixed. θ is measured from the field direction." />
+        <div className="lesson-plot-pair">
+          <Plot label="Induced voltage over one revolution" xLabel="Loop normal angle (°)" yLabel="Induced emf (V)"
+            xMax={360} yMax={speed} yMin={-speed} fn={emf} marker={degrees} legend={['Induced emf']} yUnit="V"
+            inspected={inspection} onInspect={inspect}
+            summary="The live cursor follows the loop normal. The voltage curve shows a full revolution at the selected speed." />
+          <Plot label="Mechanical input and load power" xLabel="Loop normal angle (°)" yLabel="Power (W)"
+            xMax={360} yMax={speed**2/2} fn={power} marker={degrees} legend={['Load and drive']} yUnit="W"
+            inspected={inspection} onInspect={inspect}
+            summary={closed?'The load and drive power are equal in this lossless example. Both half-cycles deliver power.'
+              :'The open circuit carries zero current. The induced voltage can be nonzero while delivered load power stays at zero.'} />
+        </div>
+        <section className="engineering-equations" aria-label="Generator equations">
+          <h3>Flux linkage, voltage and power</h3>
+          <ul><li>λ = cos θ Wb-turn with the fixed peak linkage of 1 Wb-turn.</li>
+            <li>e = −dλ/dt = ω sin θ V.</li>
+            <li>{closed?'P = e² / R with R = 2 Ω.':'P = 0 W while the output circuit is open.'}</li></ul>
+          {closed && <p>The opposing torque magnitude at this instant is {fmt(delivered/speed)} N·m.</p>}
+        </section>
+      </div>} />
   </>
 }
 
@@ -75,6 +98,7 @@ export function Alternator({ values: [initial, speed], time }: ActivityProps) {
       diagram={selected => <MachineFieldDiagram angle={theta} fields={fields} selected={selected} summary={summary} />} />
     <Plot label="Three phase-displaced output voltages" xLabel="Electrical angle (degrees)" yLabel="Phase emf (V)"
       xMax={360} yMin={-3} yMax={3} fn={phase(0)} second={phase(120)} third={phase(240)} marker={degrees%360}
+      legend={['Phase A','Phase B','Phase C']} yUnit="V"
       summary="Blue solid: A. Teal dashed: B. Amber dotted: C. Each crest arrives one third of a cycle after the preceding phase." />
   </>
 }

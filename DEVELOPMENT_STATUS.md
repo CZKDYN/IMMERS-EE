@@ -805,3 +805,9 @@ The layout regression test passed in Vite development and production preview. It
 The viewer frames the active model using its projected part bounds and the existing pose-specific camera presets. Component labels look for nearby free space along the projected equipment outline, skip crowded positions, and leave instrument screens clear. Students can show all available labels, pin the selected label, or hide labels. The GLB masters and exports retain their verified geometry.
 
 Desktop and mobile equipment checks passed for the induction motor, electrical generator, oscilloscope and substation, including fallbacks, camera controls, label limits and fullscreen. Emulated touch orbit and camera reset passed on the induction motor, transformer, PV panel, multimeter and oscilloscope.
+
+### E and F · Scientific figures and generator operating point
+
+Shared figures use theme-aware plot frames, grid lines, axis labels, line-style legends and keyboard or pointer inspection. Live markers continue to follow the lesson input and playback. The generator derives its 3D loop position, rotor diagram, voltage waveform, power waveform and operating metrics from the same angle and speed.
+
+Chromium verified ±3 V at 90° and 270° with the speed set to 3 rad/s. The open circuit delivered 0 W and the ideal 2 Ω load delivered 4.5 W at both peaks. Chart inspection, synchronized live markers, camera motion, pause and reset passed at 390 and 1440 px. The early science regression covered all 14 simulation lessons.
