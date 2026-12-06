@@ -54,6 +54,7 @@ export function Inverter({values:[mode],time}:ActivityProps){
   return <>
     <Plot label="DC input and ideal AC representation" xLabel="Time (cycles)" yLabel="Voltage (pu)"
       xMax={2} yMax={1} yMin={-1} fn={mode===0?dc:ac} second={mode===1?dc:undefined} marker={dot}
+      legend={mode===0?['DC input']:['Ideal AC output','DC input']} yUnit="pu"
       summary={mode===0?'The marker traverses the steady DC input of +0.7 pu.'
         :'The solid ideal AC output alternates above and below zero. The dashed DC input remains at +0.7 pu.'}/>
     <SystemStudyReadout title="Inverter waveform comparison" metrics={[

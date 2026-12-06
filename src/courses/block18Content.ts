@@ -1,6 +1,11 @@
 import { select, slider, type Course } from './types'
 import { questions } from './questions'
-import { SolarPanel, SolarCell, Wind } from './block18'
+import { lazyActivity } from './lazyActivity'
+
+const loadLab = () => import('./block18')
+const SolarPanel = lazyActivity(loadLab, 'SolarPanel')
+const SolarCell = lazyActivity(loadLab, 'SolarCell')
+const Wind = lazyActivity(loadLab, 'Wind')
 
 export const block18: Course[] = [
   {

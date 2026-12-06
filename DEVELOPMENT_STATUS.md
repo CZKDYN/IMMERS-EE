@@ -785,3 +785,63 @@ All 11 equipment lessons passed desktop and mobile asset loading, pose transitio
 ESLint, TypeScript, the production build and Wrangler 4.171.0 deployment dry run passed. A local Wrangler Worker also served direct and refreshed lesson and quiz URLs, preserved lazy asset loading on the modules page and returned the tested GLBs as `model/gltf-binary` with the expected byte sizes.
 
 The browser audit used software WebGL and emulated touch. Physical-device performance, additional browsers and independent instructional review remain open. Vite reports the existing size advisory for the shared Three.js chunk.
+
+## Phase 4 — Final MVP refinement
+
+### A · Source and layout audit
+
+Phase 3 PR #9 passed GitHub Actions and Cloudflare Workers preview at `f5789fc` and merged into `main` at `8af0647`. Phase 4 begins from that merge on `feature/blender-phase-04`. The baseline inventory records 40 active lessons, 26 equipment routes, 14 science simulations and three extra substation equipment studies. [Phase 3 pull request](https://github.com/CZKDYN/IMMERS-EE/pull/9)
+
+Direct navigation to the induction motor loaded the GLB viewer but omitted the lesson stylesheet. The former procedural viewer owned that import after it moved out of the lesson. In the 1440 px baseline, the legacy wrapper filled the viewport and its bookmark had a browser-default square border. This depended on route history because the home page could load the procedural viewer and its shared stylesheet first.
+
+### B and C · Lesson stylesheet ownership and shared presentation
+
+The induction lesson now imports its own layout rules. The home-page procedural model owns a separate viewer stylesheet. Both lesson implementations use the same centered shell with breadcrumbs, category and progress, bookmark control, assessment entry and links to adjacent lessons. The interaction area has a wide model column and supporting lesson guidance beside it on desktop. At smaller widths the panels stack. The existing induction section history, explanations, equipment selection and assessment route remain in use.
+
+The layout regression test passed in Vite development and production preview. It covers all 40 direct lesson routes at 390 and 1440 px, plus representative routes at 360, 768, 1024 and 1920 px. The test checks the legacy stylesheet, centered widths, overflow, bookmark keyboard focus and persistence, and the induction assessment link.
+
+### D · Equipment framing and callouts
+
+The viewer frames the active model using its projected part bounds and the existing pose-specific camera presets. Component labels look for nearby free space along the projected equipment outline, skip crowded positions, and leave instrument screens clear. Students can show all available labels, pin the selected label, or hide labels. The GLB masters and exports retain their verified geometry.
+
+Desktop and mobile equipment checks passed for the induction motor, electrical generator, oscilloscope and substation, including fallbacks, camera controls, label limits and fullscreen. Emulated touch orbit and camera reset passed on the induction motor, transformer, PV panel, multimeter and oscilloscope.
+
+### E and F · Scientific figures and generator operating point
+
+Shared figures use theme-aware plot frames, grid lines, axis labels, line-style legends and keyboard or pointer inspection. Live markers continue to follow the lesson input and playback. The generator derives its 3D loop position, rotor diagram, voltage waveform, power waveform and operating metrics from the same angle and speed.
+
+Chromium verified ±3 V at 90° and 270° with the speed set to 3 rad/s. The open circuit delivered 0 W and the ideal 2 Ω load delivered 4.5 W at both peaks. Chart inspection, synchronized live markers, camera motion, pause and reset passed at 390 and 1440 px. The early science regression covered all 14 simulation lessons.
+
+### G through J · Category dashboards
+
+- Electrical Machines shows signed current and torque for the DC motor, the standstill field decomposition for the single-phase motor and named winding or phase legend entries in waveform comparisons.
+- Power Systems uses a shared proportional energy balance for generation and line losses, with named measured and reference traces in Power Quality.
+- Electrical Protection shows the relay stage and the fictional decision in its readout. The coordination diagram identifies supplied and interrupted branches with symbols as well as text.
+- Electrical Instrumentation couples the oscilloscope display and accessible trace to the same amplitude and frequency. The timebase readout provides period and window length. The existing sample distribution and uncertainty charts use the shared presentation.
+- Renewable Energy labels the steady and alternating inverter traces, identifies the wind power curve and pairs the hydroelectric flow and output indicators with the fixed-head relationship.
+
+The category suite passed the nine Power Systems and Protection studies, all five Phase 3 science studies, and focused equipment and lesson flows for the DC motor, single-phase motor, relay, scope and hydro unit.
+
+### K · Loading, playback and accessibility
+
+Active activity implementations load by related lesson group. The lesson shell and assessment remain available while the lab loads. Standard playback has a labeled rate control, and pauses when the activity leaves the viewport or its tab is hidden. Interactive figures expose keyboard cursor movement and accessible values with units.
+
+The production check verified that the distribution transformer and oscilloscope still mount their separately lazy-loaded viewers. It also verified offscreen pause, resume, rate changes and reset. The local Wrangler Worker served direct and refreshed lesson and assessment routes with correct GLB responses. Wrangler finished its deployment dry run.
+
+### L · Browser acceptance and baseline comparison
+
+The production curriculum run passed all 40 lesson routes and assessments, search and navigation, archive handling, local progress, bookmark persistence, and 24 academic calculators. The science run passed all 14 standalone activities, generator synchronization and the playback lifecycle. The layout matrix exercised 360, 390, 768, 1024, 1440 and 1920 px and both site themes. The raw reports and paired browser captures use the verified Phase 3 build from `8af0647` as the baseline.
+
+Repeated solar-panel camera and pose changes uncovered a one-frame label collision caused by the site's reduced-motion rule starting CSS transitions on label position updates. Labels and leaders now update from a fixed origin with positional transitions disabled. The repeated solar test cleared both 390 and 1440 px. The viewer also reserves its camera and label controls during GLB loading. The mobile oscilloscope test held the GLB response and confirmed equal layout dimensions with the controls disabled and after they were enabled. Observed layout shift for that route fell from 0.197 to zero in the mobile benchmark.
+
+The main minified JavaScript chunk decreased from 586.9 kB to 551.2 kB. Median desktop induction-motor callout readiness improved from 5,955 to 4,661 ms and its longest observed callout decreased from 507 to 34 px. The tested 3D viewers all recorded zero idle draw calls. Mobile generator and oscilloscope callout readiness increased under software WebGL. The raw report retains load time, JavaScript heap, layout shifts and WebGL allocation counts for each sampled route.
+
+Blender MCP responded to a read-only scene check. The runtime audit found 29 distinct GLBs, including three additional substation studies, and all 202 local asset inventory entries matched their expected sizes. The runtime asset files and Cloudflare routing configuration match the Phase 3 Git tree. The original Blender files remain in their inventory locations.
+
+The equipment matrix passed desktop and mobile interaction and WebGL fallback on all 26 equipment lesson routes and the three substation studies. Five representative assets also passed emulated touch orbit and camera reset. The transformer tests validate rendered anchor locations and synchronized playback. The distribution-transformer check waits for its diagram to advance before sampling a model frame.
+
+### M · Release records and publication
+
+The local development logs contain the curriculum and asset audit, simulation inventory, browser test summary, raw benchmark, 12 pairs of screenshots and the Phase 4 delivery report. ESLint, TypeScript, the production build, local Workers routing and the Wrangler deployment dry run passed.
+
+The Phase 4 pull request tracks GitHub Actions and the hosted Cloudflare Workers preview for release review. Physical-device testing in Safari and Firefox and independent instructional review remain part of preliminary evaluation. The browser benchmark used software WebGL. Actual device performance and GPU memory usage need physical-device validation.

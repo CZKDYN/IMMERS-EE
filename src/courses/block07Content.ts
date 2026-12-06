@@ -1,4 +1,4 @@
-import { Alternator, Generator, Synchronous } from './block07'
+import { lazyActivity } from './lazyActivity'
 import { questions } from './questions'
 import { select, slider, type Course } from './types'
 
@@ -6,6 +6,11 @@ const machinesReference = {
   title: 'MIT OpenCourseWare · Electric Machines course notes',
   url: 'https://ocw.mit.edu/courses/6-685-electric-machines-fall-2013/pages/course-notes/',
 }
+
+const loadLab = () => import('./block07')
+const Alternator = lazyActivity(loadLab, 'Alternator')
+const Generator = lazyActivity(loadLab, 'Generator')
+const Synchronous = lazyActivity(loadLab, 'Synchronous')
 
 export const block07: Course[] = [
   {

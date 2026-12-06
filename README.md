@@ -32,7 +32,7 @@ git clone https://github.com/CZKDYN/IMMERS-EE.git
 cd IMMERS-EE
 ```
 
-Renewable Energy and Electrical Instrumentation work is on `feature/blender-phase-03`. See the [Blender workflow](BLENDER_WORKFLOW.md) for checkpoint and asset locations.
+The final MVP refinements are on `feature/blender-phase-04`. See the [Blender workflow](BLENDER_WORKFLOW.md) for checkpoint and asset locations.
 
 ```sh
 npm ci
@@ -60,11 +60,14 @@ node tests/equipment-asset-flow.mjs synchronous-motor
 node tests/equipment-asset-flow.mjs current-transformer
 node tests/system-simulation-flow.mjs
 node tests/phase03-simulation-flow.mjs
+node tests/lesson-layout-flow.mjs
+node tests/generator-dashboard-flow.mjs
+node tests/lesson-playback-flow.mjs
 node tests/calculator-flow.mjs
 node tests/progress-flow.mjs
 ```
 
-The course, machine and equipment scripts accept lesson IDs. The equipment test also accepts `current-transformer`, `voltage-transformer` and `disconnect-switch` for substation studies. The simulation tests exercise the nine Phase 2 and five Phase 3 scientific activities in desktop and mobile viewports. See the [curriculum inventory](CURRICULUM_INVENTORY.md) for lesson-by-lesson coverage, [development status](DEVELOPMENT_STATUS.md) for checkpoints, and [release notes](RELEASE_NOTES.md) for the release checks.
+The course, machine and equipment scripts accept lesson IDs. The equipment test also accepts `current-transformer`, `voltage-transformer` and `disconnect-switch` for substation studies. The simulation suites cover all 14 science activities. Phase 4 adds regression checks for direct induction styling, six responsive widths, generator waveform and power relationships, and offscreen playback. See the [curriculum inventory](CURRICULUM_INVENTORY.md) for lesson-by-lesson coverage, [development status](DEVELOPMENT_STATUS.md) for checkpoints, and [release notes](RELEASE_NOTES.md) for the release checks.
 
 ## Project layout
 

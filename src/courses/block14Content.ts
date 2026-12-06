@@ -1,7 +1,11 @@
 import type { Course } from './types'
 import { select } from './types'
 import { questions } from './questions'
-import { Overcurrent, Coordination } from './block14'
+import { lazyActivity } from './lazyActivity'
+
+const loadLab = () => import('./block14')
+const Overcurrent = lazyActivity(loadLab, 'Overcurrent')
+const Coordination = lazyActivity(loadLab, 'Coordination')
 
 export const block14: Course[] = [
   {

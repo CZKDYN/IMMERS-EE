@@ -142,7 +142,7 @@ try {
     if(legacy){
       assert.equal(await button('Exploded').getAttribute('aria-pressed'),'false')
       await page.getByRole('button',{name:'Bookmark',exact:true}).click()
-      await page.getByRole('button',{name:'Take Quiz'}).click()
+      await page.getByRole('link',{name:'Take quiz'}).click()
       for(let i=0;i<5;i++){
         const matches=page.locator('.learning-matches select')
         if(await matches.count()){

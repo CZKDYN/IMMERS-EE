@@ -1,10 +1,12 @@
 # ImmersEE Blender workflow
 
-Phase 3 uses `feature/blender-phase-03` and the existing lesson registry. Finish and verify one equipment model before starting the next. Use the existing transformer, electrical machines, protection equipment and substation as visual and interaction references.
+Phase 4 uses `feature/blender-phase-04` and starts from the merged Phase 3 registry. This phase refines the shared renderer and lesson interfaces using the verified assets. Finish and verify any future equipment revision before starting another.
 
 ## Local storage
 
 Save Phase 3 source assets under `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\03 - Renewable Energy and Instruments\<Equipment>`. Use a descriptive lowercase slug for the BLEND, GLB and component JSON. Keep `assembled.png`, `exploded.png`, `cutaway.png`, `asset-report.md` and a `Backups` folder alongside the equipment files. Save a new numbered revision when returning to a completed master.
+
+Store any Phase 4 asset revisions under `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\04 - Final MVP Refinement`. The current equipment refinements run in the viewer and use the original GLB, metadata and masters. Phase 4 browser screenshots, benchmark results and inventories are stored in the development logs directory.
 
 Store the running progress log and asset inventory in `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\00 - Development Logs`. Record milestone timestamps, actual files, verification results, source references, lesson paths, commit IDs and blockers. Keep `DEVELOPMENT_STATUS.md` synchronized with completed website work.
 
@@ -28,4 +30,4 @@ On resume, use the asset inventory and the remote branch tip to establish the la
 
 Read the complete registry before each phase. Use [the curriculum and simulation inventory](CURRICULUM_INVENTORY.md) to decide which physical equipment needs a Blender asset and which abstract concepts should retain procedural diagrams. The category availability configuration controls access and discovery. Keep the full registry available to progress import, export and migration.
 
-Phase 1 covers Electrical Machines and the distribution transformer. Phase 2 covers Power Systems and Electrical Protection. Phase 3 covers Renewable Energy and Electrical Instrumentation. Phase 4 covers simulation refinement, shared viewer optimization and final checks. Start the next phase after owner approval.
+Phase 1 covers Electrical Machines and the distribution transformer. Phase 2 covers Power Systems and Electrical Protection. Phase 3 covers Renewable Energy and Electrical Instrumentation. Phase 4 covers simulation refinement, shared viewer optimization and final checks. Production release requires owner approval.

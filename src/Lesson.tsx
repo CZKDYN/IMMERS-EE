@@ -1,21 +1,23 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import {
-  ArrowLeft, ArrowRight, Bookmark, BookOpen, Box, Check, ChevronRight, CircleHelp,
-  ClipboardCheck, Compass, Gauge, ListChecks, RotateCw, Target, Zap,
+  ArrowLeft, ArrowRight, BookOpen, Box, Check, ChevronRight, CircleHelp,
+  Compass, Gauge, ListChecks, RotateCw, Target, Zap,
 } from 'lucide-react'
 import type { EquipmentViewerAsset } from './courses/BlenderTransformerViewer'
+import { LessonPresentation } from './courses/LessonPresentation'
 import { equipmentAssetPath } from './courses/transformerAsset'
+import type { Score } from './courses/types'
 import type { MotorPartId } from './motorModel'
 import type { MotorSections } from './progress'
+import './lesson.css'
 
 type LessonProps = {
   progress: MotorSections
   saveProgress: (value: MotorSections) => void
-  onQuiz: () => void
   onVisit: () => void
   bookmarked: boolean
   onBookmark: () => void
+  result?: Score
 }
 
 const MotorAssetViewer = lazy(() => import('./courses/BlenderTransformerViewer'))
@@ -153,7 +155,7 @@ function QuickCheck() {
   )
 }
 
-export default function Lesson({ onQuiz, onVisit, bookmarked, onBookmark, progress, saveProgress }: LessonProps) {
+export default function Lesson({ onVisit, bookmarked, onBookmark, progress, saveProgress, result }: LessonProps) {
   const step = stages[progress.step] ? progress.step : 0
   const [selected, setSelected] = useState<MotorPartId>(() => step === 0 ? 'stator' : stages[step].selected)
   const [selectionRequest, requestPart] = useState<{ id: MotorPartId } | null>(null)
@@ -176,28 +178,10 @@ export default function Lesson({ onQuiz, onVisit, bookmarked, onBookmark, progre
   }
 
   return (
+    <LessonPresentation id="induction-motor" category="machines" title="Three-Phase Induction Motor"
+      summary="Explore the construction and operating principle of a squirrel-cage induction motor."
+      quizPath="/quiz" result={result} bookmarked={bookmarked} onBookmark={onBookmark}>
     <div className="lesson-page">
-      <div className="lesson-breadcrumb" aria-label="Breadcrumb">
-        <Link to="/explore">Explore</Link>
-        <ChevronRight size={14} />
-        <Link to="/explore/machines">Electrical Machines</Link>
-      </div>
-      <header className="lesson-heading">
-        <div>
-          <p className="lesson-eyebrow"><Zap size={15} /> ELECTRICAL MACHINES</p>
-          <h1>Three-Phase Induction Motor</h1>
-          <p>Explore the construction and operating principle of a squirrel-cage induction motor. Pending expert review.</p>
-        </div>
-        <button
-          type="button"
-          className="lesson-bookmark"
-          aria-pressed={bookmarked}
-          onClick={onBookmark}
-        >
-          <Bookmark fill={bookmarked ? 'currentColor' : 'none'} size={17} /> {bookmarked ? 'Bookmarked' : 'Bookmark'}
-        </button>
-      </header>
-
       <div className="lesson-grid">
         <aside className="lesson-side lesson-navigation" aria-label="Learning navigation">
           <div className="lesson-side-section">
@@ -287,20 +271,18 @@ export default function Lesson({ onQuiz, onVisit, bookmarked, onBookmark, progre
         </aside>
       </div>
 
-      <nav className="lesson-bottom" aria-label="Lesson actions">
+      <nav className="lesson-bottom" aria-label="Motor lesson sections">
         <button type="button" disabled={step === 0} onClick={() => changeStep(step - 1)}>
-          <ArrowLeft size={17} /> Previous Lesson
-        </button>
-        <button type="button" className="lesson-quiz-button" onClick={onQuiz}>
-          <ClipboardCheck size={17} /> Take Quiz
+          <ArrowLeft size={17} aria-hidden="true" /> Previous section
         </button>
         <button type="button" disabled={step === stages.length - 1} onClick={() => changeStep(step + 1)}>
-          Next Lesson <ArrowRight size={17} />
+          Next section <ArrowRight size={17} aria-hidden="true" />
         </button>
       </nav>
       <section className="lesson-detail-card"><div><h2>Predict, interact, observe and explain</h2><p>Predict whether the rotor keeps up with the rotating stator field. Animate the cutaway and compare the teal field arrow with the cage. Pause to inspect each part. Explain how relative motion induces rotor current. With a 1,500 rpm field and 8% slip, rotor speed is 1,500 × (1 − 0.08) = 1,380 rpm. Playback slows both rotations for inspection.</p></div></section>
       <p className="lesson-model-note"><ListChecks size={15} /> The cutaway and animation are schematic aids. Rotation speed and geometry are illustrative.</p>
       <p className="lesson-references">Further reading <a href="https://ocw.mit.edu/courses/6-685-electric-machines-fall-2013/pages/course-notes/">MIT OpenCourseWare · Electric Machines course notes</a></p>
     </div>
+    </LessonPresentation>
   )
 }

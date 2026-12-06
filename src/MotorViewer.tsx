@@ -7,7 +7,7 @@ import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { configureStudioRenderer, lightStudio } from './studio'
 import { createMotor, type MotorPartId } from './motorModel'
-import './lesson.css'
+import './motorViewer.css'
 
 type ViewState = {
   selected: MotorPartId

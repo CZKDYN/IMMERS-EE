@@ -25,8 +25,10 @@ try {
     return canvas.screenshot({ timeout: 25000 })
   }
   const button = name => page.getByRole('button', { name, exact: true })
-  const transformerAnchors = () => page.locator('.transformer-leader:visible').evaluateAll(lines => lines.map(line =>
-    [line.style.left, line.style.top].map(value => Math.round(parseFloat(value)))))
+  const transformerAnchors = () => page.locator('.transformer-leader:visible').evaluateAll(lines => lines.map(line => {
+    const position = new DOMMatrixReadOnly(getComputedStyle(line).transform)
+    return [line.offsetLeft + position.e, line.offsetTop + position.f].map(Math.round)
+  }))
 
   async function swipe() {
     const bounds = await canvas.boundingBox()
@@ -60,7 +62,10 @@ try {
     if (verifyAnchors) {
       await page.waitForFunction(expected => {
         const lines = [...document.querySelectorAll('.transformer-leader:not([hidden])')]
-        const projected = lines.map(line => [line.style.left, line.style.top].map(value => Math.round(parseFloat(value))))
+        const projected = lines.map(line => {
+          const position = new DOMMatrixReadOnly(getComputedStyle(line).transform)
+          return [line.offsetLeft + position.e, line.offsetTop + position.f].map(Math.round)
+        })
         return JSON.stringify(projected) === JSON.stringify(expected)
       }, homeAnchors)
     }

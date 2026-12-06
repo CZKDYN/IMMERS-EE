@@ -68,9 +68,17 @@ try {
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
     const isModel = value => value.endsWith(`/${asset.slug}.glb`)
+    let resumeModel
+    if (id === 'oscilloscope' && width === 390) {
+      const paused = new Promise(resolve => { resumeModel = resolve })
+      await page.route(`**/${asset.slug}.glb`, async route => {
+        await paused
+        await route.continue()
+      })
+    }
     const requests = []
     page.on('request', request => { if (isModel(request.url())) requests.push(request.url()) })
-    const load = page.waitForResponse(r => isModel(r.url()))
+    const load = page.waitForResponse(r => isModel(r.url()), { timeout: 60_000 })
     await page.goto(url)
     if (asset.study) {
       await page.getByLabel('Energy path segment').waitFor()
@@ -79,10 +87,31 @@ try {
     }
     const viewer = page.getByRole('region', { name: asset.name + ' viewer', exact: true })
     await viewer.scrollIntoViewIfNeeded()
+    const button = name => viewer.getByRole('button', { name, exact: true })
+    const measureLayout = () => viewer.evaluate(element => {
+      const top = element.getBoundingClientRect().top
+      return ['.transformer-stage', '.transformer-camera-tools', '.transformer-info'].map(selector => {
+        const { y, height } = element.querySelector(selector).getBoundingClientRect()
+        return [Math.round(y - top), Math.round(height)]
+      })
+    })
+    let loadingLayout
+    if (resumeModel) {
+      try {
+        await viewer.getByLabel('Component', { exact: true }).waitFor()
+        assert.equal(await button('Orbit').isDisabled(), true, 'camera controls reserve their space during loading')
+        loadingLayout = await measureLayout()
+      } finally {
+        resumeModel()
+      }
+    }
     const canvas = viewer.locator('canvas')
     await canvas.waitFor()
     assert.equal((await load).status(), 200)
-    const button = name => viewer.getByRole('button', { name, exact: true })
+    if (loadingLayout) {
+      await button('Orbit').and(viewer.locator('button:enabled')).waitFor()
+      assert.deepEqual(await measureLayout(), loadingLayout, 'the layout stays stable when the model becomes interactive')
+    }
     await button('Cutaway').click()
     const options = viewer.getByLabel('Component', { exact: true })
     await options.selectOption(asset.component)
@@ -167,19 +196,21 @@ try {
       assert.ok(!pausedBalance.equals(await canvas.screenshot()), 'the energy indicator changes during replay')
       await page.getByRole('button', { name: 'Pause', exact: true }).click()
     } else if (asset.scopeControl) {
-      const trace = page.locator('[data-trace="oscilloscope"]')
       const plot = page.getByRole('img', { name: 'Normalized oscilloscope trace' })
+      const trace = plot.locator('path[stroke-width="3"]')
+      const readout = page.getByRole('region', { name: 'Oscilloscope timebase' })
       await button('Assembled').click()
       await options.selectOption('display')
       await canvas.scrollIntoViewIfNeeded()
       const still = await canvas.screenshot()
       const initialPath = await trace.getAttribute('d')
       await page.getByRole('slider', { name: 'Peak amplitude' }).press('End')
-      await plot.getByText('Peak 1 pu', { exact: true }).waitFor()
+      await readout.getByText('1 pu', { exact: true }).waitFor()
       const amplitudePath = await trace.getAttribute('d')
       assert.notEqual(initialPath, amplitudePath)
       await page.getByRole('slider', { name: 'Frequency' }).press('End')
-      await plot.getByText('Frequency 2 cycles / unit', { exact: true }).waitFor()
+      await readout.getByText('2 cycles / unit', { exact: true }).waitFor()
+      await readout.getByText('0.5 time units', { exact: true }).waitFor()
       const frequencyPath = await trace.getAttribute('d')
       assert.notEqual(amplitudePath, frequencyPath)
       await canvas.scrollIntoViewIfNeeded()
@@ -187,7 +218,9 @@ try {
       observedFrame = await canvas.screenshot()
       assert.ok(!still.equals(observedFrame), 'amplitude and frequency update the rendered waveform')
       await page.getByRole('button', { name: 'Play', exact: true }).click()
-      await page.waitForFunction(path => document.querySelector('[data-trace="oscilloscope"]')?.getAttribute('d') !== path, frequencyPath)
+      await page.waitForFunction(path =>
+        document.querySelector('svg[aria-label="Normalized oscilloscope trace"] path[stroke-width="3"]')?.getAttribute('d') !== path,
+      frequencyPath)
       await page.getByRole('button', { name: 'Pause', exact: true }).click()
       await button('Play operating animation').click()
       assert.equal(await button('Cutaway').getAttribute('aria-pressed'), 'true')
@@ -337,8 +370,15 @@ try {
     if (asset.housingControl) {
       await options.locator('option[value="energy_marker"]').waitFor({ state: 'attached' })
       const still = await canvas.screenshot()
+      const marker = page.getByRole('img', { name: 'Energy transfer through a distribution transformer' }).locator('circle[r="7"]')
+      const initialPosition = await marker.getAttribute('cx')
       await page.getByRole('button', { name: 'Play', exact: true }).click()
       await canvas.scrollIntoViewIfNeeded()
+      await page.waitForFunction(initial => {
+        const position = document.querySelector('svg[aria-label="Energy transfer through a distribution transformer"] circle[r="7"]')?.getAttribute('cx')
+        return position && position !== initial
+      }, initialPosition)
+      await canvas.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
       assert.ok(!still.equals(await canvas.screenshot()), 'the operating clip moves the energy marker')
       await page.getByRole('button', { name: 'Pause', exact: true }).click()
       await button('Cutaway').click()
@@ -352,6 +392,28 @@ try {
     await button('Zoom in').click()
     await button('Pan left').click()
     await button('Reset camera').click()
+    const visibleCallouts = viewer.locator('button.transformer-callout:visible')
+    await visibleCallouts.first().waitFor()
+    assert.ok(await visibleCallouts.evaluateAll(labels => labels.every(label =>
+      !getComputedStyle(label).transitionProperty.split(/,\s*/).some(property =>
+        ['all', 'left', 'top', 'inset', 'transform', 'translate'].includes(property)))),
+    'the browser applies callout positions in the same frame as the equipment pose')
+    const collisions = await viewer.locator('button.transformer-callout').evaluateAll(labels => {
+      const visible = labels.filter(label => label.getClientRects().length)
+        .map(label => ({ id: label.dataset.componentId, rect: label.getBoundingClientRect().toJSON(), style: label.style.cssText }))
+      return visible.flatMap((label, index) => visible.slice(index + 1)
+        .filter(({ rect: b }) => label.rect.right > b.left && label.rect.left < b.right &&
+          label.rect.bottom > b.top && label.rect.top < b.bottom)
+        .map(other => [label, other]))
+    })
+    assert.deepEqual(collisions, [], 'visible component callouts do not overlap')
+    assert.ok(await viewer.locator('.transformer-leader:visible').evaluateAll(lines =>
+      lines.every(line => parseFloat(line.style.width) <= 190.1)), 'leader lines stay close to the equipment')
+    await button('Selected label only').click()
+    await page.waitForFunction(() => {
+      const labels = [...document.querySelectorAll('.transformer-callout')].filter(label => label.getClientRects().length)
+      return labels.length === 1 && labels[0].getAttribute('aria-pressed') === 'true'
+    })
     await button('Labels').click()
     await viewer.locator('button.transformer-callout:visible').first().waitFor({ state: 'hidden' })
     await button('Use dark viewer').click()

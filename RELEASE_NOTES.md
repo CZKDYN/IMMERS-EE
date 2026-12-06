@@ -1,4 +1,17 @@
-# ImmersEE Phase 3
+# ImmersEE Phase 4
+
+- All 40 lessons share a centered, responsive interface with consistent navigation, objectives, progress, bookmarks and assessment entry.
+- The induction lesson loads its own stylesheet on direct navigation. Subheadings, controls and the wide equipment viewer now use the shared layout.
+- Equipment framing uses the active pose bounds and existing camera presets. Component callouts stay nearer the equipment, keep instrument screens clear and can show only the selected part.
+- The generator shares its rotor state between the 3D model, operating metrics and synchronized graphs. The open-circuit case shows zero delivered power.
+- Scientific charts add grids, distinct line patterns and keyboard or pointer inspection. Revised category dashboards make energy, measurement and protection states easier to compare.
+- Active laboratory implementations load by lesson group. The camera toolbar reserves space during loading. Timed activities suspend offscreen and offer three playback rates.
+
+The MVP contains five active categories, 26 equipment lessons, 14 scientific lessons and 24 academic calculators. Seven categories remain Coming Soon. [Curriculum inventory](CURRICULUM_INVENTORY.md)
+
+The main minified JavaScript chunk decreased from 586.9 kB to 551.2 kB. Under local software WebGL, the induction motor's longest visible callout decreased from 507 px to 34 px and sampled idle draw calls remained at zero. The generator and oscilloscope took longer to reach their first visible callout in the same cold-load benchmark. Full route metrics, screenshots and test results are recorded in the Phase 4 development logs.
+
+## ImmersEE Phase 3
 
 Phase 3 covers Renewable Energy and Electrical Instrumentation. It adds 11 original Blender models and upgrades five lessons built around scientific diagrams and graphs.
 

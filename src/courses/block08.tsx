@@ -14,6 +14,7 @@ export function SingleTransformer({ values: [initialAngle, ratio], time }: Activ
         ' pu. The same alternating core flux links both windings. The output follows the input waveform scaled by the ideal turns ratio of ' + ratio + '.'} />
     <Plot label="Normalized voltage on the two windings" xLabel="Electrical angle (°)" yLabel="Voltage (pu)"
       xMax={360} yMin={-2} yMax={2} fn={voltage} second={degrees => ratio*voltage(degrees)} marker={angle%360}
+      legend={['Input','Output']} yUnit="pu"
       summary="Blue solid is input. Teal dashed is output. Per unit (pu) means both traces use the same reference voltage. The turns ratio scales amplitude and leaves frequency unchanged." />
   </>
 }

@@ -28,6 +28,7 @@ export function PowerQuality({ values: [mode], time }: ActivityProps) {
   return <>
     <Plot label="Power quality waveform comparison" xLabel="Elapsed fundamental cycles" yLabel="Voltage (pu)"
       xMax={3} yMin={-1.5} yMax={1.5} fn={measured} second={reference} marker={cursor}
+      legend={['Measured','Ideal reference']} yUnit="pu"
       comparisonWindow={mode === 1 || mode === 3 ? [.75, 1.75] : undefined}
       summary={'The solid trace is measured. The dashed trace is the ideal reference. '+modeNotes[mode]}/>
     <SystemStudyReadout title="Waveform comparison" metrics={[
