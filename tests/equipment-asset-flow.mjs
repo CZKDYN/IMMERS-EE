@@ -358,12 +358,17 @@ try {
     await button('Reset camera').click()
     const visibleCallouts = viewer.locator('button.transformer-callout:visible')
     await visibleCallouts.first().waitFor()
+    assert.ok(await visibleCallouts.evaluateAll(labels => labels.every(label =>
+      !getComputedStyle(label).transitionProperty.split(/,\s*/).some(property =>
+        ['all', 'left', 'top', 'inset', 'transform', 'translate'].includes(property)))),
+    'the browser applies callout positions in the same frame as the equipment pose')
     const collisions = await viewer.locator('button.transformer-callout').evaluateAll(labels => {
       const visible = labels.filter(label => label.getClientRects().length)
-        .map(label => ({ id: label.dataset.componentId, rect: label.getBoundingClientRect() }))
-      return visible.flatMap(({ id, rect: a }, index) => visible.slice(index + 1)
-        .filter(({ rect: b }) => a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom)
-        .map(other => [id, other.id]))
+        .map(label => ({ id: label.dataset.componentId, rect: label.getBoundingClientRect().toJSON(), style: label.style.cssText }))
+      return visible.flatMap((label, index) => visible.slice(index + 1)
+        .filter(({ rect: b }) => label.rect.right > b.left && label.rect.left < b.right &&
+          label.rect.bottom > b.top && label.rect.top < b.bottom)
+        .map(other => [label, other]))
     })
     assert.deepEqual(collisions, [], 'visible component callouts do not overlap')
     assert.ok(await viewer.locator('.transformer-leader:visible').evaluateAll(lines =>

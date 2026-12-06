@@ -106,15 +106,18 @@ export function createTransformerCallouts(layer: HTMLElement, manifest: Transfor
       const label = labels.get(id)
       if (!label?.node?.visible) continue
       label.node.localToWorld(projected.fromArray(label.anchor)).project(camera)
-      if (Math.max(Math.abs(projected.x), Math.abs(projected.y), Math.abs(projected.z)) > 1) continue
+      const onScreen = Math.max(Math.abs(projected.x), Math.abs(projected.y), Math.abs(projected.z)) <= 1
+      if (!onScreen) continue
       const x = (projected.x + 1) * width / 2
       const y = (1 - projected.y) * height / 2
       const placement = locateLabel({ x, y }, viewport, model, display, occupied, labelWidth, labelHeight, id === selected ? 190 : 152)
       if (!placement) continue
       const { rect, end, length } = placement
-      Object.assign(label.button.style, { left: `${rect.left}px`, top: `${rect.top}px`, width: `${labelWidth}px`, height: `${labelHeight}px` })
-      Object.assign(label.leader.style, { left: `${x}px`, top: `${y}px`,
-        width: `${length}px`, transform: `rotate(${Math.atan2(end.y - y, end.x - x)}rad)` })
+      // Translate both elements from a fixed origin as the camera moves.
+      Object.assign(label.button.style, { transform: `translate(${rect.left}px, ${rect.top}px)`,
+        width: `${labelWidth}px`, height: `${labelHeight}px` })
+      Object.assign(label.leader.style, { width: `${length}px`,
+        transform: `translate(${x}px, ${y}px) rotate(${Math.atan2(end.y - y, end.x - x)}rad)` })
       label.button.setAttribute('aria-pressed', String(id === selected))
       label.leader.dataset.selected = String(id === selected)
       label.leader.hidden = label.button.hidden = false
