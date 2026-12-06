@@ -7,12 +7,14 @@ export type InstrumentScreenMount = {
   size: [number, number]
   offset: Vector3Tuple
   color: string
+  selectorPart?: string
 }
 
 export type InstrumentScreenReading = {
   caption: string
   value: string
   trace?: readonly number[]
+  selectorAngle?: number
 }
 
 export function mountInstrumentScreen(parent: THREE.Object3D, mount: InstrumentScreenMount) {

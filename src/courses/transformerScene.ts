@@ -132,6 +132,7 @@ export async function createTransformerScene(options: Options) {
   const overlay = createTransformerCallouts(labels, manifest, nodes, select, screenMount)
   const screenPart = screenMount && nodes.get(screenMount.part)
   const updateScreen = screenMount && screenPart && mountInstrumentScreen(screenPart, screenMount)
+  const selector = screenMount?.selectorPart && nodes.get(screenMount.selectorPart)
 
   // The asset includes discrete scale tracks for generic glTF players. Here the
   // manifest drives visibility, keeping omitted parts out of rendering and picking.
@@ -483,6 +484,10 @@ export async function createTransformerScene(options: Options) {
   return {
     dispose, moveCamera, setPose, setSelected, setOperating, sampleOperation,
     setScreen(reading: InstrumentScreenReading) {
+      if (selector && reading.selectorAngle !== undefined && selector.rotation.z !== reading.selectorAngle) {
+        selector.rotation.z = reading.selectorAngle
+        shadowDirty = true
+      }
       if (updateScreen && updateScreen(reading)) invalidate()
     },
     setLabels(show: boolean) { labelVisibility = show; invalidate() },

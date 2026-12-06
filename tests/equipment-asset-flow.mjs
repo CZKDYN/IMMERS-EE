@@ -50,6 +50,8 @@ const assets = {
     reading: { control: 'Synthetic current sample', values: ['0.20 A', '0.60 A', '0.90 A', '1.30 A'] } },
   ohmmeter: { name: 'Ohmmeter', slug: 'ohmmeter', component: 'reference',
     reading: { control: 'Synthetic resistance sample', values: ['2.40 Ω', '4.70 Ω', '6.80 Ω', '8.20 Ω'] } },
+  'digital-multimeter': { name: 'Digital multimeter', slug: 'digital-multimeter', component: 'sensing',
+    reading: { control: 'Simulated display example', values: ['1.50 V', '0.60 A', '6.80 Ω'] } },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')

@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import BlenderTransformerViewer, { type EquipmentViewerAsset } from './BlenderTransformerViewer'
 import { Frame } from './graphics'
-import { meterNames, meterSample, type MeterKind } from './instrumentData'
+import { meterNames, meterSample, quantities, type MeterKind } from './instrumentData'
 import { equipmentAssetPath } from './transformerAsset'
 import type { InstrumentScreenMount } from './instrumentScreen'
 import type { ActivityProps } from './types'
@@ -30,13 +30,22 @@ const meters = {
     asset: meterAsset('ohmmeter', { part: 'display', size: [1.99, .48], offset: [0, 0, .038], color: '#80d8ff' }, 'Recessed resistance display'),
     quantity: 'Resistance', caption: 'SYNTHETIC RESISTANCE', unitRelationship: '1 Ω = 1 V/A',
   },
+  multimeter: {
+    asset: meterAsset('multimeter', { part: 'display', size: [1.215, .545], offset: [0, 0, .041], color: '#83ecc1', selectorPart: 'dial' }, 'Multimeter mode display'),
+    quantity: 'Measurement mode', caption: 'SYNTHETIC EXAMPLE', unitRelationship: '1 V = 1 J/C',
+  },
 }
 
 export default function MeterAssetViewer({ values: [index], kind }: ActivityProps & { kind: keyof typeof meters }) {
-  const { asset, quantity, caption, unitRelationship } = meters[kind]
+  const { asset, ...settings } = meters[kind]
   const sample = meterSample(kind, index)
   const value = sample.value.toFixed(2) + ' ' + sample.unit
-  const reading = useMemo(() => ({ caption, value }), [caption, value])
+  const mode = kind === 'multimeter' ? quantities[index] : null
+  const quantity = mode?.name ?? settings.quantity
+  const caption = mode ? 'SYNTHETIC ' + ['VOLTAGE', 'CURRENT', 'RESISTANCE'][index] : settings.caption
+  const selectorAngle = mode ? -index * Math.PI / 4 : undefined
+  const unitRelationship = mode ? ['1 V = 1 J/C', '1 A = 1 C/s', '1 Ω = 1 V/A'][index] : settings.unitRelationship
+  const reading = useMemo(() => ({ caption, value, selectorAngle }), [caption, selectorAngle, value])
   return <BlenderTransformerViewer asset={asset} screenReading={reading}
     diagram={selected => <Frame label={meterNames[kind] + ' synthetic reading'} summary={sample.detail}>
       <rect x="36" y="35" width="448" height="135" rx="12" fill="var(--surface)" stroke="var(--line)" />

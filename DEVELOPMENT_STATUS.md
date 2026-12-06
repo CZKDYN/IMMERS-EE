@@ -718,3 +718,13 @@ The `/learn/ohmmeter` lesson uses a violet bench enclosure with an indexed contr
 The 863,280-byte GLB has 13 selectable components, 31,497 triangles, 16 materials and three animation clips. The Ohmmeter folder contains the master, metadata, three studio renders and six numbered backups.
 
 Independent Blender re-import and visual review passed. The shared viewer now reserves the screen area when laying out component labels. Desktop and mobile Chromium verified all four readings and the viewport updates. The three poses, fallback previews, assessment, saved progress, ESLint, TypeScript, build and Wrangler dry run passed.
+
+Pushed as `46461a0`.
+
+### D1 — Handheld digital multimeter
+
+The `/learn/digital-multimeter` lesson uses a handheld instrument with a ribbed elastomer overmold, kickstand, soft keys and a rotary selector. The selector and embedded screen follow the original voltage, current and resistance modes. The cutaway exposes a shared board, conceptual sensing blocks and display encoding processor.
+
+The GLB is 559,072 bytes with 13 selectable components, 19,567 triangles, 17 materials and three clips. The master, three studio renders and numbered backups are stored in the Digital Multimeter folder.
+
+Independent Blender re-import and studio review passed. Desktop and mobile Chromium verified the three mode readings, screen updates, poses, animation, WebGL fallbacks, assessment and learning progress. ESLint, TypeScript, production build and Wrangler dry run passed.
