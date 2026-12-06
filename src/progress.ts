@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { curriculum } from './courses/registry'
 import type { Progress, Score } from './courses/types'
-import { parseLabProgress, type LabProgress, type LabRecord } from './labs/labProgress'
+import { attemptLimit, parseLabProgress, summaryStep, type LabProgress, type LabRecord } from './labs/labProgress'
 
 export type MotorSections = { step: number; viewed: number[] }
 export type Snapshot = { version: 2; lessons: Progress; motorSections: MotorSections; labs?: LabProgress }
@@ -130,9 +130,15 @@ export function useProgress() {
   }
 
   function saveLab(id: string, patch: Partial<LabRecord>) {
-    setSnapshot(previous => ({ ...previous, labs: {
-      ...previous.labs, [id]: { ...previous.labs?.[id], ...patch, updatedAt: Date.now() },
-    } }))
+    setSnapshot(previous => {
+      const prior = previous.labs?.[id]
+      const completed = patch.result && patch.draft?.step === summaryStep
+        ? [...(prior?.attempts ?? []), { draft: patch.draft, result: patch.result }].slice(-attemptLimit)
+        : undefined
+      return { ...previous, labs: {
+        ...previous.labs, [id]: { ...prior, ...patch, ...(completed ? { attempts: completed } : {}), updatedAt: Date.now() },
+      } }
+    })
   }
 
   return { snapshot, setSnapshot, update, saveMotorSections, saveLab }

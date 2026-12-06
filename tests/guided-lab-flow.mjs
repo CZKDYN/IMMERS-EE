@@ -38,10 +38,14 @@ try {
     const route = base + '/laboratory/' + lab.id
     assert.equal((await page.goto(route)).status(), 200)
     await page.getByRole('heading', { name: lab.title, exact: true }).waitFor()
+    await page.getByRole('heading', { name: 'Understand', exact: true }).waitFor()
+    await button('Next step').click()
     assert.equal(await button('Next step').isDisabled(), true)
     await page.getByRole('textbox', { name: lab.prediction }).fill('I expect a difference between the two trials.')
     await button('Show hint').click()
     await page.getByText(lab.hint, { exact: true }).waitFor()
+    await button('Next step').click()
+    await page.getByRole('heading', { name: 'Explore', exact: true }).waitFor()
     await button('Next step').click()
     for (const trial of ['A', 'B']) {
       await page.getByRole('button', { name: new RegExp('Trial ' + trial + ' ·') }).click()
@@ -49,10 +53,13 @@ try {
     }
     assert.equal(await page.locator('table tbody tr').count(), 2)
     await page.reload()
-    await page.getByRole('heading', { name: 'Investigate', exact: true }).waitFor()
+    await page.getByRole('heading', { name: 'Collect', exact: true }).waitFor()
     assert.equal(await page.locator('table tbody tr').count(), 2)
     assert.notEqual(await page.locator('table tbody tr').nth(0).locator('td').last().textContent(),
       await page.locator('table tbody tr').nth(1).locator('td').last().textContent())
+    await button('Next step').click()
+    await page.getByText(lab.metric + (lab.unit ? ' (' + lab.unit + ')' : '') + ' by trial', { exact: true }).waitFor()
+    await page.getByRole('textbox', { name: 'Which trial settings and readings show the change?' }).fill('The first and second readings correspond to the preset cases.')
     await button('Next step').click()
     await page.getByRole('textbox').last().fill('The second trial changed the measured indicator.')
     await button('Next step').click()
@@ -65,8 +72,24 @@ try {
     console.log('Verified', lab.id)
   }
   await button('Repeat experiment').click()
-  await page.getByRole('heading', { name: 'Predict', exact: true }).waitFor()
+  await page.getByRole('heading', { name: 'Understand', exact: true }).waitFor()
+  await page.getByText('Earlier attempt · synthetic readings', { exact: true }).waitFor()
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('immersee.progress.v2')).labs)
   assert.equal(Object.values(saved).filter(record => record.result.score === 1).length, 10)
+  assert.equal(Object.values(saved).filter(record => record.attempts.length === 1 && record.attempts[0].draft.samples.length === 2).length, 10)
+  await page.evaluate(() => {
+    const key = 'immersee.progress.v2'
+    const state = JSON.parse(localStorage.getItem(key))
+    state.labs['transformer-voltage'] = {
+      draft: { step: 4, values: [0, 2], prediction: 'Voltage doubles.', reflection: 'Frequency remained fixed.', samples: [[0, 1], [0, 2]], interpretation: 1 },
+      result: { score: 1, total: 1, at: 123 },
+    }
+    localStorage.setItem(key, JSON.stringify(state))
+  })
+  await page.goto(base + '/laboratory/transformer-voltage')
+  await page.getByRole('heading', { name: 'Summary', exact: true }).waitFor()
+  await page.getByText('Voltage doubles.', { exact: true }).waitFor()
+  await button('Repeat experiment').click()
+  await page.getByText('Earlier attempt · synthetic readings', { exact: true }).waitFor()
   assert.deepEqual(errors, [])
 } finally { await browser.close() }

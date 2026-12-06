@@ -903,3 +903,7 @@ The final build passed lint, type-checking and Wrangler’s deployment dry run. 
 ### A · Verified baseline
 
 Phase 6 starts from main commit `bbf592d`, the merge of PR #11. The production homepage returned HTTP 200 and served the verified Phase 5 application bundle. The curriculum and asset audit confirmed five active and seven upcoming categories, 40 lessons, 26 equipment lessons, 14 standalone simulations and 29 GLBs. Phase 5 adds ten guided laboratories, 13 component assessments and five study pathways to the existing 24 calculator tools. Phase 6 work proceeds on `feature/phase-06-product-readiness`.
+
+### B · Seven-step laboratories
+
+All ten labs now separate concept review, prediction, equipment exploration, trial capture, analysis, explanation and assessment. A recorded trial keeps all parameter settings and its derived reading. The analysis view plots trial readings with an equivalent table. Repeat attempts and comparisons preserve existing completion and component scores. Earlier drafts resume at the corresponding step, and complete Phase 5 submissions with saved trials are available for comparison. Chromium verified all ten workflows, reduced-motion fallback, reload, repeat and Phase 5 migration.

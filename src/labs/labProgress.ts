@@ -1,22 +1,30 @@
 import type { Score } from '../courses/types'
 
 export type LabDraft = {
+  workflow: 2
   step: number
   values: number[]
   prediction: string
+  analysis: string
   reflection: string
   samples: number[][]
   interpretation?: number
 }
+export type LabAttempt = { draft: LabDraft; result: Score & { at: number } }
 export type LabRecord = {
   draft?: LabDraft
   result?: Score & { at: number }
   component?: Score & { at: number }
+  attempts?: LabAttempt[]
   updatedAt?: number
 }
 export type LabProgress = Record<string, LabRecord>
 
-export const emptyDraft = (values: number[]): LabDraft => ({ step: 0, values, prediction: '', reflection: '', samples: [] })
+export const labSteps = ['Understand', 'Predict', 'Explore', 'Collect', 'Analyze', 'Explain', 'Assessment', 'Summary'] as const
+export const summaryStep = labSteps.length - 1
+export const attemptLimit = 50
+export const emptyDraft = (values: number[]): LabDraft =>
+  ({ workflow: 2, step: 0, values, prediction: '', analysis: '', reflection: '', samples: [] })
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && !Array.isArray(value)
 const text = (value: unknown) => typeof value === 'string' ? value.slice(0, 1500) : ''
@@ -34,19 +42,32 @@ function readScore(value: unknown): LabRecord['result'] {
   }
 }
 
+function readDraft(draft: unknown): LabDraft | undefined {
+  if (!isRecord(draft) || !numbers(draft.values)) return
+  const step = typeof draft.step === 'number' && Number.isInteger(draft.step) ? draft.step : 0
+  return {
+    workflow: 2, values: draft.values,
+    step: draft.workflow === 2 ? Math.max(0, Math.min(summaryStep, step)) : [1, 3, 5, 6, summaryStep][step] ?? 0,
+    prediction: text(draft.prediction), analysis: text(draft.analysis), reflection: text(draft.reflection),
+    samples: Array.isArray(draft.samples) ? draft.samples.filter(numbers).slice(0, 6) : [],
+    interpretation: typeof draft.interpretation === 'number' && Number.isInteger(draft.interpretation) &&
+      draft.interpretation >= 0 && draft.interpretation <= 2 ? draft.interpretation : undefined,
+  }
+}
+
 export function parseLabProgress(value: unknown): LabProgress {
   if (!isRecord(value)) return {}
   return Object.fromEntries(Object.entries(value).slice(0, 100).flatMap(([id, entry]) => {
     if (!/^[a-z][a-z0-9-]{2,79}$/.test(id) || !isRecord(entry)) return []
-    const { draft } = entry
-    const saved = isRecord(draft) && numbers(draft.values) ? {
-      values: draft.values,
-      step: typeof draft.step === 'number' && Number.isInteger(draft.step) ? Math.max(0, Math.min(4, draft.step)) : 0,
-      prediction: text(draft.prediction), reflection: text(draft.reflection),
-      samples: Array.isArray(draft.samples) ? draft.samples.filter(numbers).slice(0, 6) : [],
-      interpretation: typeof draft.interpretation === 'number' && Number.isInteger(draft.interpretation) &&
-        draft.interpretation >= 0 && draft.interpretation <= 2 ? draft.interpretation : undefined,
-    } : undefined
-    return [[id, { draft: saved, result: readScore(entry.result), component: readScore(entry.component), updatedAt: date(entry.updatedAt) }]]
+    const draft = readDraft(entry.draft)
+    const result = readScore(entry.result)
+    const attempts = Array.isArray(entry.attempts) ? entry.attempts.slice(-attemptLimit).flatMap(item => {
+      if (!isRecord(item)) return []
+      const saved = readDraft(item.draft)
+      const score = readScore(item.result)
+      return saved?.step === summaryStep && score ? [{ draft: saved, result: score }] : []
+    }) : []
+    if (!attempts.length && draft?.step === summaryStep && result) attempts.push({ draft, result })
+    return [[id, { draft, result, attempts, component: readScore(entry.component), updatedAt: date(entry.updatedAt) }]]
   }))
 }
