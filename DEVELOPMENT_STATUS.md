@@ -688,3 +688,13 @@ The `/learn/battery-energy-storage-concepts` lesson uses a rack-mounted teaching
 The 703,524-byte GLB contains 25 selectable meshes, 25,036 triangles, 16 materials and three clips. The Battery Energy Storage Concepts folder contains the editable master, three studio renders and six numbered backups. The exported model passed independent Blender re-import.
 
 Desktop and mobile Chromium verified the three poses, energy readings, animated transfer, viewer controls and fallback images. The assessment, browser-local progress, ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `62e6741`.
+
+### C1 — Digital panel voltmeter
+
+The `/learn/voltmeter` lesson uses a painted panel instrument with an inset display, membrane buttons, vented cover, conditioning group and conversion package. All four original synthetic samples update the embedded screen and accessible readout. The cutaway animation follows a virtual reading through the measurement stages.
+
+The 687,284-byte GLB contains 12 selectable components, 24,712 triangles, 15 materials and three animation clips. The Voltmeter asset folder contains the Blender master, the three studio renders and backups through v010. Earlier exports and studio previews are retained in the visual review backups.
+
+Blender re-import and multi-angle visual inspection passed. Desktop and mobile Chromium verified all four readings, the screen update, three poses, operating animation and fallback previews. The original assessment and local progress passed, along with ESLint, TypeScript, the production build and the Wrangler dry run.

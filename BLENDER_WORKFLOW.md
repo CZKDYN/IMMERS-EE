@@ -20,6 +20,8 @@ Store the running progress log and asset inventory in `C:\Users\Tiel\Downloads\T
 
 For the Phase 2 substation lesson, use the overview GLB for the three-stage transfer path. The current transformer, voltage transformer and disconnect switch share that lesson and assessment. They load individually when selected. Keep the existing distribution transformer lesson and its native asset as the detailed distribution study.
 
+For instrument models, give the display its own component ID and origin on the viewing face. The shared GLB viewer can mount a canvas texture on that node, so a synthetic reading follows the display through camera movement and the three model poses. Keep an equivalent accessible reading alongside the viewer and preserve a representative reading in the offline studio previews. Verify that the web screen sits in front of the static lettering.
+
 On resume, use the asset inventory and the remote branch tip to establish the last checkpoint. A saved export or a packaged runtime asset may still need browser validation and a commit. Re-import the existing export before considering any modeling changes. Preserve earlier geometry and renders in a numbered backup when a visual correction requires a revised export.
 
 ## Curriculum scope

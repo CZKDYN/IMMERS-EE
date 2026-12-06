@@ -44,6 +44,8 @@ const assets = {
     component: 'runner', slider: 'Relative water flow', hydroControl: true },
   'battery-energy-storage-concepts': { name: 'Battery storage cabinet', slug: 'battery-energy-storage-concepts',
     component: 'cells', storageControl: true },
+  voltmeter: { name: 'Voltmeter', slug: 'voltmeter', component: 'digitizer',
+    reading: { control: 'Synthetic voltage sample', values: ['1.50 V', '2.80 V', '4.20 V', '5.10 V'] } },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -155,6 +157,25 @@ try {
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
       assert.ok(!pausedBalance.equals(await canvas.screenshot()), 'the energy indicator changes during replay')
       await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    } else if (asset.reading) {
+      const readout = page.getByRole('img', { name: asset.name + ' synthetic reading' })
+      await button('Assembled').click()
+      await options.selectOption('display')
+      await readout.getByText(asset.reading.values[0], { exact: true }).waitFor()
+      await canvas.scrollIntoViewIfNeeded()
+      const initialReadout = await canvas.screenshot()
+      for (const [index, reading] of asset.reading.values.entries()) {
+        await page.getByLabel(asset.reading.control).selectOption(String(index))
+        await readout.getByText(reading, { exact: true }).waitFor()
+      }
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+      await canvas.scrollIntoViewIfNeeded()
+      observedFrame = await canvas.screenshot()
+      assert.ok(!initialReadout.equals(observedFrame), 'the mounted instrument screen changes with the selected sample')
+      await button('Play operating animation').click()
+      await options.locator('option[value="signal_marker"]').waitFor({ state: 'attached' })
+      assert.equal(await button('Cutaway').getAttribute('aria-pressed'), 'true')
+      await button('Pause operating animation').click()
     } else if (asset.stageParts) {
       const stage = page.getByLabel(asset.stageControl)
       for (const value of [1, 2, 0, 1]) {

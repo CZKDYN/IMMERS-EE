@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "voltmeter",
+  "lessonRoute": "/learn/voltmeter",
+  "title": "Voltmeter",
+  "modelFile": "voltmeter.glb",
+  "editableFile": "voltmeter.blend",
+  "rootNodeName": "ImmersEE Voltmeter",
+  "operation": {
+    "clip": "Synthetic potential-difference signal",
+    "visibility": [
+      "signal_marker"
+    ],
+    "state": "cutaway",
+    "description": "Follow the virtual sample from conditioning through digitizing to the readout. The trace shows information flow through the teaching model."
+  },
+  "obscuredInAssembled": [
+    "board",
+    "digitizer",
+    "conditioning"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Digital Panel Voltmeter",
+        "frame": 1,
+        "camera": "Camera | Assembled.022"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "bezel",
+        "board",
+        "buttons",
+        "conditioning",
+        "cover",
+        "digitizer",
+        "display",
+        "feet",
+        "housing",
+        "shield"
+      ],
+      "callouts": [
+        "display",
+        "bezel",
+        "buttons",
+        "cover",
+        "feet"
+      ],
+      "cameraHint": {
+        "position": [
+          5.9557600021362305,
+          7.5033135414123535,
+          14.012779235839844
+        ],
+        "target": [
+          -0.044240210205316544,
+          1.003313660621643,
+          0.01277877390384674
+        ],
+        "verticalSpan": 3.4926744670402714
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Digital Panel Voltmeter",
+        "frame": 95,
+        "camera": "Camera | Exploded.022"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "bezel",
+        "board",
+        "buttons",
+        "conditioning",
+        "cover",
+        "digitizer",
+        "display",
+        "feet",
+        "housing",
+        "shield"
+      ],
+      "callouts": [
+        "display",
+        "cover",
+        "board",
+        "digitizer",
+        "conditioning",
+        "bezel"
+      ],
+      "cameraHint": {
+        "position": [
+          6.328499794006348,
+          10.462060928344727,
+          13.558026313781738
+        ],
+        "target": [
+          -0.27150002121925354,
+          1.4620609283447266,
+          0.05802612379193306
+        ],
+        "verticalSpan": 4.820467309253972
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Digital Panel Voltmeter Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.022"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "board",
+        "conditioning",
+        "digitizer",
+        "display",
+        "feet",
+        "section_housing",
+        "shield"
+      ],
+      "callouts": [
+        "display",
+        "board",
+        "digitizer",
+        "conditioning",
+        "section_housing"
+      ],
+      "cameraHint": {
+        "position": [
+          7.6083760261535645,
+          15.999812126159668,
+          9.731643676757812
+        ],
+        "target": [
+          0.02952614054083824,
+          0.9595076441764832,
+          -0.03716661408543587
+        ],
+        "verticalSpan": 3.569893709043177
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "bezel",
+      "nodeName": "VM | Beveled front bezel",
+      "educationalLabel": "Beveled front bezel",
+      "description": "The face frame protects the edges of the display and supports the teaching controls.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.05,
+          0.7082500166893005
+        ],
+        "exploded": [
+          0.029999999329447746,
+          0.8299999237060547,
+          1.6682500839233398
+        ],
+        "cutaway": [
+          0,
+          1.05,
+          0.7082500166893005
+        ]
+      }
+    },
+    {
+      "componentId": "board",
+      "nodeName": "VM | Synthetic measurement board",
+      "educationalLabel": "Synthetic measurement board",
+      "description": "The board organizes the conceptual path between sensing, digitizing and the display.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.93,
+        0.048,
+        0.39
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.80425,
+          -0.027000000000000024
+        ],
+        "exploded": [
+          0.49,
+          1.29425,
+          -0.517
+        ],
+        "cutaway": [
+          0,
+          0.80425,
+          -0.027000000000000024
+        ]
+      }
+    },
+    {
+      "componentId": "buttons",
+      "nodeName": "VM | Front membrane buttons",
+      "educationalLabel": "Front membrane buttons",
+      "description": "The keys represent common front-panel controls. The lesson menu selects the virtual data.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.8785000000000001,
+          0.539,
+          0.7985
+        ],
+        "exploded": [
+          1.7285,
+          0.6890000000000001,
+          1.8485
+        ],
+        "cutaway": [
+          0.8785000000000001,
+          0.539,
+          0.7985
+        ]
+      }
+    },
+    {
+      "componentId": "conditioning",
+      "nodeName": "VM | Input conditioning group",
+      "educationalLabel": "Input conditioning group",
+      "description": "The group represents the stage that makes an abstract voltage reading suitable for conversion.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.31,
+        0.07,
+        0.18
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.7708123202323913,
+          0.9265000348091126,
+          -0.021499999403953557
+        ],
+        "exploded": [
+          -1.7808123202323913,
+          1.8265000348091127,
+          -0.3514999994039536
+        ],
+        "cutaway": [
+          -0.7708123202323913,
+          0.9265000348091126,
+          -0.021499999403953557
+        ]
+      }
+    },
+    {
+      "componentId": "cover",
+      "nodeName": "VM | Vented top cover",
+      "educationalLabel": "Vented top cover",
+      "description": "The removable cover surrounds the measurement electronics.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.7612500081062317,
+          -0.05800000000000005
+        ],
+        "exploded": [
+          0.21,
+          2.9312500081062316,
+          -0.278
+        ],
+        "cutaway": [
+          0,
+          1.7612500081062317,
+          -0.05800000000000005
+        ]
+      }
+    },
+    {
+      "componentId": "digitizer",
+      "nodeName": "VM | Digital conversion package",
+      "educationalLabel": "Digital conversion package",
+      "description": "This block represents conversion to a number that the voltage display can present.",
+      "group": "measurement",
+      "groupLabel": "Conceptual measurement stages",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.16,
+        0.12,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.657,
+          0.917,
+          -0.014000000000000012
+        ],
+        "exploded": [
+          1.5470000000000002,
+          1.993,
+          -0.304
+        ],
+        "cutaway": [
+          0.657,
+          0.917,
+          -0.014000000000000012
+        ]
+      }
+    },
+    {
+      "componentId": "display",
+      "nodeName": "VM | Recessed voltage display",
+      "educationalLabel": "Recessed voltage display",
+      "description": "The readout presents the selected synthetic voltage sample in volts.",
+      "group": "front",
+      "groupLabel": "Display and controls",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.65,
+        0.16,
+        0.032
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.155,
+          0.829
+        ],
+        "exploded": [
+          -0.68,
+          1.795,
+          1.579
+        ],
+        "cutaway": [
+          0,
+          1.155,
+          0.829
+        ]
+      }
+    },
+    {
+      "componentId": "feet",
+      "nodeName": "VM | Isolation feet and support plate",
+      "educationalLabel": "Isolation feet and support plate",
+      "description": "The soft feet stabilize the fictional tabletop demonstration unit.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.10425000000000001,
+          -0.061
+        ],
+        "exploded": [
+          0,
+          -0.12575,
+          -0.251
+        ],
+        "cutaway": [
+          0,
+          0.10425000000000001,
+          -0.061
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "VM | Painted panel-meter chassis",
+      "educationalLabel": "Painted panel-meter chassis",
+      "description": "The painted chassis supports the display and the conceptual sensing boards.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.9384999999999999,
+          -0.05149999999999999
+        ],
+        "exploded": [
+          -0.29,
+          0.9184999999999999,
+          -0.7215
+        ],
+        "cutaway": [
+          0,
+          0.9384999999999999,
+          -0.05149999999999999
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "VM | Sectioned chassis",
+      "educationalLabel": "Sectioned chassis",
+      "description": "The painted chassis supports the display and the conceptual sensing boards.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.9384999999999999,
+          -0.05149999999999999
+        ],
+        "exploded": [
+          0,
+          0.9384999999999999,
+          -0.05149999999999999
+        ],
+        "cutaway": [
+          0,
+          0.9384999999999999,
+          -0.05149999999999999
+        ]
+      }
+    },
+    {
+      "componentId": "shield",
+      "nodeName": "VM | Vented rear shield",
+      "educationalLabel": "Vented rear shield",
+      "description": "The back shield protects the internal signal-processing area.",
+      "group": "enclosure",
+      "groupLabel": "Housing and supports",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.964,
+          -0.8697499916553497
+        ],
+        "exploded": [
+          0.36,
+          1.464,
+          -1.4997499916553498
+        ],
+        "cutaway": [
+          0,
+          0.964,
+          -0.8697499916553497
+        ]
+      }
+    },
+    {
+      "componentId": "signal_marker",
+      "nodeName": "VM | Conceptual data tracer",
+      "educationalLabel": "Conceptual data tracer",
+      "description": "The animated marker links the conceptual measurement stages.",
+      "group": "field",
+      "groupLabel": "Teaching overlay",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.0059999749064445496,
+        2.9802322387695312e-8,
+        -7.450580596923828e-9
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -1.12,
+          1.09,
+          0.26
+        ],
+        "exploded": [
+          -1.12,
+          1.09,
+          0.26
+        ],
+        "cutaway": [
+          -1.12,
+          1.09,
+          0.26
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 687284,
+    "componentNodes": 12,
+    "triangles": 24712,
+    "materials": 15
+  }
+}

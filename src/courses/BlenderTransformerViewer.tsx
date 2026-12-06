@@ -9,6 +9,7 @@ import {
   type Playback, type TransformerScene, type ViewerLighting,
 } from './transformerScene'
 import './transformer.css'
+import type { InstrumentScreenMount, InstrumentScreenReading } from './instrumentScreen'
 
 const poses = [{ id: 'assembled', label: 'Assembled', Icon: PanelTop }, { id: 'exploded', label: 'Exploded', Icon: Blend },
   { id: 'cutaway', label: 'Cutaway', Icon: PanelTop }] as const
@@ -23,6 +24,7 @@ export type EquipmentViewerAsset = {
   defaultParts: Record<TransformerPose, string>
   defaultLabel?: string
   initialPose?: TransformerPose
+  screenMount?: InstrumentScreenMount
 }
 type AssetViewerProps = {
   diagram?: (selected: string, pose: TransformerPose) => ReactNode
@@ -33,10 +35,11 @@ type AssetViewerProps = {
   requestedPose?: TransformerPose
   onPoseChange?: (pose: TransformerPose) => void
   operationSample?: { seconds: number; visible: readonly string[]; rotationsX?: Readonly<Record<string, number>> }
+  screenReading?: InstrumentScreenReading
 }
 
 export default function BlenderTransformerViewer({ diagram, asset, initialPart, selectionRequest, onPart,
-  requestedPose, onPoseChange, operationSample }: AssetViewerProps) {
+  requestedPose, onPoseChange, operationSample, screenReading }: AssetViewerProps) {
   const inspector = useRef<HTMLElement>(null)
   const host = useRef<HTMLDivElement>(null)
   const labels = useRef<HTMLDivElement>(null)
@@ -92,7 +95,7 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
     const abort = new AbortController()
     createTransformerScene({ host: host.current, labels: labels.current, manifest, signal: abort.signal,
       progress: setProgress, select, playback: setPlayback, contextLost: () => setLoadState('fallback'), base,
-      canvasLabel: asset ? `Interactive ${equipmentName}` : undefined })
+      canvasLabel: asset ? `Interactive ${equipmentName}` : undefined, screenMount: asset?.screenMount })
       .then(scene => {
         if (abort.signal.aborted) { scene.dispose(); return }
         renderer.current = scene
@@ -112,6 +115,9 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
   useEffect(() => { if (ready) renderer.current?.setLabels(labelsShown) }, [labelsShown, ready])
   useEffect(() => { if (ready) renderer.current?.setLighting(theme) }, [theme, ready])
   useEffect(() => { if (ready) renderer.current?.setOperating(operating) }, [operating, ready])
+  useEffect(() => {
+    if (ready && screenReading) renderer.current?.setScreen(screenReading)
+  }, [ready, screenReading])
   useEffect(() => {
     if (ready && operationSample) {
       renderer.current?.sampleOperation(operationSample.seconds, operationSample.visible, operationSample.rotationsX)
