@@ -13,8 +13,9 @@ function Lab({activity}: {activity: Activity}) {
   const [playing, play] = useState(false)
   const [time, setTime] = useState(0)
   const [revision, resetView] = useState(0)
+  const canAnimate = activity.timed && (activity.animateWhen?.(values) ?? true)
   useEffect(() => {
-    if (!playing) return
+    if (!playing || !canAnimate) return
     let last = performance.now()
     const timer = window.setInterval(() => {
       const now = performance.now()
@@ -23,7 +24,7 @@ function Lab({activity}: {activity: Activity}) {
       setTime(t => t + dt)
     }, 80)
     return () => clearInterval(timer)
-  }, [playing])
+  }, [canAnimate, playing])
   function reset() {
     play(false)
     setTime(0)
@@ -36,12 +37,12 @@ function Lab({activity}: {activity: Activity}) {
   const View = activity.View
   return <section className="learning-card lab" aria-label="Interactive laboratory" data-activity={activity.id}>
     <h2>Interactive {activity.mode === '3D' ? 'model' : 'simulation'}</h2>
-    <div className="lab-controls">{activity.controls.map((c,i) => <label key={c.label}>{c.label}
+    <div className="lab-controls">{activity.controls.map((c,i) => (!c.visibleWhen || c.visibleWhen(values)) && <label key={c.label}>{c.label}
       {c.choices ? <select value={values[i]} onChange={e => change(i, +e.target.value)}>{c.choices.map((name,j) => <option key={name} value={j}>{name}</option>)}</select>
       : <><input type="range" min={c.min} max={c.max} step={c.step} value={values[i]} onChange={e=>change(i,+e.target.value)}/><span>{values[i]} {c.unit}</span></>}
     </label>)}</div>
     <Suspense fallback={<p>Loading visualization…</p>}><View key={revision} values={values} time={time} changeValue={change}/></Suspense>
-    <div className="hero-actions">{activity.timed && <button className="button secondary" onClick={()=>play(!playing)}>{playing ? 'Pause' : 'Play'}</button>}
+    <div className="hero-actions">{canAnimate && <button className="button secondary" onClick={()=>play(!playing)}>{playing ? 'Pause' : 'Play'}</button>}
     <button className="button secondary" onClick={reset}>Reset activity</button></div>
   </section>
 }

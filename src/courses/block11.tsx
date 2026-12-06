@@ -1,5 +1,6 @@
 import { lazy } from 'react'
-import { Plot } from './graphics'
+import { fmt, Plot } from './graphics'
+import SystemStudyReadout from './SystemStudyReadout'
 import type { ActivityProps } from './types'
 
 export const DistributionTransformer = lazy(() => import('./DistributionTransformerViewer'))
@@ -10,6 +11,8 @@ const modeNotes = [
   'A smaller third harmonic adds three oscillations per fundamental cycle. The result changes shape and still repeats at the fundamental period.',
   'The measured trace falls to zero for the interruption window while the reference remains sinusoidal.',
 ]
+const examples = ['Reference sine', 'Voltage dip', 'Third harmonic', 'Interruption']
+const eventWindows = ['Entire trace', '0.75–1.75 cycles', 'Entire trace', '0.75–1.75 cycles']
 
 export function PowerQuality({ values: [mode], time }: ActivityProps) {
   const reference = (x: number) => Math.sin(2*Math.PI*x)
@@ -21,7 +24,17 @@ export function PowerQuality({ values: [mode], time }: ActivityProps) {
     }
     return reference(x)
   }
-  return <Plot label="Power quality waveform comparison" xLabel="Elapsed fundamental cycles" yLabel="Voltage (pu)"
-    xMax={3} yMin={-1.5} yMax={1.5} fn={measured} second={reference} marker={(time*0.75)%3}
-    summary={'Blue solid is measured. Teal dashed is the ideal reference. '+modeNotes[mode]}/>
+  const cursor = (time*0.75)%3
+  return <>
+    <Plot label="Power quality waveform comparison" xLabel="Elapsed fundamental cycles" yLabel="Voltage (pu)"
+      xMax={3} yMin={-1.5} yMax={1.5} fn={measured} second={reference} marker={cursor}
+      comparisonWindow={mode === 1 || mode === 3 ? [.75, 1.75] : undefined}
+      summary={'The solid trace is measured. The dashed trace is the ideal reference. '+modeNotes[mode]}/>
+    <SystemStudyReadout title="Waveform comparison" metrics={[
+      { label: 'Example', value: examples[mode], emphasis: true },
+      { label: 'Comparison interval', value: eventWindows[mode] },
+      { label: 'Measured at cursor', value: fmt(measured(cursor)) + ' pu' },
+      { label: 'Reference at cursor', value: fmt(reference(cursor)) + ' pu' },
+    ]} />
+  </>
 }

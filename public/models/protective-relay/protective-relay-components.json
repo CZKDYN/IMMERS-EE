@@ -1,0 +1,623 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "protective-relay",
+  "lessonRoute": "/learn/protective-relays",
+  "title": "Protective relay",
+  "modelFile": "protective-relay.glb",
+  "editableFile": "protective-relay.blend",
+  "rootNodeName": "ImmersEE Protective Relay",
+  "operation": {
+    "clip": "Observer-to-response signal",
+    "visibility": [
+      "signal"
+    ],
+    "state": "cutaway",
+    "description": "The dot travels only through sensing in the reference case and across all three electronics stages in the recognized-event case."
+  },
+  "obscuredInAssembled": [
+    "sense",
+    "decision",
+    "response",
+    "backplane"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Panel-Mounted Protective Relay",
+        "frame": 1,
+        "camera": "Camera | Assembled.010"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "backplane",
+        "base",
+        "decision",
+        "display",
+        "face",
+        "housing",
+        "indicators",
+        "inputs",
+        "outputs",
+        "response",
+        "sense",
+        "standoffs"
+      ],
+      "callouts": [
+        "housing",
+        "face",
+        "display",
+        "indicators",
+        "inputs",
+        "outputs"
+      ],
+      "cameraHint": {
+        "position": [
+          7.805913925170898,
+          7.487574100494385,
+          14.134770393371582
+        ],
+        "target": [
+          0.10591389983892441,
+          1.1875736713409424,
+          -0.06522901356220245
+        ],
+        "verticalSpan": 4.091981009739201
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Panel-Mounted Protective Relay",
+        "frame": 95,
+        "camera": "Camera | Exploded.010"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "backplane",
+        "base",
+        "decision",
+        "display",
+        "face",
+        "housing",
+        "indicators",
+        "inputs",
+        "outputs",
+        "response",
+        "sense",
+        "standoffs"
+      ],
+      "callouts": [
+        "sense",
+        "decision",
+        "response",
+        "backplane",
+        "display",
+        "housing",
+        "inputs",
+        "outputs"
+      ],
+      "cameraHint": {
+        "position": [
+          5.5512166023254395,
+          11.466036796569824,
+          15.109282493591309
+        ],
+        "target": [
+          0.05121675506234169,
+          2.3660366535186768,
+          0.3092821538448334
+        ],
+        "verticalSpan": 6.701197484644448
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Panel-Mounted Protective Relay Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.010"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "backplane",
+        "base",
+        "decision",
+        "inputs",
+        "outputs",
+        "response",
+        "section_housing",
+        "sense",
+        "standoffs"
+      ],
+      "callouts": [
+        "sense",
+        "decision",
+        "response",
+        "backplane",
+        "inputs",
+        "outputs",
+        "section_housing"
+      ],
+      "cameraHint": {
+        "position": [
+          7.239099025726318,
+          10.593255996704102,
+          14.322763442993164
+        ],
+        "target": [
+          0.13909897208213806,
+          1.1932555437088013,
+          -0.07723648101091385
+        ],
+        "verticalSpan": 4.440302860446092
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "backplane",
+      "nodeName": "PR | Internal signal backplane",
+      "educationalLabel": "Internal signal backplane",
+      "description": "The board interconnects illustrate the flow of information inside the relay.",
+      "group": "electrical",
+      "groupLabel": "Signal stages and I/O",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.32,
+          -0.9504999828338623
+        ],
+        "exploded": [
+          0.1599999964237213,
+          3.5500001907348633,
+          -2.560500144958496
+        ],
+        "cutaway": [
+          0,
+          1.32,
+          -0.9504999828338623
+        ]
+      }
+    },
+    {
+      "componentId": "base",
+      "nodeName": "PR | Folded steel chassis base",
+      "educationalLabel": "Folded steel chassis base",
+      "description": "The chassis holds the circuit boards and connectors in place.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.1727500058412552,
+          -0.11299999999999999
+        ],
+        "exploded": [
+          0,
+          0.1727500058412552,
+          -0.11299999999999999
+        ],
+        "cutaway": [
+          0,
+          0.1727500058412552,
+          -0.11299999999999999
+        ]
+      }
+    },
+    {
+      "componentId": "decision",
+      "nodeName": "PR | Decision logic board",
+      "educationalLabel": "Decision logic board",
+      "description": "This central stage recognizes the fictional event and enables a response signal.",
+      "group": "electrical",
+      "groupLabel": "Signal stages and I/O",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.07,
+        0.25,
+        0.29
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.0745,
+          -0.125
+        ],
+        "exploded": [
+          0,
+          4.2845001220703125,
+          -0.04500000178813934
+        ],
+        "cutaway": [
+          0,
+          1.0745,
+          -0.125
+        ]
+      }
+    },
+    {
+      "componentId": "display",
+      "nodeName": "PR | Status display glass",
+      "educationalLabel": "Status display glass",
+      "description": "The example screen is a read-only illustration of signal observation.",
+      "group": "electrical",
+      "groupLabel": "Signal stages and I/O",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.18900000000000006,
+          1.503,
+          1.48125
+        ],
+        "exploded": [
+          -2.0989999771118164,
+          3.052999973297119,
+          3.03125
+        ],
+        "cutaway": [
+          -0.18900000000000006,
+          1.503,
+          1.48125
+        ]
+      }
+    },
+    {
+      "componentId": "face",
+      "nodeName": "PR | Front fascia and identification",
+      "educationalLabel": "Front fascia and identification",
+      "description": "The fascia groups the read-only status display and protective monitoring indicators.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.2777499999999997,
+          1.3037500281333925
+        ],
+        "exploded": [
+          0,
+          2.0077500343322754,
+          2.663750171661377
+        ],
+        "cutaway": [
+          0,
+          1.2777499999999997,
+          1.3037500281333925
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "PR | Folded metal enclosure",
+      "educationalLabel": "Folded metal enclosure",
+      "description": "The protective shell covers and supports the signal electronics.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.86,
+        0.55,
+        0.04
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.2519999999999998,
+          -0.15799999999999992
+        ],
+        "exploded": [
+          -0.17000000178813934,
+          1.621999979019165,
+          -1.9079999923706055
+        ],
+        "cutaway": [
+          0,
+          1.2519999999999998,
+          -0.15799999999999992
+        ]
+      }
+    },
+    {
+      "componentId": "indicators",
+      "nodeName": "PR | Front status indicators",
+      "educationalLabel": "Front status indicators",
+      "description": "The face indicators identify three abstract steps of the lesson without settings.",
+      "group": "electrical",
+      "groupLabel": "Signal stages and I/O",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.03799996995925903,
+          1.2859999880790711,
+          1.492
+        ],
+        "exploded": [
+          1.9479999542236328,
+          2.636000156402588,
+          3.0219998359680176
+        ],
+        "cutaway": [
+          0.03799996995925903,
+          1.2859999880790711,
+          1.492
+        ]
+      }
+    },
+    {
+      "componentId": "inputs",
+      "nodeName": "PR | Observation terminal bank",
+      "educationalLabel": "Observation terminal bank",
+      "description": "The terminal group represents a boundary for conceptual information signals.",
+      "group": "electrical",
+      "groupLabel": "Signal stages and I/O",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.196,
+          1.3374999463558197,
+          -1.5590000314712524
+        ],
+        "exploded": [
+          -3.0759999752044678,
+          2.567500114440918,
+          -2.178999900817871
+        ],
+        "cutaway": [
+          -1.196,
+          1.3374999463558197,
+          -1.5590000314712524
+        ]
+      }
+    },
+    {
+      "componentId": "outputs",
+      "nodeName": "PR | Response terminal bank",
+      "educationalLabel": "Response terminal bank",
+      "description": "The terminal group represents a boundary for conceptual information signals.",
+      "group": "electrical",
+      "groupLabel": "Signal stages and I/O",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.14,
+          1.3374999463558197,
+          -1.5590000314712524
+        ],
+        "exploded": [
+          2.5799999237060547,
+          2.297499895095825,
+          -2.1989998817443848
+        ],
+        "cutaway": [
+          1.14,
+          1.3374999463558197,
+          -1.5590000314712524
+        ]
+      }
+    },
+    {
+      "componentId": "response",
+      "nodeName": "PR | Response signal board",
+      "educationalLabel": "Response signal board",
+      "description": "This board signals a response to a separate device. It does not interrupt the power circuit.",
+      "group": "electrical",
+      "groupLabel": "Signal stages and I/O",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.22,
+        0.24,
+        0.31
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.013,
+          1.0457499523162843,
+          -0.125
+        ],
+        "exploded": [
+          3.1630001068115234,
+          3.6357498168945312,
+          -0.20499999821186066
+        ],
+        "cutaway": [
+          1.013,
+          1.0457499523162843,
+          -0.125
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "PR | Sectioned metal chassis",
+      "educationalLabel": "Sectioned metal chassis",
+      "description": "The cutaway exposes the signal flow stages and their connectors.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.011750000000000038,
+          1.19,
+          -0.13924999999999987
+        ],
+        "exploded": [
+          -0.011750000000000038,
+          1.19,
+          -0.13924999999999987
+        ],
+        "cutaway": [
+          -0.011750000000000038,
+          1.19,
+          -0.13924999999999987
+        ]
+      }
+    },
+    {
+      "componentId": "sense",
+      "nodeName": "PR | Sensing input board",
+      "educationalLabel": "Sensing input board",
+      "description": "Sensing observes the conceptual input signal before the relay classifies it.",
+      "group": "electrical",
+      "groupLabel": "Signal stages and I/O",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.12,
+        0.22,
+        0.25
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.013,
+          1.0457499523162843,
+          -0.125
+        ],
+        "exploded": [
+          -3.132999897003174,
+          3.655749797821045,
+          -0.32499998807907104
+        ],
+        "cutaway": [
+          -1.013,
+          1.0457499523162843,
+          -0.125
+        ]
+      }
+    },
+    {
+      "componentId": "signal",
+      "nodeName": "PR | Signal marker",
+      "educationalLabel": "Signal marker",
+      "description": "Observations stay at sensing in the reference case. A recognized event is illustrated as a signal reaching response.",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        7.450580596923828e-9,
+        0.0005000308156013489,
+        7.450580596923828e-9
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -1.38,
+          1.62,
+          0.363
+        ],
+        "exploded": [
+          -1.38,
+          1.62,
+          0.363
+        ],
+        "cutaway": [
+          -1.38,
+          1.62,
+          0.363
+        ]
+      }
+    },
+    {
+      "componentId": "standoffs",
+      "nodeName": "PR | Circuit-board support standoffs",
+      "educationalLabel": "Circuit-board support standoffs",
+      "description": "The spacers hold each board clear of the chassis floor.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.5680000185966492,
+          -0.025000005960464478
+        ],
+        "exploded": [
+          0,
+          0.7580000185966491,
+          -0.025000005960464478
+        ],
+        "cutaway": [
+          0,
+          0.5680000185966492,
+          -0.025000005960464478
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 896476,
+    "componentNodes": 14,
+    "triangles": 33611,
+    "materials": 15
+  }
+}

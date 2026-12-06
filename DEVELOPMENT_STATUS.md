@@ -532,3 +532,105 @@ The registry exposes 40 lessons across Electrical Machines, Power Systems, Elect
 Chromium verified input response, reset, assessment and progress across all 40 active lessons, including the dedicated induction motor assessment. It also verified archived routes, search, mobile width, progress import and export, and all 24 calculators. Lint, TypeScript, Vite production build and Wrangler 4.171.0 dry run passed. A local Worker served direct lesson and quiz paths, the component manifest and the GLB with its expected MIME type. Shared Three.js code remains above Vite’s 600 kB advisory by about 3 kB minified. Physical-device performance and instructional expert review remain open.
 
 Phase 2 work is scoped in the inventory. The phase branch targets `main` for review.
+
+## Phase 2 — Electrical Protection and Power Systems
+
+`feature/blender-phase-02` starts from `main` at `9dfd906`, the merged Phase 1 baseline. Runtime registry inspection confirmed five active categories, seven Coming Soon categories, 40 active lessons and 26 equipment-based 3D lessons. Nine Blender integrations are present. Phase 2 covers 16 lessons, with six procedural equipment lessons to upgrade, nine scientific simulations to refine and the distribution transformer already verified. The current transformer, voltage transformer and disconnect switch will be study components in the existing substation lesson, with dedicated Blender assets.
+
+PR #6's hosted failure occurred after the site build, when the preview command rejected the missing Wrangler `previews` block. The one-file preview fix passed the hosted check in [PR #7](https://github.com/CZKDYN/IMMERS-EE/pull/7). Phase 2 carries the same verified preview configuration so its branch can run the hosted check.
+
+### A1 — Molded-case circuit breaker
+
+The existing `/learn/circuit-breakers` activity uses an original molded three-pole assembly with separately selectable fixed and moving contacts, terminal wells, insulating barriers, mechanical linkage and arc chambers. The normal and protective options synchronize the contact-bank clip, continuity marker and SVG readout. The simulation models the ideal gap.
+
+The 654,444-byte GLB contains 14 selectable nodes, 24,678 triangles and three clips. The local equipment folder includes the editable master, six numbered backups and the assembled, exploded and cutaway PNGs. Separate Blender re-import, desktop and mobile Chromium, all fallback views, assessment, progress, ESLint, TypeScript, production build and local Wrangler dry run passed.
+
+Pushed as `697cf3e`.
+
+### A2 — Ceramic cartridge fuse
+
+The `/learn/fuses` lesson uses an original ceramic cartridge with metallic ferrules, separately selectable element sections and a conceptual mineral filler. The existing selector changes the actual center-element geometry and the continuity diagram together. The 484,052-byte GLB contains 10 selectable nodes, 21,243 triangles and three clips, all verified through Blender re-import. The local master, six backups and three studio PNGs are in the Fuse equipment folder.
+
+The 1440 px and 390 px Chromium suites passed the visual-state switch, selection, camera controls and the WebGL-disabled preview of each state. Assessment and progress persistence, ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `8ef8d97`.
+
+### A3 — Panel-mounted protective relay
+
+The `/learn/protective-relays` lesson uses an original industrial chassis with a read-only face, terminal banks, board supports and separately selectable sensing, decision and response boards. The reference case keeps the marker in sensing. A recognized fictional event extends the same marker through decision to the response stage. The lesson retains its original distinction between a response signal and physical interruption.
+
+The 896,476-byte GLB contains 14 selectable nodes, 33,611 triangles and three clips. The local Blender master, numbered backups through v008 and assembled, exploded and cutaway PNGs include the improved board supports. Separate Blender re-import verified the named nodes and the signal animation.
+
+Desktop and mobile Chromium passed the lesson-driven motion, viewer controls and diagram fallback. Assessment, progress, lint, types, production build and Wrangler dry run passed. Pushed as `697a075`.
+
+### B1 — Top-core current transformer
+
+The existing `/learn/electrical-substations` lesson offers a **Current transformer** equipment study alongside its substation overview. The model exposes a one-turn primary conductor, steel toroidal core, copper secondary winding, sectioned porcelain column and secondary signal leads. The three study stages highlight the relevant part and animate the corresponding primary, magnetic or secondary path. The overview continues to use its existing energy path controls.
+
+The 916,320-byte GLB contains 14 selectable nodes, 36,472 triangles and three clips. The local Current Transformer folder contains the Blender master, numbered backups through v006, metadata, and three studio renders. Independent Blender re-import verified the exported equipment and animations.
+
+Desktop and mobile Chromium verified that the overview leaves the GLB unloaded, the stage selector moves the teaching marker and highlights each named part, and WebGL-disabled mode can display all three studio previews. The existing substation assessment, local progress, ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `624b7f3`.
+
+### B2 — Single-pole inductive voltage transformer
+
+The **Voltage transformer** study in `/learn/electrical-substations` adds an original ribbed steel tank and porcelain entrance. The cutaway exposes the laminated rectangular magnetic core, separate copper windings, core clamps, primary feedthrough and secondary sensing leads. The study traces the applied voltage, magnetic coupling and scaled secondary signal, with stage-specific component highlighting. The current transformer study and substation overview remain available through the same equipment selector.
+
+The 915,444-byte GLB contains 16 selectable meshes, 36,263 triangles, 16 materials and three clips. The local Voltage Transformer folder contains the Blender master, numbered backups through v006, metadata and three studio renders.
+
+Independent Blender re-import verified the exported meshes and clips. Desktop and mobile Chromium confirmed all three sensing stages, selection, model motion, studio mode controls and the three fallback images. The existing substation assessment, browser-local progress, lint, type-check, production build and Wrangler dry run passed.
+
+Pushed as `8f4db0b`.
+
+### B3 — Center-break disconnect switch
+
+The **Disconnect switch** study in `/learn/electrical-substations` uses a fictional single pole with two glazed support columns and separate contact arms. The connected study traces a continuous metal path. The visible-gap study pivots the two arms apart and synchronizes the same motion with a diagram. The cutaway exposes the mechanical drive shafts, gears and link.
+
+The 795,604-byte GLB contains 12 selectable meshes, 27,732 triangles, 14 materials and three clips. Separate Blender re-import passed, including both arm animation channels. The local Disconnect Switch folder includes the editable master, numbered Blender backups through v006, metadata and three studio PNGs.
+
+Desktop and mobile Chromium verified the contact geometry change, arm motion during playback, component selection, the studio modes and all three WebGL fallback images. The substation lesson assessment and browser-local progress passed, along with lint, type-check, production build and the local Wrangler dry run.
+
+Pushed as `e89f23a`.
+
+### C1 — Fictional electrical substation
+
+The `/learn/electrical-substations` overview uses a fictional teaching yard with selectable arrival and departure gantries, insulated buses, conductors, a voltage conversion transformer, sensing and isolation bays, and a separate teaching platform. The cutaway exposes the conversion transformer’s core and windings. The existing Arrival, Voltage conversion and Departure selector highlights the relevant component and moves the transfer marker through the matching stage.
+
+The native Blender master keeps full-detail original geometry and reuses appropriate source parts from the ImmersEE distribution transformer, voltage transformer and disconnect switch. The optimized GLB contains 17 selectable meshes and three clips. Selective simplification and shared materials reduced the export from 3,324,840 to 2,010,368 bytes, from 125,144 to 75,367 triangles and from 41 to 22 materials. The exploded view separates the center transformer and both windings above the site platform. The cutaway camera frames the transformer at a closer scale to reveal the core and windings.
+
+The final GLB passed independent Blender re-import. Desktop and mobile browser tests passed the three learning stages, selection, playback, fallback views, assessment and local progress. ESLint, TypeScript, production build and Wrangler dry run passed. The editable asset includes backups through v008 and the archived earlier exploded revision.
+
+Pushed as `f9c55ed`.
+
+### C2 — Lattice transmission tower and suspension insulators
+
+The existing `/learn/transmission-towers-and-insulators` lesson uses an original tapered suspension tower with galvanized legs, diagonal bracing, crossarms, individual porcelain suspension strings, clamps and shortened sagging conductor spans. The cutaway focuses on one suspension string and its fittings. The original overlay selector reveals qualitative electric-field curves and a trace that students can play and pause.
+
+The 1,786,488-byte GLB contains 14 selectable meshes, 64,620 triangles, nine materials and three clips. In the final revision the cutaway shows separate metal fittings divided by porcelain. The local Transmission Tower folder contains the editable Blender file, numbered source and export backups, component metadata and three studio PNGs.
+
+The final revision passed separate Blender re-import, desktop and mobile Chromium checks, all three WebGL fallback views, the existing assessment and local learning progress. ESLint, TypeScript, production build and Wrangler dry run passed.
+
+Pushed as `f9dd4b3`.
+
+### C3 — Polymer-housed surge arrester
+
+The `/learn/surge-protection-devices` lesson uses an original arrester with molded silicone sheds, a grading ring, distinct electrodes, fiberglass supports and a selectable metal-oxide disc stack. The existing trace scenario selector exposes the transient path in cutaway. The waveform cursor and GLB marker advance together while preserving the original normalized waveform functions and attenuation factor.
+
+The 846,444-byte GLB contains 12 selectable meshes, 33,263 triangles, ten materials and three clips. The local Surge Protection Device folder contains the native master, numbered backups, component metadata and three studio PNGs.
+
+Independent Blender re-import passed after recovery. Desktop and mobile Chromium confirmed that the trace scenario activates the cutaway overlay and playback moves the marker. All three WebGL fallback previews, the existing assessment, local progress, ESLint, TypeScript, the production build and the Wrangler dry run passed.
+
+Pushed as `8b8a784`. The [hosted Workers check for the equipment checkpoint](https://github.com/CZKDYN/IMMERS-EE/runs/146098685880) passed.
+
+### D — Scientific simulations and complete category coverage
+
+All five Power Systems simulations now expose responsive readouts tied to the selected study. Students can trace the four transfer stages, reconcile the fictional energy balance for different generation sources, compare normalized current and resistive loss, inspect assigned distribution shares, and compare reference and measured waveforms with event shading. All four Electrical Protection simulations add corresponding readouts for branch availability, bonding and ground reference, intended and unintended current paths, and coordination outcomes.
+
+An audit of the live lesson registry confirmed **40 active lessons, 26 equipment activities, 14 scientific activities, five active categories, and seven Coming Soon categories**. Across the MVP there are **15 verified Blender lesson routes**, plus three selectable substation studies. The two Phase 2 categories contain 16 lessons. The six refreshed equipment lessons and preserved distribution transformer cover all seven equipment routes. The remaining nine lessons now have reviewed scientific simulations. There is no additional equipment route to model for Phase 2.
+
+The final audit reopened every Phase 2 Blender master in background mode, re-imported all nine GLBs into isolated scenes and matched the runtime GLB hashes to the local exports. Chromium covered all 16 lesson activities, five-question assessments and browser-local progress. Desktop and mobile simulation checks exercised every scenario, the waveform comparisons, generation balance, distribution shares, transmission square-law loss and playback reset. The curriculum and progress suites, targeted WebGL regressions for the substation, arrester and preserved distribution transformer, ESLint, TypeScript, production build and the Wrangler dry run passed. [Lesson inventory](CURRICULUM_INVENTORY.md)
+
+Chromium used software WebGL and emulated touch. Physical-device performance, cross-browser validation and independent educational review remain open. The build retains Vite’s size advisory for the shared Three.js chunk. Phase 2 is on `feature/blender-phase-02` for owner review.
+
+Wrangler’s local Worker served direct and refreshed lesson and quiz URLs. The surge arrester’s GLB served as `model/gltf-binary` with its expected size and component metadata.

@@ -1,0 +1,618 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "transmission-tower",
+  "lessonRoute": "/learn/transmission-towers-and-insulators",
+  "title": "Transmission tower",
+  "modelFile": "transmission-tower.glb",
+  "editableFile": "transmission-tower.blend",
+  "rootNodeName": "ImmersEE Transmission Tower",
+  "operation": {
+    "clip": "Qualitative field trace",
+    "visibility": [
+      "field_curves",
+      "field_marker"
+    ],
+    "state": "cutaway",
+    "additionalStates": [
+      "assembled"
+    ],
+    "description": "Teal curves mark the region where a potential difference can produce an electric field. The moving tracer follows a qualitative curve."
+  },
+  "obscuredInAssembled": [],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Lattice Tower and Insulators",
+        "frame": 1,
+        "camera": "Camera | Assembled.015"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "bracing",
+        "clamps",
+        "focus_insulator",
+        "footings",
+        "insulators",
+        "legs",
+        "lower_arms",
+        "middle_arms",
+        "shield",
+        "spans",
+        "upper_arms"
+      ],
+      "callouts": [
+        "footings",
+        "legs",
+        "bracing",
+        "upper_arms",
+        "focus_insulator",
+        "spans",
+        "shield"
+      ],
+      "cameraHint": {
+        "position": [
+          14.092016220092773,
+          16.3216609954834,
+          17.360916137695312
+        ],
+        "target": [
+          0.09201657772064209,
+          5.821661949157715,
+          -0.4390830993652344
+        ],
+        "verticalSpan": 14.789517239826482
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Lattice Tower and Insulators",
+        "frame": 95,
+        "camera": "Camera | Exploded.015"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "bracing",
+        "clamps",
+        "focus_insulator",
+        "footings",
+        "insulators",
+        "legs",
+        "lower_arms",
+        "middle_arms",
+        "shield",
+        "spans",
+        "upper_arms"
+      ],
+      "callouts": [
+        "legs",
+        "bracing",
+        "middle_arms",
+        "insulators",
+        "focus_insulator",
+        "clamps",
+        "spans"
+      ],
+      "cameraHint": {
+        "position": [
+          13.430063247680664,
+          16.05376625061035,
+          17.229312896728516
+        ],
+        "target": [
+          0.4300635755062103,
+          6.353766441345215,
+          -0.7706866264343262
+        ],
+        "verticalSpan": 15.903781448922507
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Lattice Tower and Insulators Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.015"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "bracing",
+        "clamps",
+        "footings",
+        "insulators",
+        "legs",
+        "lower_arms",
+        "middle_arms",
+        "section_insulator",
+        "shield",
+        "spans",
+        "upper_arms"
+      ],
+      "callouts": [
+        "section_insulator",
+        "field_curves",
+        "field_marker"
+      ],
+      "cameraHint": {
+        "position": [
+          8.7865629196167,
+          10.586529731750488,
+          10.020374298095703
+        ],
+        "target": [
+          3.186563014984131,
+          6.98652982711792,
+          0.020373987033963203
+        ],
+        "verticalSpan": 2.312375288184096
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "bracing",
+      "nodeName": "TT | Diagonal web bracing",
+      "educationalLabel": "Diagonal web bracing",
+      "description": "Cross-bracing stiffens the lattice. The tower supports electrical conductors mechanically.",
+      "group": "structure",
+      "groupLabel": "Mechanical structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.38,
+        -0.48,
+        0.43
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          5.373707741498947,
+          0
+        ],
+        "exploded": [
+          0,
+          5.723707741498947,
+          -1.53
+        ],
+        "cutaway": [
+          0,
+          5.373707741498947,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "clamps",
+      "nodeName": "TT | Suspension clamps and spacers",
+      "educationalLabel": "Suspension clamps and spacers",
+      "description": "The hardware holds the conductor bundle to the insulator string.",
+      "group": "conductors",
+      "groupLabel": "Conductor and fittings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          5.809428166169761,
+          0
+        ],
+        "exploded": [
+          0.45,
+          5.299428166169761,
+          -0.32
+        ],
+        "cutaway": [
+          0,
+          5.809428166169761,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "field_curves",
+      "nodeName": "TT | Qualitative insulation field",
+      "educationalLabel": "Qualitative insulation field",
+      "description": "The curves mark a region where a potential difference can produce an electric field.",
+      "group": "field",
+      "groupLabel": "Conceptual field overlay",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          3.149999976158142,
+          7.000002145767212,
+          0.23991717398166656
+        ],
+        "exploded": [
+          3.149999976158142,
+          7.000002145767212,
+          0.23991717398166656
+        ],
+        "cutaway": [
+          3.149999976158142,
+          7.000002145767212,
+          0.23991717398166656
+        ]
+      }
+    },
+    {
+      "componentId": "field_marker",
+      "nodeName": "TT | Field trace",
+      "educationalLabel": "Conceptual field trace",
+      "description": "The tracer follows the outer qualitative curve around the selected porcelain string.",
+      "group": "field",
+      "groupLabel": "Conceptual field overlay",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        -1.5273690223693848e-7,
+        3.725290298461914e-9
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          3.25,
+          7.66,
+          0.2
+        ],
+        "exploded": [
+          3.25,
+          7.66,
+          0.2
+        ],
+        "cutaway": [
+          3.25,
+          7.66,
+          0.2
+        ]
+      }
+    },
+    {
+      "componentId": "focus_insulator",
+      "nodeName": "TT | Study suspension insulator",
+      "educationalLabel": "Study suspension insulator",
+      "description": "The glazed discs support the phase conductor and oppose conduction through the string.",
+      "group": "insulation",
+      "groupLabel": "Suspension insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.068,
+        0.06,
+        0.13
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          3.15,
+          6.9629998207092285,
+          0
+        ],
+        "exploded": [
+          4.01,
+          7.162999820709229,
+          0.85
+        ],
+        "cutaway": [
+          3.15,
+          6.9629998207092285,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "footings",
+      "nodeName": "TT | Concrete pedestal foundations",
+      "educationalLabel": "Concrete pedestal foundations",
+      "description": "The four foundations support the lattice structure and transfer its loads to the ground.",
+      "group": "structure",
+      "groupLabel": "Mechanical structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.24800000035762787,
+          0
+        ],
+        "exploded": [
+          0,
+          0.24800000035762787,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.24800000035762787,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "insulators",
+      "nodeName": "TT | Other suspension insulator strings",
+      "educationalLabel": "Other suspension insulator strings",
+      "description": "The strings carry the conductor load while electrically separating the steel crossarms from the phase conductors.",
+      "group": "insulation",
+      "groupLabel": "Suspension insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.002999544143676758,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.135,
+          6.563000202178955,
+          0
+        ],
+        "exploded": [
+          -0.685,
+          6.663000202178955,
+          -0.44
+        ],
+        "cutaway": [
+          -0.135,
+          6.563000202178955,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "legs",
+      "nodeName": "TT | Tapered lattice legs",
+      "educationalLabel": "Tapered lattice legs",
+      "description": "Four main legs carry the weight and transfer it into the pedestals.",
+      "group": "structure",
+      "groupLabel": "Mechanical structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.48,
+        0.4,
+        0.48
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          5.361240550994873,
+          0
+        ],
+        "exploded": [
+          0,
+          5.361240550994873,
+          0
+        ],
+        "cutaway": [
+          0,
+          5.361240550994873,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "lower_arms",
+      "nodeName": "TT | Lower lattice crossarms",
+      "educationalLabel": "Lower lattice crossarms",
+      "description": "The crossarms carry the suspension hardware away from the central lattice.",
+      "group": "structure",
+      "groupLabel": "Mechanical structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          5.271579742431641,
+          0
+        ],
+        "exploded": [
+          0,
+          5.481579742431641,
+          0.47
+        ],
+        "cutaway": [
+          0,
+          5.271579742431641,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "middle_arms",
+      "nodeName": "TT | Middle lattice crossarms",
+      "educationalLabel": "Middle lattice crossarms",
+      "description": "The crossarms carry the suspension hardware away from the central lattice.",
+      "group": "structure",
+      "groupLabel": "Mechanical structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          7.551476240158081,
+          0
+        ],
+        "exploded": [
+          0,
+          8.23147624015808,
+          -0.65
+        ],
+        "cutaway": [
+          0,
+          7.551476240158081,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_insulator",
+      "nodeName": "TT | Sectioned suspension insulator",
+      "educationalLabel": "Sectioned suspension insulator",
+      "description": "Cut faces expose the porcelain body and metal fittings within the suspension string.",
+      "group": "insulation",
+      "groupLabel": "Suspension insulation",
+      "variantOf": "focus_insulator",
+      "labelAnchorLocal": [
+        0.07,
+        0.03,
+        0.06
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          3.149957436552626,
+          6.9629998207092285,
+          -0.044989357970815574
+        ],
+        "exploded": [
+          3.149957436552626,
+          6.9629998207092285,
+          -0.044989357970815574
+        ],
+        "cutaway": [
+          3.149957436552626,
+          6.9629998207092285,
+          -0.044989357970815574
+        ]
+      }
+    },
+    {
+      "componentId": "shield",
+      "nodeName": "TT | Tower peak and shield wire",
+      "educationalLabel": "Tower peak and shield wire",
+      "description": "The upper wire illustrates a shielding role above the phase conductors.",
+      "group": "conductors",
+      "groupLabel": "Conductor and fittings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          10.751585960388184,
+          0
+        ],
+        "exploded": [
+          0.18,
+          11.701585960388183,
+          -0.56
+        ],
+        "cutaway": [
+          0,
+          10.751585960388184,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "spans",
+      "nodeName": "TT | Sagging phase conductor bundles",
+      "educationalLabel": "Sagging phase conductor bundles",
+      "description": "These shortened spans represent the conductive paths supported by the insulator strings.",
+      "group": "conductors",
+      "groupLabel": "Conductor and fittings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        1.28,
+        -0.24,
+        1.15
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          5.573858976364136,
+          0
+        ],
+        "exploded": [
+          0.64,
+          4.803858976364136,
+          -0.48
+        ],
+        "cutaway": [
+          0,
+          5.573858976364136,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "upper_arms",
+      "nodeName": "TT | Upper lattice crossarms",
+      "educationalLabel": "Upper lattice crossarms",
+      "description": "The crossarms carry the suspension hardware away from the central lattice.",
+      "group": "structure",
+      "groupLabel": "Mechanical structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          9.031842231750488,
+          0
+        ],
+        "exploded": [
+          0,
+          10.091842231750489,
+          0.47
+        ],
+        "cutaway": [
+          0,
+          9.031842231750488,
+          0
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 1786488,
+    "componentNodes": 14,
+    "triangles": 64620,
+    "materials": 9
+  }
+}

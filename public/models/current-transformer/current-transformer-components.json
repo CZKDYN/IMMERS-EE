@@ -1,0 +1,621 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "current-transformer",
+  "lessonRoute": "/learn/electrical-substations",
+  "title": "Current transformer",
+  "modelFile": "current-transformer.glb",
+  "editableFile": "current-transformer.blend",
+  "rootNodeName": "ImmersEE Current Transformer",
+  "operation": {
+    "clip": "Primary current and sensed signal",
+    "visibility": [
+      "signal"
+    ],
+    "state": "cutaway",
+    "description": "The teaching marker traces the primary path, the closed magnetic path or the signal leads for the selected study stage."
+  },
+  "obscuredInAssembled": [
+    "primary",
+    "core",
+    "secondary",
+    "former",
+    "leads"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Top-Core Current Transformer",
+        "frame": 1,
+        "camera": "Camera | Assembled.011"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "base",
+        "bushing",
+        "cap",
+        "core",
+        "former",
+        "head",
+        "leads",
+        "primary",
+        "secondary",
+        "secondary_box",
+        "terminals"
+      ],
+      "callouts": [
+        "terminals",
+        "head",
+        "cap",
+        "bushing",
+        "secondary_box"
+      ],
+      "cameraHint": {
+        "position": [
+          7.121945381164551,
+          7.693502426147461,
+          13.479368209838867
+        ],
+        "target": [
+          0.1219453513622284,
+          2.29350209236145,
+          -0.020631734281778336
+        ],
+        "verticalSpan": 5.699298128849122
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Top-Core Current Transformer",
+        "frame": 95,
+        "camera": "Camera | Exploded.011"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "base",
+        "bushing",
+        "cap",
+        "core",
+        "former",
+        "head",
+        "leads",
+        "primary",
+        "secondary",
+        "secondary_box",
+        "terminals"
+      ],
+      "callouts": [
+        "head",
+        "primary",
+        "core",
+        "secondary",
+        "bushing",
+        "leads",
+        "base"
+      ],
+      "cameraHint": {
+        "position": [
+          5.838561058044434,
+          9.775228500366211,
+          13.937471389770508
+        ],
+        "target": [
+          -0.16143859922885895,
+          3.075228691101074,
+          -0.06252855807542801
+        ],
+        "verticalSpan": 7.371370553970337
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Top-Core Current Transformer Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.011"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "base",
+        "cap",
+        "core",
+        "former",
+        "leads",
+        "primary",
+        "secondary",
+        "secondary_box",
+        "section_bushing",
+        "section_head",
+        "terminals"
+      ],
+      "callouts": [
+        "primary",
+        "core",
+        "secondary",
+        "leads",
+        "section_bushing",
+        "secondary_box"
+      ],
+      "cameraHint": {
+        "position": [
+          -6.905945777893066,
+          7.794806957244873,
+          14.088353157043457
+        ],
+        "target": [
+          0.09405429661273956,
+          2.294806957244873,
+          0.08835305273532867
+        ],
+        "verticalSpan": 5.632028175563347
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "base",
+      "nodeName": "CT | Cast mounting pedestal",
+      "educationalLabel": "Cast mounting pedestal",
+      "description": "The pedestal supports the head and the insulated column.",
+      "group": "housing",
+      "groupLabel": "Housing and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.3230000057220459,
+          0
+        ],
+        "exploded": [
+          0,
+          0.3230000057220459,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.3230000057220459,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "bushing",
+      "nodeName": "CT | Porcelain insulation column",
+      "educationalLabel": "Porcelain insulation column",
+      "description": "Glazed sheds lengthen the surface path. The hollow column separates the primary head from the grounded pedestal.",
+      "group": "housing",
+      "groupLabel": "Housing and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0.45
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.7334999740123749,
+          0
+        ],
+        "exploded": [
+          -1.2,
+          1.8634999740123748,
+          -0.12
+        ],
+        "cutaway": [
+          0,
+          1.7334999740123749,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "cap",
+      "nodeName": "CT | Expansion cap",
+      "educationalLabel": "Expansion cap",
+      "description": "The metallic cap accommodates expansion of the insulating fluid.",
+      "group": "housing",
+      "groupLabel": "Housing and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          4.578000068664551,
+          0
+        ],
+        "exploded": [
+          0.27,
+          6.248000068664551,
+          -0.28
+        ],
+        "cutaway": [
+          0,
+          4.578000068664551,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "core",
+      "nodeName": "CT | Toroidal magnetic core",
+      "educationalLabel": "Toroidal magnetic core",
+      "description": "The closed core guides changing flux around the primary. The bare section exposes the steel structure.",
+      "group": "magnetic",
+      "groupLabel": "Magnetic assembly",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.28,
+        0.38
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          3.78,
+          0
+        ],
+        "exploded": [
+          -0.9,
+          4.4399999999999995,
+          -0.03
+        ],
+        "cutaway": [
+          0,
+          3.78,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "former",
+      "nodeName": "CT | Insulating winding former",
+      "educationalLabel": "Insulating winding former",
+      "description": "Insulating rings and blocks support the winding and keep the copper separated from the surrounding metal.",
+      "group": "housing",
+      "groupLabel": "Housing and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.0009999871253967285,
+        -0.047500163316726685,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          3.72,
+          0
+        ],
+        "exploded": [
+          0.1599999964237213,
+          4.190000057220459,
+          -0.8700000047683716
+        ],
+        "cutaway": [
+          0,
+          3.72,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "head",
+      "nodeName": "CT | Cast top head",
+      "educationalLabel": "Cast top head",
+      "description": "The top head encloses the magnetic assembly around the primary conductor.",
+      "group": "housing",
+      "groupLabel": "Housing and insulation",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.18,
+        0.85
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          3.6399998664855957,
+          0
+        ],
+        "exploded": [
+          0,
+          4.619999866485596,
+          -1.37
+        ],
+        "cutaway": [
+          0,
+          3.6399998664855957,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "leads",
+      "nodeName": "CT | Insulated signal leads",
+      "educationalLabel": "Insulated signal leads",
+      "description": "The insulated leads carry the sensing signal down the column to the secondary terminal enclosure.",
+      "group": "electrical",
+      "groupLabel": "Current and sensing path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        -0.37,
+        0.07
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.1150458212941885,
+          1.981499895453453,
+          0.1532372087240219
+        ],
+        "exploded": [
+          1.5750458212941885,
+          2.1614998954534532,
+          -0.3567627912759781
+        ],
+        "cutaway": [
+          0.1150458212941885,
+          1.981499895453453,
+          0.1532372087240219
+        ]
+      }
+    },
+    {
+      "componentId": "primary",
+      "nodeName": "CT | One-turn primary conductor",
+      "educationalLabel": "One-turn primary conductor",
+      "description": "The straight conductor passes once through the magnetic core. Its current creates the changing flux.",
+      "group": "electrical",
+      "groupLabel": "Current and sensing path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.73,
+        0,
+        0.11
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          3.78,
+          0
+        ],
+        "exploded": [
+          0.61,
+          4.3999999999999995,
+          0.96
+        ],
+        "cutaway": [
+          0,
+          3.78,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "secondary",
+      "nodeName": "CT | Copper secondary winding",
+      "educationalLabel": "Copper secondary winding",
+      "description": "Many secondary turns encircle the core. The winding develops a scaled current signal from the changing magnetic flux.",
+      "group": "electrical",
+      "groupLabel": "Current and sensing path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.12,
+        -0.3,
+        0.38
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          3.78,
+          0
+        ],
+        "exploded": [
+          1.24,
+          4.91,
+          0.12
+        ],
+        "cutaway": [
+          0,
+          3.78,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "secondary_box",
+      "nodeName": "CT | Secondary terminal enclosure",
+      "educationalLabel": "Secondary terminal enclosure",
+      "description": "The base enclosure represents the scaled current signal interface for metering and protection.",
+      "group": "electrical",
+      "groupLabel": "Current and sensing path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.020000000000000018,
+          0.4572499958276749,
+          0.5374999923706054
+        ],
+        "exploded": [
+          0.89,
+          0.6972499958276749,
+          1.0774999923706055
+        ],
+        "cutaway": [
+          0.020000000000000018,
+          0.4572499958276749,
+          0.5374999923706054
+        ]
+      }
+    },
+    {
+      "componentId": "section_bushing",
+      "nodeName": "CT | Sectioned porcelain column",
+      "educationalLabel": "Sectioned porcelain column",
+      "description": "Glazed sheds lengthen the surface path. The hollow column separates the primary head from the grounded pedestal.",
+      "group": "housing",
+      "groupLabel": "Housing and insulation",
+      "variantOf": "bushing",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.00009445161833582238,
+          1.7334999740123749,
+          -0.07288639193630952
+        ],
+        "exploded": [
+          -0.00009445161833582238,
+          1.7334999740123749,
+          -0.07288639193630952
+        ],
+        "cutaway": [
+          -0.00009445161833582238,
+          1.7334999740123749,
+          -0.07288639193630952
+        ]
+      }
+    },
+    {
+      "componentId": "section_head",
+      "nodeName": "CT | Sectioned top head",
+      "educationalLabel": "Sectioned top head",
+      "description": "The top head encloses the magnetic assembly around the primary conductor.",
+      "group": "housing",
+      "groupLabel": "Housing and insulation",
+      "variantOf": "head",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.00006437571394474206,
+          3.6399999999999997,
+          -0.40112924074620115
+        ],
+        "exploded": [
+          -0.00006437571394474206,
+          3.6399999999999997,
+          -0.40112924074620115
+        ],
+        "cutaway": [
+          -0.00006437571394474206,
+          3.6399999999999997,
+          -0.40112924074620115
+        ]
+      }
+    },
+    {
+      "componentId": "signal",
+      "nodeName": "CT | Current study marker",
+      "educationalLabel": "Current study marker",
+      "description": "A teaching marker indicates the path under study in the cutaway.",
+      "group": "field",
+      "groupLabel": "Conceptual signal",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -2.2351741790771484e-8,
+        -8.940696716308594e-8,
+        -3.725290298461914e-9
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -1.35,
+          3.84,
+          0.168
+        ],
+        "exploded": [
+          -1.35,
+          3.84,
+          0.168
+        ],
+        "cutaway": [
+          -1.35,
+          3.84,
+          0.168
+        ]
+      }
+    },
+    {
+      "componentId": "terminals",
+      "nodeName": "CT | Primary terminal pads",
+      "educationalLabel": "Primary terminal pads",
+      "description": "The two terminal pads are extensions of the same primary current path.",
+      "group": "electrical",
+      "groupLabel": "Current and sensing path",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          3.7799999713897705,
+          0
+        ],
+        "exploded": [
+          0,
+          4.20999997138977,
+          1.28
+        ],
+        "cutaway": [
+          0,
+          3.7799999713897705,
+          0
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 916320,
+    "componentNodes": 14,
+    "triangles": 36472,
+    "materials": 12
+  }
+}

@@ -1,0 +1,623 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "circuit-breaker",
+  "lessonRoute": "/learn/circuit-breakers",
+  "title": "Circuit breaker",
+  "modelFile": "circuit-breaker.glb",
+  "editableFile": "circuit-breaker.blend",
+  "rootNodeName": "ImmersEE Molded-Case Breaker",
+  "operation": {
+    "clip": "Contact separation and continuity",
+    "visibility": [
+      "path_marker"
+    ],
+    "state": "cutaway",
+    "description": "The marker illustrates continuity. It crosses the central contact bank only in the normal path state."
+  },
+  "obscuredInAssembled": [
+    "support",
+    "fixed_contact",
+    "moving_contact",
+    "linkage",
+    "arc_chambers"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Molded-Case Circuit Breaker",
+        "frame": 1,
+        "camera": "Camera | Assembled.008"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "arc_chambers",
+        "base",
+        "cover",
+        "fixed_contact",
+        "housing",
+        "linkage",
+        "moving_contact",
+        "nameplate",
+        "rocker",
+        "support",
+        "terminals_in",
+        "terminals_out"
+      ],
+      "callouts": [
+        "housing",
+        "terminals_in",
+        "terminals_out",
+        "rocker",
+        "cover",
+        "nameplate"
+      ],
+      "cameraHint": {
+        "position": [
+          8.678826332092285,
+          10.802221298217773,
+          10.997504234313965
+        ],
+        "target": [
+          0.1788259744644165,
+          0.7022208571434021,
+          -0.0024956166744232178
+        ],
+        "verticalSpan": 4.614934959062716
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Molded-Case Circuit Breaker",
+        "frame": 95,
+        "camera": "Camera | Exploded.008"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 10.416666666666666
+      },
+      "visibleComponentIds": [
+        "arc_chambers",
+        "base",
+        "cover",
+        "fixed_contact",
+        "housing",
+        "linkage",
+        "moving_contact",
+        "nameplate",
+        "rocker",
+        "support",
+        "terminals_in",
+        "terminals_out"
+      ],
+      "callouts": [
+        "moving_contact",
+        "fixed_contact",
+        "arc_chambers",
+        "support",
+        "cover",
+        "linkage",
+        "rocker"
+      ],
+      "cameraHint": {
+        "position": [
+          5.9920806884765625,
+          13.994497299194336,
+          14.207138061523438
+        ],
+        "target": [
+          0.4920809864997864,
+          2.1944961547851562,
+          0.40713757276535034
+        ],
+        "verticalSpan": 7.530844979169892
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Molded-Case Circuit Breaker Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.008"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "arc_chambers",
+        "base",
+        "fixed_contact",
+        "linkage",
+        "moving_contact",
+        "section_housing",
+        "support",
+        "terminals_in",
+        "terminals_out"
+      ],
+      "callouts": [
+        "moving_contact",
+        "fixed_contact",
+        "arc_chambers",
+        "terminals_in",
+        "terminals_out",
+        "linkage",
+        "section_housing"
+      ],
+      "cameraHint": {
+        "position": [
+          8.576904296875,
+          13.130270004272461,
+          8.414599418640137
+        ],
+        "target": [
+          0.176904559135437,
+          0.7302711009979248,
+          0.01460004597902298
+        ],
+        "verticalSpan": 4.937468566545626
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "arc_chambers",
+      "nodeName": "CB | Segmented arc chambers",
+      "educationalLabel": "Segmented arc chambers",
+      "description": "Stacked metal splitter plates represent the region where a real breaker manages a brief arc. The interactive diagram models continuity.",
+      "group": "electrical",
+      "groupLabel": "Contacts, terminals and arc control",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.815,
+        0.27,
+        0.09
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.1367500000000001,
+          0.708
+        ],
+        "exploded": [
+          1.850000023841858,
+          2.3267500400543213,
+          2.0380001068115234
+        ],
+        "cutaway": [
+          0,
+          1.1367500000000001,
+          0.708
+        ]
+      }
+    },
+    {
+      "componentId": "base",
+      "nodeName": "CB | Molded mounting base",
+      "educationalLabel": "Molded mounting base",
+      "description": "The molded base supports and insulates the three independent pole mechanisms.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.236,
+          0
+        ],
+        "exploded": [
+          0,
+          0.236,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.236,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "cover",
+      "nodeName": "CB | Removable molded cover",
+      "educationalLabel": "Removable molded cover",
+      "description": "The cover keeps the switching assembly enclosed and supports the status face.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.3162499799728393,
+          0
+        ],
+        "exploded": [
+          -2.549999952316284,
+          2.6362500190734863,
+          -0.4000000059604645
+        ],
+        "cutaway": [
+          0,
+          1.3162499799728393,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "fixed_contact",
+      "nodeName": "CB | Fixed contacts and straps",
+      "educationalLabel": "Fixed contacts and straps",
+      "description": "The fixed faces meet the moving contacts in the continuous state.",
+      "group": "electrical",
+      "groupLabel": "Contacts, terminals and arc control",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.84,
+        0.14,
+        0.22
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.7525,
+          -0.009000000000000119
+        ],
+        "exploded": [
+          0.05999999865889549,
+          2.2925000190734863,
+          1.4510000944137573
+        ],
+        "cutaway": [
+          0,
+          0.7525,
+          -0.009000000000000119
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "CB | Molded insulating frame",
+      "educationalLabel": "Molded insulating frame",
+      "description": "The insulating shell separates the conducting parts and shields the mechanism.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.12,
+        0.32,
+        0.62
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.817,
+          0
+        ],
+        "exploded": [
+          2.6700000762939453,
+          1.0870000123977661,
+          -0.30000001192092896
+        ],
+        "cutaway": [
+          0,
+          0.817,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "linkage",
+      "nodeName": "CB | Shared trip linkage",
+      "educationalLabel": "Shared trip linkage",
+      "description": "The linkage couples the movement of the three conceptual pole mechanisms.",
+      "group": "rotating",
+      "groupLabel": "Mechanical assembly",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.1648558530807496,
+          -0.693887995481491
+        ],
+        "exploded": [
+          0.15000000596046448,
+          3.0148558616638184,
+          -2.2238879203796387
+        ],
+        "cutaway": [
+          0,
+          1.1648558530807496,
+          -0.693887995481491
+        ]
+      }
+    },
+    {
+      "componentId": "moving_contact",
+      "nodeName": "CB | Moving contact bank",
+      "educationalLabel": "Moving contact bank",
+      "description": "The three illustrated moving blades swing away together, leaving the same kind of continuity gap in each pole.",
+      "group": "electrical",
+      "groupLabel": "Contacts, terminals and arc control",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.08,
+        0.045,
+        0.84
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.947,
+          -0.735
+        ],
+        "exploded": [
+          0.14000000059604645,
+          3.496999979019165,
+          -0.7549999952316284
+        ],
+        "cutaway": [
+          0,
+          0.947,
+          -0.735
+        ]
+      }
+    },
+    {
+      "componentId": "nameplate",
+      "nodeName": "CB | Equipment faceplate",
+      "educationalLabel": "Equipment faceplate",
+      "description": "Identifies the illustrative molded-case breaker.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.48725,
+          -0.757
+        ],
+        "exploded": [
+          -2.549999952316284,
+          2.8072500228881836,
+          -1.1570000648498535
+        ],
+        "cutaway": [
+          0,
+          1.48725,
+          -0.757
+        ]
+      }
+    },
+    {
+      "componentId": "path_marker",
+      "nodeName": "CB | Continuity marker",
+      "educationalLabel": "Continuity marker",
+      "description": "The dot traces a continuous ideal path. In the protective state it stops on the near side of the gap.",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.0014999527484178543,
+        1.4901161193847656e-8
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0,
+          1.56,
+          1.36
+        ],
+        "exploded": [
+          0,
+          1.56,
+          1.36
+        ],
+        "cutaway": [
+          0,
+          1.56,
+          1.36
+        ]
+      }
+    },
+    {
+      "componentId": "rocker",
+      "nodeName": "CB | Status rocker and bezel",
+      "educationalLabel": "Status rocker and bezel",
+      "description": "The external rocker is mechanically linked to the concept shown in the contact bank.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.422,
+          0
+        ],
+        "exploded": [
+          -2.7300000190734863,
+          3.0420000553131104,
+          -0.41999998688697815
+        ],
+        "cutaway": [
+          0,
+          1.422,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "CB | Sectioned insulating frame",
+      "educationalLabel": "Sectioned insulating frame",
+      "description": "The section shows the contact banks while retaining their molded support.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.004249999999999976,
+          0.8182499999999999,
+          0
+        ],
+        "exploded": [
+          -0.004249999999999976,
+          0.8182499999999999,
+          0
+        ],
+        "cutaway": [
+          -0.004249999999999976,
+          0.8182499999999999,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "support",
+      "nodeName": "CB | Pole dividers and bearing support",
+      "educationalLabel": "Pole dividers and bearing support",
+      "description": "The insulating dividers keep the pole assemblies apart and locate the moving mechanism.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.0004999999999999449,
+          0.7252500000000001,
+          0
+        ],
+        "exploded": [
+          0.0004999999999999449,
+          1.30525,
+          -0.37
+        ],
+        "cutaway": [
+          0.0004999999999999449,
+          0.7252500000000001,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "terminals_in",
+      "nodeName": "CB | Line-side terminals",
+      "educationalLabel": "Line-side terminals",
+      "description": "Three isolated conductor terminations mark this side of the conceptual device.",
+      "group": "electrical",
+      "groupLabel": "Contacts, terminals and arc control",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.96875,
+          1.6457424999999999
+        ],
+        "exploded": [
+          0,
+          1.72875,
+          2.8747825
+        ],
+        "cutaway": [
+          0,
+          0.96875,
+          1.6457424999999999
+        ]
+      }
+    },
+    {
+      "componentId": "terminals_out",
+      "nodeName": "CB | Load-side terminals",
+      "educationalLabel": "Load-side terminals",
+      "description": "Three isolated conductor terminations mark this side of the conceptual device.",
+      "group": "electrical",
+      "groupLabel": "Contacts, terminals and arc control",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.96875,
+          -1.6457424999999999
+        ],
+        "exploded": [
+          0,
+          1.72875,
+          -2.8747825
+        ],
+        "cutaway": [
+          0,
+          0.96875,
+          -1.6457424999999999
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 654444,
+    "componentNodes": 14,
+    "triangles": 24678,
+    "materials": 15
+  }
+}

@@ -12,6 +12,7 @@ ImmersEE is a free learning platform for electrical engineering students. The MV
 | `/explore` | Browse active and Coming Soon categories. |
 | `/modules` | Find the active interactive lessons. |
 | `/learn/induction-motor` | Inspect labeled Blender components, compare equipment states, and explore the rotating field and rotor slip. |
+| `/learn/electrical-substations` | Trace three energy-transfer stages, inspect the conversion transformer, and open the current transformer, voltage transformer, or disconnect switch study. |
 | `/learn/:id` and `/learn/:id/quiz` | Open an active lesson and its assessment. The induction motor has a dedicated assessment at `/quiz`. Older bookmarks to archived lessons open the category’s Coming Soon page. |
 | `/calculators` | Work through 24 educational calculators with units, formulas, and intermediate steps. |
 | `/quiz` | Check your understanding of the induction motor and read explanations for each answer. |
@@ -29,7 +30,7 @@ git clone https://github.com/CZKDYN/IMMERS-EE.git
 cd IMMERS-EE
 ```
 
-The Blender electrical machines review branch is `feature/blender-phase-01`.
+The Power Systems and Electrical Protection work is on `feature/blender-phase-02`. See the [Blender workflow](BLENDER_WORKFLOW.md) for checkpoint and asset locations.
 
 ```sh
 npm ci
@@ -54,11 +55,13 @@ node tests/curriculum-flow.mjs
 node tests/course-flow.mjs synchronous-motor electrical-generator alternator
 node tests/machine-flow.mjs induction-motor
 node tests/equipment-asset-flow.mjs synchronous-motor
+node tests/equipment-asset-flow.mjs current-transformer
+node tests/system-simulation-flow.mjs
 node tests/calculator-flow.mjs
 node tests/progress-flow.mjs
 ```
 
-The course, machine and equipment scripts accept lesson IDs. See the [curriculum inventory](CURRICULUM_INVENTORY.md) for lesson-by-lesson coverage, [development status](DEVELOPMENT_STATUS.md) for checkpoints, and [release notes](RELEASE_NOTES.md) for the release checks.
+The course, machine and equipment scripts accept lesson IDs. The equipment test also accepts `current-transformer`, `voltage-transformer` and `disconnect-switch` for substation studies. The simulation test checks all nine Phase 2 science activities in desktop and mobile viewports. See the [curriculum inventory](CURRICULUM_INVENTORY.md) for lesson-by-lesson coverage, [development status](DEVELOPMENT_STATUS.md) for checkpoints, and [release notes](RELEASE_NOTES.md) for the release checks.
 
 ## Project layout
 
@@ -88,7 +91,7 @@ After the local checks pass, commit the completed changes and push your feature 
 git push -u origin feature/lesson-topic
 ```
 
-Open a pull request on GitHub and review the **Validate** checks before merging. The Phase 1 review targets `main`. Use a GitHub account with repository access and keep credentials in your Git credential manager. [ImmersEE on GitHub](https://github.com/CZKDYN/IMMERS-EE)
+Open or update the pull request for the development branch targeting `main`. Check the repository validation and Workers preview before owner review. [ImmersEE on GitHub](https://github.com/CZKDYN/IMMERS-EE)
 
 ## Cloudflare Workers deployment
 

@@ -1,8 +1,10 @@
 import { lazy } from 'react'
 import { Frame } from './graphics'
+import SystemStudyReadout from './SystemStudyReadout'
 import type { ActivityProps } from './types'
 
-const ProtectionViewer = lazy(() => import('./ProtectionViewer'))
+const BreakerAssetViewer = lazy(() => import('./BreakerAssetViewer'))
+const FuseAssetViewer = lazy(() => import('./FuseAssetViewer'))
 
 const scenarios = ['Localized fault example','Overload example','Abnormal-condition example']
 const effects = [
@@ -13,7 +15,7 @@ const effects = [
 
 export function ProtectionConcept({ values: [caseIndex] }: ActivityProps) {
   const affectedY = [93,143,117][caseIndex]
-  return <Frame label="Conceptual protection outcome before and after response"
+  return <><Frame label="Conceptual protection outcome before and after response"
     summary={scenarios[caseIndex]+'. '+effects[caseIndex]+' The diagram shows a possible outcome without assumptions about settings or detection time.'}>
     <text x="25" y="27">{scenarios[caseIndex]}</text>
     {[115,375].map((x,index)=><g key={x}>
@@ -26,7 +28,13 @@ export function ProtectionConcept({ values: [caseIndex] }: ActivityProps) {
       <text x={x-67} y="181">{index?'Affected path interrupted':'Affected path highlighted'}</text>
     </g>)}
   </Frame>
+    <SystemStudyReadout title="Branch availability" metrics={[
+      { label: 'Branches supplied before response', value: '2 of 2' },
+      { label: 'Branches supplied after response', value: caseIndex === 2 ? '0 of 2' : '1 of 2', emphasis: true },
+      { label: 'Interrupted path', value: ['First branch', 'Second branch', 'Shared supply'][caseIndex] },
+    ]} />
+  </>
 }
 
-export const Breaker = (props: ActivityProps) => <ProtectionViewer {...props} kind="breaker"/>
-export const Fuse = (props: ActivityProps) => <ProtectionViewer {...props} kind="fuse"/>
+export const Breaker = (props: ActivityProps) => <BreakerAssetViewer {...props}/>
+export const Fuse = (props: ActivityProps) => <FuseAssetViewer {...props}/>

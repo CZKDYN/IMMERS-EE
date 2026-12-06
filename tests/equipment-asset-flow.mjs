@@ -15,11 +15,30 @@ const assets = {
     component: 'secondary', slider: 'Initial phase', fluxTest: true },
   'distribution-transformers': { name: 'Distribution transformer', slug: 'distribution-transformer',
     component: 'oil', housingControl: true },
+  'circuit-breakers': { name: 'Circuit breaker', slug: 'circuit-breaker',
+    component: 'fixed_contact', breakerControl: true },
+  'fuses': { name: 'Fuse', slug: 'fuse', component: 'element', fuseControl: true },
+  'protective-relays': { name: 'Protective relay', slug: 'protective-relay',
+    component: 'decision', relayControl: true },
+  'current-transformer': { name: 'Current transformer', slug: 'current-transformer',
+    component: 'secondary', route: 'electrical-substations', study: 'Current transformer',
+    stageControl: 'Current transformer study stage', stageParts: ['primary', 'core', 'leads'] },
+  'voltage-transformer': { name: 'Voltage transformer', slug: 'voltage-transformer',
+    component: 'secondary', route: 'electrical-substations', study: 'Voltage transformer',
+    stageControl: 'Voltage transformer study stage', stageParts: ['feed', 'core', 'secondary'] },
+  'disconnect-switch': { name: 'Disconnect switch', slug: 'disconnect-switch',
+    component: 'link', route: 'electrical-substations', study: 'Disconnect switch', disconnectControl: true },
+  'electrical-substations': { name: 'Electrical substation', slug: 'electrical-substation',
+    component: 'secondary', energyPathControl: true },
+  'transmission-towers-and-insulators': { name: 'Transmission tower', slug: 'transmission-tower',
+    component: 'section_insulator', towerOverlay: true },
+  'surge-protection-devices': { name: 'Surge protection device', slug: 'surge-protection-device',
+    component: 'discs', surgeControl: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
 const asset = assets[id]
-const url = `${base}/learn/${id}`
+const url = `${base}/learn/${asset.route ?? id}`
 const browser = await chromium.launch({ executablePath, args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 try {
   for (const width of [1440, 390]) {
@@ -27,8 +46,16 @@ try {
       hasTouch: width === 390, reducedMotion: 'reduce' })
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
-    const load = page.waitForResponse(r => r.url().endsWith(`/${asset.slug}.glb`))
+    const isModel = value => value.endsWith(`/${asset.slug}.glb`)
+    const requests = []
+    page.on('request', request => { if (isModel(request.url())) requests.push(request.url()) })
+    const load = page.waitForResponse(r => isModel(r.url()))
     await page.goto(url)
+    if (asset.study) {
+      await page.getByLabel('Energy path segment').waitFor()
+      assert.deepEqual(requests, [], 'the overview does not download study equipment')
+      await page.getByLabel('Equipment study').selectOption({ label: asset.study })
+    }
     const viewer = page.getByRole('region', { name: asset.name + ' viewer', exact: true })
     await viewer.scrollIntoViewIfNeeded()
     const canvas = viewer.locator('canvas')
@@ -43,15 +70,80 @@ try {
     assert.ok(part?.length > 3)
     await canvas.scrollIntoViewIfNeeded()
     const before = await canvas.screenshot()
+    let observedFrame
     const slider = asset.slider ? page.getByRole('slider', { name: asset.slider }) : null
     if (slider) {
       await slider.press('End')
+    } else if (asset.breakerControl) {
+      await page.getByLabel('Observed state').selectOption('1')
+      await page.getByText('Continuity = 0', { exact: true }).waitFor()
+    } else if (asset.fuseControl) {
+      await page.getByLabel('Observed element').selectOption('1')
+      await options.locator('option[value="opened_bridge"]').waitFor({ state: 'attached' })
+      assert.equal(await options.locator('option[value="intact_bridge"]').count(), 0)
+    } else if (asset.relayControl) {
+      await page.getByLabel('Observed signal').selectOption('1')
+      await page.getByText('Abnormal event recognized', { exact: true }).waitFor()
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
     } else if (asset.housingControl) {
       await page.getByLabel('Housing view').selectOption('1')
       await viewer.locator('button[aria-pressed="true"]').filter({ hasText: 'Assembled' }).waitFor()
+    } else if (asset.disconnectControl) {
+      await page.getByLabel('Observed contact geometry').selectOption('1')
+      await page.getByText('The contacts are separated by a visible air gap. This illustrates isolation.').waitFor()
+      assert.equal(await options.inputValue(), 'link', 'the selected linkage remains selected when the contact geometry changes')
+      await canvas.scrollIntoViewIfNeeded()
+      const pausedGap = await canvas.screenshot()
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await canvas.scrollIntoViewIfNeeded()
+      assert.ok(!pausedGap.equals(await canvas.screenshot()), 'playback rotates the arms')
+    } else if (asset.energyPathControl) {
+      const stage = page.getByLabel('Energy path segment')
+      for (const [value, part] of [[1, 'section_transformer'], [2, 'departure_bus'], [0, 'arrival_bus'], [1, 'section_transformer']]) {
+        await stage.selectOption(String(value))
+        await page.waitForFunction(id => document.querySelector('.transformer-inspector select')?.value === id, part)
+      }
+      await canvas.scrollIntoViewIfNeeded()
+      const pausedStage = await canvas.screenshot()
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await canvas.scrollIntoViewIfNeeded()
+      assert.ok(!pausedStage.equals(await canvas.screenshot()), 'playback moves the energy marker')
+    } else if (asset.towerOverlay) {
+      await page.getByLabel('Overlay').selectOption('1')
+      await options.locator('option[value="field_curves"]').waitFor({ state: 'attached' })
+      await canvas.scrollIntoViewIfNeeded()
+      const pausedField = await canvas.screenshot()
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await canvas.scrollIntoViewIfNeeded()
+      assert.ok(!pausedField.equals(await canvas.screenshot()), 'playback moves the field tracer')
+    } else if (asset.surgeControl) {
+      const pulse = page.getByLabel('Trace scenario')
+      assert.equal(await options.locator('option[value="shunt_path"]').count(), 0)
+      await pulse.selectOption('1')
+      await options.locator('option[value="shunt_path"]').waitFor({ state: 'attached' })
+      await canvas.scrollIntoViewIfNeeded()
+      const pausedPulse = await canvas.screenshot()
+      observedFrame = pausedPulse
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await canvas.scrollIntoViewIfNeeded()
+      assert.ok(!pausedPulse.equals(await canvas.screenshot()), 'the waveform cursor advances the model tracer')
+    } else if (asset.stageParts) {
+      const stage = page.getByLabel(asset.stageControl)
+      for (const value of [1, 2, 0, 1]) {
+        await stage.selectOption(String(value))
+        await page.waitForFunction(id => document.querySelector('.transformer-inspector select')?.value === id,
+          asset.stageParts[value])
+      }
+      await canvas.scrollIntoViewIfNeeded()
+      const pausedStudy = await canvas.screenshot()
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await canvas.scrollIntoViewIfNeeded()
+      assert.ok(!pausedStudy.equals(await canvas.screenshot()), 'the instrument study animation moves its marker')
     }
     await canvas.scrollIntoViewIfNeeded()
-    assert.ok(!before.equals(await canvas.screenshot()), 'lesson modifies the model, not only the explanatory text')
+    assert.ok(!before.equals(observedFrame ?? await canvas.screenshot()), 'the scenario changes the model')
+    if (asset.relayControl || asset.study || asset.energyPathControl || asset.towerOverlay || asset.surgeControl)
+      await page.getByRole('button', { name: 'Pause', exact: true }).click()
     if (asset.alternate) {
       await options.selectOption('field_resultant')
       await page.getByLabel('Field representation').selectOption({ label: asset.alternate })
@@ -116,6 +208,7 @@ const fallback = await chromium.launch({ executablePath, args: ['--no-sandbox', 
 try {
   const page = await fallback.newPage({ viewport: { width: 390, height: 844 } })
   await page.goto(url)
+  if (asset.study) await page.getByLabel('Equipment study').selectOption({ label: asset.study })
   const viewer = page.getByRole('region', { name: asset.name + ' viewer', exact: true })
   await viewer.scrollIntoViewIfNeeded()
   await viewer.getByText('3D unavailable. Showing a studio preview.').waitFor()
