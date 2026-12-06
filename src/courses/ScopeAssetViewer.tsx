@@ -21,17 +21,18 @@ export default function ScopeAssetViewer({ values: [amplitude, frequency], time 
     value: `${fmt(amplitude)} pu   •   ${fmt(frequency)} cycles / unit`,
     trace: Array.from({ length: 101 }, (_, i) => scopeTrace(amplitude, frequency, 2 * i / 100, displayedTime)),
   }), [amplitude, displayedTime, frequency])
-  const summary = `Peak ${fmt(amplitude)} pu. Frequency ${fmt(frequency)} cycles per relative time unit. The display shows a fixed two-unit time window.`
+  const period = 1 / frequency
+  const summary = `Peak ${fmt(amplitude)} pu. Frequency ${fmt(frequency)} cycles per relative time unit. The shaded interval marks one period of ${fmt(period)} time units in the fixed two-unit window.`
   return <BlenderTransformerViewer asset={asset} screenReading={reading}
     diagram={selected => <>
       <SystemStudyReadout title="Oscilloscope timebase" metrics={[
         { label: 'Peak amplitude', value: fmt(amplitude)+' pu', emphasis: true },
         { label: 'Frequency', value: fmt(frequency)+' cycles / unit' },
-        { label: 'Period', value: fmt(1/frequency)+' time units' },
+        { label: 'Period', value: fmt(period)+' time units' },
         { label: 'Time window', value: '2 time units' },
       ]} />
       <Plot label="Normalized oscilloscope trace" xLabel="Relative time" yLabel="Signal (pu)"
         xMax={2} yMin={-1} yMax={1} fn={x=>scopeTrace(amplitude,frequency,x,displayedTime)}
-        marker={0} legend={['Synthetic signal']} yUnit="pu" summary={summary+' Selected · '+selected} />
+        marker={0} comparisonWindow={[0, period]} legend={['Synthetic signal']} yUnit="pu" summary={summary+' Selected · '+selected} />
     </>} />
 }

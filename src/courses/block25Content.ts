@@ -5,7 +5,7 @@ import { lazyActivity } from './lazyActivity'
 const loadLab = () => import('./block25')
 const Ohmmeter = lazyActivity(loadLab, 'Ohmmeter')
 const Multimeter = lazyActivity(loadLab, 'Multimeter')
-const Scope = lazyActivity(loadLab, 'Scope')
+const Scope = lazyActivity(() => import('./ScopeAssetViewer'), 'default')
 
 export const block25: Course[] = [
   {

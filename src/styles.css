@@ -202,13 +202,13 @@ svg { flex-shrink: 0; vertical-align: middle; }
   .annotation.stator { top: 27%; }
   .annotation-leader { display: none; }
   .highlight { padding: 13px 10px; gap: 8px; }
-}
-@media (max-width: 860px) {
   .desktop-nav { display: none; }
   .menu-button { display: grid; }
   .mobile-nav { display: grid; position: absolute; top: 100%; left: 0; right: 0; padding: 10px max(17px, 4.45vw) 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
   .mobile-nav a { border-radius: 5px; padding: 10px; color: var(--muted); font-size: 14px; }
   .mobile-nav a.active, .mobile-nav a:hover { color: var(--text); background: var(--surface); }
+}
+@media (max-width: 860px) {
   .hero-inner { min-height: 390px; }
   .hero h1 { font-size: clamp(31px, 5vw, 44px); }
   .hero-copy p { font-size: 13px; margin-top: 15px; }

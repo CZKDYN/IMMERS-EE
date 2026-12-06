@@ -14,6 +14,8 @@ Timed activities retain play, pause and reset controls. All 26 equipment lesson 
 
 Phase 4 uses a shared presentation on all 40 routes and audits both the 14 standalone science activities and the diagrams or readouts embedded in equipment lessons. The calculator inventory remains a separate set of 24 academic tools.
 
+Phase 5 adds five suggested learning pathways, ten guided experiments and thirteen component assessments using the existing models and simulations. [Laboratory and assessment inventory](LABORATORY_INVENTORY.md)
+
 ## Electrical Machines
 
 | Lesson and route | Activity | Lesson inputs | Assessment | Asset and next work |

@@ -845,3 +845,55 @@ The equipment matrix passed desktop and mobile interaction and WebGL fallback on
 The local development logs contain the curriculum and asset audit, simulation inventory, browser test summary, raw benchmark, 12 pairs of screenshots and the Phase 4 delivery report. ESLint, TypeScript, the production build, local Workers routing and the Wrangler deployment dry run passed.
 
 The Phase 4 pull request tracks GitHub Actions and the hosted Cloudflare Workers preview for release review. Physical-device testing in Safari and Firefox and independent instructional review remain part of preliminary evaluation. The browser benchmark used software WebGL. Actual device performance and GPU memory usage need physical-device validation.
+
+## Phase 5 — Learning experience and virtual laboratory
+
+### A · Baseline
+
+Development begins from deployed main commit `e6da791`, the merge of PR #10. The registry and model inventory cover five active and seven upcoming categories, 40 lessons, 26 equipment integrations, 14 standalone simulations and 29 GLBs. The release includes 24 calculators. Phase 4 reports identify generator and oscilloscope first-callout readiness as targets for comparable measurements. Phase 5 work is isolated on `feature/phase-05-learning-experience`.
+
+### B · Homepage and identity
+
+The homepage uses the original motor cutaway preview and opens its existing model on demand. Three featured lessons, category cards, registry counts, the virtual laboratory, calculators, and an optional tour provide learning entry points. Initial homepage and directory visits requested zero GLBs at 360, 768 and 1440 px.
+
+### C through H · Guided laboratory and five categories
+
+The laboratory shares the existing lesson activity controls and scientific views. Drafts carry predictions, trial settings, reflected observations and progress. Completion saves the interpretation result, and repeating an experiment preserves the prior result and lesson history.
+
+- D · Compare the ideal transformer turns ratio and the field-versus-rotor speed of a four-pole induction motor.
+- E · Identify stages in a conceptual substation and quantify resistive losses at fixed sending power.
+- F · Compare simulated contact continuity with fictional signal recognition.
+- G · Compare one-period oscilloscope readings and the effect of an offset in repeated synthetic measurements.
+- H · Compare idealized photovoltaic and wind output.
+
+All ten activities passed prediction, hint, both trial controls, distinct synthetic outputs, reflection, assessment, refresh and repeat checks.
+
+### I · Component identification
+
+The assessment mode disables model callouts and explanatory labels before submission. Both mesh clicks and an accessible list use manifest component IDs for scoring. After submission, the viewer identifies and highlights the expected component and the result is saved locally. The ten laboratory assessments and three additional equipment checks passed manifest validation, right and wrong feedback, fallback and retry tests. The single-phase transformer also passed the 3D camera and raycast test.
+
+### J and K · Pathways and My Learning
+
+The five pathways re-order the registered lessons for study and keep every activity open. The dashboard adds guided lab progress, component scores, earned achievements and a downloadable personal study summary. The version 2 progress reader accepts older exports and adds optional laboratory records.
+
+Chromium verified all five pathways, the optional tour and light theme, achievement thresholds, and a progress export/import round trip containing earlier lesson results and new component records.
+
+### L · Scientific relationships
+
+The oscilloscope highlights a period in the displayed time window. Guided samples and existing visuals share the line balance, measurement statistics and wind power functions. The induction comparison computes field and rotor speeds from four poles and the selected slip. Diagram motion remains qualitative.
+
+### M · Accessibility and loading
+
+The guided workspace places sample capture next to the numerical readings and retains each trial’s supporting settings. Component check controls follow the model and equivalent list. The workspace shares the lesson control styling. The generator and oscilloscope load their viewer dependencies without an intermediate activity request. An offline prototype is deferred until cache revisioning, update behavior and browser storage can be tested together.
+
+The homepage renders with the initial app bundle and requests a GLB only when its equipment preview opens. This reduced the candidate’s measured desktop startup layout shift from 0.119 to 0.001. Median cold homepage readiness was 189 ms in Phase 5 and 181 ms in Phase 4. The main minified chunk is 557.0 kB, up from 551.2 kB. Generator and oscilloscope callouts took 2.47 s and 2.28 s in the final mobile viewport samples, up from 2.38 s and 2.25 s. The local report records encoded JavaScript transfer, idle draws and JavaScript heap for software WebGL.
+
+### N · Instructor review readiness
+
+The local Phase 5 instructor inventory includes objectives, source concepts, model paths, working examples, controls, outputs, assessment answers and references for all 40 active lessons. It records equations and example readings for the ten guided activities plus accepted manifest IDs for all 13 component assessments. The preliminary evaluation guide includes voluntary student tasks, instructor checks and device coverage. Independent validation remains pending.
+
+### O · Acceptance and review
+
+The full regression matrix covered all 40 original lesson routes and assessments, 26 equipment integrations, three embedded substation studies, 14 standalone simulations, and 24 calculators. The layout matrix passed from 360 to 1920 px after moving the compact navigation breakpoint to accommodate the added links. Distribution-transformer and wind tests passed focused reruns. Emulated touch tests verified camera reset against rendered component anchors.
+
+The final build passed lint, type-checking and Wrangler’s deployment dry run. Existing GLBs, preview assets, model manifests, and Workers routing configuration match the Phase 4 Git tree. Desktop and mobile comparisons, test results and the benchmark are stored in the Phase 5 local reports. GitHub Actions and the branch preview are tracked on the Phase 5 pull request.

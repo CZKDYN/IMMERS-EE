@@ -1,3 +1,4 @@
+import { lineBalance } from './learningMath'
 import { Frame, fmt } from './graphics'
 import SystemStudyReadout from './SystemStudyReadout'
 import { EnergyBalance } from './EnergyBalance'
@@ -68,9 +69,7 @@ export function Generation({ values: [selected], time }: ActivityProps) {
 }
 
 export function Transmission({ values: [voltage], time }: ActivityProps) {
-  const current = 1/voltage
-  const loss = 0.6*current**2
-  const delivered = 1-loss
+  const { current, loss, delivered } = lineBalance(voltage)
   return <><Frame label="Normalized line power and resistive dissipation" summary="The moving marker represents transfer along the line. Raising voltage lowers current at the same input power.">
     <text x="25" y="38">Input 1 pu</text><text x="490" y="38" textAnchor="end">Delivered {fmt(delivered)} pu</text>
     <path d="M35 78H485" stroke="var(--accent)" strokeWidth="6"/>

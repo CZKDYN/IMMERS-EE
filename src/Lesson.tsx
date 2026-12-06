@@ -3,9 +3,8 @@ import {
   ArrowLeft, ArrowRight, BookOpen, Box, Check, ChevronRight, CircleHelp,
   Compass, Gauge, ListChecks, RotateCw, Target, Zap,
 } from 'lucide-react'
-import type { EquipmentViewerAsset } from './courses/BlenderTransformerViewer'
 import { LessonPresentation } from './courses/LessonPresentation'
-import { equipmentAssetPath } from './courses/transformerAsset'
+import { inductionAsset } from './courses/inductionAsset'
 import type { Score } from './courses/types'
 import type { MotorPartId } from './motorModel'
 import type { MotorSections } from './progress'
@@ -21,13 +20,6 @@ type LessonProps = {
 }
 
 const MotorAssetViewer = lazy(() => import('./courses/BlenderTransformerViewer'))
-const inductionAsset: EquipmentViewerAsset = {
-  base: equipmentAssetPath('three-phase-induction-motor'),
-  manifest: 'three-phase-induction-motor-components.json',
-  equipmentName: 'three-phase induction motor', viewerLabel: 'Induction motor viewer',
-  preview: 'assembled.webp', initialPose: 'cutaway',
-  defaultParts: { assembled: 'housing', exploded: 'stator', cutaway: 'section_stator' },
-}
 
 function motorLessonPart(id: string): MotorPartId {
   if (id.includes('stator') || id.includes('winding') || id === 'magnetic_field' || id === 'terminal_block') return 'stator'

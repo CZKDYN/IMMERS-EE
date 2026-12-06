@@ -1,0 +1,77 @@
+import { ArrowLeft, ArrowRight, BookOpen, Check, FlaskConical } from 'lucide-react'
+import { Link, useParams } from 'react-router-dom'
+import { MissingPage } from '../Home'
+import { activeCategories } from '../catalog'
+import { availableCurriculum } from '../courses/registry'
+import type { Progress } from '../courses/types'
+import { laboratories, laboratoryPath } from './catalog'
+import type { LabProgress } from './labProgress'
+import './laboratory.css'
+
+const firstLessons: Record<string, string> = {
+  machines: 'induction-motor',
+  power: 'introduction-to-power-systems',
+  protection: 'fundamentals-of-electrical-protection',
+  instrumentation: 'electrical-measurement-fundamentals',
+  renewables: 'renewable-energy-conversion',
+}
+
+function orderedLessons(category: string) {
+  const lessons = availableCurriculum.filter(lesson => lesson.category === category)
+  const first = lessons.find(lesson => lesson.id === firstLessons[category])
+  return first ? [first, ...lessons.filter(lesson => lesson !== first)] : lessons
+}
+
+export default function Pathways({ progress, labProgress }: { progress: Progress; labProgress?: LabProgress }) {
+  const { category } = useParams()
+  const selected = activeCategories.find(item => item.id === category)
+  if (category && !selected) return <MissingPage />
+  if (!selected) return <div className="container laboratory-shell">
+    <header className="lab-heading"><span className="eyebrow"><BookOpen size={16} aria-hidden="true" /> Study pathways</span>
+      <h1>Choose a learning pathway</h1><p>Follow a suggested order or open any lesson that fits what you’re studying.</p></header>
+    <div className="lab-index-grid">{activeCategories.map(item => {
+      const lessons = orderedLessons(item.id)
+      const completed = lessons.filter(lesson => progress[lesson.id]?.result).length
+      return <Link key={item.id} to={'/pathways/' + item.id} className="lab-card lab-index-link">
+        <h3>{item.title}</h3><p>{item.description}</p><span>{completed} of {lessons.length} lessons completed <ArrowRight size={16} aria-hidden="true" /></span>
+      </Link>
+    })}</div>
+  </div>
+
+  const lessons = orderedLessons(selected.id)
+  const completed = lessons.filter(lesson => progress[lesson.id]?.result).length
+  const next = lessons.find(lesson => !progress[lesson.id]?.result)
+  return <div className="container laboratory-shell">
+    <Link className="text-link" to="/pathways"><ArrowLeft size={16} aria-hidden="true" /> All pathways</Link>
+    <header className="lab-heading"><h1>{selected.title}</h1><p>{selected.description} This order is a study suggestion. All lessons are open.</p></header>
+    <div className="guided-lab-layout">
+      <div className="guided-lab-main">
+        <section className="lab-card"><h2>Recommended lesson sequence</h2>
+          <ol className="pathway-order">{lessons.map(lesson => {
+            const done = Boolean(progress[lesson.id]?.result)
+            return <li key={lesson.id}>
+              <div><Link to={lesson.path}>{lesson.title}</Link>
+                <span>{lesson.level === '3D lesson' ? '3D equipment' : 'Scientific simulation'}{done ? ' · Completed' : ''}</span></div>
+              <Link className="text-link" to={lesson.id === 'induction-motor' ? '/quiz' : lesson.path + '/quiz'} aria-label={'Knowledge check for ' + lesson.title}>
+                {done && <Check size={15} aria-hidden="true" />} Knowledge check
+              </Link>
+            </li>
+          })}</ol>
+        </section>
+      </div>
+      <aside className="lab-guidance">
+        <section className="lab-card"><h2>Pathway progress</h2>
+          <p>{completed} of {lessons.length} lessons completed</p>
+          <progress aria-label={selected.title + ' pathway completed'} max={lessons.length} value={completed} />
+          {next ? <Link className="button primary" to={next.path}>Next lesson <ArrowRight size={16} aria-hidden="true" /></Link> : <p>Every lesson assessment is complete.</p>}
+        </section>
+        <section className="lab-card"><h2><FlaskConical size={19} aria-hidden="true" /> Guided experiments</h2>
+          {laboratories.filter(lab => lab.category === selected.id).map(lab => <div className="pathway-experiment" key={lab.id}>
+            <Link className="text-link" to={laboratoryPath(lab.id)}>{lab.title}</Link>
+            <p>{labProgress?.[lab.id]?.result ? 'Completed' : labProgress?.[lab.id]?.draft ? 'In progress' : 'Ready to explore'}</p>
+          </div>)}
+        </section>
+      </aside>
+    </div>
+  </div>
+}

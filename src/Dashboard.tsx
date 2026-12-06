@@ -1,11 +1,13 @@
 import { useState, type ChangeEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Bookmark, BookOpen, Check, GraduationCap, History } from 'lucide-react'
+import { ArrowRight, Award, Bookmark, BookOpen, Check, FlaskConical, GraduationCap, History } from 'lucide-react'
 import { activeCategories, categoryUrl } from './catalog'
 import { availableCurriculum as curriculum } from './courses/registry'
 import type { Progress } from './courses/types'
-import { downloadJson } from './download'
+import { downloadFile, downloadJson } from './download'
 import { emptyProgress, parseProgress, type Snapshot } from './progress'
+import { laboratories, laboratoryPath } from './labs/catalog'
+import { additionalAssessments } from './labs/additionalAssessments'
 import './learning.css'
 
 type Props = {
@@ -29,7 +31,43 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
     ({ ...attempt, title: item.title, key: item.id + '-' + index,
       path: item.id === 'induction-motor' ? '/quiz' : item.path + '/quiz' })))
     .reverse().sort((a, b) => (b.at ?? 0) - (a.at ?? 0))
-  const next = visited.find(item => !progress[item.id]?.result) ?? curriculum[0]
+  const next = visited.find(item => !progress[item.id]?.result) ?? curriculum.find(item => !progress[item.id]?.result) ?? curriculum[0]
+  const labs = snapshot.labs ?? {}
+  const finishedLabs = laboratories.filter(lab => labs[lab.id]?.result)
+  const recentLabs = laboratories.filter(lab => labs[lab.id]?.draft).sort((a, b) => (labs[b.id].updatedAt ?? 0) - (labs[a.id].updatedAt ?? 0))
+  const activeLab = recentLabs.find(lab => labs[lab.id].draft?.step !== 4)
+  const componentScores = [
+    ...laboratories.map(lab => ({ title: lab.title, route: laboratoryPath(lab.id) + '/assessment', result: labs[lab.id]?.component })),
+    ...curriculum.filter(lesson => Object.hasOwn(additionalAssessments, lesson.id)).map(lesson =>
+      ({ title: lesson.title, route: '/components/' + lesson.id, result: labs['components-' + lesson.id]?.component })),
+  ].filter(entry => entry.result).sort((a, b) => (b.result?.at ?? 0) - (a.result?.at ?? 0))
+  const allInCategory = (category: string) => curriculum.filter(item => item.category === category).every(item => Boolean(progress[item.id]?.result))
+  const perfect = (id: string) => {
+    const result = labs[id]?.component
+    return Boolean(result && result.score === result.total)
+  }
+  const achievements = [
+    { title: 'First interactive lesson', criteria: 'Complete the knowledge check for any 3D lesson.', earned: curriculum.some(item => item.level === '3D lesson' && progress[item.id]?.result) },
+    { title: 'First virtual laboratory', criteria: 'Complete one guided virtual experiment.', earned: finishedLabs.length > 0 },
+    { title: 'Electrical Machines Explorer', criteria: 'Complete all eight Electrical Machines lesson assessments.', earned: allInCategory('machines') },
+    { title: 'Transformer Component Specialist', criteria: 'Earn full marks on the single-phase and three-phase transformer component checks.', earned: perfect('transformer-voltage') && perfect('components-three-phase-transformer') },
+    { title: 'Renewable Energy Explorer', criteria: 'Complete the solar and wind guided experiments.', earned: Boolean(labs['solar-conversion']?.result && labs['wind-conversion']?.result) },
+    { title: 'Instrumentation Fundamentals', criteria: 'Complete all eight Electrical Instrumentation lesson assessments.', earned: allInCategory('instrumentation') },
+    { title: 'Five-category completion', criteria: 'Complete all 40 active lesson assessments.', earned: completed === curriculum.length },
+  ]
+
+  function downloadSummary() {
+    const lines = [
+      'ImmersEE learning summary', '', 'Browser-local record for personal study.',
+      'Academic credit and professional qualifications are outside the scope of this record.', '',
+      `Lessons completed: ${completed}/${curriculum.length}`,
+      `Guided laboratories completed: ${finishedLabs.length}/${laboratories.length}`,
+      `Knowledge-check attempts: ${attempts.length}`,
+      ...componentScores.map(entry => `${entry.title} · Component assessment ${entry.result?.score}/${entry.result?.total}`),
+      '', 'Achievements', ...achievements.filter(item => item.earned).map(item => item.title),
+    ]
+    downloadFile('immersee-learning-summary.txt', lines.join('\n') + '\n', 'text/plain')
+  }
 
   async function loadImport(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0]
@@ -54,12 +92,15 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
       <h1>My Learning</h1>
       <p>Resume a lesson, open a bookmark, or review your quiz attempts. Progress is stored in this browser.</p>
     </header>
-    <div className="learning-stat-grid">
+    <div className="learning-stat-grid phase-five-stats">
       <section className="learning-card learning-stat"><span className="learning-icon"><BookOpen size={21} /></span>
         <div><strong>{visited.length}</strong><p>Lessons explored</p></div>
       </section>
       <section className="learning-card learning-stat"><span className="learning-icon"><Check size={21} /></span>
         <div><strong>{completed} / {curriculum.length}</strong><p>Lessons completed</p></div>
+      </section>
+      <section className="learning-card learning-stat"><span className="learning-icon"><FlaskConical size={21} /></span>
+        <div><strong>{finishedLabs.length} / {laboratories.length}</strong><p>Virtual labs completed</p></div>
       </section>
     </div>
     <div className="learning-dashboard-grid">
@@ -79,6 +120,7 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
             <progress aria-label={category.title + ' completed'} max={lessons.length} value={done}/>
           </div>
         })}
+        <Link to="/pathways" className="learning-inline-link">Review learning pathways <ArrowRight size={16} /></Link>
       </section>}
       <section className="learning-card learning-dashboard-side">
         <section>
@@ -104,9 +146,33 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
         </section>
       </section>
     </div>
+    <div className="learning-dashboard-grid phase-five-dashboard">
+      <section className="learning-card learning-dashboard-side">
+        <section><h2><FlaskConical size={19} /> Virtual laboratory progress</h2>
+          {activeLab && <Link className="learning-inline-link" to={laboratoryPath(activeLab.id)}>Resume {activeLab.title} <ArrowRight size={16} /></Link>}
+          {recentLabs.length ? recentLabs.map(lab => <div className="learning-dashboard-row" key={lab.id}>
+            <Link to={laboratoryPath(lab.id)}>{lab.title}</Link><strong>{labs[lab.id].result ? 'Completed' : 'In progress'}</strong>
+          </div>) : <p>No guided experiments started.</p>}
+          <Link to="/laboratory" className="learning-inline-link">Browse virtual experiments <ArrowRight size={16} /></Link>
+        </section>
+        <section><h2>Component assessment results</h2>
+          {componentScores.length ? componentScores.map(entry => <div className="learning-dashboard-row" key={entry.route}>
+            <Link to={entry.route}>{entry.title}</Link><strong>{entry.result?.score}/{entry.result?.total}</strong>
+          </div>) : <p>No component assessments completed.</p>}
+        </section>
+      </section>
+      <section className="learning-card learning-dashboard-side">
+        <section><h2><Award size={19} /> Achievements</h2>
+          <ul className="learning-achievements">{achievements.map(item => <li key={item.title}>
+            <strong>{item.title}</strong><span>{item.earned ? 'Earned' : item.criteria}</span>
+          </li>)}</ul>
+          <button className="button secondary" type="button" onClick={downloadSummary}>Download learning summary</button>
+        </section>
+      </section>
+    </div>
     <section className="learning-card learning-data">
       <h2>Progress data</h2>
-      <p>Your export includes bookmarks, lesson progress and up to 50 quiz attempts per lesson.</p>
+      <p>Your export includes bookmarks, lesson progress, lab notes, component assessment results and up to 50 quiz attempts per lesson.</p>
       <div className="learning-data-actions">
         <button className="button secondary" type="button"
           onClick={() => downloadJson('immersee-progress.json', snapshot)}>Export progress</button>
@@ -131,7 +197,7 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
         </div>
       </div>}
       {confirmReset && <div className="learning-confirm">
-        <p>Clear all bookmarks, lesson progress and quiz history in this browser?</p>
+        <p>Clear all bookmarks, lesson progress, lab work and assessment history in this browser?</p>
         <div className="learning-data-actions">
           <button className="button primary" type="button" onClick={() => {
             saveProgress(emptyProgress())

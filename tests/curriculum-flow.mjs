@@ -45,7 +45,8 @@ try {
   await dialog.waitFor({ state: 'hidden' })
 
   await page.goto(base + '/')
-  assert.equal(await page.locator('.home-categories .category-card').count(), activeCategories.length)
+  await page.locator('.home-category-link').first().waitFor()
+  assert.equal(await page.locator('.home-category-link').count(), activeCategories.length)
   assert.equal(await page.locator('a[href="/activities/circuit"]').count(), 0)
 
   await page.goto(base + '/explore')

@@ -1,13 +1,17 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { ArrowUpRight, BookOpen, ChevronRight, Menu, Moon, Search, Sun, X, Zap } from 'lucide-react'
-import { Explore, Home, MissingPage } from './Home'
+import { Explore, MissingPage } from './Home'
+import Home from './HomeLanding'
 import { categoryUrl, circuitUrl, lessonUrl, orderedCategories } from './catalog'
 import { isCategoryAvailable } from './categoryAvailability'
 import { useStoredState } from './storage'
 import { courses, pathFor } from './courses/registry'
 import { useProgress } from './progress'
 const CoursePage = lazy(() => import('./courses/CoursePage'))
+const Laboratory = lazy(() => import('./labs/Laboratory'))
+const ComponentAssessment = lazy(() => import('./labs/ComponentAssessment'))
+const Pathways = lazy(() => import('./labs/Pathways'))
 import RouteError from './RouteError'
 
 const Lesson = lazy(() => import('./Lesson'))
@@ -24,6 +28,8 @@ const navigation = [
   ['Home', '/'],
   ['Explore', '/explore'],
   ['Learning Modules', '/modules'],
+  ['Virtual Laboratory', '/laboratory'],
+  ['Pathways', '/pathways'],
   ['EE Calculators', '/calculators'],
   ['About', '/about'],
 ]
@@ -37,6 +43,8 @@ const searchable = [
     { title: 'DC Circuit Activity', description: 'Interactive activity', keywords: 'electric circuit resistor current voltage simulation', url: circuitUrl },
   ] : []),
   { title: 'Electrical Engineering Calculators', description: 'Academic tools', keywords: 'ohm power energy resistance capacitance inductance transformer wavelength conversion', url: '/calculators' },
+  { title: 'Virtual Laboratory', description: 'Guided experiments', keywords: 'prediction synthetic observations experiment', url: '/laboratory' },
+  { title: 'Learning Pathways', description: 'Suggested lesson sequences', keywords: 'study category order', url: '/pathways' },
   ...courses.filter(c => isCategoryAvailable(c.category)).map(c => ({
     title: c.title, description: c.activity.mode + ' lesson', keywords: c.category + ' ' + c.objectives.join(' '), url: pathFor(c.id),
   })),
@@ -164,7 +172,7 @@ function CategoryPage() {
 
 function App() {
   const [theme, setTheme] = useStoredState<'dark' | 'light'>('immersee.theme', 'dark')
-  const { snapshot, setSnapshot, update, saveMotorSections } = useProgress()
+  const { snapshot, setSnapshot, update, saveMotorSections, saveLab } = useProgress()
   const progress = snapshot.lessons
   const motor = progress['induction-motor']
   const { pathname } = useLocation()
@@ -198,6 +206,12 @@ function App() {
               <Route path="/explore" element={<Explore />} />
               <Route path="/explore/:category" element={<CategoryPage />} />
               <Route path="/modules" element={<Modules />} />
+              <Route path="/laboratory" element={<Laboratory records={snapshot.labs} saveLab={saveLab} />} />
+              <Route path="/laboratory/:id" element={<Laboratory records={snapshot.labs} saveLab={saveLab} />} />
+              <Route path="/laboratory/:id/assessment" element={<ComponentAssessment records={snapshot.labs} saveLab={saveLab} />} />
+              <Route path="/components/:id" element={<ComponentAssessment standalone records={snapshot.labs} saveLab={saveLab} />} />
+              <Route path="/pathways" element={<Pathways progress={progress} labProgress={snapshot.labs} />} />
+              <Route path="/pathways/:category" element={<Pathways progress={progress} labProgress={snapshot.labs} />} />
               <Route path={lessonUrl} element={isCategoryAvailable('machines') ? <Lesson progress={snapshot.motorSections} saveProgress={saveMotorSections}
                 onVisit={() => update('induction-motor', { visited: true })} result={motor?.result}
                 bookmarked={!!motor?.bookmarked} onBookmark={() => update('induction-motor', { bookmarked: !motor?.bookmarked })} />

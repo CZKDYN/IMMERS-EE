@@ -11,6 +11,9 @@ ImmersEE is a free learning platform for electrical engineering students. The MV
 | `/` | Browse platform features, featured learning content, and links to core tools. |
 | `/explore` | Browse active and Coming Soon categories. |
 | `/modules` | Find the active interactive lessons. |
+| `/pathways` and `/pathways/:category` | Follow a suggested lesson sequence and see completed assessments by category. |
+| `/laboratory` and `/laboratory/:id` | Work through ten guided activities with predictions, synthetic data, reflection and feedback. |
+| `/laboratory/:id/assessment` and `/components/:id` | Identify equipment by selecting its mesh or using a component list. |
 | `/learn/induction-motor` | Inspect labeled Blender components, compare equipment states, and explore the rotating field and rotor slip. |
 | `/learn/electrical-substations` | Trace three energy-transfer stages, inspect the conversion transformer, and open the current transformer, voltage transformer, or disconnect switch study. |
 | `/learn/oscilloscope` | Compare synthetic amplitude and frequency on a modeled instrument screen and an accessible waveform graph. |
@@ -18,7 +21,7 @@ ImmersEE is a free learning platform for electrical engineering students. The MV
 | `/learn/:id` and `/learn/:id/quiz` | Open an active lesson and its assessment. The induction motor has a dedicated assessment at `/quiz`. Older bookmarks to archived lessons open the category’s Coming Soon page. |
 | `/calculators` | Work through 24 educational calculators with units, formulas, and intermediate steps. |
 | `/quiz` | Check your understanding of the induction motor and read explanations for each answer. |
-| `/my-learning` | Review category progress, bookmarks and quiz history. Export, import or reset local progress. |
+| `/my-learning` | Resume activities, review bookmarks, lab and assessment results, and download a local learning summary. |
 | `/about`, `/support`, `/feedback` | Learn about the project and its potential support options, or record voluntary feedback. |
 
 Lessons and calculators use idealized academic models. Lesson content is pending expert review.
@@ -32,7 +35,7 @@ git clone https://github.com/CZKDYN/IMMERS-EE.git
 cd IMMERS-EE
 ```
 
-The final MVP refinements are on `feature/blender-phase-04`. See the [Blender workflow](BLENDER_WORKFLOW.md) for checkpoint and asset locations.
+Phase 5 development uses `feature/phase-05-learning-experience`. See the [Blender workflow](BLENDER_WORKFLOW.md) for checkpoints, the [laboratory inventory](LABORATORY_INVENTORY.md) for activities, and the [evaluation guide](PRELIMINARY_EVALUATION_GUIDE.md) for preliminary review.
 
 ```sh
 npm ci
@@ -63,6 +66,9 @@ node tests/phase03-simulation-flow.mjs
 node tests/lesson-layout-flow.mjs
 node tests/generator-dashboard-flow.mjs
 node tests/lesson-playback-flow.mjs
+node tests/guided-lab-flow.mjs
+node tests/component-assessment-flow.mjs
+node tests/pathway-dashboard-flow.mjs
 node tests/calculator-flow.mjs
 node tests/progress-flow.mjs
 ```
