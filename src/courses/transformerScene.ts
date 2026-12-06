@@ -314,7 +314,7 @@ export async function createTransformerScene(options: Options) {
     invalidate()
   }
 
-  function sampleOperation(seconds: number, visible: readonly string[]) {
+  function sampleOperation(seconds: number, visible: readonly string[], rotationsX?: Readonly<Record<string, number>>) {
     if (!operator || !sourceOperation) return
     const maskChanged = !operatingVisible || visible.length !== teachingIds?.length ||
       visible.some((id, i) => id !== teachingIds?.[i])
@@ -325,6 +325,12 @@ export async function createTransformerScene(options: Options) {
     operator.paused = true
     operator.time = THREE.MathUtils.euclideanModulo(seconds, sourceOperation.duration)
     mixer.update(0)
+    if (rotationsX) {
+      const shaftAxis = new THREE.Vector3(1, 0, 0)
+      for (const [id, radians] of Object.entries(rotationsX)) {
+        nodes.get(id)?.quaternion.setFromAxisAngle(shaftAxis, radians)
+      }
+    }
     invalidate()
   }
 

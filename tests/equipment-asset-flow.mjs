@@ -8,6 +8,7 @@ const assets = {
   'single-phase-induction-motor': { name: 'Single-phase induction motor', slug: 'single-phase-induction-motor',
     component: 'section_winding_main', slider: 'Initial field phase', alternate: 'Counter-rotating components' },
   'dc-motor': { name: 'DC motor', slug: 'dc-motor', component: 'commutator', slider: 'Initial rotor angle', signedCurrent: true },
+  'synchronous-motor': { name: 'Synchronous motor', slug: 'synchronous-motor', component: 'section_phase_b', slider: 'Rotor lag' },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')

@@ -1,6 +1,19 @@
+import { lazy } from 'react'
 import type { ActivityProps } from './types'
 import { MachineLab, commonParts } from './machineViews'
 import { Plot, fmt } from './graphics'
+import { MachineFieldDiagram } from './MachineFieldDiagram'
+import { equipmentAssetPath } from './transformerAsset'
+import type { EquipmentViewerAsset } from './BlenderTransformerViewer'
+
+const EquipmentAsset = lazy(() => import('./BlenderTransformerViewer'))
+const synchronousAsset: EquipmentViewerAsset = {
+  base: equipmentAssetPath('synchronous-motor'), manifest: 'synchronous-motor-components.json',
+  equipmentName: 'synchronous motor', viewerLabel: 'Synchronous motor viewer',
+  preview: 'assembled.webp', initialPose: 'cutaway',
+  defaultParts: { assembled: 'housing', exploded: 'rotor', cutaway: 'rotor' }, defaultLabel: 'Salient-pole rotor',
+}
+const synchronousFields = ['field_stator', 'field_rotor']
 
 const rad = Math.PI / 180
 const phaseWindings = {
@@ -11,13 +24,11 @@ const phaseWindings = {
 
 export function Synchronous({ values: [lag], time }: ActivityProps) {
   const rotor = time - lag * rad
-  return <MachineLab construction="synchronous" angle={rotor}
-    fields={[{ angle: time, magnitude: 1, color: '#39c6ad' }, { angle: rotor, magnitude: 0.72, color: '#ef9b5c' }]}
-    descriptions={{ ...commonParts, ...phaseWindings,
-      Stator: 'Balanced currents in the fixed winding groups produce the rotating field shown in teal.',
-      Rotor: 'The two-pole magnet follows the stator field. Amber marks its magnetic axis.',
-    }}
-    summary={'The field and rotor turn at the same illustrative speed of 1 rad/s. The rotor trails by ' + lag + '°. Normalized torque sin δ = ' + fmt(Math.sin(lag * rad)) + '. A larger steady lag increases torque over the displayed range.'} />
+  const fields = [{ angle: time, magnitude: 1, color: '#39c6ad' }, { angle: rotor, magnitude: 0.72, color: '#ef9b5c' }]
+  const summary = 'The field and rotor turn at the same illustrative speed of 1 rad/s. The rotor trails by ' + lag + '°. Normalized torque sin δ = ' + fmt(Math.sin(lag * rad)) + '. A larger steady lag increases torque over the displayed range.'
+  return <EquipmentAsset asset={synchronousAsset}
+    operationSample={{ seconds: rotor, visible: synchronousFields, rotationsX: { field_stator: time } }}
+    diagram={selected => <MachineFieldDiagram angle={rotor} fields={fields} selected={selected} summary={summary} />} />
 }
 
 export function Generator({ values: [initial, speed, load], time }: ActivityProps) {

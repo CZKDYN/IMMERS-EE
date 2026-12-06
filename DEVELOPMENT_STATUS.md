@@ -482,3 +482,11 @@ The model was re-imported into a separate Blender scene. The desktop and mobile 
 The `/learn/dc-motor` lesson uses an original motor with a cast oxide-enamel frame, stationary field poles, armature core and windings, copper split ring, and stationary graphite brushes. The existing angle input turns the armature. The signed current input changes the direction of the conceptual torque arrow and the original torque plot and calculation. The 1,666,952-byte GLB has 22 selectable nodes and three clips. A separate Blender import preserved the component IDs and clips. The native master, versioned backups and all three studio renders are in the DC Motor equipment folder.
 
 ESLint, TypeScript, production build and Wrangler dry run passed. The 1440 px and 390 px browser checks passed for part selection, scene modes, motion, signed torque reversal, camera, theme, labels and fullscreen. All three fallbacks decoded. The original five-question assessment and local progress checks passed in Chromium.
+
+### B1 — Synchronous motor
+
+The `/learn/synchronous-motor` lesson uses an original cast-frame synchronous motor with an upper cooler, brushless exciter, selectable excitation windings, three stator winding groups and a salient-pole rotor. The existing load-angle slider controls the gap between the teal stator field and amber rotor axis. The two vectors turn at the same illustrative speed. The original end-view diagram and torque calculation follow the same lesson controls.
+
+The 2,108,188-byte GLB re-imported into a separate Blender scene with 25 named, selectable meshes and three clips. The editable master and six numbered backups include the assembled and cutaway studio scenes. All three studio previews also have lightweight WebP versions for the website.
+
+ESLint, TypeScript, production build and Wrangler dry run passed. The 1440 px and 390 px browser checks verified lesson-driven motion, model states, selection, camera, labels, theme and fullscreen. All three WebGL fallback previews decoded. The existing assessment, bookmark and learning progress persisted in Chromium.

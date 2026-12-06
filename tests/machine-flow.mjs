@@ -20,6 +20,7 @@ const equipmentParts = {
   'single-phase-transformer': ['Primary', 'Secondary'],
   'single-phase-induction-motor': ['Sectioned stator core', 'Laminated rotor core'],
   'dc-motor': ['Split-ring copper commutator', 'Graphite brushes and holders'],
+  'synchronous-motor': ['Salient-pole rotor', 'Phase B stator winding (section)'],
   'three-phase-transformer': ['High-voltage bushing, Phase B', 'High-voltage bushing, Phase C'],
 }
 const browser=await chromium.launch(settings)
@@ -102,8 +103,8 @@ try {
       } else if (id === 'synchronous-motor') {
         await region.getByRole('slider',{name:/Rotor lag/}).press('Home')
         await region.getByText(/trails by 0°.*sin δ = 0/).waitFor()
-        await page.getByLabel('Component',{exact:true}).selectOption('Phase B')
-        await region.getByText(/Teal winding group/).waitFor()
+        await page.getByLabel('Component',{exact:true}).selectOption('section_phase_b')
+        await region.getByText(/one component of the revolving stator field/).first().waitFor()
       } else if (id === 'electrical-generator') {
         await region.getByRole('slider',{name:/Initial loop angle/}).fill('90')
         await region.getByText(/induces 2 V.*zero load power/).waitFor()

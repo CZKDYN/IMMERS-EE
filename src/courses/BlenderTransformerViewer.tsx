@@ -30,7 +30,7 @@ type AssetViewerProps = {
   initialPart?: string
   selectionRequest?: { id: string } | null
   onPart?: (id: string) => void
-  operationSample?: { seconds: number; visible: readonly string[] }
+  operationSample?: { seconds: number; visible: readonly string[]; rotationsX?: Readonly<Record<string, number>> }
 }
 
 export default function BlenderTransformerViewer({ diagram, asset, initialPart, selectionRequest, onPart, operationSample }: AssetViewerProps) {
@@ -107,7 +107,9 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
   useEffect(() => { if (ready) renderer.current?.setLighting(theme) }, [theme, ready])
   useEffect(() => { if (ready) renderer.current?.setOperating(operating) }, [operating, ready])
   useEffect(() => {
-    if (ready && operationSample) renderer.current?.sampleOperation(operationSample.seconds, operationSample.visible)
+    if (ready && operationSample) {
+      renderer.current?.sampleOperation(operationSample.seconds, operationSample.visible, operationSample.rotationsX)
+    }
   }, [operationSample, pose, ready])
   useEffect(() => { if (manifest) onPart?.(shownSelection) }, [manifest, onPart, shownSelection])
 

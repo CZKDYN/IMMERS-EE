@@ -1,0 +1,995 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "synchronous-motor",
+  "title": "Synchronous motor",
+  "modelFile": "synchronous-motor.glb",
+  "editableFile": "synchronous-motor.blend",
+  "rootNodeName": "ImmersEE Synchronous Motor",
+  "operation": {
+    "clip": "Synchronous field and rotor",
+    "visibility": [
+      "field_stator",
+      "field_rotor"
+    ],
+    "state": "cutaway",
+    "description": "Teal shows the revolving stator field. Amber shows the rotor magnetic axis. Both turn at the same speed while the lesson varies their angle difference."
+  },
+  "obscuredInAssembled": [
+    "stator",
+    "rotor",
+    "rotor_coil",
+    "exciter",
+    "drive_bearing",
+    "rear_bearing",
+    "phase_a",
+    "phase_b",
+    "phase_c"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Synchronous Motor",
+        "frame": 1,
+        "camera": "Camera | Assembled.003"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "cooler",
+        "drive_bearing",
+        "drive_end_shield",
+        "exciter",
+        "fan_guard",
+        "housing",
+        "mounting_feet",
+        "nameplate",
+        "phase_a",
+        "phase_b",
+        "phase_c",
+        "rear_bearing",
+        "rear_end_shield",
+        "rotor",
+        "rotor_coil",
+        "shaft",
+        "stator",
+        "terminal_box"
+      ],
+      "callouts": [
+        "shaft",
+        "housing",
+        "terminal_box",
+        "cooler",
+        "mounting_feet",
+        "nameplate"
+      ],
+      "cameraHint": {
+        "position": [
+          -6.804725646972656,
+          8.8208589553833,
+          14.3369140625
+        ],
+        "target": [
+          0.2952740788459778,
+          1.520858645439148,
+          0.1369139552116394
+        ],
+        "verticalSpan": 4.978061472497335
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Synchronous Motor",
+        "frame": 95,
+        "camera": "Camera | Exploded.003"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 3.9583333333333335
+      },
+      "visibleComponentIds": [
+        "cooler",
+        "drive_bearing",
+        "drive_end_shield",
+        "exciter",
+        "fan_guard",
+        "housing",
+        "mounting_feet",
+        "nameplate",
+        "phase_a",
+        "phase_b",
+        "phase_c",
+        "rear_bearing",
+        "rear_end_shield",
+        "rotor",
+        "rotor_coil",
+        "shaft",
+        "stator",
+        "terminal_box"
+      ],
+      "callouts": [
+        "rotor",
+        "stator",
+        "phase_a",
+        "phase_b",
+        "phase_c",
+        "exciter",
+        "terminal_box",
+        "cooler"
+      ],
+      "cameraHint": {
+        "position": [
+          -3.68220591545105,
+          11.287164688110352,
+          16.341773986816406
+        ],
+        "target": [
+          0.21779420971870422,
+          4.087164402008057,
+          -0.45822498202323914
+        ],
+        "verticalSpan": 9.981091435362654
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Synchronous Motor Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway.003"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "drive_bearing",
+        "exciter",
+        "mounting_feet",
+        "rear_bearing",
+        "rotor",
+        "rotor_coil",
+        "section_housing",
+        "section_phase_a",
+        "section_phase_b",
+        "section_phase_c",
+        "section_stator",
+        "shaft"
+      ],
+      "callouts": [
+        "rotor",
+        "rotor_coil",
+        "section_stator",
+        "section_phase_a",
+        "exciter",
+        "shaft",
+        "section_housing"
+      ],
+      "cameraHint": {
+        "position": [
+          -8.063106536865234,
+          7.382055759429932,
+          14.232295989990234
+        ],
+        "target": [
+          -0.06310620903968811,
+          1.2820558547973633,
+          0.03229644522070885
+        ],
+        "verticalSpan": 4.256105501477311
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "cooler",
+      "nodeName": "SY | Vented Upper Cooling Assembly",
+      "educationalLabel": "Upper cooling assembly",
+      "description": "The ventilated external housing represents a heat-transfer path for a larger synchronous machine.",
+      "group": "cooling",
+      "groupLabel": "Cooling system",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.49,
+          2.869000016212463,
+          -0.17000000000000004
+        ],
+        "exploded": [
+          3.1399999999999997,
+          5.319000016212463,
+          -0.6300000000000001
+        ],
+        "cutaway": [
+          0.49,
+          2.869000016212463,
+          -0.17000000000000004
+        ]
+      }
+    },
+    {
+      "componentId": "drive_bearing",
+      "nodeName": "SY | Drive-end bearing",
+      "educationalLabel": "Drive-end bearing",
+      "description": "Holds the rotating shaft on the machine axis.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.007000003010034561,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.835,
+          1.44,
+          0
+        ],
+        "exploded": [
+          -2.955,
+          2.9699999999999998,
+          0
+        ],
+        "cutaway": [
+          -1.835,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "drive_end_shield",
+      "nodeName": "SY | Drive-end shield",
+      "educationalLabel": "Drive-end shield",
+      "description": "Locates the bearing at one end of the armature shaft.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.0010000094771385193,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.75,
+          1.44,
+          0
+        ],
+        "exploded": [
+          -3.44,
+          1.75,
+          0
+        ],
+        "cutaway": [
+          -1.75,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "exciter",
+      "nodeName": "SY | Brushless excitation body",
+      "educationalLabel": "Brushless exciter",
+      "description": "Represents an excitation source mounted on the same rotating assembly.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.042500078678131104,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          2,
+          1.44,
+          0
+        ],
+        "exploded": [
+          4.41,
+          2.71,
+          -0.09
+        ],
+        "cutaway": [
+          2,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "fan_guard",
+      "nodeName": "SY | Rear Ventilated Shroud",
+      "educationalLabel": "Ventilated rear shroud",
+      "description": "Protects the fan and directs cooling air around the frame.",
+      "group": "cooling",
+      "groupLabel": "Cooling system",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.008999958634376526,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          2.21,
+          1.44,
+          0
+        ],
+        "exploded": [
+          4.8100000000000005,
+          1.78,
+          0
+        ],
+        "cutaway": [
+          2.21,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "field_rotor",
+      "nodeName": "SY | Rotor magnetic axis",
+      "educationalLabel": "Rotor magnetic axis",
+      "description": "Rotor magnetic axis",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -3.725290298461914e-8,
+        0.14706671051681042,
+        -0.48019903898239136
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -2.21,
+          1.44,
+          0
+        ],
+        "exploded": [
+          -2.21,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          -2.21,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "field_stator",
+      "nodeName": "SY | Stator rotating field",
+      "educationalLabel": "Stator rotating field",
+      "description": "Stator rotating field",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -8.940696716308594e-8,
+        0.19892668537795544,
+        -0.6420957446098328
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          -2.16,
+          1.44,
+          0
+        ],
+        "exploded": [
+          -2.16,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          -2.16,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "SY | Ribbed Cast Frame",
+      "educationalLabel": "Ribbed cast frame",
+      "description": "Supports the magnetic poles and keeps the shaft bearings aligned.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.05,
+        1.253
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "mounting_feet",
+      "nodeName": "SY | Boxed Mounting Feet",
+      "educationalLabel": "Boxed mounting feet",
+      "description": "Supports the assembled frame and provides a flat installation interface.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          0.27625,
+          0
+        ],
+        "exploded": [
+          0,
+          0.27625,
+          0
+        ],
+        "cutaway": [
+          0,
+          0.27625,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "nameplate",
+      "nodeName": "SY | ImmersEE Nameplate",
+      "educationalLabel": "Equipment nameplate",
+      "description": "Identifies this illustrative synchronous motor.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0.35999999999999993,
+          1.73,
+          1.2550000000000001
+        ],
+        "exploded": [
+          0.35999999999999993,
+          1.73,
+          1.2550000000000001
+        ],
+        "cutaway": [
+          0.35999999999999993,
+          1.73,
+          1.2550000000000001
+        ]
+      }
+    },
+    {
+      "componentId": "phase_a",
+      "nodeName": "SY | Phase A stator winding",
+      "educationalLabel": "Phase A stator winding",
+      "description": "This fixed phase winding contributes one component of the revolving stator field.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        5.960464477539063e-8,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          -3.76,
+          6.41,
+          0.48
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "phase_b",
+      "nodeName": "SY | Phase B stator winding",
+      "educationalLabel": "Phase B stator winding",
+      "description": "This fixed phase winding contributes one component of the revolving stator field.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        2.9802322387695312e-8,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          6.5,
+          0.48
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "phase_c",
+      "nodeName": "SY | Phase C stator winding",
+      "educationalLabel": "Phase C stator winding",
+      "description": "This fixed phase winding contributes one component of the revolving stator field.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        2.9802322387695312e-8,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          3.76,
+          6.59,
+          0.48
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "rear_bearing",
+      "nodeName": "SY | Rear bearing",
+      "educationalLabel": "Rear bearing",
+      "description": "Holds the rotating shaft on the machine axis.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.007000003010034561,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.835,
+          1.44,
+          0
+        ],
+        "exploded": [
+          2.955,
+          2.9699999999999998,
+          0
+        ],
+        "cutaway": [
+          1.835,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "rear_end_shield",
+      "nodeName": "SY | Rear bearing shield",
+      "educationalLabel": "Rear bearing shield",
+      "description": "Locates the bearing at one end of the armature shaft.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.00299999862909317,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.75,
+          1.44,
+          0
+        ],
+        "exploded": [
+          3.44,
+          1.75,
+          0
+        ],
+        "cutaway": [
+          1.75,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "rotor",
+      "nodeName": "SY | Two salient rotor poles",
+      "educationalLabel": "Salient-pole rotor",
+      "description": "The rotor magnetic axis follows the stator field at the same steady speed.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.44,
+        0.23,
+        0.669
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          8.14,
+          -0.29
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "rotor_coil",
+      "nodeName": "SY | Rotor field excitation windings",
+      "educationalLabel": "Rotor field windings",
+      "description": "The excitation windings establish the rotor magnetic poles.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          8.14,
+          -0.29
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "SY | Sectioned Cast Frame",
+      "educationalLabel": "Sectioned cast frame",
+      "description": "Reveals the main poles, commutator and armature without changing the intact housing.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        -0.72,
+        -0.49,
+        0.93
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_phase_a",
+      "nodeName": "SY | Sectioned Phase A stator winding",
+      "educationalLabel": "Phase A stator winding (section)",
+      "description": "This fixed phase winding contributes one component of the revolving stator field.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": "phase_a",
+      "labelAnchorLocal": [
+        0,
+        -0.29538774490356445,
+        -0.13912487030029297
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_phase_b",
+      "nodeName": "SY | Sectioned Phase B stator winding",
+      "educationalLabel": "Phase B stator winding (section)",
+      "description": "This fixed phase winding contributes one component of the revolving stator field.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": "phase_b",
+      "labelAnchorLocal": [
+        0,
+        -0.18262431025505066,
+        -0.012279599905014038
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_phase_c",
+      "nodeName": "SY | Sectioned Phase C stator winding",
+      "educationalLabel": "Phase C stator winding (section)",
+      "description": "This fixed phase winding contributes one component of the revolving stator field.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": "phase_c",
+      "labelAnchorLocal": [
+        0,
+        -0.4143485724925995,
+        -0.06405070424079895
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_stator",
+      "nodeName": "SY | Sectioned Stator",
+      "educationalLabel": "Sectioned stator",
+      "description": "Shows the slot teeth and the air gap around the driven rotor.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": "stator",
+      "labelAnchorLocal": [
+        -0.89,
+        0.83,
+        0.37
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "shaft",
+      "nodeName": "SY | Keyed coupling shaft",
+      "educationalLabel": "Keyed coupling shaft",
+      "description": "Transfers torque from the rotor to its load.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -2.17,
+        0.1,
+        0.16
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          8.14,
+          -0.29
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "stator",
+      "nodeName": "SY | Laminated Stator",
+      "educationalLabel": "Laminated stator",
+      "description": "The steel stator supports the phase windings and guides their combined field.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -1.13,
+        0.36,
+        0.91
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          4.13,
+          -0.37
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "terminal_box",
+      "nodeName": "SY | Enclosed Terminal Box",
+      "educationalLabel": "Terminal box",
+      "description": "Covers the conceptual contacts of the stator phase groups and excitation circuit.",
+      "group": "electrical",
+      "groupLabel": "Terminal enclosure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.5339999961853028,
+          2.3317499589920043,
+          1.0899999999999999
+        ],
+        "exploded": [
+          2.3360000038146973,
+          3.671749958992004,
+          0.9399999999999998
+        ],
+        "cutaway": [
+          -0.5339999961853028,
+          2.3317499589920043,
+          1.0899999999999999
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 2108188,
+    "componentNodes": 25,
+    "triangles": 106372,
+    "materials": 13
+  }
+}
