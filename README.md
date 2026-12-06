@@ -66,6 +66,9 @@ node tests/phase03-simulation-flow.mjs
 node tests/lesson-layout-flow.mjs
 node tests/generator-dashboard-flow.mjs
 node tests/lesson-playback-flow.mjs
+node tests/guided-lab-flow.mjs
+node tests/component-assessment-flow.mjs
+node tests/pathway-dashboard-flow.mjs
 node tests/calculator-flow.mjs
 node tests/progress-flow.mjs
 ```

@@ -157,26 +157,27 @@ function GuidedLab({ lab, activity, saved, saveLab }: {
           </div>}
           <p id="experiment-hint" hidden={!hint || draft.step === 4} className="lab-hint">{lab.hint}</p>
         </section>
-        {draft.step === 1 && <>
-          <ActivityWorkspace key={resetCount} activity={activity} values={draft.values} onValues={next => {
+        {draft.step === 1 && <ActivityWorkspace key={resetCount} activity={activity} values={draft.values}
+          onValues={next => {
             setDraft(previous => ({ ...previous, values: typeof next === 'function' ? next(previous.values) : next }))
             setStatus('')
-          }} />
-          <section className="lab-card lab-sampling"><h2>Collect synthetic data</h2>
-            <p>{parameter.label} <strong>{label(draft.values[lab.parameter])}</strong></p>
-            <p>{lab.metric} <strong>{reading(draft.values)}</strong></p>
+          }}
+          sampling={<section className="lab-card lab-sampling" aria-label="Collect synthetic data">
+            <div><p>{parameter.label} <strong>{label(draft.values[lab.parameter])}</strong></p>
+              <p>{lab.metric} <strong>{reading(draft.values)}</strong></p></div>
             <button type="button" className="button secondary" disabled={draft.samples.length >= 6}
               onClick={() => persist({ ...draft, samples: [...draft.samples, draft.values.slice()] }, 'Sample recorded.')}>Record sample</button>
-            <p>Record two different {parameter.label.toLowerCase()} values to continue.</p>
-          </section>
-        </>}
+          </section>} />}
       </div>
       <aside className="lab-guidance" aria-label="Experiment guide">
         <section className="lab-card"><h2>Your observations</h2>
           {draft.samples.length ? <div className="lab-data-scroll"><table>
             <caption>Synthetic readings</caption><thead><tr><th scope="col">Trial</th><th scope="col">{parameter.label}</th><th scope="col">{lab.metric}</th></tr></thead>
             <tbody>{draft.samples.map((row, index) => <tr key={index}><th scope="row">{index + 1}</th>
-              <td>{label(row[lab.parameter])}</td><td>{reading(row)}</td></tr>)}</tbody>
+              <td>{label(row[lab.parameter])}{activity.controls.map((control, i) =>
+                i !== lab.parameter && (!control.visibleWhen || control.visibleWhen(row)) && <small key={control.label}>
+                  {control.label} {control.choices?.[row[i]] ?? [format.format(row[i]), control.unit].filter(Boolean).join(' ')}
+                </small>)}</td><td>{reading(row)}</td></tr>)}</tbody>
           </table></div> : <p>Recorded trials will appear here.</p>}
           {draft.step === 1 && draft.samples.length > 0 && <button type="button" className="button secondary"
             onClick={() => persist({ ...draft, samples: draft.samples.slice(0, -1) }, 'Last sample removed.')}>Remove last sample</button>}

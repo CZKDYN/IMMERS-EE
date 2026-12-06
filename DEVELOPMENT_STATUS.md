@@ -881,3 +881,11 @@ Chromium verified all five pathways, the optional tour and light theme, achievem
 ### L · Scientific relationships
 
 The oscilloscope highlights a period in the displayed time window. Guided samples and existing visuals share the line balance, measurement statistics and wind power functions. The induction comparison computes field and rotor speeds from four poles and the selected slip. Diagram motion remains qualitative.
+
+### M · Accessibility and loading
+
+The guided workspace places sample capture next to the numerical readings and retains each trial’s supporting settings. Component check controls follow the model and equivalent list. The workspace shares the lesson control styling. The generator and oscilloscope load their viewer dependencies without an intermediate activity request. An offline prototype is deferred until cache revisioning, update behavior and browser storage can be tested together.
+
+### N · Instructor review readiness
+
+The local Phase 5 instructor inventory includes objectives, source concepts, model paths, working examples, controls, outputs, assessment answers and references for all 40 active lessons. It records equations and example readings for the ten guided activities plus accepted manifest IDs for all 13 component assessments. The preliminary evaluation guide includes voluntary student tasks, instructor checks and device coverage. Independent validation remains pending.

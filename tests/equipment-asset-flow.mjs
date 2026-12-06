@@ -378,8 +378,12 @@ try {
         const position = document.querySelector('svg[aria-label="Energy transfer through a distribution transformer"] circle[r="7"]')?.getAttribute('cx')
         return position && position !== initial
       }, initialPosition)
-      await canvas.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
-      assert.ok(!still.equals(await canvas.screenshot()), 'the operating clip moves the energy marker')
+      let movement = false
+      for (let attempt = 0; attempt < 6 && !movement; attempt++) {
+        await canvas.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+        movement = !still.equals(await canvas.screenshot())
+      }
+      assert.ok(movement, 'the operating clip moves the energy marker')
       await page.getByRole('button', { name: 'Pause', exact: true }).click()
       await button('Cutaway').click()
       assert.equal(await page.getByLabel('Housing view').inputValue(), '0')

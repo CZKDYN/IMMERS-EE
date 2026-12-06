@@ -58,6 +58,16 @@ try {
 const webgl = await chromium.launch({ executablePath, args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 try {
   const page = await webgl.newPage({ viewport: { width: 1440, height: 960 }, reducedMotion: 'reduce' })
+  const homeModels = []
+  page.on('response', response => { if (new URL(response.url()).pathname.endsWith('.glb')) homeModels.push(response.url()) })
+  await page.goto(base)
+  await page.getByRole('button', { name: 'Inspect in 3D' }).click()
+  const homeDemo = page.getByRole('dialog', { name: 'Three-Phase Induction Motor' })
+  await homeDemo.locator('canvas').waitFor()
+  assert.equal(homeModels.length, 1)
+  assert.ok(homeModels[0].endsWith('/three-phase-induction-motor.glb'))
+  await homeDemo.getByRole('button', { name: 'Close equipment preview' }).click()
+  await homeDemo.waitFor({ state: 'hidden' })
   await page.goto(base + routes[0].path)
   const viewer = page.getByRole('region', { name: 'Equipment identification viewer' })
   const canvas = viewer.locator('canvas')

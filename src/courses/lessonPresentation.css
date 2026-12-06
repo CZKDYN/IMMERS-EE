@@ -55,14 +55,14 @@
 .lesson-route-nav svg { color: var(--accent); }
 .lesson-review { margin-top: 15px; color: var(--muted); font-size: .79rem; }
 .lesson-workspace .lab { min-width: 0; padding: clamp(12px, 1.55vw, 23px); }
-.lesson-workspace .lab-controls { gap: 10px; margin-block: 10px 14px; }
-.lesson-workspace .lab-controls label { min-width: min(100%, 148px); max-width: 100%; flex: 1; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: var(--bg); font-weight: 550; }
-.lesson-workspace .lab-controls :is(select,input) { width: 100%; min-width: 0; min-height: 34px; accent-color: var(--accent); }
-.lesson-workspace :is(.lab-controls select,.transformer-info select) {
+:is(.lesson-workspace, .guided-lab-main) .lab-controls { gap: 10px; margin-block: 10px 14px; }
+:is(.lesson-workspace, .guided-lab-main) .lab-controls label { min-width: min(100%, 148px); max-width: 100%; flex: 1; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: var(--bg); font-weight: 550; }
+:is(.lesson-workspace, .guided-lab-main) .lab-controls :is(select,input) { width: 100%; min-width: 0; min-height: 34px; accent-color: var(--accent); }
+:is(.lesson-workspace, .guided-lab-main) :is(.lab-controls select,.transformer-info select) {
   border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px;
   color: var(--text); background: var(--surface);
 }
-.lesson-workspace .lab-controls output { color: var(--muted); margin-top: 0; font-size: .81rem; }
+:is(.lesson-workspace, .guided-lab-main) .lab-controls output { color: var(--muted); margin-top: 0; font-size: .81rem; }
 .lesson-workspace .hero-actions { margin-top: 10px; }
 .simulation-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin: 0 0 12px; }
 .simulation-toolbar .button { min-height: 42px; }

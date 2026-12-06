@@ -52,6 +52,12 @@ function Assessment({ saveLab, records, study, title, back, recordId }: Props & 
         <section className="lab-card guided-step">
           <p>Question {answers.length + 1} of {study.questions.length}</p>
           <h2 id="component-question" tabIndex={-1}>{question.prompt}</h2>
+        </section>
+        <Suspense fallback={<p role="status">Loading equipment model…</p>}>
+          <Viewer asset={asset} assessment={{ locked: submitted, choice,
+            reveal: submitted ? correct ? choice : question.accepts[0] : undefined, onChoose: setChoice }} />
+        </Suspense>
+        <section className="lab-card component-response" aria-label="Answer controls">
           <div role="status" className="component-feedback">
             {submitted && <><strong>{correct ? 'Correct component' : 'Different component expected'}</strong><p>{question.explanation}</p></>}
           </div>
@@ -59,10 +65,6 @@ function Assessment({ saveLab, records, study, title, back, recordId }: Props & 
             ? <button className="button primary" type="button" onClick={advance}>{answers.length + 1 === study.questions.length ? 'See results' : 'Next question'}</button>
             : <button className="button primary" type="button" disabled={!choice} onClick={() => submit(true)}>Check component</button>}
         </section>
-        <Suspense fallback={<p role="status">Loading equipment model…</p>}>
-          <Viewer asset={asset} assessment={{ locked: submitted, choice,
-            reveal: submitted ? correct ? choice : question.accepts[0] : undefined, onChoose: setChoice }} />
-        </Suspense>
       </div>
       <aside className="lab-guidance">
         <section className="lab-card"><h2>Assessment progress</h2>

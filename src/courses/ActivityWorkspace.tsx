@@ -1,16 +1,17 @@
-import { Suspense, useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
+import { Suspense, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import { Pause, Play, RotateCcw } from 'lucide-react'
 import type { Activity } from './types'
 import './courses.css'
+import './lessonPresentation.css'
 
-type WorkspaceProps = { activity: Activity; values: number[]; onValues: Dispatch<SetStateAction<number[]>> }
+type WorkspaceProps = { activity: Activity; values: number[]; onValues: Dispatch<SetStateAction<number[]>>; sampling?: ReactNode }
 
 export default function Lab({ activity }: { activity: Activity }) {
   const [values, setValues] = useState(() => activity.controls.map(control => control.initial))
   return <ActivityWorkspace activity={activity} values={values} onValues={setValues} />
 }
 
-export function ActivityWorkspace({ activity, values, onValues }: WorkspaceProps) {
+export function ActivityWorkspace({ activity, values, onValues, sampling }: WorkspaceProps) {
   const surface = useRef<HTMLElement>(null)
   const [playing, play] = useState(false)
   const [time, setTime] = useState(0)
@@ -75,6 +76,7 @@ export function ActivityWorkspace({ activity, values, onValues }: WorkspaceProps
         <RotateCcw size={15} aria-hidden="true" /> Reset activity
       </button>
     </div>
+    {sampling}
     <Suspense fallback={<p className="simulation-loading" role="status">Loading visualization…</p>}>
       <View key={revision} values={values} time={time} changeValue={change}/>
     </Suspense>
