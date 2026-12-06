@@ -33,8 +33,10 @@ async function checkCallouts(viewer, compact) {
 }
 
 function projectedAnchors(viewer) {
-  return viewer.locator('.transformer-leader:visible').evaluateAll(lines => lines.map(line =>
-    [line.style.left, line.style.top].map(value => Math.round(parseFloat(value)))))
+  return viewer.locator('.transformer-leader:visible').evaluateAll(lines => lines.map(line => {
+    const position = new DOMMatrixReadOnly(getComputedStyle(line).transform)
+    return [line.offsetLeft + position.e, line.offsetTop + position.f].map(Math.round)
+  }))
 }
 
 try {
@@ -103,22 +105,30 @@ try {
   await component.selectOption('secondary_winding_c')
   assert.equal(await button('Exploded').getAttribute('aria-pressed'), 'true')
   assert.equal(await component.inputValue(), 'secondary_winding_c')
-  assert.ok(!cutaway.equals(await snap()), 'exploded view moves internal parts')
+  const exploded = await snap()
+  assert.ok(!cutaway.equals(exploded), 'exploded view moves internal parts')
 
-  await button('Play assembly animation').click()
-  await button('Pause assembly animation').waitFor()
-  await page.waitForTimeout(650)
-  await button('Pause assembly animation').click()
+  // Pause on the first animation frame so a slow software renderer cannot reach the end before the test clicks.
+  const beganPlaying = await button('Play assembly animation').evaluate(control => new Promise(resolve => {
+    control.click()
+    requestAnimationFrame(() => {
+      const playing = control.textContent.includes('Pause assembly animation')
+      if (playing) control.click()
+      resolve(playing)
+    })
+  }))
+  assert.equal(beganPlaying, true)
   await button('Play assembly animation').waitFor()
   const paused = await snap()
+  assert.ok(!exploded.equals(paused), 'the paused assembly animation is short of the exploded pose')
   const labelsAtRest = await viewer.locator('.transformer-leader:visible').evaluateAll(lines => lines.map(line => line.style.cssText))
   const drawsAtRest = await page.evaluate(() => window.transformerDraws)
   await page.waitForTimeout(350)
   assert.deepEqual(await viewer.locator('.transformer-leader:visible').evaluateAll(lines => lines.map(line => line.style.cssText)),
     labelsAtRest, 'pausing holds projected anchors and geometry')
   assert.equal(await page.evaluate(() => window.transformerDraws), drawsAtRest, 'no idle GPU draws')
-  await button('Play assembly animation').click()
-  await canvas.scrollIntoViewIfNeeded()
+  await button('Play assembly animation').evaluate(control => control.click())
+  await button('Pause assembly animation').waitFor()
   await button('Play assembly animation').waitFor({ timeout: 20000 })
   assert.ok(!paused.equals(await snap()), 'animation resumes and reaches the exploded pose')
 
