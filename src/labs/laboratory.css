@@ -3,6 +3,8 @@
 .lab-heading h1 { font: 700 clamp(34px, 5vw, 68px)/1.03 var(--display); letter-spacing: -.058em; max-width: 24ch; margin-block: 9px; }
 .lab-heading p, .lab-card p { max-width: 68ch; color: var(--muted); line-height: 1.6; font-size: 14px; }
 .lab-heading p { font-size: clamp(15px, 1.7vw, 18px); }
+.lab-workspace { padding-top: clamp(21px, 3vw, 38px); }
+.lab-workspace .lab-heading h1 { font-size: clamp(30px, 4.4vw, 53px); max-width: 37ch; }
 .laboratory-shell h2 { font: 650 clamp(19px, 2.25vw, 29px)/1.14 var(--display); letter-spacing: -.025em; }
 .lab-index-section { padding-block: 22px; border-top: 1px solid var(--line); }
 .lab-index-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 12px; }
@@ -40,6 +42,10 @@
 .lab-sampling { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 7px 14px; margin-bottom: 12px; padding: 10px 13px; background: var(--surface); }
 .lab-sampling p strong { margin-inline-start: 5px; color: var(--text); }
 .lab-sampling p + p { margin-top: 3px; }
+.lab-trial-presets { display: flex; flex-wrap: wrap; gap: 7px; flex: 1 0 100%; }
+.lab-inline-status:not(:empty) { margin: 10px 0 0; color: var(--teal); }
+.lab-sampling .lab-inline-status { flex: 1 0 100%; }
+.lab-inline-status:empty { margin: 0; }
 .lab-samples-inline { flex: 1 0 100%; min-width: 0; }
 .lab-select { display: grid; gap: 7px; font-size: 14px; }
 .lab-select select { min-width: 0; width: 100%; padding: 8px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; }
@@ -66,6 +72,6 @@
 @media (max-width: 1100px) { .lab-step-strip ol { grid-template-columns: repeat(4,minmax(0,1fr)); } }
 @media (max-width: 590px) {
   .lab-index-grid { grid-template-columns: minmax(0,1fr); }
-  .lab-step-strip li { font-size: 11px; gap: 4px; padding: 5px; }
-  .lab-step-strip li span { flex-basis: 17px; width: 17px; height: 17px; }
+  .lab-step-strip li { flex-direction: column; justify-content: center; font-size: clamp(10px, 2.7vw, 11px); gap: 3px; padding: 5px 2px; }
+  .lab-step-strip li span { flex: 0 0 17px; width: 17px; height: 17px; }
 }

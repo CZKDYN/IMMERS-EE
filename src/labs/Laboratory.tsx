@@ -94,7 +94,7 @@ function GuidedLab({ lab, activity, saved, saveLab }: {
     focusStep()
   }
 
-  return <div className="container laboratory-shell">
+  return <div className="container laboratory-shell lab-workspace">
     <Link className="text-link" to="/laboratory"><ArrowLeft size={16} aria-hidden="true" /> Virtual Laboratory</Link>
     <header className="lab-heading"><h1>{lab.title}</h1><p>{lab.objective}</p></header>
     <div className="lab-step-strip">
@@ -118,12 +118,11 @@ function GuidedLab({ lab, activity, saved, saveLab }: {
           {draft.step === 2 && <p>{lab.task}</p>}
           {draft.step === 3 && <>
             <p>Record at least two trials with different {parameter.label.toLowerCase()} settings. Keep other simulation settings steady when possible.</p>
-            <div className="lab-actions">{lab.compare.map((value, index) => <button key={value} className="button secondary" type="button"
-              onClick={() => change({ values: draft.values.map((prior, i) => i === lab.parameter ? value : prior) })}>
-              {index === 0 ? 'Trial A' : 'Trial B'} · {formatSetting(parameter, value)}</button>)}</div>
           </>}
           {draft.step === 4 && <>
             <p>{lab.observation}</p>
+            <ObservationGraph lab={lab} samples={draft.samples} previous={earlier?.draft.samples} />
+            <ObservationTable lab={lab} activity={activity} samples={draft.samples} />
             <label>Which trial settings and readings show the change?
               <textarea rows={3} value={draft.analysis} maxLength={1500} onChange={event => change({ analysis: event.target.value })} />
             </label>
@@ -159,6 +158,7 @@ function GuidedLab({ lab, activity, saved, saveLab }: {
             <button className="button secondary" type="button" aria-expanded={hint} aria-controls="experiment-hint" onClick={() => showHint(!hint)}>{hint ? 'Hide hint' : 'Show hint'}</button>
           </div>}
           <p id="experiment-hint" hidden={!hint || draft.step === summaryStep} className="lab-hint">{lab.hint}</p>
+          {draft.step !== 3 && <p className="lab-inline-status" role="status">{status}</p>}
         </section>
         {(draft.step === 0 || graphicalStep) && <FormulaPanel lesson={lab.lesson} />}
         {(draft.step === 2 || draft.step === 3) && <ActivityWorkspace activity={activity} values={draft.values}
@@ -167,20 +167,24 @@ function GuidedLab({ lab, activity, saved, saveLab }: {
             setStatus('')
           }}
           sampling={draft.step === 3 && <section className="lab-card lab-sampling" aria-label="Collect synthetic data">
+            <div className="lab-trial-presets">{lab.compare.map((value, index) => <button key={value} className="button secondary" type="button"
+              onClick={() => change({ values: draft.values.map((prior, i) => i === lab.parameter ? value : prior) })}>
+              {index === 0 ? 'Trial A' : 'Trial B'} · {formatSetting(parameter, value)}</button>)}</div>
             <div><p>{parameter.label} <strong>{formatSetting(parameter, draft.values[lab.parameter])}</strong></p>
               <p>{lab.metric} <strong>{labReading(lab, draft.values)}</strong></p></div>
-            <button type="button" className="button secondary" disabled={draft.samples.length >= 6}
+            <button type="button" className="button primary" disabled={draft.samples.length >= 6}
               onClick={() => persist({ ...draft, samples: [...draft.samples, draft.values.slice()] }, 'Sample recorded.')}>Record sample</button>
+            <p className="lab-inline-status" role="status">{status}</p>
             {draft.samples.length > 0 && <div className="lab-samples-inline">
               <ObservationTable lab={lab} activity={activity} samples={draft.samples} />
               <button type="button" className="button secondary"
                 onClick={() => persist({ ...draft, samples: draft.samples.slice(0, -1) }, 'Last sample removed.')}>Remove last sample</button>
             </div>}
           </section>} />}
-        {(graphicalStep || earlier) && <section className="lab-card">
+        {(draft.step === summaryStep || earlier) && <section className="lab-card">
           <h2>{earlier ? 'Compare attempts' : 'Recorded results'}</h2>
-          <ObservationGraph lab={lab} samples={draft.samples} previous={earlier?.draft.samples} />
-          {draft.samples.length > 0 && <ObservationTable lab={lab} activity={activity} samples={draft.samples} />}
+          {draft.step !== 4 && <ObservationGraph lab={lab} samples={draft.samples} previous={earlier?.draft.samples} />}
+          {draft.step !== 4 && draft.samples.length > 0 && <ObservationTable lab={lab} activity={activity} samples={draft.samples} />}
           {earlier && <ObservationTable lab={lab} activity={activity} samples={earlier.draft.samples} caption="Earlier attempt · synthetic readings" />}
         </section>}
       </div>
@@ -212,7 +216,6 @@ function GuidedLab({ lab, activity, saved, saveLab }: {
             <button className="button secondary" type="button" onClick={() => setConfirmReset(!confirmReset)}>{confirmReset ? 'Keep current attempt' : 'Reset experiment'}</button>
             {confirmReset && <button className="button secondary" type="button" onClick={reset}>Discard current attempt</button>}
           </div>
-          <p role="status">{status}</p>
         </section>
       </aside>
     </div>

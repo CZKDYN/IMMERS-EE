@@ -185,6 +185,13 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
             <Link to={entry.route}>{entry.title}</Link><strong>{entry.result?.score}/{entry.result?.total}</strong>
           </div>) : <p>No component assessments completed.</p>}
         </section>
+        <section><h2><FileText size={19} aria-hidden="true" /> Laboratory report history</h2>
+          {reports.length ? <ol className="learning-history">{reports.slice(0, 8).map(report => <li key={report.key}>
+            <div className="learning-dashboard-row"><Link to={report.route}>{report.title} · Attempt {report.number}</Link></div>
+            <small>Completed {dateDisplay.format(report.completed)}{report.exported !== undefined && ' · Export opened ' + dateDisplay.format(report.exported)}</small>
+          </li>)}</ol> : <p>Complete a guided experiment to open its printable report and download observation data.</p>}
+          {reports.length > 8 && <p>Older reports are available in each experiment’s completed attempts.</p>}
+        </section>
       </section>
       <section className="learning-card learning-dashboard-side">
         <section><h2><Award size={19} /> Achievements</h2>
@@ -192,13 +199,6 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
             <strong>{item.title}</strong><span>{item.earned ? 'Earned' : item.criteria}</span>
           </li>)}</ul>
           <button className="button secondary" type="button" onClick={downloadSummary}>Download learning summary</button>
-        </section>
-        <section><h2><FileText size={19} aria-hidden="true" /> Laboratory report history</h2>
-          {reports.length ? <ol className="learning-history">{reports.slice(0, 8).map(report => <li key={report.key}>
-            <div className="learning-dashboard-row"><Link to={report.route}>{report.title} · Attempt {report.number}</Link></div>
-            <small>Completed {dateDisplay.format(report.completed)}{report.exported !== undefined && ' · Export opened ' + dateDisplay.format(report.exported)}</small>
-          </li>)}</ol> : <p>Complete a guided experiment to open its printable report and download observation data.</p>}
-          {reports.length > 8 && <p>Older reports are available in each experiment’s completed attempts.</p>}
         </section>
       </section>
     </div>

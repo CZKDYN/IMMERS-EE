@@ -935,3 +935,7 @@ My Learning recommends the current unfinished experiment or the next guided lab 
 ### I · Offline feasibility
 
 The Phase 5 application and the current branch have no service-worker cache. A previously opened lesson can involve hashed route and visualization chunks, fonts, diagram images, and selectable model files. Reloading an uncached route therefore needs a matching revision of the entry shell and its dependency graph. Defer service-worker caching for this phase. A later opt-in pilot can start with a glossary or explicitly selected explanation pages, with a per-revision cache manifest, byte estimate, atomic refresh and route-level availability indicators. Browser-local progress, exported laboratory reports and CSV files are already available as personal records.
+
+### J · Interface review
+
+Desktop and mobile screenshot review showed cramped step labels and excessive separation between controlling a trial and recording it. The lab heading and mobile step strip now give the workspace more room. Trial presets, the current settings, results and capture share a single panel before the playback controls. Analysis places the chart and table alongside the response field. My Learning groups report history with prior laboratory work and uses consistent section spacing and progress colors. The ten lab workflows and dashboard regression checks passed after polish.
