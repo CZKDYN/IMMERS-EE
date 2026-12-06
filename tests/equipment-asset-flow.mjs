@@ -34,6 +34,8 @@ const assets = {
     component: 'section_insulator', towerOverlay: true },
   'surge-protection-devices': { name: 'Surge protection device', slug: 'surge-protection-device',
     component: 'discs', surgeControl: true },
+  'solar-photovoltaic-systems': { name: 'Solar photovoltaic module', slug: 'solar-photovoltaic-systems',
+    component: 'cells', slider: 'Relative light', solarPanel: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -144,6 +146,23 @@ try {
     assert.ok(!before.equals(observedFrame ?? await canvas.screenshot()), 'the scenario changes the model')
     if (asset.relayControl || asset.study || asset.energyPathControl || asset.towerOverlay || asset.surgeControl)
       await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    if (asset.solarPanel) {
+      await options.locator('option[value="light_4"]').waitFor({ state: 'attached' })
+      await page.getByText('1 pu', { exact: true }).last().waitFor()
+      await slider.press('Home')
+      assert.equal(await options.locator('option[value^="light_"]').count(), 0)
+      await page.getByLabel('Panel view').selectOption('1')
+      await button('Exploded').waitFor()
+      await page.waitForFunction(() => document.querySelector('.transformer-inspector')?.dataset.pose === 'exploded')
+      await button('Cutaway').click()
+      assert.equal(await page.getByLabel('Panel view').inputValue(), '2')
+      await slider.press('End')
+      await canvas.scrollIntoViewIfNeeded()
+      const rest = await canvas.screenshot()
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      assert.ok(!rest.equals(await canvas.screenshot()), 'incident-light arrows move during playback')
+      await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    }
     if (asset.alternate) {
       await options.selectOption('field_resultant')
       await page.getByLabel('Field representation').selectOption({ label: asset.alternate })

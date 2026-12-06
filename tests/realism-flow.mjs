@@ -73,7 +73,7 @@ try {
       assert.equal(await button('Cutaway').getAttribute('aria-pressed'), 'true')
     } else if (id === 'solar-photovoltaic-systems') {
       await page.getByLabel('Panel view').selectOption({ label: 'Exploded layers' })
-      await page.getByText(/The exploded view separates the layers/).waitFor()
+      await page.locator('.transformer-inspector[data-pose="exploded"]').waitFor()
       assert.ok(!home.equals(await pixels()), 'panel layers move apart in 3D')
       await button('Reset activity').tap()
       assert.equal(await page.getByLabel('Panel view').inputValue(), '0')

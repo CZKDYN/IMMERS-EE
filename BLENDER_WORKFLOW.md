@@ -1,10 +1,10 @@
 # ImmersEE Blender workflow
 
-Phase 2 uses `feature/blender-phase-02` and the existing lesson registry. Finish and verify one equipment model before starting the next. Use the completed three-phase transformer and synchronous motor as visual and interaction references.
+Phase 3 uses `feature/blender-phase-03` and the existing lesson registry. Finish and verify one equipment model before starting the next. Use the existing transformer, electrical machines, protection equipment and substation as visual and interaction references.
 
 ## Local storage
 
-Save Phase 2 source assets under `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\02 - Protection and Power Systems\<Equipment>`. Use a descriptive lowercase slug for the BLEND, GLB and component JSON. Keep `assembled.png`, `exploded.png`, `cutaway.png`, `asset-report.md` and a `Backups` folder alongside the equipment files. Save a new numbered revision when returning to a completed master.
+Save Phase 3 source assets under `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\03 - Renewable Energy and Instruments\<Equipment>`. Use a descriptive lowercase slug for the BLEND, GLB and component JSON. Keep `assembled.png`, `exploded.png`, `cutaway.png`, `asset-report.md` and a `Backups` folder alongside the equipment files. Save a new numbered revision when returning to a completed master.
 
 Store the running progress log and asset inventory in `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\00 - Development Logs`. Record milestone timestamps, actual files, verification results, source references, lesson paths, commit IDs and blockers. Keep `DEVELOPMENT_STATUS.md` synchronized with completed website work.
 

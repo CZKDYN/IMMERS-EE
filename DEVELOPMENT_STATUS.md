@@ -634,3 +634,17 @@ The final audit reopened every Phase 2 Blender master in background mode, re-imp
 Chromium used software WebGL and emulated touch. Physical-device performance, cross-browser validation and independent educational review remain open. The build retains Vite’s size advisory for the shared Three.js chunk. Phase 2 is on `feature/blender-phase-02` for owner review.
 
 Wrangler’s local Worker served direct and refreshed lesson and quiz URLs. The surge arrester’s GLB served as `model/gltf-binary` with its expected size and component metadata.
+
+## Phase 3 — Renewable Energy and Electrical Instrumentation
+
+[PR #8](https://github.com/CZKDYN/IMMERS-EE/pull/8) is merged. Phase 3 starts from `main` at `0c2049c` on `feature/blender-phase-03`. The prior phase’s 16 lesson audits and its nine Blender exports are recorded in the local inventory. GitHub Actions and the Workers preview passed on the verified Phase 2 head. [GitHub Actions](https://github.com/CZKDYN/IMMERS-EE/actions/runs/47655639258/job/146101277620) · [Cloudflare Workers](https://github.com/CZKDYN/IMMERS-EE/runs/146101214421)
+
+The opening registry audit confirmed five active and seven Coming Soon categories, 40 active lessons, 26 equipment activities and 14 science activities. Fifteen lesson routes start Phase 3 with verified Blender integrations, alongside three additional substation studies. Renewable Energy and Electrical Instrumentation contain the 11 remaining equipment routes and five scientific simulations. Existing category availability, assessments and learning progress are retained.
+
+### A1 — Crystalline photovoltaic module
+
+The `/learn/solar-photovoltaic-systems` lesson uses a 60-cell crystalline module on an angled teaching support, with separate glass, encapsulant films, backsheet, cell array, collection fingers, busbars and junction housing. The original light input controls an incident-light overlay and a relative-output readout. Assembled, exploded and cutaway modes share the same reusable viewer and metadata structure.
+
+The 917,320-byte GLB contains 17 named meshes, 34,400 triangles, 14 materials and three clips. The final revision adjusts the glazing so the silicon cells and collection grid remain visible through the cover. The standalone Blender master, studio renders and numbered backups are stored in the Solar Photovoltaic Systems equipment folder.
+
+The final GLB passed independent Blender re-import, desktop and mobile viewer tests, touch orbit and camera reset, and three WebGL fallbacks. The activity’s existing assessment and browser-local progress passed alongside ESLint, TypeScript, the production build and Wrangler dry run.
