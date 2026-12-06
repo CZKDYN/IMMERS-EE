@@ -10,6 +10,7 @@ export type TransformerPart = {
   group: string
   groupLabel: string
   variantOf: string | null
+  visibleWhenOperating?: boolean
   labelAnchorLocal: Vector3Tuple
   translations: Record<TransformerPose, Vector3Tuple>
 }
@@ -17,6 +18,8 @@ export type CameraHint = { position: Vector3Tuple; target: Vector3Tuple; vertica
 export type TransformerManifest = {
   schemaVersion: number
   modelFile: string
+  operation?: { clip: string; visibility: string[]; state: TransformerPose; description: string }
+  obscuredInAssembled?: string[]
   exportStats: { bytes: number }
   components: TransformerPart[]
   states: Record<TransformerPose, {
@@ -24,13 +27,15 @@ export type TransformerManifest = {
     glb: { clip: string | null; sampleTimeSeconds: number }
     cameraHint: CameraHint
     visibleComponentIds: string[]
+    callouts?: string[]
   }>
 }
 
 export const transformerAssetPath = `${import.meta.env.BASE_URL}models/transformer/`
+export const equipmentAssetPath = (directory: string) => `${import.meta.env.BASE_URL}models/${directory}/`
 
-export async function loadTransformerManifest(signal: AbortSignal): Promise<TransformerManifest> {
-  const response = await fetch(`${transformerAssetPath}transformer-components.json`, { signal })
+export async function loadTransformerManifest(signal: AbortSignal, base = transformerAssetPath, file = 'transformer-components.json'): Promise<TransformerManifest> {
+  const response = await fetch(base + file, { signal })
   if (!response.ok) throw new Error(`Component metadata returned HTTP ${response.status}`)
   const data = await response.json() as TransformerManifest
   if (data.schemaVersion !== 1 || !data.components?.length || !data.states?.cutaway) {
@@ -40,8 +45,8 @@ export async function loadTransformerManifest(signal: AbortSignal): Promise<Tran
 }
 
 export async function readTransformerModel(manifest: TransformerManifest, signal: AbortSignal,
-  progress: (percent: number) => void) {
-  const response = await fetch(transformerAssetPath + manifest.modelFile, { signal })
+  progress: (percent: number) => void, base = transformerAssetPath) {
+  const response = await fetch(base + manifest.modelFile, { signal })
   if (!response.ok) throw new Error(`Transformer model returned HTTP ${response.status}`)
   const total = manifest.exportStats.bytes
   const reader = response.body?.getReader()
@@ -64,7 +69,7 @@ export function componentInPose(manifest: TransformerManifest, id: string, pose:
   if (!part) return undefined
   const visible = manifest.states[pose].visibleComponentIds
   // In the assembled model the tank encloses the active assembly.
-  if (pose === 'assembled' && ['core', 'primary', 'secondary'].includes(part.group)) return undefined
+  if (pose === 'assembled' && (manifest.obscuredInAssembled?.includes(part.variantOf ?? id) ?? ['core', 'primary', 'secondary'].includes(part.group))) return undefined
   if (pose === 'cutaway' && /^secondary_winding_[ac]$/.test(id)) return undefined
   if (visible.includes(id)) return id
   if (part.variantOf && visible.includes(part.variantOf)) return part.variantOf
@@ -89,6 +94,6 @@ const calloutParts: Record<TransformerPose, string[]> = {
   cutaway: ['oil_conservator', 'lv_bushing_b', 'section_tank_cover', 'magnetic_core', 'section_primary_winding_b', 'section_secondary_winding_b', 'section_main_tank'],
 }
 
-export function transformerCalloutIds(pose: TransformerPose, selected: string, compact: boolean) {
-  return [...new Set([selected, ...calloutParts[pose]])].slice(0, compact ? 4 : 8)
+export function transformerCalloutIds(pose: TransformerPose, selected: string, compact: boolean, custom?: string[]) {
+  return [...new Set([selected, ...(custom ?? calloutParts[pose])])].slice(0, compact ? 4 : 8)
 }

@@ -41,10 +41,13 @@ type Options = {
   select: (component: string) => void
   playback: (state: Playback) => void
   contextLost: () => void
+  base?: string
+  canvasLabel?: string
 }
 
 export async function createTransformerScene(options: Options) {
-  const { host, labels, manifest, signal, progress, select, playback, contextLost } = options
+  const { host, labels, manifest, signal, progress, select, playback, contextLost, base = transformerAssetPath,
+    canvasLabel = 'Interactive three-phase oil-immersed transformer' } = options
   const canvas = document.createElement('canvas')
   const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' })
   if (!context) throw new TransformerWebGLError('WebGL 2 is unavailable')
@@ -57,9 +60,9 @@ export async function createTransformerScene(options: Options) {
 
   let gltf: Awaited<ReturnType<GLTFLoader['parseAsync']>>
   try {
-    const bytes = await readTransformerModel(manifest, signal, progress)
+    const bytes = await readTransformerModel(manifest, signal, progress, base)
     signal.throwIfAborted()
-    gltf = await new GLTFLoader().parseAsync(bytes, new URL(transformerAssetPath, document.baseURI).href)
+    gltf = await new GLTFLoader().parseAsync(bytes, new URL(base, document.baseURI).href)
   } catch (error) {
     renderer.dispose()
     renderer.forceContextLoss()
@@ -91,7 +94,8 @@ export async function createTransformerScene(options: Options) {
   }
 
   canvas.setAttribute('role', 'img')
-  canvas.setAttribute('aria-label', 'Interactive three-phase oil-immersed transformer')
+  canvas.setAttribute('aria-label', canvasLabel)
+  canvas.tabIndex = 0
   host.append(canvas)
   const scene = new THREE.Scene()
   scene.add(model)
@@ -123,7 +127,7 @@ export async function createTransformerScene(options: Options) {
   controls.maxPolarAngle = Math.PI * 0.94
   controls.touches.ONE = THREE.TOUCH.ROTATE
   controls.touches.TWO = THREE.TOUCH.DOLLY_PAN
-  const overlay = createTransformerCallouts(labels, manifest.components, nodes, select)
+  const overlay = createTransformerCallouts(labels, manifest, nodes, select)
 
   // The asset includes discrete scale tracks for generic glTF players. Here the
   // manifest drives visibility, keeping omitted parts out of rendering and picking.
@@ -135,11 +139,17 @@ export async function createTransformerScene(options: Options) {
   action.play()
   action.paused = true
   const duration = Math.min(clip.duration, manifest.states.exploded.glb.sampleTimeSeconds)
+  const sourceOperation = manifest.operation && THREE.AnimationClip.findByName(gltf.animations, manifest.operation.clip)
+  const operator = sourceOperation ? mixer.clipAction(new THREE.AnimationClip(sourceOperation.name, sourceOperation.duration,
+    sourceOperation.tracks.filter(track => track.name.endsWith('.quaternion')))) : null
 
   let pose: TransformerPose = 'assembled'
   let selected = 'main_tank'
   let labelVisibility = true
   let playable = false
+  let operating = false
+  let operatingVisible = false
+  let operatingTime = 0
   let time = 0
   let goal = 0
   let previousFrame = 0
@@ -207,7 +217,7 @@ export async function createTransformerScene(options: Options) {
     const w = host.clientWidth
     const h = host.clientHeight
     if (!w || !h) return false
-    const density = Math.min(window.devicePixelRatio, playable ? 0.9 : reducedQuality ? 1.25 : 1.65)
+    const density = Math.min(window.devicePixelRatio, playable || operating ? 0.9 : reducedQuality ? 1.25 : 1.65)
     if (w !== width || h !== height || density !== pixelRatio) {
       width = w
       height = h
@@ -222,9 +232,9 @@ export async function createTransformerScene(options: Options) {
   function draw(now: number) {
     frame = 0
     if (!sizeRenderer()) return
+    const elapsed = previousFrame ? (now - previousFrame) / 1000 : 0
+    if (playable || operating) previousFrame = now
     if (playable) {
-      const elapsed = previousFrame ? (now - previousFrame) / 1000 : 0
-      previousFrame = now
       const remaining = goal - time
       time = Math.abs(remaining) <= elapsed ? goal : time + Math.sign(remaining) * elapsed
       sample()
@@ -233,18 +243,26 @@ export async function createTransformerScene(options: Options) {
         setPlaying('idle')
       }
     }
-    if (shadowDirty || (playable && now - lastShadow > 230)) {
+    if (operating && operator && sourceOperation) {
+      operatingTime = (operatingTime + elapsed) % sourceOperation.duration
+      operator.time = operatingTime
+      mixer.update(0)
+    }
+    if (shadowDirty || ((playable || operating) && now - lastShadow > 230)) {
       renderer.shadowMap.needsUpdate = true
       lastShadow = now
       shadowDirty = false
     }
     renderer.render(scene, camera)
     overlay.draw(camera, pose, selected, labelVisibility)
-    if (playable) invalidate()
+    if (playable || operating) invalidate()
   }
 
   function applyVisibility(next: TransformerPose) {
     const visible = new Set(manifest.states[next].visibleComponentIds)
+    if (operatingVisible && next === manifest.operation?.state) {
+      for (const id of manifest.operation.visibility) visible.add(id)
+    }
     visibleMeshes = []
     for (const part of manifest.components) {
       const node = nodes.get(part.componentId)!
@@ -272,6 +290,22 @@ export async function createTransformerScene(options: Options) {
     if (!animate) time = goal
     sample()
     setPlaying(time === goal ? 'idle' : 'playing')
+  }
+
+  function setOperating(state: 'off' | 'playing' | 'paused') {
+    if (!operator) return
+    operating = state === 'playing'
+    operatingVisible = state !== 'off'
+    previousFrame = 0
+    if (operatingVisible) {
+      operator.play()
+      operator.paused = true
+    } else {
+      operatingTime = 0
+      operator.stop()
+    }
+    applyVisibility(pose)
+    invalidate()
   }
 
   const originalMaterials = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>()
@@ -349,6 +383,15 @@ export async function createTransformerScene(options: Options) {
     const id = nearest && componentId(nearest.object)
     if (id) select(id)
   }
+
+  function keyboardOrbit(event: KeyboardEvent) {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+    event.preventDefault()
+    leaveHome()
+    camera.position.sub(controls.target).applyAxisAngle(worldUp, event.key === 'ArrowRight' ? 0.18 : -0.18).add(controls.target)
+    controls.update()
+    invalidate()
+  }
   const resize = new ResizeObserver(invalidate)
   resize.observe(host)
   const intersection = new IntersectionObserver(([entry]) => {
@@ -373,6 +416,7 @@ export async function createTransformerScene(options: Options) {
   canvas.addEventListener('pointerdown', down)
   canvas.addEventListener('pointerup', pick)
   canvas.addEventListener('pointercancel', cancelPick)
+  canvas.addEventListener('keydown', keyboardOrbit)
   canvas.addEventListener('webglcontextlost', lost)
   applyVisibility(pose)
   sample()
@@ -388,6 +432,7 @@ export async function createTransformerScene(options: Options) {
     canvas.removeEventListener('pointerdown', down)
     canvas.removeEventListener('pointerup', pick)
     canvas.removeEventListener('pointercancel', cancelPick)
+    canvas.removeEventListener('keydown', keyboardOrbit)
     canvas.removeEventListener('webglcontextlost', lost)
     controls.dispose()
     mixer.stopAllAction()
@@ -405,7 +450,7 @@ export async function createTransformerScene(options: Options) {
   }
 
   return {
-    dispose, moveCamera, setPose, setSelected,
+    dispose, moveCamera, setPose, setSelected, setOperating,
     setLabels(show: boolean) { labelVisibility = show; invalidate() },
     setLighting(preset: ViewerLighting) {
       renderer.toneMappingExposure = preset === 'studio' ? 1.12 : 0.95

@@ -1,0 +1,996 @@
+{
+  "schemaVersion": 1,
+  "assetVersion": "1.0.0",
+  "assetId": "three-phase-induction-motor",
+  "title": "Three-phase induction motor",
+  "modelFile": "three-phase-induction-motor.glb",
+  "editableFile": "three-phase-induction-motor.blend",
+  "rootNodeName": "ImmersEE Three-Phase Induction Motor",
+  "operation": {
+    "clip": "Induction field and rotor",
+    "visibility": [
+      "magnetic_field"
+    ],
+    "state": "cutaway",
+    "description": "Teal arrows show the rotating stator field. The cage rotor turns at 92% of the illustrative field speed."
+  },
+  "obscuredInAssembled": [
+    "stator",
+    "rotor",
+    "cage",
+    "fan",
+    "drive_bearing",
+    "fan_bearing",
+    "terminal_block",
+    "winding_a",
+    "winding_b",
+    "winding_c"
+  ],
+  "states": {
+    "assembled": {
+      "preview": "assembled.webp",
+      "blender": {
+        "scene": "ImmersEE | Three-Phase Induction Motor",
+        "frame": 1,
+        "camera": "Camera | Assembled"
+      },
+      "glb": {
+        "clip": null,
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "cage",
+        "drive_bearing",
+        "drive_end_shield",
+        "fan",
+        "fan_bearing",
+        "fan_end_shield",
+        "fan_guard",
+        "housing",
+        "mounting_feet",
+        "nameplate",
+        "rotor",
+        "shaft",
+        "stator",
+        "terminal_block",
+        "terminal_cover",
+        "terminal_enclosure",
+        "winding_a",
+        "winding_b",
+        "winding_c"
+      ],
+      "callouts": [
+        "shaft",
+        "housing",
+        "terminal_cover",
+        "fan_guard",
+        "mounting_feet",
+        "nameplate"
+      ],
+      "cameraHint": {
+        "position": [
+          -6.510368347167969,
+          8.703118324279785,
+          12.9107666015625
+        ],
+        "target": [
+          0.28963175415992737,
+          1.4031178951263428,
+          0.2107665240764618
+        ],
+        "verticalSpan": 4.688617447527443
+      }
+    },
+    "exploded": {
+      "preview": "exploded.webp",
+      "blender": {
+        "scene": "ImmersEE | Three-Phase Induction Motor",
+        "frame": 95,
+        "camera": "Camera | Exploded"
+      },
+      "glb": {
+        "clip": "Assembled to Exploded",
+        "sampleTimeSeconds": 3.9583333333333335
+      },
+      "visibleComponentIds": [
+        "cage",
+        "drive_bearing",
+        "drive_end_shield",
+        "fan",
+        "fan_bearing",
+        "fan_end_shield",
+        "fan_guard",
+        "housing",
+        "mounting_feet",
+        "nameplate",
+        "rotor",
+        "shaft",
+        "stator",
+        "terminal_block",
+        "terminal_cover",
+        "terminal_enclosure",
+        "winding_a",
+        "winding_b",
+        "winding_c"
+      ],
+      "callouts": [
+        "rotor",
+        "cage",
+        "stator",
+        "winding_a",
+        "winding_b",
+        "winding_c",
+        "terminal_block",
+        "fan"
+      ],
+      "cameraHint": {
+        "position": [
+          -2.769082546234131,
+          11.969141006469727,
+          16.737407684326172
+        ],
+        "target": [
+          0.3309174180030823,
+          4.269141674041748,
+          -0.06259221583604813
+        ],
+        "verticalSpan": 9.83815533940385
+      }
+    },
+    "cutaway": {
+      "preview": "cutaway.webp",
+      "blender": {
+        "scene": "ImmersEE | Induction Motor Cutaway",
+        "frame": 1,
+        "camera": "Camera | Cutaway"
+      },
+      "glb": {
+        "clip": "Cutaway",
+        "sampleTimeSeconds": 0
+      },
+      "visibleComponentIds": [
+        "cage",
+        "drive_bearing",
+        "fan",
+        "fan_bearing",
+        "mounting_feet",
+        "rotor",
+        "section_housing",
+        "section_stator",
+        "section_winding_a",
+        "section_winding_b",
+        "section_winding_c",
+        "shaft"
+      ],
+      "callouts": [
+        "rotor",
+        "section_stator",
+        "section_winding_a",
+        "shaft",
+        "fan",
+        "section_housing"
+      ],
+      "cameraHint": {
+        "position": [
+          -6.278158664703369,
+          7.346043109893799,
+          13.796403884887695
+        ],
+        "target": [
+          0.021841716021299362,
+          1.24604332447052,
+          0.09640428423881531
+        ],
+        "verticalSpan": 3.9920036560151635
+      }
+    }
+  },
+  "components": [
+    {
+      "componentId": "cage",
+      "nodeName": "Squirrel Cage Bars and End Rings",
+      "educationalLabel": "Squirrel cage bars and end rings",
+      "description": "Induced current flows in the bars and returns through the end rings. Its interaction with the field gives rotor torque.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.75,
+        0.14,
+        0.721
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          8,
+          -0.18000000715255737
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "drive_bearing",
+      "nodeName": "Drive-End Bearing",
+      "educationalLabel": "Drive-End Bearing",
+      "description": "Supports the shaft while maintaining the rotor-to-stator air gap.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.51,
+          1.44,
+          0
+        ],
+        "exploded": [
+          -2.41,
+          2.9299999999999997,
+          0
+        ],
+        "cutaway": [
+          -1.51,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "drive_end_shield",
+      "nodeName": "Drive-End Bearing Shield",
+      "educationalLabel": "Drive-End Bearing Shield",
+      "description": "The cast end shield locates a bearing and closes the housing.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.017000004649162292,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -1.49,
+          1.44,
+          0
+        ],
+        "exploded": [
+          -3.01,
+          1.68,
+          0
+        ],
+        "cutaway": [
+          -1.49,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "fan",
+      "nodeName": "Shaft-Mounted Cooling Fan",
+      "educationalLabel": "Shaft-mounted cooling fan",
+      "description": "Moves air across the frame fins as the shaft rotates.",
+      "group": "cooling",
+      "groupLabel": "Cooling system",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.013000022619962692,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.87,
+          1.44,
+          0
+        ],
+        "exploded": [
+          3.740000009536743,
+          2.450000047683716,
+          0
+        ],
+        "cutaway": [
+          1.87,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "fan_bearing",
+      "nodeName": "Fan-End Bearing",
+      "educationalLabel": "Fan-End Bearing",
+      "description": "Supports the shaft while maintaining the rotor-to-stator air gap.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.44,
+          1.44,
+          0
+        ],
+        "exploded": [
+          2.34,
+          2.9299999999999997,
+          0
+        ],
+        "cutaway": [
+          1.44,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "fan_end_shield",
+      "nodeName": "Fan-End Bearing Shield",
+      "educationalLabel": "Fan-End Bearing Shield",
+      "description": "The cast end shield locates a bearing and closes the housing.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.017000004649162292,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.44,
+          1.44,
+          0
+        ],
+        "exploded": [
+          2.96,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          1.44,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "fan_guard",
+      "nodeName": "Vented Rear Fan Guard",
+      "educationalLabel": "Vented fan guard",
+      "description": "Shrouds the external fan and directs air past the housing fins.",
+      "group": "cooling",
+      "groupLabel": "Cooling system",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.01600004732608795,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          1.9,
+          1.44,
+          0
+        ],
+        "exploded": [
+          4.739999771118164,
+          1.7200000286102295,
+          0
+        ],
+        "cutaway": [
+          1.9,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "housing",
+      "nodeName": "Finned Cast Motor Housing",
+      "educationalLabel": "Finned cast motor housing",
+      "description": "Protects the active assembly and conducts heat to the outside fins.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0.05,
+        1.253
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "magnetic_field",
+      "nodeName": "Conceptual Rotating Magnetic Field",
+      "educationalLabel": "Rotating magnetic field",
+      "description": "Teal arrows illustrate the stator field. The cage follows the field with a small speed difference called slip.",
+      "group": "field",
+      "groupLabel": "Operating principle",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -1.6100000143051147,
+        0.0035206973552703857,
+        -0.000010967254638671875
+      ],
+      "visibleWhenOperating": true,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "mounting_feet",
+      "nodeName": "Cast Mounting Feet and Rails",
+      "educationalLabel": "Cast mounting feet",
+      "description": "Broad feet support the motor and hold the housing clear of the base.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.030000000000000027,
+          0.2935,
+          0
+        ],
+        "exploded": [
+          -0.030000000000000027,
+          0.2935,
+          0
+        ],
+        "cutaway": [
+          -0.030000000000000027,
+          0.2935,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "nameplate",
+      "nodeName": "ImmersEE Induction Motor Nameplate",
+      "educationalLabel": "Equipment nameplate",
+      "description": "Identifies this educational motor and its three-phase induction design.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.25,
+          1.74,
+          1.3084999566078186
+        ],
+        "exploded": [
+          -0.25,
+          1.74,
+          1.3084999566078186
+        ],
+        "cutaway": [
+          -0.25,
+          1.74,
+          1.3084999566078186
+        ]
+      }
+    },
+    {
+      "componentId": "rotor",
+      "nodeName": "Laminated Squirrel-Cage Rotor Core",
+      "educationalLabel": "Laminated rotor core",
+      "description": "The rotating electrical-steel core concentrates flux and carries the conducting cage.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0.44,
+        0.23,
+        0.669
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          8,
+          -0.18000000715255737
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_housing",
+      "nodeName": "Sectioned Finned Cast Motor Housing",
+      "educationalLabel": "Sectioned motor housing",
+      "description": "A section through the cast frame shows the stator and rotor inside.",
+      "group": "housing",
+      "groupLabel": "Housing and structure",
+      "variantOf": "housing",
+      "labelAnchorLocal": [
+        -0.72,
+        -0.49,
+        0.93
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_stator",
+      "nodeName": "Sectioned Laminated Stator Core",
+      "educationalLabel": "Sectioned stator core",
+      "description": "A longitudinal section reveals the laminated steel and teeth surrounding the rotor.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": "stator",
+      "labelAnchorLocal": [
+        -0.89,
+        0.83,
+        0.37
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_winding_a",
+      "nodeName": "Sectioned Stator Winding — Phase A",
+      "educationalLabel": "Phase A winding (section)",
+      "description": "The visible end turns and axial conductors belong to one stator phase.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": "winding_a",
+      "labelAnchorLocal": [
+        -1.24,
+        -0.74,
+        0.49
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_winding_b",
+      "nodeName": "Sectioned Stator Winding — Phase B",
+      "educationalLabel": "Phase B winding (section)",
+      "description": "The visible end turns and axial conductors belong to one stator phase.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": "winding_b",
+      "labelAnchorLocal": [
+        -1.28,
+        -0.656,
+        0.585
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "section_winding_c",
+      "nodeName": "Sectioned Stator Winding — Phase C",
+      "educationalLabel": "Phase C winding (section)",
+      "description": "The visible end turns and axial conductors belong to one stator phase.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": "winding_c",
+      "labelAnchorLocal": [
+        -1.28,
+        0.48,
+        0.72
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          1.44,
+          0
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "shaft",
+      "nodeName": "Keyed Output Shaft",
+      "educationalLabel": "Keyed output shaft",
+      "description": "Rotates with the cage rotor and carries torque to the driven machine.",
+      "group": "rotating",
+      "groupLabel": "Rotor and drive",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -2.17,
+        0.1,
+        0.16
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          -0.20999999344348907,
+          8,
+          -0.18000000715255737
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "stator",
+      "nodeName": "Laminated Stator Core",
+      "educationalLabel": "Laminated stator core",
+      "description": "The stationary steel ring guides magnetic flux around the rotor and supports the windings.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -1.13,
+        0.36,
+        0.91
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          3.9600000381469727,
+          -0.2199999988079071
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "terminal_block",
+      "nodeName": "Insulated Terminal Block",
+      "educationalLabel": "Insulated terminal block",
+      "description": "Represents insulated contact points for the stator windings.",
+      "group": "electrical",
+      "groupLabel": "Terminal enclosure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.48,
+          2.79674996471405,
+          0.10000000000000002
+        ],
+        "exploded": [
+          2.700000047683716,
+          4.576749801635742,
+          0.020000003278255463
+        ],
+        "cutaway": [
+          -0.48,
+          2.79674996471405,
+          0.10000000000000002
+        ]
+      }
+    },
+    {
+      "componentId": "terminal_cover",
+      "nodeName": "Terminal Enclosure Cover",
+      "educationalLabel": "Terminal cover",
+      "description": "Closes the terminal enclosure and protects its internal fittings.",
+      "group": "electrical",
+      "groupLabel": "Terminal enclosure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.48000000000000004,
+          2.982499947547913,
+          0.10000000000000003
+        ],
+        "exploded": [
+          2.700000047683716,
+          5.302499771118164,
+          -0.03999999910593033
+        ],
+        "cutaway": [
+          -0.48000000000000004,
+          2.982499947547913,
+          0.10000000000000003
+        ]
+      }
+    },
+    {
+      "componentId": "terminal_enclosure",
+      "nodeName": "Cast Terminal Enclosure",
+      "educationalLabel": "Terminal enclosure",
+      "description": "Houses the conceptual connection terminals for the three stator winding groups.",
+      "group": "electrical",
+      "groupLabel": "Terminal enclosure",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        0,
+        0,
+        0
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          -0.5775000143051148,
+          2.6355,
+          0.10000000000000003
+        ],
+        "exploded": [
+          2.6024999618530273,
+          4.135499954223633,
+          -0.03999999910593033
+        ],
+        "cutaway": [
+          -0.5775000143051148,
+          2.6355,
+          0.10000000000000003
+        ]
+      }
+    },
+    {
+      "componentId": "winding_a",
+      "nodeName": "Stator Winding — Phase A",
+      "educationalLabel": "Phase A winding",
+      "description": "An insulated copper winding group. Its changing current contributes to the rotating stator field.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.015500009059906006,
+        0.016845643520355225,
+        0.0030226409435272217
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          -3.0799999237060547,
+          6.130000114440918,
+          0.5400000214576721
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "winding_b",
+      "nodeName": "Stator Winding — Phase B",
+      "educationalLabel": "Phase B winding",
+      "description": "An insulated copper winding group. Its changing current contributes to the rotating stator field.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.015500009059906006,
+        -0.009845942258834839,
+        0.01031959056854248
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          0,
+          6.230000019073486,
+          0.5299999713897705
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    },
+    {
+      "componentId": "winding_c",
+      "nodeName": "Stator Winding — Phase C",
+      "educationalLabel": "Phase C winding",
+      "description": "An insulated copper winding group. Its changing current contributes to the rotating stator field.",
+      "group": "stator",
+      "groupLabel": "Stator and field windings",
+      "variantOf": null,
+      "labelAnchorLocal": [
+        -0.015500009059906006,
+        -0.0034981966018676758,
+        -0.016373634338378906
+      ],
+      "visibleWhenOperating": false,
+      "translations": {
+        "assembled": [
+          0,
+          1.44,
+          0
+        ],
+        "exploded": [
+          3.0799999237060547,
+          6.329999923706055,
+          0.5400000214576721
+        ],
+        "cutaway": [
+          0,
+          1.44,
+          0
+        ]
+      }
+    }
+  ],
+  "exportStats": {
+    "bytes": 2405044,
+    "componentNodes": 25,
+    "triangles": 125327,
+    "materials": 15
+  }
+}

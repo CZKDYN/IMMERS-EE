@@ -30,7 +30,7 @@ try {
     const canvas=page.locator('canvas')
     await canvas.waitFor()
     const legacy=id==='induction-motor'
-    const region=legacy?page.locator('.motor-viewer'):page.locator('.lab')
+    const region=legacy?page.getByRole('region',{name:'Induction motor viewer'}):page.locator('.lab')
     const button=name=>region.getByRole('button',{name,exact:true})
     const snap=()=>canvas.screenshot({timeout:20000})
     let before=await snap()
@@ -123,13 +123,13 @@ try {
       await button('Exploded').click()
       assert.ok(!before.equals(await snap()),'exploded geometry')
     }
-    if (await button(legacy?'Animate':'Play').count()) {
+    if (await button(legacy?'Play operating animation':'Play').count()) {
       const flux = id === 'three-phase-transformer' ? region.locator('figure svg') : null
       const still = flux ? await flux.innerHTML() : ''
       before=await snap()
-      await button(legacy?'Animate':'Play').click()
+      await button(legacy?'Play operating animation':'Play').click()
       await page.waitForTimeout(250)
-      await button('Pause').click()
+      await button(legacy?'Pause operating animation':'Pause').click()
       if (flux) assert.notEqual(await flux.innerHTML(), still, id+' lesson playback updates the flux diagram')
       else assert.ok(!before.equals(await snap()),id+' motion should alter rendered WebGL pixels')
     }
@@ -162,7 +162,7 @@ try{
   const page=await fallback.newPage({viewport:{width:390,height:844}})
   for(const id of ids){
     await page.goto(base+'/learn/'+id)
-    if(id==='induction-motor') await page.locator('.motor-fallback-diagram').waitFor()
+    if(id==='induction-motor') await page.getByRole('img',{name:'Cutaway view of the three-phase induction motor'}).waitFor()
     else{
       const part = equipmentParts[id]?.[1] ?? 'Shaft'
       await page.getByLabel('Component',{exact:true}).selectOption({ label: part })

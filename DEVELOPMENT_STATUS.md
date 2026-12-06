@@ -460,3 +460,13 @@ The built-in GLB clip drives assembly motion. The manifest maps component IDs to
 `npm run lint`, `npm run typecheck`, `npm run build` and the Wrangler 4.171.0 deployment dry run passed. The production build's shared Three.js chunk is 603 kB minified (155 kB gzip), slightly above Vite's 600 kB advisory. It was 543 kB minified (139 kB gzip) on the baseline. Software Chrome measured zero idle draws on both, with 61 draws for a camera reset on the older 934 × 390 stage and 98 on the new 932 × 560 stage. Those counts describe the tested scene and do not measure hardware GPU speed.
 
 Local Wrangler served the production lesson and quiz deep links and the GLB with `model/gltf-binary`. `tests/transformer-flow.mjs` passed desktop and emulated mobile checks for asset isolation, progress, picking and highlighting, state changes, playback and pause, callout spacing, touch, camera reset, fullscreen, refresh, and the three WebGL-disabled previews. `tests/course-flow.mjs three-phase-transformer` passed the existing five-question assessment, bookmarking and progress after a refresh. Set `BASE_URL` and `CHROMIUM_PATH` to reproduce the suites. Production deployment requires owner approval.
+
+## Phase 1 — Blender electrical machines
+
+Baseline `3af126b` on `feature/blender-phase-01`. See [BLENDER_WORKFLOW.md](BLENDER_WORKFLOW.md) for local source locations, versioned backup rules and the checkpoint process.
+
+### A1 — Three-phase induction motor
+
+The `/learn/induction-motor` lesson uses an original finned motor with an enclosed fan, separate bearings, a laminated stator, three winding groups, a laminated rotor, cage bars, and a keyed shaft. The viewer opens on the cutaway and updates the original lesson component information. Assembly, cutaway, and conceptual rotating-field motion use three clips and 25 selectable meshes. The 2,405,044-byte GLB was re-imported and inspected separately in Blender. The original lesson content, quiz, saved progress and homepage demonstration retain their existing behavior.
+
+Verified lint, type checking, production build and Wrangler 4.171.0 dry run. Software Chromium passed the 1440 px and 390 px viewer tests, all fallback images, camera interaction, the motor assessment, bookmarks and progress persistence. The three-phase transformer regression suite passed. Vite reported the existing shared Three.js size advisory.
