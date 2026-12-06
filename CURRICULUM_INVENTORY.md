@@ -5,7 +5,7 @@ The curriculum registry exposes **40 lessons** across **5 active categories**. 2
 | Active category | Lessons | 3D | Simulations | Verified Blender lessons |
 | --- | ---: | ---: | ---: | ---: |
 | Electrical Machines | 8 | 8 | 0 | 8 |
-| Power Systems | 8 | 3 | 5 | 2 |
+| Power Systems | 8 | 3 | 5 | 3 |
 | Electrical Protection | 8 | 4 | 4 | 3 |
 | Electrical Instrumentation | 8 | 6 | 2 | 0 |
 | Renewable Energy | 8 | 5 | 3 | 0 |
@@ -34,7 +34,7 @@ Timed activities retain the lesson’s play, pause and reset controls. Phase 1 v
 | Electrical transmission · `/learn/electrical-transmission` | Scientific visualization · timed | Normalized sending voltage | `/learn/electrical-transmission/quiz` · 5 questions | Retain the interactive scientific visualization and review it in its assigned phase. Browser lesson and assessment passed. Further simulation review is scheduled. |
 | Electrical distribution · `/learn/electrical-distribution` | Scientific visualization · timed | Study branch | `/learn/electrical-distribution/quiz` · 5 questions | Retain the interactive scientific visualization and review it in its assigned phase. Browser lesson and assessment passed. Further simulation review is scheduled. |
 | Electrical substations · `/learn/electrical-substations` | 3D equipment · timed | Equipment study, Energy path segment, instrument study stage or Observed contact geometry | `/learn/electrical-substations/quiz` · 5 questions | A [fictional Blender switchyard](public/models/electrical-substation/electrical-substation.glb) (2,010,368 bytes) traces three transfer stages. It shares the lesson with studies of the [current transformer](public/models/current-transformer/current-transformer.glb) (916,320 bytes), [voltage transformer](public/models/voltage-transformer/voltage-transformer.glb) (915,444 bytes) and [disconnect switch](public/models/disconnect-switch/disconnect-switch.glb) (795,604 bytes). |
-| Transmission towers and insulators · `/learn/transmission-towers-and-insulators` | 3D equipment | Overlay | `/learn/transmission-towers-and-insulators/quiz` · 5 questions | Tower and insulator asset with conceptual field overlay. Existing procedural activity. Browser lesson and assessment passed. Blender upgrade pending. |
+| Transmission towers and insulators · `/learn/transmission-towers-and-insulators` | 3D equipment · timed field overlay | Overlay | `/learn/transmission-towers-and-insulators/quiz` · 5 questions | [Blender suspension tower](public/models/transmission-tower/transmission-tower.glb) (1,786,488 bytes), sectioned porcelain string and animated qualitative field trace. |
 | Distribution transformers · `/learn/distribution-transformers` | 3D equipment · timed | Housing view | `/learn/distribution-transformers/quiz` · 5 questions | [Blender GLB](public/models/distribution-transformer/distribution-transformer.glb) · 1,411,620 bytes. Re-import and targeted browser checks passed. |
 | Introduction to power quality · `/learn/introduction-to-power-quality` | Scientific visualization · timed | Trace example | `/learn/introduction-to-power-quality/quiz` · 5 questions | Retain the interactive scientific visualization and review it in its assigned phase. Browser lesson and assessment passed. Further simulation review is scheduled. |
 

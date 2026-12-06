@@ -596,3 +596,13 @@ The `/learn/electrical-substations` overview uses a fictional teaching yard with
 The native Blender master keeps full-detail original geometry and reuses appropriate source parts from the ImmersEE distribution transformer, voltage transformer and disconnect switch. The optimized GLB contains 17 selectable meshes and three clips. Selective simplification and shared materials reduced the export from 3,324,840 to 2,010,368 bytes, from 125,144 to 75,367 triangles and from 41 to 22 materials. The exploded view separates the center transformer and both windings above the site platform. The cutaway camera frames the transformer at a closer scale to reveal the core and windings.
 
 The final GLB passed independent Blender re-import. Desktop and mobile browser tests passed the three learning stages, selection, playback, fallback views, assessment and local progress. ESLint, TypeScript, production build and Wrangler dry run passed. The editable asset includes backups through v008 and the archived earlier exploded revision.
+
+Pushed as `f9c55ed`.
+
+### C2 — Lattice transmission tower and suspension insulators
+
+The existing `/learn/transmission-towers-and-insulators` lesson uses an original tapered suspension tower with galvanized legs, diagonal bracing, crossarms, individual porcelain suspension strings, clamps and shortened sagging conductor spans. The cutaway focuses on one suspension string and its fittings. The original overlay selector reveals qualitative electric-field curves and a trace that students can play and pause.
+
+The 1,786,488-byte GLB contains 14 selectable meshes, 64,620 triangles, nine materials and three clips. In the final revision the cutaway shows separate metal fittings divided by porcelain. The local Transmission Tower folder contains the editable Blender file, numbered source and export backups, component metadata and three studio PNGs.
+
+The final revision passed separate Blender re-import, desktop and mobile Chromium checks, all three WebGL fallback views, the existing assessment and local learning progress. ESLint, TypeScript, production build and Wrangler dry run passed.

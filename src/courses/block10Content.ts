@@ -56,7 +56,9 @@ export const block10: Course[] = [
     example: "If a sketch uses two distinct electric potentials across an insulating region, their difference can produce an electric field while the insulating material carries negligible steady conduction in the ideal model.",
     investigation: "Predict which component touches the span and supports it without providing a conducting path. Orbit the model, select the insulators and turn on the overlay. Explain why showing a field in that region is consistent with insulation.",
     reference: {title: "OpenStax · Conductors and insulators", url: "https://openstax.org/books/university-physics-volume-2/pages/5-2-conductors-insulators-and-charging-by-induction"},
-    activity: { id: "transmission-towers-and-insulators-lab", mode: '3D', controls: [select('Overlay',['Geometry only','Conceptual field and insulation'])], View: Tower, timed: false },
+    activity: { id: "transmission-towers-and-insulators-lab", mode: '3D',
+      controls: [select('Overlay', ['Geometry only', 'Conceptual field and insulation'])],
+      View: Tower, timed: true, animateWhen: values => values[0] === 1 },
     questions: questions([
       ["Which part provides the main mechanical frame?","Tower","Conducting span","Electric field","The tower frame supports the span through the supporting parts."],
       ["What does an insulator do in the conceptual model?","Supports the span and resists electrical conduction toward the frame","Creates electrical energy","Holds no mechanical load","An insulator can be mechanically connected while opposing conduction."],

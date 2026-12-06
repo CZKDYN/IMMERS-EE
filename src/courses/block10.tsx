@@ -2,10 +2,10 @@ import { lazy } from 'react'
 import { Frame } from './graphics'
 import type { ActivityProps } from './types'
 
-const GridViewer = lazy(() => import('./GridViewer'))
 const SubstationAssetViewer = lazy(() => import('./SubstationAssetViewer'))
 const SubstationStudy = lazy(() => import('./SubstationStudyViewer'))
 const DisconnectStudy = lazy(() => import('./SubstationStudyViewer').then(module => ({ default: module.DisconnectStudy })))
+const TowerAssetViewer = lazy(() => import('./TowerAssetViewer'))
 const consumers = ['Homes', 'School', 'Workshops']
 const illustrativePower = [2,3,5]
 
@@ -36,4 +36,4 @@ export function Substation(props: ActivityProps) {
   if (study === 3) return <DisconnectStudy gap={contactState === 1} time={props.time} />
   return <SubstationAssetViewer {...props} />
 }
-export const Tower = (props: ActivityProps) => <GridViewer {...props} kind="tower" />
+export const Tower = (props: ActivityProps) => <TowerAssetViewer {...props} />

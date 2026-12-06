@@ -8,6 +8,7 @@ export type Activity = {
   mode: 'VIS' | '3D'
   controls: Control[]
   timed?: boolean
+  animateWhen?: (values: readonly number[]) => boolean
   View: ComponentType<ActivityProps>
 }
 export type Assessment = { kind: 'choice'; format: string; prompt: string; options: string[]; answer: number; explanation: string }

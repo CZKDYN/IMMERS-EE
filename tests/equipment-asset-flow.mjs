@@ -30,6 +30,8 @@ const assets = {
     component: 'link', route: 'electrical-substations', study: 'Disconnect switch', disconnectControl: true },
   'electrical-substations': { name: 'Electrical substation', slug: 'electrical-substation',
     component: 'secondary', energyPathControl: true },
+  'transmission-towers-and-insulators': { name: 'Transmission tower', slug: 'transmission-tower',
+    component: 'section_insulator', towerOverlay: true },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
@@ -103,6 +105,14 @@ try {
       await page.getByRole('button', { name: 'Play', exact: true }).click()
       await canvas.scrollIntoViewIfNeeded()
       assert.ok(!pausedStage.equals(await canvas.screenshot()), 'playback moves the energy marker')
+    } else if (asset.towerOverlay) {
+      await page.getByLabel('Overlay').selectOption('1')
+      await options.locator('option[value="field_curves"]').waitFor({ state: 'attached' })
+      await canvas.scrollIntoViewIfNeeded()
+      const pausedField = await canvas.screenshot()
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await canvas.scrollIntoViewIfNeeded()
+      assert.ok(!pausedField.equals(await canvas.screenshot()), 'playback moves the field tracer')
     } else if (asset.stageParts) {
       const stage = page.getByLabel(asset.stageControl)
       for (const value of [1, 2, 0, 1]) {
@@ -118,7 +128,7 @@ try {
     }
     await canvas.scrollIntoViewIfNeeded()
     assert.ok(!before.equals(await canvas.screenshot()), 'lesson modifies the model, not only the explanatory text')
-    if (asset.relayControl || asset.study || asset.energyPathControl)
+    if (asset.relayControl || asset.study || asset.energyPathControl || asset.towerOverlay)
       await page.getByRole('button', { name: 'Pause', exact: true }).click()
     if (asset.alternate) {
       await options.selectOption('field_resultant')
