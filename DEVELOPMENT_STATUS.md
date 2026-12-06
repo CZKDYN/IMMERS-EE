@@ -931,3 +931,7 @@ The oscilloscope includes a keyboard and touch range probe. Its time coordinate,
 ### H · My Learning and report history
 
 My Learning recommends the current unfinished experiment or the next guided lab for the learner’s category. Each pathway tracks its lesson assessments and guided labs. Recent activity shows lessons, quiz attempts, component checks and saved experiments. Completed reports can reopen the original attempt, and export activity appears in the same browser-local record. Migration, bookmarks, achievements and round-trip progress exports passed.
+
+### I · Offline feasibility
+
+The Phase 5 application and the current branch have no service-worker cache. A previously opened lesson can involve hashed route and visualization chunks, fonts, diagram images, and selectable model files. Reloading an uncached route therefore needs a matching revision of the entry shell and its dependency graph. Defer service-worker caching for this phase. A later opt-in pilot can start with a glossary or explicitly selected explanation pages, with a per-revision cache manifest, byte estimate, atomic refresh and route-level availability indicators. Browser-local progress, exported laboratory reports and CSV files are already available as personal records.
