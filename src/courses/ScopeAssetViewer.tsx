@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import BlenderTransformerViewer, { type EquipmentViewerAsset } from './BlenderTransformerViewer'
 import { Plot, fmt } from './graphics'
 import SystemStudyReadout from './SystemStudyReadout'
@@ -16,6 +16,7 @@ const asset: EquipmentViewerAsset = {
 }
 
 export default function ScopeAssetViewer({ values: [amplitude, frequency], time }: ActivityProps) {
+  const [probe, setProbe] = useState(0)
   const displayedTime = Math.floor(time * 24) / 24
   const reading = useMemo(() => ({
     caption: 'SYNTHETIC WAVEFORM',
@@ -23,6 +24,7 @@ export default function ScopeAssetViewer({ values: [amplitude, frequency], time 
     trace: Array.from({ length: 101 }, (_, i) => scopeTrace(amplitude, frequency, 2 * i / 100, displayedTime)),
   }), [amplitude, displayedTime, frequency])
   const period = periodForFrequency(frequency)
+  const trace = (position: number) => scopeTrace(amplitude, frequency, position, displayedTime)
   const summary = `Peak ${fmt(amplitude)} pu. Frequency ${fmt(frequency)} cycles per relative time unit. The shaded interval marks one period of ${fmt(period)} time units in the fixed two-unit window.`
   return <BlenderTransformerViewer asset={asset} screenReading={reading}
     diagram={selected => <>
@@ -32,8 +34,16 @@ export default function ScopeAssetViewer({ values: [amplitude, frequency], time 
         { label: 'Period', value: fmt(period)+' time units' },
         { label: 'Time window', value: '2 time units' },
       ]} />
-      <Plot label="Normalized oscilloscope trace" xLabel="Relative time" yLabel="Signal (pu)"
-        xMax={2} yMin={-1} yMax={1} fn={x=>scopeTrace(amplitude,frequency,x,displayedTime)}
-        marker={0} comparisonWindow={[0, period]} legend={['Synthetic signal']} yUnit="pu" summary={summary+' Selected · '+selected} />
+      <div className="scope-probe">
+        <label>Probe time (relative units)
+          <input type="range" min={0} max={2} step={.01} value={probe}
+            aria-valuetext={fmt(probe) + ' time units, ' + fmt(trace(probe)) + ' per unit'}
+            onChange={event => setProbe(Number(event.target.value))} />
+        </label>
+        <output aria-label="Probe reading" aria-live="off">{fmt(probe)} time units · {fmt(trace(probe))} pu</output>
+      </div>
+      <Plot label="Normalized oscilloscope trace" xLabel="Relative time (time units)" yLabel="Signal (pu)"
+        xMax={2} yMin={-1} yMax={1} fn={trace} marker={probe}
+        comparisonWindow={[0, period]} legend={['Synthetic signal']} yUnit="pu" summary={summary+' Selected · '+selected} />
     </>} />
 }

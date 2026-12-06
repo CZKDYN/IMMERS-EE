@@ -923,3 +923,7 @@ Nine formula explorers serve eleven lesson routes and seven guided labs. Each sh
 ### F · Glossary and educational sources
 
 The searchable glossary has 30 terms across the five active categories. It links definitions to lessons and visible components, and context panels expose common terms by keyboard or pointer. All 40 active lessons have structured references. The source audit corrected outdated instrument and geothermal links, validated the specialized protection references with their publishers, and preserves the pending instructor-review status. Chromium verified registry coverage, search, filtering, reload and contextual navigation.
+
+### G · Waveform inspection
+
+The oscilloscope includes a keyboard and touch range probe. Its time coordinate, numeric reading and plot marker use the same trace function as the virtual screen. The waveform, timebase and probe remain available in WebGL fallback. The mobile test checked the probe at a known peak, changed frequency to move that point to a zero crossing and verified the plot and numeric readout agreed.
