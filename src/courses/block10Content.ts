@@ -29,7 +29,13 @@ export const block10: Course[] = [
     example: "If a lossless fictional transfer passes 1 normalized unit of power across two voltage levels, the output still carries 1 unit of power. The corresponding ideal current changes inversely with voltage.",
     investigation: "Predict which object accounts for a voltage change. Select the objects, then move through Arrival, Voltage conversion and Departure while the marker plays. Explain what is being transferred through each stage.",
     reference: {title: "U.S. EIA · Electricity delivery to consumers", url: "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"},
-    activity: { id: "electrical-substations-lab", mode: '3D', controls: [select('Energy path segment',['Arrival','Voltage conversion','Departure'])], View: Substation, timed: true },
+    activity: { id: "electrical-substations-lab", mode: '3D', controls: [
+      { ...select('Energy path segment', ['Arrival', 'Voltage conversion', 'Departure']),
+        visibleWhen: values => values[1] === 0 },
+      select('Equipment study', ['Substation overview', 'Current transformer']),
+      { ...select('Current transformer study stage', ['Primary path', 'Magnetic coupling', 'Secondary signal']),
+        visibleWhen: values => values[1] === 1 },
+    ], View: Substation, timed: true },
     questions: questions([
       ["Which object represents a voltage-level change?","Transformer","Pedestal","A page label","A transformer couples electrical energy between circuits at different voltage amplitudes."],
       ["What does the moving dot convey?","Conceptual energy transfer","Instructions for operating a device","An individual electron traversing the network","The marker traces a symbolic sequence of energy transfer roles."],

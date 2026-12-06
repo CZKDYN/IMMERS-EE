@@ -556,3 +556,13 @@ The 1440 px and 390 px Chromium suites passed the visual-state switch, selection
 The `/learn/protective-relays` lesson uses an original industrial chassis with a read-only face, terminal banks, board supports and separately selectable sensing, decision and response boards. The reference case keeps the marker in sensing. A recognized fictional event extends the same marker through decision to the response stage. The lesson retains its original distinction between a response signal and physical interruption.
 
 The 896,476-byte GLB contains 14 selectable nodes, 33,611 triangles and three clips. The local Blender master, numbered backups through v008 and assembled, exploded and cutaway PNGs include the improved board supports. Separate Blender re-import verified the named nodes and the signal animation.
+
+Desktop and mobile Chromium passed the lesson-driven motion, viewer controls and diagram fallback. Assessment, progress, lint, types, production build and Wrangler dry run passed. Pushed as `697a075`.
+
+### B1 — Top-core current transformer
+
+The existing `/learn/electrical-substations` lesson offers a **Current transformer** equipment study alongside its substation overview. The model exposes a one-turn primary conductor, steel toroidal core, copper secondary winding, sectioned porcelain column and secondary signal leads. The three study stages highlight the relevant part and animate the corresponding primary, magnetic or secondary path. The overview continues to use its existing energy path controls.
+
+The 916,320-byte GLB contains 14 selectable nodes, 36,472 triangles and three clips. The local Current Transformer folder contains the Blender master, numbered backups through v006, metadata, and three studio renders. Independent Blender re-import verified the exported equipment and animations.
+
+Desktop and mobile Chromium verified that the overview leaves the GLB unloaded, the stage selector moves the teaching marker and highlights each named part, and WebGL-disabled mode can display all three studio previews. The existing substation assessment, local progress, ESLint, TypeScript, production build and Wrangler dry run passed.

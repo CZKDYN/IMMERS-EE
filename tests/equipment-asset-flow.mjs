@@ -20,11 +20,14 @@ const assets = {
   'fuses': { name: 'Fuse', slug: 'fuse', component: 'element', fuseControl: true },
   'protective-relays': { name: 'Protective relay', slug: 'protective-relay',
     component: 'decision', relayControl: true },
+  'current-transformer': { name: 'Current transformer', slug: 'current-transformer',
+    component: 'secondary', route: 'electrical-substations', study: 'Current transformer',
+    stageControl: 'Current transformer study stage', stagePart: 'core' },
 }
 const [id] = process.argv.slice(2)
 assert.ok(assets[id], 'Provide a registered asset lesson ID')
 const asset = assets[id]
-const url = `${base}/learn/${id}`
+const url = `${base}/learn/${asset.route ?? id}`
 const browser = await chromium.launch({ executablePath, args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 try {
   for (const width of [1440, 390]) {
@@ -32,8 +35,16 @@ try {
       hasTouch: width === 390, reducedMotion: 'reduce' })
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
-    const load = page.waitForResponse(r => r.url().endsWith(`/${asset.slug}.glb`))
+    const isModel = value => value.endsWith(`/${asset.slug}.glb`)
+    const requests = []
+    page.on('request', request => { if (isModel(request.url())) requests.push(request.url()) })
+    const load = page.waitForResponse(r => isModel(r.url()))
     await page.goto(url)
+    if (asset.study) {
+      await page.getByLabel('Energy path segment').waitFor()
+      assert.deepEqual(requests, [], 'the overview does not download study equipment')
+      await page.getByLabel('Equipment study').selectOption({ label: asset.study })
+    }
     const viewer = page.getByRole('region', { name: asset.name + ' viewer', exact: true })
     await viewer.scrollIntoViewIfNeeded()
     const canvas = viewer.locator('canvas')
@@ -65,10 +76,18 @@ try {
     } else if (asset.housingControl) {
       await page.getByLabel('Housing view').selectOption('1')
       await viewer.locator('button[aria-pressed="true"]').filter({ hasText: 'Assembled' }).waitFor()
+    } else if (asset.study) {
+      await page.getByLabel(asset.stageControl).selectOption('1')
+      await canvas.scrollIntoViewIfNeeded()
+      assert.equal(await options.inputValue(), asset.stagePart)
+      const pausedStudy = await canvas.screenshot()
+      await page.getByRole('button', { name: 'Play', exact: true }).click()
+      await canvas.scrollIntoViewIfNeeded()
+      assert.ok(!pausedStudy.equals(await canvas.screenshot()), 'the current study animation moves its marker')
     }
     await canvas.scrollIntoViewIfNeeded()
     assert.ok(!before.equals(await canvas.screenshot()), 'lesson modifies the model, not only the explanatory text')
-    if (asset.relayControl) await page.getByRole('button', { name: 'Pause', exact: true }).click()
+    if (asset.relayControl || asset.study) await page.getByRole('button', { name: 'Pause', exact: true }).click()
     if (asset.alternate) {
       await options.selectOption('field_resultant')
       await page.getByLabel('Field representation').selectOption({ label: asset.alternate })
@@ -133,6 +152,7 @@ const fallback = await chromium.launch({ executablePath, args: ['--no-sandbox', 
 try {
   const page = await fallback.newPage({ viewport: { width: 390, height: 844 } })
   await page.goto(url)
+  if (asset.study) await page.getByLabel('Equipment study').selectOption({ label: asset.study })
   const viewer = page.getByRole('region', { name: asset.name + ' viewer', exact: true })
   await viewer.scrollIntoViewIfNeeded()
   await viewer.getByText('3D unavailable. Showing a studio preview.').waitFor()

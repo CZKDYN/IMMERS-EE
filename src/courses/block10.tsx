@@ -3,6 +3,7 @@ import { Frame } from './graphics'
 import type { ActivityProps } from './types'
 
 const GridViewer = lazy(() => import('./GridViewer'))
+const SubstationStudy = lazy(() => import('./SubstationStudyViewer'))
 const consumers = ['Homes', 'School', 'Workshops']
 const illustrativePower = [2,3,5]
 
@@ -26,5 +27,7 @@ export function Distribution({ values: [branch], time }: ActivityProps) {
   </Frame>
 }
 
-export const Substation = (props: ActivityProps) => <GridViewer {...props} kind="substation" />
+export const Substation = (props: ActivityProps) => props.values[1] === 1
+  ? <SubstationStudy stage={props.values[2]} time={props.time} />
+  : <GridViewer {...props} kind="substation" />
 export const Tower = (props: ActivityProps) => <GridViewer {...props} kind="tower" />
