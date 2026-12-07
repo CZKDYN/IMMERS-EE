@@ -1031,3 +1031,15 @@ Validation passed for lint, both TypeScript checks, corpus regeneration, 29 AI t
 The unchanged learning inventory contains five active and seven archived categories, 40 active lessons, 26 equipment lesson integrations, 29 GLBs, 14 scientific simulations, ten virtual labs, nine formula explorers and 24 calculators. The Phase 7.3 preview is tracked in pull request 17. [Pull request](https://github.com/CZKDYN/IMMERS-EE/pull/17)
 
 The full equipment assessment suite passed on the exact baseline and candidate builds, including studio-preview fallback, feedback, saved scores, WebGL camera and raycast interaction. The report suite produced CSV and PDF artifacts. Calculator and pathway suites verified all 24 tools and the five active learning paths.
+
+## Phase 7.3.1 · Full-height docked Tutor
+
+Development branch `feature/phase-07-docked-tutor` starts at the verified Phase 7.3 merge, `7e4442e`. The embedded Tutor previously lived inside a centered grid capped at 1770 px. Its sticky panel also used a fixed 76 px top offset. The dock now occupies the right column of the application beneath the header's natural grid row. The lesson scrolls independently, including its footer links. Closing the dock restores the ordinary page layout.
+
+Desktop resize writes the active grid width once per animation frame and stores the preference when the operation finishes. The dock keeps the equipment, chart and Tutor components mounted. Expanded reading mode preserves the lesson's scroll position, and mobile and tablet retain the modal drawer with a viewport-aware composer.
+
+The change is limited to the learning shell, Tutor presentation and related browser coverage. Existing equipment, simulations, reference answers and authorization controls remain unchanged. Version 1.0 stays within the feature freeze and Phases 8–10 remain deferred.
+
+The desktop comparison measured a 22 px Tutor inset at 1440 px and a 75 px inset at 1920 px on the production baseline. Both are 0 px in the candidate. At 1920 px the lesson region grew from 1258 px to 1439 px while the Tutor remained 480 px wide. The embedded layout adds 2,960 uncompressed bytes across its lazy JavaScript and CSS. A keyboard resize changed the transformer drawing buffer from 884 px to 836 px, and the selected callout stayed within the frame. The viewer kept its canvas, one model load and selected component through the layout changes.
+
+Lint, both TypeScript checks, corpus validation, all 29 AI tests, the production build and Wrangler dry run passed. The Tutor browser regressions exercised all 40 lessons, ten labs, nine formula explorers and ten equipment routes with assembled, exploded and cutaway context. The equipment assessment, simulation, calculator and progress checks also ran. Browser mobile coverage used Chromium emulation. Physical devices and Safari remain unverified.
