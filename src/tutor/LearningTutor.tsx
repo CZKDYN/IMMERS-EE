@@ -19,6 +19,7 @@ export default function LearningTutor({ module, children }: { module: TutorModul
   const [loaded, load] = useState(wide && expanded)
   const [width, setWidth] = useState(dockedWidth)
   const [prompt, setPrompt] = useState<TutorPrompt>()
+  const [focusRequest, requestFocus] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
   const fallbackFocus = useRef<HTMLButtonElement>(null)
   const restoreFocus = useRef<HTMLElement | null>(null)
@@ -29,6 +30,7 @@ export default function LearningTutor({ module, children }: { module: TutorModul
     if (wide) setExpanded(true)
     else setDrawer(true)
     load(true)
+    requestFocus(value => value + 1)
   }, [wide, setExpanded])
   const closeDrawer = useCallback(() => setDrawer(false), [])
   const close = useCallback(() => {
@@ -66,10 +68,15 @@ export default function LearningTutor({ module, children }: { module: TutorModul
         aria-expanded="false" aria-haspopup="dialog" aria-controls="embedded-tutor" onClick={() => open()}>
         <MessageCircleQuestion size={19} aria-hidden="true" /> Ask ImmersEE</button>}
       <dialog ref={dialog} id="embedded-tutor" className="embedded-tutor" aria-labelledby="embedded-tutor-title"
-        onCancel={event => { event.preventDefault(); close() }}
+        onCancel={event => {
+          if (event.target !== event.currentTarget) return
+          event.preventDefault()
+          close()
+        }}
         onKeyDown={event => {
           // The docked panel is non-modal, so Escape is handled here as it is by the dialog element.
           if (event.key !== 'Escape' || !wide || event.defaultPrevented) return
+          if (event.currentTarget.querySelector('dialog:modal')) return
           event.preventDefault()
           close()
         }}>
@@ -92,7 +99,7 @@ export default function LearningTutor({ module, children }: { module: TutorModul
           </header>
           {(visible || loaded) && <Suspense fallback={<p role="status" className="embedded-loading">Loading Ask ImmersEE…</p>}>
             <EmbeddedConversation key={module.lab ?? module.lesson} module={module} store={store} prompt={prompt}
-              active={visible} closeOnNavigate={wide ? undefined : closeDrawer} />
+              active={visible} focusRequest={focusRequest} closeOnNavigate={wide ? undefined : closeDrawer} />
           </Suspense>}
         </div>
       </dialog>

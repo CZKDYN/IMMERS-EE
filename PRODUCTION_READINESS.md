@@ -1,108 +1,44 @@
 # Tutor production readiness
 
-Assessment of the ImmersEE Tutor after the stabilization pass. The production configuration stays in `reference` mode: it needs no Cloudflare account credentials, AI binding, provider key or paid subscription, and makes zero inference calls.
+The checked-in production and preview configurations use Reference Mode. The Worker serves lesson explanations, citations, deterministic calculations and formative practice without an AI binding or inference charges. Ordinary Workers request and execution allowance still applies to hosted traffic. Local reference testing needs no Cloudflare account or AI credentials.
 
-## Status
+## Answer verification
 
-| Area | State |
-| --- | --- |
-| Reference answers | Ready. Reviewed lesson text, answer first, citations, practice and formula cards. |
-| AI-assisted answers | Optional and off by default. Every gate is listed in [AI_SETUP_GUIDE.md](AI_SETUP_GUIDE.md#workers-ai-activation-requirements). |
-| Inference fallback | Ready. Any missing gate, outage, timeout, quota limit or rejected draft returns a reference answer with a reason. |
-| Lesson, component, simulation and formula context | Ready. Committed at submission and echoed back in the answer context. |
-| Embedded panel, readability, keyboard and mobile layout | Implemented and browser-checked before this pass; see the limits below. |
-| Cost | Zero without inference. Inference is capped per session, identity, day and month on a separate evaluator Worker. |
+The Worker chooses evidence from the published course corpus and composes answers from complete approved sentences. For recognized intents, the answer leads with the relevant explanation. For example, slip questions lead with induced rotor current and torque, and lamination questions lead with reduced eddy-current losses. Source cards retain the full approved excerpts. Lexical retrieval may return insufficient evidence for unfamiliar wording or out-of-scope questions.
 
-## What this pass verified
+Explicit simulation readings are matched to supported quantities and use validated settings and shared curriculum functions. At 3 pu sending voltage, the idealized transmission example gives 0.3333 pu line current, 0.0667 pu resistive loss and 0.9333 pu received power. A generic settings question shows the activity's summary reading. A request for an unmapped or ambiguous quantity receives a limitation. Formula cards use the Formula Explorer's functions and bounds and disclose the model's assumptions.
 
-Commands run from the repository root on Node 24:
+In the separate evaluator path the provider can confirm the server's planned evidence IDs or abstain. The server rejects free text, contradictory drafts and any proposed citation outside that plan, including a valid ID attached to the wrong answer. The Worker renders the approved explanation itself and uses maintained translations where available. IDs and numerical overlap do not establish that model-written wording is accurate.
 
-| Check | Result |
-| --- | --- |
-| `npm ci` | 0 |
-| `npm run typecheck` | 0 |
-| `npm run lint` | 0 |
-| `npm run build` | 0 |
-| `npm run ai:corpus:check` | 0 — 40 lessons, 743 passages, 320,380 bytes |
-| `npm run test:ai` | 25 tests, 24 pass, 0 fail, 1 skipped (PDF page metadata needs Poppler) |
+## Provider fallback and connection failure
 
-Reference-mode smoke test against `wrangler dev --local` with the checked-in `wrangler.jsonc` (no `AI` binding, no quota binding, no secrets):
+- A provider outage, 12-second provider response timeout, expired evaluator invite, quota limit or rejected evidence selection can produce an HTTP 200 reference response while the connection is open. Mode, consent, identity, evidence and quota determine whether a question can reach the provider. Formula requests and supported numerical readings use deterministic calculation.
+- The browser allows one submitted question at a time. If a connection fails or the client reaches its 30-second deadline, the interface displays a retry control and retains the submitted question and context. It does not automatically resend the request. Invalid requests and disabled mode can return HTTP errors. A stalled settings request also has a client deadline.
+- Once admitted, an optional provider attempt consumes its quota reservation even if it fails or times out. Hosting and evaluator allowances are distinct from application admission counters. [Usage and cost](AI_USAGE_AND_COST.md)
 
-| Request | Observed |
-| --- | --- |
-| `GET /api/ai/settings` | `{"mode":"reference","generation":false}` |
-| Component question with `three-phase-transformer` + `magnetic_core` | `kind:"reference"`, `reason:"reference-only"`, answer first, citation `asset:transformer:magnetic_core` |
-| Simulation question with `state:[3]` | `context.reading` = `Resistive loss = 0.0667 pu`; the answer leads with that reading |
-| Formula request `transformer-ratio` `[1.25, 2]` | `kind:"calculation"`, `2.5 pu`, substitution `1.25 pu × 2` |
-| Off-topic question | `kind:"insufficient"` with no citations instead of a guess |
-| `GET /api/ai/usage` | 401 |
+## Evaluator authorization
 
-## Reference mode guarantees
+Hosted beta uses a separate Worker, its AI and SQLite quota bindings, two independent secrets for administration and anonymous identity, and an expiring digest roster in `AI_TUTOR_BETA_INVITES`. Each approved evaluator supplies a personal invite and explicitly consents for the request. Their raw code remains out of browser storage and model prompts.
 
-- No AI binding, quota Durable Object, account secret, provider key or paid plan is required or contacted.
-- Answers are composed from the reviewed corpus; the first sentence answers, the rest explains, and source cards keep the exact reviewed text.
-- Questions the module cannot support return “Not covered by this module” rather than an invented answer.
-- Formula answers reuse the same functions and bounds as the Formula Explorer.
-- The interface labels every answer as reference or AI-assisted and shows why a reference fallback happened.
+`AI_TUTOR_BETA_TOKEN` is a distinct shared test code for loopback `beta` only. A loopback `local` Worker does not require a beta token. Neither setting replaces hosted invitations. `GET /api/ai/settings` reports configuration capability. Per-question access, consent and remaining quota are checked separately. [Evaluator configuration](AI_SETUP_GUIDE.md#workers-ai-activation-requirements)
 
-## Inference requests are minimized
+## Browser behavior
 
-- Inference runs only when the mode is `local`, `beta` or `public`, every gate is configured, consent is given, the retrieved passages are strong, and at least one answer-eligible passage exists.
-- Math, practice mode, reference mode, missing consent, beta rejection, weak matches and insufficient evidence return before the quota reservation and provider call.
-- The client keeps one request in flight, disables Send while pending, gives up after 30 seconds, and preserves the question and submitted snapshot for a retry.
-- Retrying resends the same snapshot; submitting the same question again is a deliberate student action, not an automatic retry.
-- The server stops inference at 12 seconds, caps the prompt envelope and validates the draft before it is displayed.
+The desktop dock and phone drawer keep the original lesson and model mounted. Opening the phone drawer focuses the composer when it becomes available. Escape closes the innermost confirmation first and returns focus to its opener. A second Escape closes the Tutor and returns focus to the lesson launcher. Formula tools scroll within the embedded panel, leaving the composer reachable on short screens. New responses can scroll into view after the ten-turn retention limit is reached. Saved history and retries retain the submitted lesson, part, display mode, simulation inputs and lab step.
 
-## Context correctness
+## Pre-release verification
 
-The client sends the lesson ID, asset, component ID, pose, numeric simulation state, laboratory ID and step, and formula values. The Worker re-validates them against the public corpus: component IDs must belong to the lesson and asset, control values must be in range, lab steps must exist, and derived readings come from the shared curriculum formulas. Submitted context is stored with the answer and shown separately from the current selection, so reopening a module never mixes lesson contexts.
+- Run lint, frontend and Worker type-checking, the production build, corpus validation and the AI test suite with Poppler available.
+- Start a loopback Worker with the root Wrangler configuration and a second loopback Worker in disabled mode. Run `tests/ai-browser-flow.mjs`, `tests/embedded-tutor-flow.mjs` and `tests/tutor-context-flow.mjs` against the built files. Set `BASE_URL`, `DISABLED_URL` and `CHROMIUM_PATH` for the chosen endpoints and browser.
+- Verify representative equipment interactions, guided labs, learning progress, A4 report output and observation CSV export.
+- Run the production dependency audit and Wrangler deploy dry run. Confirm the production bindings are only static assets and `AI_TUTOR_MODE=reference`. Verify `generation:false`, a 401 for usage administration and 404 for private reference routes.
 
-## Accessibility and readability
+An owner-authorized deployment should repeat the same-origin checks and representative lesson, lab and Tutor deep links on the hosted URL. The previous production commit remains the rollback target. Conversations, assessment progress and lab drafts stay in browser-local storage by origin.
 
-- The panel is labelled, focus moves into the composer when it opens and returns to the opener when it closes; Escape closes both the modal drawer and the docked panel.
-- The composer is a labelled, linked textarea with Ctrl/Cmd+Enter, an expanding height, a character counter and a disabled Send button while pending or too short.
-- Pending, cancellation, errors and new answers are announced through status and alert regions; arriving answers no longer take focus from a student who is typing.
-- Answers wrap long words and URLs, render paragraphs and lists, and scroll to the start of a new answer only when the reader was near the bottom.
-- Layouts: docked 420/560 px at 1200 px and wider, bottom sheet up to 460 px from 601 px, full-screen below 600 px, with `dvh` and safe-area padding and reduced-motion support.
+## Repair verification record
 
-## Remaining risks and unverified items
+The repaired local build passed lint, frontend and Worker type-checking, corpus parity (743 passages), the production build, all 28 AI tests with Poppler, and the Wrangler dry run. Both npm dependency audit scopes reported zero known advisories. The standalone, embedded and equipment Chromium suites passed, including the client deadline and exact retry, 30 equipment-view combinations, nested Escape dismissal, focus restoration, a 12-turn conversation, and formula mode at 320 × 568. Curriculum, desktop and mobile simulation, guided lab, progress, formula explorer, CSV and A4 PDF checks also passed.
 
-- The answer-first prompt and validator are covered by fixture providers only. They have not been exercised against live Workers AI in this environment; the recorded live beta used the earlier selection contract.
-- Browser/DOM suites (`tests/embedded-tutor-flow.mjs`, `tests/ai-browser-flow.mjs`, `tests/tutor-context-flow.mjs`) could not run here: no Chromium binary or system graphics libraries and no root to install them. Visual layout and keyboard behavior in a real browser should be re-checked on a workstation.
-- No automated accessibility audit or screen-reader walkthrough was run.
-- Default inference caps are evaluation-sized (5 per session, 10 per identity, 25 per UTC day, 500 per month) and identity is derived from `CF-Connecting-IP`. A class behind one campus NAT shares a bucket. Raise the caps deliberately, with the owner's allowance in mind, before any classroom pilot.
-- Conversations live in browser storage per origin and per module; they do not sync across devices.
-- Quota reservations are consumed even when inference fails, by design, so a repeated failure cannot mint free calls; the student still receives a reference answer.
+## Remaining limitations
 
-## Deployment checklist
-
-Pre-deploy:
-
-1. `npm ci`, `npm run typecheck`, `npm run lint`, `npm run build`, `npm run ai:corpus:check`, `npm run test:ai` — all clean.
-2. Confirm `wrangler.jsonc` keeps `AI_TUTOR_MODE: "reference"` in both `vars` and `previews.vars`, with no `ai`, `durable_objects` or `migrations` entries.
-3. Confirm no `.dev.vars`, evaluator config or secret file is staged. Only the approved source and documentation changes belong in the release commit.
-4. `npx wrangler@4 deploy --dry-run` packages the Worker and assets without publishing.
-
-Deploy (owner-authorized only):
-
-1. `npx wrangler@4 deploy` from the reviewed commit, or merge to the connected branch.
-2. Keep inference disabled. Do not add an `AI` binding to the production Worker.
-
-Post-deploy verification:
-
-1. `GET /api/ai/settings` → `{"mode":"reference","generation":false}`.
-2. `GET /api/ai/usage` → 401; `GET /api/ai/documents` → 404.
-3. Open `/ai-tutor`, a 3D lesson and a guided laboratory deep link, then reload each route.
-4. Select a component, ask **Ask ImmersEE about this component**, expand a source card and follow its citation.
-5. In `/learn/electrical-transmission` set the sending voltage to 3 pu and ask about the settings; confirm `Resistive loss = 0.0667 pu`.
-6. Open the formula explorer, calculate the transformer ratio at the same values and confirm the Tutor card matches.
-7. At phone width, open the drawer, scroll a long conversation, close it and confirm the lesson keeps its position and settings; reopen and confirm the conversation is still there.
-8. Keyboard pass: Tab to **Ask ImmersEE**, Enter to open, type, Ctrl/Cmd+Enter to send, Escape to close, and confirm focus returns to the opener.
-
-Rollback: redeploy the previous reviewed commit. Reference mode stores no server-side state, so no data migration or cleanup is required.
-
-## Optional: enabling AI-assisted answers
-
-Follow [AI_SETUP_GUIDE.md](AI_SETUP_GUIDE.md#workers-ai-activation-requirements) on a **separate evaluator Worker**. The production Worker stays in `reference` mode. Requirements: the `AI` binding, the `AI_TUTOR_QUOTA` SQLite Durable Object with its migration, three distinct 32-character secrets (`AI_TUTOR_IDENTITY_KEY`, `AI_TUTOR_ADMIN_TOKEN`, `AI_TUTOR_BETA_TOKEN`), a mode, an invitation roster for `beta` (or the explicit activation var for `public`), and per-question consent. Until every gate passes, `/api/ai/settings` reports `generation:false` and no request can spend allowance.
-
-Workers AI currently includes a free daily allowance; beyond it, calls are billed per Neuron on Workers Paid. ImmersEE never requires that plan, never uses a provider API key, and keeps reference mode fully functional if the allowance runs out.
+The evaluator flow is verified with fixture providers for this repair. Live evaluator behavior and account allowance require a separate authorized evaluation. Independent educational review, broader translation coverage, physical-device browser and virtual-keyboard behavior, Safari and screen-reader checks remain open. Automated viewport and software WebGL checks cover known interaction regressions without measuring physical GPU performance. Shared campus IPs can hit the same evaluator identity limit. Version 1.0 remains under feature freeze and Phases 8–10 are deferred.

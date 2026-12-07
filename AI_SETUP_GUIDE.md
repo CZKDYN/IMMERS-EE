@@ -31,7 +31,7 @@ Vite serves the React application. Use Wrangler for tutor API calls. `npm run ai
 
 Reference mode is the default and needs **none** of the items below: no Cloudflare account credentials, no AI binding, no provider key and no paid subscription. The checked-in `wrangler.jsonc` therefore serves the reviewed lesson text, citations and deterministic formulas with zero inference calls.
 
-Inference stays off until every gate in `flags()` in `worker/tutor/api.ts` is satisfied. The Worker reports its own state at `GET /api/ai/settings`; `generation:true` is the only reliable confirmation that all gates passed.
+`GET /api/ai/settings` reports whether the Worker configuration can support inference. A `generation:true` response does not authorize any individual question. The Worker still checks consent, evaluator access, evidence and quota on each request.
 
 | Gate | Configuration | Notes |
 | --- | --- | --- |
@@ -40,12 +40,12 @@ Inference stays off until every gate in `flags()` in `worker/tutor/api.ts` is sa
 | Quota store | `AI_TUTOR_QUOTA` Durable Object binding, class `TutorQuota`, migration `new_sqlite_classes` | Admission is atomic. A missing store disables generation instead of failing requests. |
 | Identity key | secret `AI_TUTOR_IDENTITY_KEY`, at least 32 characters | HMACs the IP and session for anonymous limits. It is never sent to the model. |
 | Admin token | secret `AI_TUTOR_ADMIN_TOKEN`, at least 32 characters | Only unlocks `GET /api/ai/usage`. Must differ from the other secrets. |
-| Beta token | secret `AI_TUTOR_BETA_TOKEN`, at least 32 characters | Loopback-only fallback code for `beta`. Must differ from the admin and identity values. |
+| Beta token | secret `AI_TUTOR_BETA_TOKEN`, at least 32 characters | A shared test code for loopback `beta` only. Hosted beta uses individual invitations, and `local` mode does not require a beta code. |
 | Public activation | var `AI_TUTOR_ACTIVATION` = `owner-approved-public-inference` | Required for `public`, so inference cannot switch on by accident. |
 | Invitations | secret `AI_TUTOR_BETA_INVITES` JSON `{ "<sha256 hex>": <expiry ms> }` | Required for hosted `beta`; up to 50 entries, windows of at most 72 hours. |
 | Per-request consent | `consent: true` in the POST body | The Tutor sends it only after the student ticks the Workers AI checkbox. |
 | Browser origin | `Origin` equal to the deployment origin | Cross-origin submissions are rejected with 403 before any work. |
-| Client identity | `CF-Connecting-IP` header | Without it the Worker returns reference text instead of inferring. |
+| Client identity | `CF-Connecting-IP` header | Hosted inference requires the Cloudflare client IP. Loopback uses a local identity when that header is absent. |
 
 Verify activation without spending inference:
 
@@ -59,20 +59,20 @@ Provisioning steps, dry runs and evaluator invitations are in the sections below
 
 ## Runtime fallback to reference mode
 
-Every degraded condition returns HTTP 200 with a usable answer plus a reason the interface explains. No request ends in a dead-end error, and the question stays in the composer for a retry.
+When the Worker receives a valid Tutor question, it can return a reference answer or an evidence limitation instead of calling the provider or accepting a rejected selection. A network failure or the browser's 30-second deadline can prevent the Worker response from reaching the client. The client then shows a retry control and keeps the submitted question and context. Disabled mode and invalid requests return HTTP errors.
 
 | Condition | `reason` | Result |
 | --- | --- | --- |
-| Mode `reference`, or any inference gate missing | `reference-only` | Reviewed lesson text, answer first, with source cards. |
+| Mode `reference` | `reference-only` | Reviewed lesson text with source cards. |
 | Consent checkbox not ticked | `consent` | The same reference answer. |
 | Beta code missing, expired or revoked | `beta` | The same reference answer; no quota consumed. |
 | Question only weakly matches the module | `weak-match` | “Not covered by this module” with the closest reviewed passage as a source. |
-| Selected passages cannot support an answer | `insufficient-evidence` | Reference answer limited to those passages. |
+| The provider abstains | `insufficient-evidence` | Reference answer limited to the evidence the Worker can support. |
 | Session, identity, cooldown, daily or monthly limit reached | `quota` | Reference answer; the allowance is explained to the student. |
-| Quota store unreachable, no AI binding, timeout, abort or provider error | `unavailable` | Reference answer. |
-| Model output fails the grounding, key, length, source or number checks | `evidence` | Reference answer. |
+| Inference configuration or client identity missing, quota storage fails, or the provider errors or exceeds its 12-second response window | `unavailable` | Reference answer if the client can receive the response. |
+| Provider output contains free text, fails the structured contract, or selects citations outside the server's answer plan | `evidence` | Reference answer. |
 
-Reference mode is therefore a complete product and the permanent safe default, not a degraded state. `GET /api/ai/usage` stays 401 without the admin token and never works in `reference` mode.
+Reference mode serves deterministic readings and formulas, formative practice and source-based explanations. `GET /api/ai/usage` returns 401 in reference mode and requires separate administrator authorization in evaluator mode.
 
 ## Restricted beta requirements
 

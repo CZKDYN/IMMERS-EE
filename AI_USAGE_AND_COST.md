@@ -9,7 +9,7 @@ The checked-in configuration has **zero inference calls**. Reference search, for
 | Retrieved passages | 4 | 5 |
 | Total request body | 8,192 bytes | 8,192 |
 | Inference envelope | 6,800 UTF-8 bytes | 6,800 |
-| Inference output tokens | 512 | 700 |
+| Inference output tokens | 384 | 640 |
 | Selected answer excerpts | up to 2 | 2 |
 | Requests per session per UTC day | 5 | 12 |
 | Requests per anonymous identity per UTC day | 10 | 20 |
@@ -18,7 +18,7 @@ The checked-in configuration has **zero inference calls**. Reference search, for
 | Time between requests per identity | 4 seconds | 60 seconds |
 | Inference timeout | 12 seconds | 12 seconds |
 
-The cap is atomic and reserves each call before inference, including failed or canceled attempts; this keeps a deliberate outage or repeated retry from granting uncapped free calls. A failed, timed-out or rejected request still returns the reviewed reference answer with a reason, so a model or quota outage never blocks a student from learning. Reservation reasons (`quota`) and outage reasons (`unavailable`) are listed in the [fallback table](AI_SETUP_GUIDE.md#runtime-fallback-to-reference-mode). If a provider reports token usage, the Worker records it against the reservation’s day and month. The administrator summary shows admitted requests, reserved input bytes, output token ceilings, reported input/output tokens and measured-call count. Reconcile that view with the Cloudflare dashboard for billed token usage. AI messages and prompts are never cached across users.
+The cap is atomic and reserves each call before inference, including failed or canceled attempts. Provider timeouts, errors or rejected selections can return a reference answer while the client connection is open. A client connection failure is reported separately and can require a retry. Reservation reasons and outage reasons are listed in the [fallback table](AI_SETUP_GUIDE.md#runtime-fallback-to-reference-mode). If a provider reports token usage, the Worker records it against the reservation’s day and month. The administrator summary shows admitted requests, reserved input bytes, output token ceilings, reported input/output tokens and measured-call count. Reconcile that view with the Cloudflare dashboard for billed token usage. AI messages and prompts are never cached across users.
 
 For budgeting, an example with 2,000 input tokens and 400 output tokens uses about 47 Neurons or $0.00052 at the posted rates before free allocation. Twenty-five such calls are about 1,182 Neurons/day. Five hundred such calls are about $0.26 at list price before free allocation. At a planning assumption of 6,800 input tokens and 640 output tokens, the default 25-call cap projects about 3,527 Neurons/day and $0.78/month at 500 requests, before free allocation. Cloudflare measures actual model usage, including reasoning where applicable. These are capacity estimates. Cloudflare Workers requests and optional Durable Object storage have their own plan limits. No invoice or live billable activity was measured.
 

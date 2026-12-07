@@ -37,7 +37,7 @@ try {
   await page.getByRole('main').locator('h1').waitFor()
   assert.equal(resources.some(url => /\/api\/ai\/|\/assets\/Tutor-|corpus\.json/u.test(url)), false)
   await noOverflow(page)
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Ask ImmersEE', exact: true }).click()
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'AI Tutor', exact: true }).click()
   await page.getByRole('heading', { name: 'ImmersEE AI Tutor' }).waitFor()
   await page.getByRole('button', { name: 'Why is slip needed in an induction motor?' }).waitFor()
   assert.equal(await page.locator('h1').count(), 1)
@@ -123,6 +123,28 @@ try {
   await page.unroute('**/api/ai/ask')
   checked('Accessible error, retry and cancellation')
   assert.deepEqual(errors, [])
+
+  const timeoutPage = await desktop.newPage()
+  await timeoutPage.goto(site + '/ai-tutor')
+  const timeoutPrompt = timeoutPage.getByRole('textbox', { name: 'Your question' })
+  await timeoutPrompt.waitFor()
+  await timeoutPage.clock.install()
+  let holdRequest
+  const held = new Promise(resolve => { holdRequest = resolve })
+  await timeoutPage.route('**/api/ai/ask', route => { holdRequest(route.request().postDataJSON()) }, { times: 1 })
+  const originalQuestion = 'Why is slip needed in an induction motor?'
+  await typeQuestion(timeoutPage, originalQuestion)
+  const original = await held
+  await timeoutPage.clock.fastForward(30_001)
+  const timeoutNotice = timeoutPage.getByRole('alert')
+  await timeoutNotice.getByText(/tutor took too long/u).waitFor()
+  assert.equal(await timeoutPrompt.inputValue(), originalQuestion)
+  const retryPost = timeoutPage.waitForRequest(request => request.url().endsWith('/api/ai/ask'))
+  await timeoutNotice.getByRole('button', { name: 'Retry question' }).click()
+  assert.deepEqual((await retryPost).postDataJSON(), original)
+  await timeoutPage.getByRole('article', { name: 'Answer from this lesson' }).waitFor()
+  await timeoutPage.close()
+  checked('Client deadline retains the question and retries the exact submitted request')
 
   const mobile = await browser.newContext(devices['Pixel 7'])
   const phone = await mobile.newPage()
