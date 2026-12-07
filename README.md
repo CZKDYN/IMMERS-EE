@@ -177,3 +177,7 @@ For automated checks against the local build, start Wrangler on port 8787 and ru
 - If the 3D viewer can’t start, the lesson provides a labeled diagram and component descriptions. Confirm WebGL 2 is available to use the interactive model.
 - If direct routes return 404 on a different static host, configure it to serve `index.html` for client-side routes and serve assets from the unchanged `dist/` structure.
 - If progress disappears, check whether the browser cleared its site data or switched profiles. Use My Learning’s export and import to transfer progress between browser profiles or site origins.
+
+## Academic Tutor workspace
+
+The embedded Tutor provides Chat and Sources tabs, a resizable desktop panel and a mobile drawer. Choose Simple, Standard or Detailed in settings. Inline citations open the relevant source for that answer. Optional follow-ups reuse questions from the same captured learning context. Published course text supplies the explanations and shared formula functions supply the numeric results. The checked-in configuration remains reference-only. [Architecture](AI_TUTOR_ARCHITECTURE.md) · [Evaluation](AI_EVALUATION_REPORT.md)

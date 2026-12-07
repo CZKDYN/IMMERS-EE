@@ -168,3 +168,9 @@ Open any active lesson or guided laboratory on the same Worker origin. At widths
 The sidebar uses the same `/api/ai/settings` and `/api/ai/ask` endpoints as `/ai-tutor`. Use the production-style `reference` configuration for a local walkthrough. On a separately configured evaluator Worker, open **Conversation and response settings** in either Tutor interface to opt into Workers AI processing and enter the assigned invitation. The code and consent stay in page memory. Reference mode has no inference allowance to consume.
 
 Run `CHROMIUM_PATH=/usr/bin/chromium node tests/embedded-tutor-flow.mjs` against the built app served by Wrangler. Override `BASE_URL` and set `IMMERSEE_AI_SCREENSHOTS` to capture demonstration images. This suite checks reference mode. The independent `npm run test:ai` suite exercises evaluator admission, quota, evidence verification and provider-failure fallback using test providers.
+
+## Phase 7.3 workspace
+
+Use Chat for questions and Sources for the evidence from a specific answer. The settings icon opens Simple, Standard or Detailed explanations and the existing language, formula and practice options. Conversation history and New conversation are separate actions. Follow-up context is opt-in and limited to previous questions from the same workspace snapshot.
+
+The root Worker remains in Reference Mode. The existing isolated evaluator still requires its own bindings, expiring hashed invitations and explicit consent. Phase 7.3 did not activate a provider or change the bindings.

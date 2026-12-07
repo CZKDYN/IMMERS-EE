@@ -1018,3 +1018,16 @@ The release candidate starts from verified main at `f951c3b` on `feature/phase-0
 - Chromium verified approved answers in assembled, exploded and cutaway views for all ten specified equipment routes. It exercised rapid selection, selection changes during a pending response, retry, reload and opening the matching citation with the keyboard. Desktop, tablet and phone checks covered GLB retention on resize, the pinned composer, independent conversation scrolling, Escape and touch. Curriculum, progress migration, formula explorer, all ten lab workflows, lab report export and six lesson widths passed.
 
 Phase 7.2 awaits owner approval. The Version 1.0 feature freeze and deferral of Phases 8–10 continue.
+
+## Phase 7.3 · Academic Tutor workspace
+
+Development branch `feature/phase-07-tutor-workspace` starts at production merge `4d52a0c`. The Tutor now has a resizable desktop workspace and a full-height mobile drawer with Chat and Sources tabs, keyboard citation navigation, separate history and settings, and a pinned composer. Submission and retries preserve the captured lesson and activity state. The conversation now scrolls to a new answer before paint, including after the retained thread reaches ten turns.
+
+Reference Mode can assemble a direct answer and separately cited supporting theory from the published index. Simple, Standard and Detailed modes vary explanatory depth and preserve the response preference locally. Grounding restrictions, evaluator authentication and production bindings remain in place. This work covers the Version 1.0 Tutor only.
+
+
+Validation passed for lint, both TypeScript checks, corpus regeneration, 29 AI tests, the production build and a Wrangler dry run with 303 static assets and only the reference-mode binding. The three Tutor flows and the responsive workspace suite exercised reference-only and disabled Workers, desktop and touch widths, stale-request isolation, citations, retained context and scroll after ten turns. The matched 69-question comparison recorded 60 reference answers and 12 answers with multiple sources. No provider requests were made. See the evaluation report for the methodology and limitations. [Phase 7.3 evaluation](AI_EVALUATION_REPORT.md#phase-73-workspace-evaluation)
+
+The unchanged learning inventory contains five active and seven archived categories, 40 active lessons, 26 equipment lesson integrations, 29 GLBs, 14 scientific simulations, ten virtual labs, nine formula explorers and 24 calculators. The Phase 7.3 preview is tracked in pull request 17. [Pull request](https://github.com/CZKDYN/IMMERS-EE/pull/17)
+
+The full equipment assessment suite passed on the exact baseline and candidate builds, including studio-preview fallback, feedback, saved scores, WebGL camera and raycast interaction. The report suite produced CSV and PDF artifacts. Calculator and pathway suites verified all 24 tools and the five active learning paths.

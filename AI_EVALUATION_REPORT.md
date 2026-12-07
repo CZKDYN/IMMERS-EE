@@ -113,3 +113,27 @@ The platform browser matrix exposed a timing assumption in the instrument-study 
 ### Public release criteria
 
 The refined sample showed no known critical engineering error and every rendered claim matched its citation or maintained translation. Release remains gated on independent educational review, broader Filipino and Taglish coverage, and validation of fallback and latency across a wider question set. The sample is small. Filipino and Taglish coverage applies to the nine maintained excerpts, and other selected passages stay in their source language with a label. Public inference remains disabled. [Measured usage](AI_USAGE_AND_COST.md#grounding-retest-usage)
+
+
+## Phase 7.3 workspace evaluation
+
+The same 69 scripted questions were run against production main at `4d52a0c5335524033eb851884357df37807807b6` and the Phase 7.3 application in isolated local Workers. They covered Electrical Machines (22), Power Systems (13), Electrical Protection (12), Electrical Instrumentation (11) and Renewable Energy (11). The evaluation included definitions, causes, equipment comparisons, selected components and poses, simulation readouts, formulas, labs, supported Filipino and Taglish, unsupported topics and a safety control.
+
+| Measurement | Production baseline | Phase 7.3 |
+| --- | ---: | ---: |
+| Reference explanations | 58 | 60 |
+| Insufficient-evidence responses | 9 | 7 |
+| Deterministic calculation and safety response | 1 each | 1 each |
+| Answers citing multiple passages | 1 | 12 |
+| Responses citing the expected lesson | 61 | 63 |
+| Median local Worker-handler time | 1.562 ms | 1.336 ms |
+| 95th percentile local Worker-handler time | 4.613 ms | 3.507 ms |
+| External inference calls | 0 | 0 |
+
+The script checked every emitted citation ID and excerpt against the approved corpus and every displayed citation number against its sources. Multiple citations show coverage of several supporting passages. The sample does not establish overall educational accuracy or statistical performance improvement. The timing excludes network and browser rendering. The measured runs used the exact baseline and candidate handlers under the same local evaluation harness.
+
+- Asking how the induction motor rotor core contributes to operation selects its component passage and operating principle in Standard. Detailed can add the synchronous speed relationship when relevant. Asking why the rotor core is laminated identifies the available evidence gap and cites the verified component description. The transformer core lesson cannot establish the motor's material rationale.
+- The simulation route distinguishes normalized line current from resistive loss. At 3 pu under the lesson's fixed sending-power assumption, the current result is approximately 0.3333 pu. A transformer example returns 2.5 pu, and the induction motor laboratory calculation uses 50 Hz, four poles and a rotor speed of 1380 rpm to obtain 8% slip.
+- Explicit Follow-up questions use prior context only when the student chooses that context and it still matches the current snapshot. Captured pose, component, lab step and numeric readings remain attached to the original turn and its retry.
+
+All 29 AI tests passed. They cover deterministic calculations, citation accuracy, private-source exclusion, server-side quotas, the provider's evidence-only output, refusal/fallback on invalid results and no provider calls in Reference Mode. Required account provisioning and live provider inference were outside this phase's verification. The candidate still serves 743 indexed public passages across 118 indexed sources, plus 27 bibliography-only entries. The maintained Filipino and Taglish coverage is selective. Independent engineering review, physical keyboards and Safari remain unverified.
