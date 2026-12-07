@@ -3,29 +3,32 @@ import { BookOpen, Calculator, ChevronRight, Copy, MessageCircleQuestion, Plus, 
 import { Link, useLocation } from 'react-router-dom'
 import type { TutorModule } from './LearningTutor'
 import type { TutorPrompt, WorkspaceContext } from './lessonContext'
+import { captureContext } from './contextSnapshot'
+import { workspaceSuggestions } from './suggestions'
+import { CitedExplanation, useCitationPrefix } from './CitedExplanation'
 import { useStoredState } from '../storage'
 import { formulaCatalog, formatValue, type FormulaId } from '../education/formulaCatalog'
 import { formulaForLesson } from '../education/formulaLinks'
 import { questionLimit, tutorStyles, type TutorAnswer, type TutorContext, type TutorLanguage, type TutorRequest, type TutorSettings, type TutorStyle } from './contracts'
 import './tutor.css'
 
-type HistoryItem = { id: string; question: string; answer: TutorAnswer }
+type HistoryItem = { id: string; question: string; answer: TutorAnswer; snapshot?: TutorContext }
 type Conversation = { id: string; items: HistoryItem[] }
-type RequestDetails = { question: string; calculation?: TutorRequest['calculation'] }
+type RequestDetails = Pick<TutorRequest, 'question' | 'calculation'>
+type SubmittedQuestion = RequestDetails & Pick<TutorRequest, 'context' | 'history' | 'style' | 'language'>
+const sameContext = (first?: TutorContext, second?: TutorContext) => JSON.stringify(first) === JSON.stringify(second)
 const storageKey = 'immersee.tutor.history.v1'
 const examples = [
   'Why is slip needed in an induction motor?', 'How does a transformer’s magnetic core guide flux?',
   'How does a circuit breaker interrupt current?', 'How does wind speed affect power?',
 ]
 const headings: Record<TutorAnswer['kind'], string> = {
-  reference: 'Reference search', generated: 'AI-assisted reference answer', calculation: 'Calculated example',
+  reference: 'Reference-based answer', generated: 'AI-assisted reference answer', calculation: 'Calculated example',
   practice: 'Formative practice', insufficient: 'Insufficient references', safety: 'Learning and safety guidance',
 }
 const reasons: Partial<Record<NonNullable<TutorAnswer['reason']>, string>> = {
-  'reference-only': 'This site uses reference search for tutor questions.',
-  consent: 'External AI processing is off for this question.',
-  unavailable: 'AI generation is unavailable. Reference search is available.',
-  quota: 'The AI usage limit has been reached. You can keep using reference search.',
+  unavailable: 'AI assistance is unavailable. Reference-based assistance is available.',
+  quota: 'The AI usage limit has been reached. You can keep using reference-based assistance.',
   beta: 'An authorized beta code is required for AI generation.',
   evidence: 'The model’s reference selection did not pass verification.',
   'weak-match': 'These references are related, but they give limited support for this question.',
@@ -55,26 +58,29 @@ function Practice({ data }: { data: NonNullable<TutorAnswer['practice']> }) {
   </div>
 }
 
-const Answer = memo(function Answer({ data, copy, embedded, closeOnNavigate }: {
-  data: TutorAnswer; copy: (value: string) => void; embedded: boolean; closeOnNavigate?: () => void
+const Answer = memo(function Answer({ data, copy, closeOnNavigate }: {
+  data: TutorAnswer; copy: (value: string) => void; closeOnNavigate?: () => void
 }) {
   const math = data.calculation
+  const prefix = useCitationPrefix()
+  const reason = data.reason && reasons[data.reason]
   return <article className="tutor-answer" aria-label={headings[data.kind]}>
     <div className="tutor-answer-head">
       <h3>{headings[data.kind]}</h3>
-      <button type="button" className="tutor-quiet" onClick={() => copy([data.message, math &&
+      <button type="button" className="tutor-quiet" onClick={() => copy([data.answerLabel, data.message, math &&
         math.equation + '\n' + math.substitution + ' = ' + formatValue.format(math.result) + ' ' + math.unit,
         ...data.citations.map((citation, index) => '[' + (index + 1) + '] ' + citation.source.title + ' · ' + citation.section + '\n' + citation.excerpt),
       ].filter(Boolean).join('\n\n'))}><Copy size={15} aria-hidden="true" /> Copy response</button>
     </div>
-    {data.reason && <p className="tutor-note">{reasons[data.reason]}</p>}
+    {data.answerLabel && <p className="tutor-answer-label"><strong>{data.answerLabel}</strong></p>}
+    <CitedExplanation message={data.message} citations={data.citations} prefix={prefix} />
+    {reason && <p className="tutor-note">{reason}</p>}
     {data.translationCoverage !== undefined && data.translationCoverage < data.citations.length &&
       <p className="tutor-note">Some passages are shown in the source language because a translation is unavailable.</p>}
-    {data.context && <p className="tutor-note">{[data.context.title, data.context.component, ...(data.context.controls ?? []), data.context.visualization, data.context.laboratory, data.context.reading].filter(Boolean).join(' · ')}</p>}
-    <p className="tutor-response">{data.message}</p>
     {data.practice && <Practice data={data.practice} />}
     {math && <section className="tutor-math" aria-label={math.title}>
       <h4>{math.title}</h4>
+      {math.relationship && <p>{math.relationship}</p>}
       <p className="tutor-equation">{math.equation}</p>
       <dl>{math.variables.map(variable => <div key={variable.symbol}>
         <dt>{variable.symbol} · {variable.label}</dt><dd>{formatValue.format(variable.value)} {variable.unit}</dd>
@@ -93,9 +99,8 @@ const Answer = memo(function Answer({ data, copy, embedded, closeOnNavigate }: {
             {citation.source.pdfPageIndex !== undefined && ' · PDF viewer page ' + (citation.source.pdfPageIndex + 1)}
             {citation.source.printedPage && ' · Printed page ' + citation.source.printedPage}</small>
         </>
-        return <li key={citation.id}>{embedded
-          ? <details className="tutor-source-card" open={data.kind === 'reference' && index === 0 ? true : undefined}><summary>[{index + 1}] {citation.section}</summary>{excerpt}</details>
-          : <><strong>{citation.section}</strong>{excerpt}</>}</li>
+        return <li key={citation.id}><details id={prefix + (index + 1)} className="tutor-source-card">
+          <summary>{citation.section}</summary>{excerpt}</details></li>
       })}</ol>
     </section>}
     {!!data.references?.length && <details className="tutor-reference-links">
@@ -132,7 +137,7 @@ function FormulaInputs({ id, onChange, disabled }: { id: FormulaId; onChange: (v
   </form>
 }
 
-type EmbeddedProps = { module: TutorModule; current: WorkspaceContext; prompt?: TutorPrompt; closeOnNavigate?: () => void }
+type EmbeddedProps = { module: TutorModule; current: WorkspaceContext; readContext: () => WorkspaceContext; prompt?: TutorPrompt; closeOnNavigate?: () => void }
 
 export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
   const location = useLocation()
@@ -142,11 +147,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
   const room = embedded ? storageKey + ':module:' + (embedded.module.lab ? 'lab:' + embedded.module.lab : lesson) : storageKey
   const prepared = embedded?.prompt
   const [usedPrompt, setUsedPrompt] = useState<TutorPrompt>()
-  const pose = current?.equipment?.pose
-  const context: TutorContext | undefined = lesson ? { lesson, component: current?.equipment?.id ?? linked?.component,
-    pose: pose === 'assembled' || pose === 'cutaway' || pose === 'exploded' ? pose : undefined,
-    state: current?.activity?.values ?? current?.lab?.values ?? linked?.state,
-    laboratory: embedded?.module.lab && current?.lab ? { id: embedded.module.lab, step: current.lab.step } : undefined } : undefined
+  const context = captureContext(lesson, embedded?.module.lab, current, linked)
   const [settings, setSettings] = useState<TutorSettings | null>(null)
   const [settingsError, setSettingsError] = useState(false)
   const [settingsAttempt, retrySettings] = useState(0)
@@ -172,20 +173,24 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
   const [pending, setPending] = useState(false)
   const [problem, setProblem] = useState('')
   const [announcement, announce] = useState('')
-  const [last, setLast] = useState<RequestDetails | null>(null)
+  const [last, setLast] = useState<SubmittedQuestion | null>(null)
   const [session] = useState(sessionId)
   const request = useRef<AbortController | null>(null)
   const input = useRef<HTMLTextAreaElement>(null)
-  const answer = useRef<HTMLDivElement>(null)
+  const latestTurn = useRef<HTMLLIElement>(null)
   const cleared = useRef<HTMLDialogElement>(null)
   const threads = conversations.find(thread => thread.id === active)?.items ?? []
   const available = settings && settings.mode !== 'disabled'
-  const suggested = embedded ? (current?.equipment
-    ? ['What does this component do?', 'How does this component contribute to equipment operation?']
-    : current?.lab ? ['Give me a conceptual hint for this laboratory step.', 'What assumptions does this activity use?']
-    : current?.activity ? ['What do the current simulation settings show?', 'What assumptions does this activity use?']
-    : ['Explain the operating principle for this lesson.', 'What assumptions does this lesson use?']) : linked ? [linked.component ? 'What does this component do?' : 'Explain the operating principle for this lesson.',
-    'What assumptions does this lesson use?', ...examples.slice(0, 2)] : examples
+  const suggestions = embedded ? workspaceSuggestions(current) : linked
+    ? [linked.component ? 'What does this component do?' : 'Explain the operating principle for this lesson.'] : examples
+  const suggested = suggestions.filter(suggestion => !threads.some(item =>
+    item.question.toLowerCase() === suggestion.toLowerCase() && sameContext(item.snapshot, context)))
+  const formulaSuggestion = current?.formula && !threads.some(item =>
+    item.question === 'Explain this formula using the current values.' && sameContext(item.snapshot, context) &&
+    item.answer.calculation?.variables.every((variable, index) => variable.value === current.formula?.calculation.values[index]))
+  const modeLabel = settingsError || settings?.mode === 'disabled' ? 'Service unavailable'
+    : settings?.generation ? (settings.mode === 'beta' ? 'AI-assisted beta' : 'AI-assisted mode')
+    : settings ? 'Reference-based assistance' : undefined
 
   useEffect(() => {
     const controller = new AbortController()
@@ -214,12 +219,20 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     input.current?.focus()
   }
 
-  async function submit(details: RequestDetails) {
+  function prepare(details: RequestDetails, captureFormula = false): SubmittedQuestion {
+    const snapshot = embedded?.readContext()
+    const payloadContext = captureContext(lesson, embedded?.module.lab, snapshot, linked)
+    const currentCalculation = snapshot?.formula?.calculation
+    const selectedCalculation = captureFormula && details.calculation && currentCalculation?.id === details.calculation.id
+      ? currentCalculation : details.calculation
+    const calculation = selectedCalculation && { ...selectedCalculation, values: selectedCalculation.values.slice() }
+    return { ...details, calculation, context: payloadContext, style, language,
+      history: historyContext ? threads.filter(item => sameContext(item.snapshot, payloadContext))
+        .slice(-2).map(item => item.question.slice(0, 300)) : undefined }
+  }
+
+  async function submit(details: SubmittedQuestion) {
     if (request.current || !available || details.question.trim().length < 3) return
-    const calculation = details.calculation?.id && details.calculation.id === current?.formula?.calculation.id
-      ? current.formula.calculation : details.calculation
-    const payloadContext = displayedPrompt?.component && context
-      ? { ...context, component: displayedPrompt.component } : context
     const controller = new AbortController()
     request.current = controller
     setPending(true)
@@ -230,19 +243,18 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
       const response = await fetch('/api/ai/ask', {
         method: 'POST', signal: controller.signal, headers: { 'Content-Type': 'application/json',
           ...(consent && beta ? { 'X-ImmersEE-Beta': beta } : {}) },
-        body: JSON.stringify({ ...details, calculation, context: payloadContext, style, language, session, consent,
-          history: historyContext ? threads.slice(-2).map(item => item.question.slice(0, 300)) : undefined } satisfies TutorRequest),
+        body: JSON.stringify({ ...details, session, consent } satisfies TutorRequest),
       })
       const data = await response.json()
       if (controller.signal.aborted) return
       if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : 'Your request could not be completed.')
       const id = active ?? crypto.randomUUID()
-      const item = { id: crypto.randomUUID(), question: details.question, answer: data as TutorAnswer }
+      const item = { id: crypto.randomUUID(), question: details.question, answer: data as TutorAnswer, snapshot: details.context }
       save([{ id, items: [...threads.slice(-9), item] }, ...conversations.filter(thread => thread.id !== id).slice(0, 7)])
       activate(id)
       setQuestion('')
       announce(headings[item.answer.kind] + ' received.')
-      requestAnimationFrame(() => answer.current?.focus())
+      requestAnimationFrame(() => latestTurn.current?.focus())
     } catch (error) {
       if (!controller.signal.aborted) setProblem(error instanceof TypeError ? 'Could not reach the tutor. Check your connection and retry.'
         : error instanceof Error ? error.message : 'The tutor is temporarily unavailable.')
@@ -279,10 +291,10 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
           <label>Explanation style<select value={style} onChange={event => setStyle(event.target.value as TutorStyle)}>
             {Object.entries(tutorStyles).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select></label>
-          {settings?.generation && <label>Answer language<select value={language} onChange={event => setLanguage(event.target.value as TutorLanguage)}>
+          <label>Answer language<select value={language} onChange={event => setLanguage(event.target.value as TutorLanguage)}>
             <option value="en">English</option><option value="fil">Filipino</option><option value="taglish">Taglish</option>
-          </select></label>}
-          <p className="tutor-note">Reference search displays original source excerpts.</p>
+          </select></label>
+          <p className="tutor-note">Available reviewed translations are shown with their sources.</p>
           <label className="tutor-check"><input type="checkbox" checked={historyContext} onChange={event => sendHistory(event.target.checked)} />
             Include up to two recent questions as context</label>
           {settings?.generation && <>
@@ -298,14 +310,14 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     {!embedded && <header className="tutor-header">
       <div className="tutor-title-icon"><MessageCircleQuestion size={27} aria-hidden="true" /></div>
       <div><h1>ImmersEE AI Tutor</h1><p>Explore electrical engineering concepts using the ImmersEE reference library.</p></div>
-      {settings && <span className="tutor-mode">{settings.mode === 'disabled' ? 'Unavailable' : settings.generation ? 'AI and references' : 'Reference search'}</span>}
+      {modeLabel && <span className="tutor-mode">{modeLabel}</span>}
     </header>}
     <div className={embedded ? "embedded-chat-body" : "tutor-layout"}>
       {!embedded && preferences}
       <section className={embedded ? 'tutor-workspace embedded-conversation' : 'tutor-workspace'} aria-label="Tutor conversation">
         {embedded && <div className="embedded-context">
           <p>{[embedded.module.category, current?.activity?.mode === '3D' ? '3D equipment' : current?.activity ? 'Simulation' : undefined,
-            settings?.mode === 'disabled' ? 'Unavailable' : settings?.generation ? 'AI and references' : settings ? 'Reference search' : undefined].filter(Boolean).join(' · ')}</p>
+            modeLabel].filter(Boolean).join(' · ')}</p>
           {current?.equipment && <p><strong>Selected component</strong> · {current.equipment.label}</p>}
           {current?.lab && <p><strong>Laboratory step</strong> · {current.lab.label}</p>}
           {(current?.equipment || current?.activity || current?.formula || current?.lab) && <details>
@@ -322,31 +334,40 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
         {context && !embedded && <div className="tutor-context"><BookOpen size={18} aria-hidden="true" /><div>
           <strong>Lesson context</strong><p>{linked?.title ?? context.lesson}{context.component && ' · Selected equipment component'}</p>
         </div><Link to={'/learn/' + context.lesson}>Back to lesson</Link></div>}
-        <div className="tutor-disclosure"><strong>For learning and virtual practice.</strong> {settings?.generation
-          ? 'AI selects passages from the reference library. Source selection can be incomplete.'
-          : 'Search draws from the ImmersEE reference library.'}
-          Check the cited passages and ask an instructor about material that needs verification. Keep names, contact information and private documents out of questions.</div>
+        <details className="tutor-disclosure"><summary>About Tutor answers and privacy</summary>
+          <p>For learning and virtual practice. {settings?.generation
+            ? 'AI can select approved passages. Source selection can be incomplete.'
+            : 'Answers use the ImmersEE reference library.'}
+            {' '}Check the cited passages and ask an instructor when you need to verify a claim. Keep names, contact information and private documents out of questions.</p>
+        </details>
         {!settings && !settingsError && <p role="status" className="tutor-empty">Checking tutor availability…</p>}
         {settingsError && <div className="tutor-empty" role="alert"><p>The tutor service is unreachable.</p>
           <button className="button secondary" type="button" onClick={() => { setSettingsError(false); retrySettings(value => value + 1) }}>Retry connection</button></div>}
         {settings?.mode === 'disabled' && <div className="tutor-empty"><h2>Tutor access is currently off</h2>
           <p>Explore the existing lessons, laboratories and glossary.</p><Link className="button secondary" to="/explore">Explore lessons</Link></div>}
-        {(embedded || !threads.length) && available && <div className="tutor-empty">
+        {(embedded || !threads.length) && available && (suggested.length > 0 || formulaSuggestion) && <div className="tutor-empty">
           {!embedded && <h2>What would you like to understand?</h2>}
           <div className="tutor-suggestions">{suggested.map(suggestion => <button key={suggestion} className="tutor-suggestion" type="button"
             onClick={() => { setQuestion(suggestion); input.current?.focus() }}>{suggestion}<ChevronRight size={15} aria-hidden="true" /></button>)}
-          {embedded && current?.formula && <button type="button" className="tutor-suggestion" onClick={() => {
+          {embedded && formulaSuggestion && <button type="button" className="tutor-suggestion" onClick={() => {
             setQuestion('Explain this formula using the current values.')
             setCalculation(current.formula?.calculation)
             input.current?.focus()
           }}>Explain the current formula<ChevronRight size={15} aria-hidden="true" /></button>}
           </div>
         </div>}
-        {threads.length > 0 && <ol className="tutor-thread" aria-label="Conversation messages">{threads.map((item, index) => <li key={item.id}>
+        {threads.length > 0 && <ol className="tutor-thread" aria-label="Conversation messages">{threads.map((item, index) => <li key={item.id}
+          tabIndex={-1} ref={index === threads.length - 1 ? latestTurn : undefined}>
           <p className="tutor-question">{item.question}</p>
-          <div tabIndex={-1} ref={index === threads.length - 1 ? answer : undefined}><Answer embedded={!!embedded} closeOnNavigate={embedded?.closeOnNavigate} data={item.answer} copy={copy} /></div>
+          {item.answer.context && <details className="tutor-turn-context" data-component={item.answer.context.componentId}>
+            <summary>{[item.answer.context.component ?? item.answer.context.title, item.answer.context.visualization,
+              item.answer.context.laboratory].filter(Boolean).join(' · ')}</summary>
+            <p>{[item.answer.context.title, ...(item.answer.context.controls ?? []), item.answer.context.reading].filter(Boolean).join(' · ')}</p>
+            {item.answer.context.description && <p>{item.answer.context.description}</p>}
+          </details>}
+          <Answer closeOnNavigate={embedded?.closeOnNavigate} data={item.answer} copy={copy} />
         </li>)}</ol>}
-        {pending && <div className="tutor-request" role="status"><span>Looking up approved references…</span>
+        {pending && <div className="tutor-request" role="status"><span>Preparing your answer…</span>
           <button type="button" className="tutor-quiet" onClick={() => { request.current?.abort(); announce('Request canceled.') }}>Cancel</button></div>}
         {problem && <div className="tutor-request" role="alert"><p>{problem}</p>
           {last && <button type="button" className="button secondary" onClick={() => void submit(last)}>Retry question</button>}</div>}
@@ -357,16 +378,16 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
             <label>Formula<select value={formulaId} onChange={event => setFormula(event.target.value as FormulaId)}>
               {Object.entries(formulaCatalog).map(([id, formula]) => <option key={id} value={id}>{formula.title}</option>)}
             </select></label>
-            <FormulaInputs key={formulaId} id={formulaId} disabled={pending} onChange={values => void submit({
+            <FormulaInputs key={formulaId} id={formulaId} disabled={pending} onChange={values => void submit(prepare({
               question: 'Calculate ' + formulaCatalog[formulaId].title, calculation: { id: formulaId, values },
-            })} />
+            }))} />
           </details>}
-          <form onSubmit={event => { event.preventDefault(); void submit({ question: question.trim(), calculation: displayedPrompt?.calculation ?? preparedCalculation }) }}>
+          <form onSubmit={event => { event.preventDefault(); void submit(prepare({ question: question.trim(), calculation: displayedPrompt?.calculation ?? preparedCalculation }, true)) }}>
             <label htmlFor="tutor-question">Your question</label>
             <textarea id="tutor-question" rows={3} ref={input} maxLength={questionLimit} placeholder="Ask about a concept, component or formula…"
               value={question} onChange={event => setQuestion(event.target.value)} />
             <div className="tutor-send"><span className="tutor-note">{question.length}/{questionLimit}</span>
-              <button className="button primary" type="submit" disabled={pending || question.trim().length < 3}><Send size={16} aria-hidden="true" /> {embedded && (displayedPrompt?.calculation || preparedCalculation) ? 'Calculate and explain' : consent && settings?.generation ? 'Ask tutor' : 'Search references'}</button></div>
+              <button className="button primary" type="submit" disabled={pending || question.trim().length < 3}><Send size={16} aria-hidden="true" /> {embedded && (displayedPrompt?.calculation || preparedCalculation) ? 'Calculate and explain' : 'Ask Tutor'}</button></div>
           </form>
         </div>}
         <span className="tutor-sr" role="status">{announcement}</span>

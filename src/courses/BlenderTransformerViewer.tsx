@@ -241,10 +241,11 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
 
   const part = shownSelection === selected ? selectedPart : manifest?.components.find(component => component.componentId === shownSelection)
   const screenText = screenReading && [screenReading.caption, screenReading.value].filter(Boolean).join(' · ')
+  const assetId = base.split('/').filter(Boolean).at(-1) ?? 'transformer'
   const tutorPart = useMemo(() => part && !assessment ? {
-    kind: 'equipment' as const, id: part.componentId, label: part.educationalLabel,
+    kind: 'equipment' as const, asset: assetId, id: part.componentId, label: part.educationalLabel,
     description: part.description, pose, reading: screenText,
-  } : undefined, [part, assessment, pose, screenText])
+  } : undefined, [part, assessment, pose, screenText, assetId])
   useTutorContext(tutorPart)
   const visibleParts = new Set(manifest?.states[pose].visibleComponentIds)
   const replaced = new Set(manifest?.components.filter(component => visibleParts.has(component.componentId))

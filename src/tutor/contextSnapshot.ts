@@ -1,0 +1,18 @@
+import type { TutorContext } from './contracts'
+import type { WorkspaceContext } from './lessonContext'
+
+export function captureContext(lesson: string | undefined, lab: string | undefined, current?: WorkspaceContext, linked?: TutorContext | null): TutorContext | undefined {
+  if (!lesson) return undefined
+  const equipment = current?.equipment
+  const activity = current?.activity
+  const step = current?.lab
+  const state = activity?.values ?? step?.values ?? linked?.state
+  return {
+    lesson,
+    asset: equipment?.asset ?? linked?.asset,
+    component: equipment?.id ?? linked?.component,
+    pose: equipment?.pose ?? linked?.pose,
+    state: state?.slice(),
+    laboratory: lab && step ? { id: lab, step: step.step } : undefined,
+  }
+}

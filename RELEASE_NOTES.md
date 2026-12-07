@@ -1,3 +1,11 @@
+# ImmersEE Phase 7.2 · Tutor refinement
+
+Pending release approval. The embedded Tutor leads with a concise answer when the approved material supports one. Inline citations open the matching source cards. The existing detailed response style shows fuller excerpts. Public production and preview configurations remain reference-only.
+
+Each submitted question retains its lesson, selected part and display mode, including distinct sectioned variants. The same context is used for retries. Supported simulation and lab answers start with an idealized reading from the captured settings, and formula answers show the calculated result first.
+
+The desktop sidebar and touch drawer retain a pinned question input and an independently scrolling conversation. The Version 1.0 feature freeze continues. [Tutor architecture](AI_TUTOR_ARCHITECTURE.md)
+
 # ImmersEE Version 1.0
 
 Released December 7, 2026. [PR #14](https://github.com/CZKDYN/IMMERS-EE/pull/14) merged as [`5b82c6e`](https://github.com/CZKDYN/IMMERS-EE/commit/5b82c6ebe19ee7ed38afc9bb2ee8f0dd76209514). GitHub Validate and Cloudflare Workers Builds passed for the production revision. [Production build](https://dash.cloudflare.com/805ba3a879020cd3283c1c5fbe7314fc/workers/services/view/immers-ee/production/builds/3b0fd4f5-c03e-4517-887b-18f53a958414)

@@ -7,5 +7,5 @@ export default function EmbeddedConversation({ module, store, prompt, closeOnNav
   module: TutorModule; store: ReturnType<typeof createTutorContextStore>; prompt?: TutorPrompt; closeOnNavigate?: () => void
 }) {
   const current = useSyncExternalStore(store.subscribe, store.snapshot)
-  return <Tutor embedded={{ module, current, prompt, closeOnNavigate }} />
+  return <Tutor embedded={{ module, current, readContext: store.snapshot, prompt, closeOnNavigate }} />
 }

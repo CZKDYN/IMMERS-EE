@@ -14,14 +14,15 @@ export type Source = {
   section?: string; pdfPageIndex?: number; printedPage?: string; authorization: string; version: string; status: string; review: string
 }
 export type Citation = { id: string; section: string; excerpt: string; source: Source }
-export type TutorContext = { lesson: string; component?: string; state?: number[]; pose?: 'assembled' | 'cutaway' | 'exploded'; laboratory?: { id: string; step: number } }
+export type TutorPose = 'assembled' | 'cutaway' | 'exploded'
+export type TutorContext = { lesson: string; asset?: string; component?: string; state?: number[]; pose?: TutorPose; laboratory?: { id: string; step: number } }
 export type TutorSettings = { mode: TutorMode; generation: boolean; model?: string }
 export type TutorRequest = {
   question: string; style: TutorStyle; language: TutorLanguage; context?: TutorContext
   session: string; consent: boolean; history?: string[]; calculation?: { id: string; values: number[] }
 }
 export type CalculationCard = {
-  title: string; equation: string; result: number; unit: string; substitution: string; previousStep?: string; assumptions: string
+  title: string; output?: string; equation: string; result: number; unit: string; substitution: string; previousStep?: string; assumptions: string; relationship?: string
   variables: { symbol: string; label: string; value: number; unit: string }[]
 }
 export type TutorAnswer = {
@@ -29,7 +30,9 @@ export type TutorAnswer = {
   message: string; citations: Citation[]; resources: Resource[]; references?: Source[]
   reason?: 'reference-only' | 'consent' | 'unavailable' | 'quota' | 'beta' | 'evidence' | 'weak-match' | 'insufficient-evidence'
   translationCoverage?: number
+  answerLabel?: string
   calculation?: CalculationCard; practice?: { question: string; hint: string; explanation: string }
-  context?: { title: string; component?: string; controls?: string[]; laboratory?: string; reading?: string; visualization?: string }
+  context?: { title: string; lesson?: string; asset?: string; componentId?: string; component?: string; description?: string;
+    controls?: string[]; laboratory?: string; reading?: string; visualization?: string }
 }
 export const questionLimit = 600
