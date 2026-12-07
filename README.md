@@ -10,7 +10,7 @@ Phase 6 gives each guided experiment seven learning steps and a saved completion
 
 [Lab and assessment routes](LABORATORY_INVENTORY.md) · [Formula and reference inventory](EDUCATIONAL_REFERENCE_INVENTORY.md) · [Instructor review](INSTRUCTOR_REVIEW.md)
 
-Phase 7 adds a tutor prototype with approved reference search, lesson and component context, formula examples and formative practice. The checked-in Cloudflare configuration keeps tutor access disabled. [Tutor architecture](AI_TUTOR_ARCHITECTURE.md) · [Local setup and activation](AI_SETUP_GUIDE.md) · [Evaluation](AI_EVALUATION_REPORT.md)
+Phase 7 adds the ImmersEE reference tutor with approved reference search, lesson and component context, formula examples and formative practice. The production configuration serves reference search with inference off. [Tutor architecture](AI_TUTOR_ARCHITECTURE.md) · [Local setup and evaluator access](AI_SETUP_GUIDE.md) · [Evaluation](AI_EVALUATION_REPORT.md)
 
 | Page | What you can do |
 | --- | --- |

@@ -1,8 +1,8 @@
-# ImmersEE Phase 7 prototype
+# ImmersEE Phase 7 controlled release
 
 - The tutor adds browser-local conversations, source cards, related learning resources and contextual entry points on active lessons. Selected 3D components and supported simulation values can accompany a question.
 - The curriculum index covers all 40 active lessons. Deterministic calculations reuse the nine formula explorers, and a local tool supports authorized PDF, TXT and Markdown intake and review.
-- The optional Workers AI adapter requires consent, server-side quotas and deployment authorization. The checked-in deployment is disabled. Live model quality, account entitlement and independent educational validation remain pending.
+- The production release enables reference search and deterministic formulas. The optional Workers AI adapter can run on an independently configured evaluator Worker with expiring invites, consent and server-side quotas. Independent educational validation and broader language coverage remain pending.
 
 ## ImmersEE Phase 6
 

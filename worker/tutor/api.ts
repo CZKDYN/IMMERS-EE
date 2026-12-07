@@ -10,6 +10,7 @@ export type Env = {
   AI_TUTOR_MODE?: string
   AI_TUTOR_ACTIVATION?: string
   AI_TUTOR_BETA_TOKEN?: string
+  AI_TUTOR_BETA_INVITES?: string
   AI_TUTOR_ADMIN_TOKEN?: string
   AI_TUTOR_IDENTITY_KEY?: string
   AI_TUTOR_DAILY?: string
@@ -39,19 +40,37 @@ const bound = (value: string | undefined, fallback: number, max: number, min = 1
 function flags(env: Env, hostname: string) {
   const local = /^(localhost|127\.0\.0\.1|\[::1\])$/u.test(hostname)
   const configured = env.AI_TUTOR_MODE as TutorMode
-  const mode: TutorMode = configured === 'beta' || configured === 'public' || (configured === 'local' && local)
+  const mode: TutorMode = configured === 'reference' || configured === 'beta' || configured === 'public' || (configured === 'local' && local)
     ? configured : 'disabled'
+  const invites = mode === 'beta' ? activeInvites(env.AI_TUTOR_BETA_INVITES) : new Set<string>()
+  const localBeta = local && (env.AI_TUTOR_BETA_TOKEN?.length ?? 0) >= 32
   const separated = env.AI_TUTOR_ADMIN_TOKEN && env.AI_TUTOR_ADMIN_TOKEN !== env.AI_TUTOR_BETA_TOKEN &&
     env.AI_TUTOR_ADMIN_TOKEN !== env.AI_TUTOR_IDENTITY_KEY && env.AI_TUTOR_BETA_TOKEN !== env.AI_TUTOR_IDENTITY_KEY
   const generation = !!(env.AI && env.AI_TUTOR_QUOTA && (env.AI_TUTOR_IDENTITY_KEY?.length ?? 0) >= 32 &&
     separated && (env.AI_TUTOR_ADMIN_TOKEN?.length ?? 0) >= 32 &&
-    ((mode === 'local') || (mode === 'beta' && (env.AI_TUTOR_BETA_TOKEN?.length ?? 0) >= 32) ||
+    ((mode === 'local') || (mode === 'beta' && (invites.size > 0 || localBeta)) ||
       (mode === 'public' && env.AI_TUTOR_ACTIVATION === 'owner-approved-public-inference')))
-  return { mode, local, generation }
+  return { mode, local, generation, invites, localBeta }
 }
 
 function record(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
+}
+
+function activeInvites(raw?: string, now = Date.now()) {
+  const active = new Set<string>()
+  if (!raw || raw.length > 5000) return active
+  try {
+    const roster: unknown = JSON.parse(raw)
+    if (!record(roster)) return active
+    const entries = Object.entries(roster)
+    if (entries.length > 50 || entries.some(([hash, expires]) =>
+      !/^[a-f0-9]{64}$/u.test(hash) || typeof expires !== 'number' || !Number.isSafeInteger(expires))) return active
+    for (const [hash, expires] of entries) {
+      if (typeof expires === 'number' && expires > now && expires <= now + 72 * 60 * 60 * 1000) active.add(hash)
+    }
+  } catch { /* A malformed evaluator roster cannot authorize inference. */ }
+  return active
 }
 function plain(value: unknown, maximum: number) {
   if (typeof value !== 'string' || value.length > maximum) return undefined
@@ -124,10 +143,10 @@ function restricted(question: string) {
     /\b(answer key|give me the (?:quiz|assessment) answer|active assessment|graded challenge)\b/iu.test(question)
 }
 
+const hex = (buffer: ArrayBuffer) => [...new Uint8Array(buffer)].map(value => value.toString(16).padStart(2, '0')).join('')
 async function digest(secret: string, data: string) {
   const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
-  return [...new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode(data)))]
-    .map(value => value.toString(16).padStart(2, '0')).join('')
+  return hex(await crypto.subtle.sign('HMAC', key, encoder.encode(data)))
 }
 async function authorized(expected: string | undefined, actual: string | null) {
   if (!expected || expected.length < 32 || !actual || actual.length > 256) return false
@@ -135,6 +154,11 @@ async function authorized(expected: string | undefined, actual: string | null) {
   let difference = 0
   for (let i = 0; i < a.length; i++) difference |= a.charCodeAt(i) ^ b.charCodeAt(i)
   return difference === 0
+}
+
+async function evaluatorCode(code: string | null, invites: Set<string>) {
+  if (!code || !/^[a-f0-9]{64}$/u.test(code) || !invites.size) return false
+  return invites.has(hex(await crypto.subtle.digest('SHA-256', encoder.encode(code))))
 }
 function quota(env: Env, path: string, body?: unknown) {
   const namespace = env.AI_TUTOR_QUOTA
@@ -157,7 +181,8 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
     mode: configuration.mode, generation: configuration.generation, model: configuration.generation ? model : undefined,
   })
   if (route === 'usage' && request.method === 'GET') {
-    if (configuration.mode === 'disabled' || !await authorized(env.AI_TUTOR_ADMIN_TOKEN, request.headers.get('Authorization')?.match(/^Bearer (.+)$/u)?.[1] ?? null)) {
+    if (configuration.mode === 'disabled' || configuration.mode === 'reference' ||
+      !await authorized(env.AI_TUTOR_ADMIN_TOKEN, request.headers.get('Authorization')?.match(/^Bearer (.+)$/u)?.[1] ?? null)) {
       return failure('Authorization required.', 401)
     }
     try {
@@ -196,10 +221,15 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
         hint: 'Identify the relevant part or variable and describe one relationship.',
         explanation: first.text } } satisfies TutorAnswer)
   }
+  if (configuration.mode === 'reference') return json(fallback({ ...result, reason: 'reference-only' }))
   if (!configuration.generation) return json(fallback({ ...result, reason: 'unavailable' }))
   if (!input.consent) return json(fallback({ ...result, reason: 'consent' }))
-  if (configuration.mode === 'beta' && !await authorized(env.AI_TUTOR_BETA_TOKEN, request.headers.get('X-ImmersEE-Beta'))) {
-    return json(fallback({ ...result, reason: 'beta' }))
+  if (configuration.mode === 'beta') {
+    const betaCode = request.headers.get('X-ImmersEE-Beta')
+    if (!await evaluatorCode(betaCode, configuration.invites) &&
+        !(configuration.localBeta && await authorized(env.AI_TUTOR_BETA_TOKEN, betaCode))) {
+      return json(fallback({ ...result, reason: 'beta' }))
+    }
   }
   const answerEvidence = evidence.filter(passage =>
     !['Learning objectives', 'Conceptual investigation', 'Objective'].includes(passage.section))

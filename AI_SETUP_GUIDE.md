@@ -10,10 +10,10 @@ npm run build
 npx wrangler dev --local --var AI_TUTOR_MODE:local
 ```
 
-Open `http://127.0.0.1:8787/ai-tutor`. The tutor works with the built-in reference corpus, formative practice and deterministic formulas. To verify the disabled configuration, start Wrangler with the checked-in configuration and a different port:
+Open `http://127.0.0.1:8787/ai-tutor`. The tutor works with the built-in reference corpus, formative practice and deterministic formulas. To test the disabled configuration separately, override the mode:
 
 ```sh
-npx wrangler dev --local --port 8788
+npx wrangler dev --local --port 8788 --var AI_TUTOR_MODE:disabled
 ```
 
 Vite serves the React application. Use Wrangler for tutor API calls. `npm run ai:corpus:check` detects curriculum-index drift, and `npm run ai:corpus` rebuilds it. `npm run test:ai` runs the API, retrieval and local ingestion tests. Install Poppler `pdfinfo` and `pdftotext` on PATH for PDF cases. `tests/ai-browser-flow.mjs` accepts `BASE_URL`, `DISABLED_URL`, `CHROMIUM_PATH` and an optional screenshot output directory in `IMMERSEE_AI_SCREENSHOTS`.
@@ -22,18 +22,18 @@ Vite serves the React application. Use Wrangler for tutor API calls. `npm run ai
 
 | Mode | Behavior |
 | --- | --- |
-| `disabled` | Default. Tutor landing page explains availability and links to existing learning resources. Question requests return 503. |
-| `local` | Enables local reference search on loopback; defaults to zero inference. |
-| `beta` | Enables reference search and optionally generation. Generation requires a valid beta code, explicit user consent, a provider binding, privacy key, administrator secret and quota store. |
-| `public` | Public inference separately requires a deployment activation value plus the same provider, administrator, privacy and quota protections. The deployment owner controls access. |
+| `reference` | Production. Uses approved reference passages, lesson context, citations, formative practice and deterministic formulas. Model inference and the administrator usage route are off. |
+| `disabled` | Tutor landing page explains availability and links to existing learning resources. Question requests return 503. |
+| `local` | Enables local reference search on loopback by default. |
+| `beta` | Enables reference search and can admit consented inference when an active evaluator invite, provider binding, privacy key, administrator secret and quota store are configured. |
 
 ## Restricted beta requirements
 
 The branch submission and offline tests require no Cloudflare account credentials. Use `wrangler whoami` to confirm the intended account before live tests. The restricted live evaluation succeeded in authenticating and calling the selected model on December 7, 2026. A connected Cloudflare Git build alone does not establish the account’s usage allowance or the provider’s runtime behavior. [Live evaluation](AI_EVALUATION_REPORT.md#restricted-live-beta-results)
 
-After explicit authorization, an authenticated owner verifies the Workers plan, model availability, billing and account-level free usage in the Cloudflare dashboard. Start from `wrangler.ai-beta.example.jsonc` for an isolated beta service. Keep the production configuration disabled. Configure the `AI` binding and the SQLite `AI_TUTOR_QUOTA` binding with its migration. Store separate high-entropy secrets (`AI_TUTOR_BETA_TOKEN`, `AI_TUTOR_ADMIN_TOKEN`, `AI_TUTOR_IDENTITY_KEY`) in Cloudflare Secret Management, with a minimum of 32 characters each. For approved local-only configuration, use the git-ignored `.dev.vars`.
+After explicit authorization, an authenticated owner verifies the Workers plan, model availability, and account-level free usage in the Cloudflare dashboard. Keep production in `reference` mode. Restricted hosted inference uses a separate evaluator Worker with the `AI` and SQLite `AI_TUTOR_QUOTA` bindings. Loopback QA can use the existing local test token in the git-ignored `.dev.vars`.
 
-Verify a real response and all fallback behavior, accountant-friendly usage reconciliation, cross-origin rejection, authorization, English/Filipino/Taglish educational quality, and safe refusals before opening access. Record approval and rights review. For separately approved public inference set `AI_TUTOR_MODE=public` and `AI_TUTOR_ACTIVATION=owner-approved-public-inference`. Restore `disabled` or remove the provider binding as a kill switch. Preview checks and `wrangler deploy --dry-run` do not activate the feature.
+Verify a real response, quota reconciliation, origin rejection, evaluator authorization, source fidelity, and safe refusals before distributing invites. Record owner approval and rights review. Switching the evaluator Worker to `reference` or removing the invite secret stops hosted inference. Preview checks and Wrangler dry runs can verify packaging before activation.
 
 [Cloudflare secrets](https://developers.cloudflare.com/workers/configuration/secrets/) · [Workers AI binding](https://developers.cloudflare.com/workers-ai/configuration/bindings/)
 
@@ -74,6 +74,39 @@ Verify a real response and all fallback behavior, accountant-friendly usage reco
 The offline failure test uses `--local`, `--var AI_TUTOR_TEST_OFFLINE:yes`, and day/month ceilings of 1. In the second terminal omit `--live`. It exercises the same HTTP authorization and SQLite paths with a simulated provider outage. Reports label offline and live runs separately. Stop the local Worker when finished.
 
 [Local and remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings) · [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+
+## Activate restricted inference for authorized evaluators
+
+1. After the owner authorizes actual evaluator access, verify Workers Free and the remaining account-level daily allowance. Sign in to the existing account with Wrangler and run `npm run build`. Copy `wrangler.ai-beta.example.jsonc` to the git-ignored `wrangler.evaluators.local.jsonc`. Give the Worker its own service name, such as `immers-ee-tutor-evaluators`, and keep its separate workers.dev address. Preserve the `AI` binding, SQLite quota binding and migration. Set the mode and an initial small budget in that file:
+
+   ```json
+   {
+     "AI_TUTOR_MODE": "beta",
+     "AI_TUTOR_DAILY": "10",
+     "AI_TUTOR_MONTHLY": "100",
+     "AI_TUTOR_SESSION": "5",
+     "AI_TUTOR_ANONYMOUS": "10",
+     "AI_TUTOR_COOLDOWN_MS": "4000"
+   }
+   ```
+
+2. Dry-run and deploy the **separate evaluator** Worker using `npx wrangler deploy --dry-run --config wrangler.evaluators.local.jsonc` and then `npx wrangler deploy --config wrangler.evaluators.local.jsonc`. Before setting secrets, confirm the evaluator URL reports `{"mode":"beta","generation":false}` from `/api/ai/settings`.
+3. Generate a distinct 32-byte random code per authorized evaluator. Keep only its SHA-256 digest and expiry timestamp in the operator roster. The following PowerShell example makes one code for a 24-hour window. Use an access-controlled local file for the roster and add an entry for each evaluator. The server accepts up to 50 entries and expiration windows of up to 72 hours.
+
+   ```powershell
+   $code = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32)).ToLowerInvariant()
+   $hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($code))).ToLowerInvariant()
+   $roster = @{ $hash = [DateTimeOffset]::UtcNow.AddHours(24).ToUnixTimeMilliseconds() } | ConvertTo-Json -Compress
+   $roster | npx wrangler secret put AI_TUTOR_BETA_INVITES --config wrangler.evaluators.local.jsonc
+   ```
+
+   Distribute the raw `$code` privately to that evaluator for entry in the password field on `/ai-tutor`. Keep it out of URLs, Git, and shared reports. Set independently generated `AI_TUTOR_ADMIN_TOKEN` and `AI_TUTOR_IDENTITY_KEY` with `npx wrangler secret put <name> --config wrangler.evaluators.local.jsonc`. A loopback-only shared test token cannot authorize hosted inference.
+4. Verify `/api/ai/settings` on the evaluator URL reports beta mode, generation enabled, and the expected model. Verify an omitted code, expired code or revoked code returns reference search and consumes no quota. Use a valid code and explicit consent to check one recognized question and reconcile the authorized `/api/ai/usage` counters. Use a temporary ceiling of one admission to check fallback at the limit before opening a larger evaluator window.
+5. Remove an evaluator’s hash from the roster and upload the replacement secret to revoke access. To close the whole beta, switch the evaluator Worker to `reference` mode and verify the settings report generation off. Keep the production Worker in `reference` mode throughout.
+
+## Verify the production configuration
+
+The approved Cloudflare configuration for `immers-ee` is root `wrangler.jsonc` with `AI_TUTOR_MODE=reference`, the static assets binding, and no inference or quota binding. Check the actual deployment in Cloudflare **Workers & Pages → immers-ee → Deployments** against the approved GitHub merge. On the production URL, `GET /api/ai/settings` should return reference mode with `generation:false`, `GET /api/ai/usage` should return 401, and `GET /api/ai/documents` should return 404. Open `/ai-tutor` and exercise a lesson launch, its source cards, and a formula calculation. Verify evaluator secrets and test codes exist only on the separate evaluator Worker.
 
 ### Reference grounding retest
 

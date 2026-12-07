@@ -20,6 +20,7 @@ const headings: Record<TutorAnswer['kind'], string> = {
   practice: 'Formative practice', insufficient: 'Insufficient references', safety: 'Learning and safety guidance',
 }
 const reasons: Partial<Record<NonNullable<TutorAnswer['reason']>, string>> = {
+  'reference-only': 'This site uses reference search for tutor questions.',
   consent: 'External AI processing is off for this question.',
   unavailable: 'AI generation is unavailable. Reference search is available.',
   quota: 'The AI usage limit has been reached. You can keep using reference search.',
@@ -161,7 +162,7 @@ export default function Tutor() {
     void fetch('/api/ai/settings', { signal: controller.signal }).then(async response => {
       if (!response.ok) throw new Error()
       const data = await response.json() as TutorSettings
-      if (!['disabled', 'local', 'beta', 'public'].includes(data.mode)) throw new Error()
+      if (!['disabled', 'reference', 'local', 'beta', 'public'].includes(data.mode)) throw new Error()
       setSettings(data)
       setSettingsError(false)
     }).catch(() => { if (!controller.signal.aborted) setSettingsError(true) })
@@ -247,10 +248,10 @@ export default function Tutor() {
           <label>Explanation style<select value={style} onChange={event => setStyle(event.target.value as TutorStyle)}>
             {Object.entries(tutorStyles).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select></label>
-          <label>Answer language<select value={language} onChange={event => setLanguage(event.target.value as TutorLanguage)}>
+          {settings?.generation && <label>Answer language<select value={language} onChange={event => setLanguage(event.target.value as TutorLanguage)}>
             <option value="en">English</option><option value="fil">Filipino</option><option value="taglish">Taglish</option>
-          </select></label>
-          <p className="tutor-note">Reference excerpts stay in their original language. AI language quality depends on the model.</p>
+          </select></label>}
+          <p className="tutor-note">Reference search displays original source excerpts.</p>
           <label className="tutor-check"><input type="checkbox" checked={historyContext} onChange={event => sendHistory(event.target.checked)} />
             Include up to two recent questions as context</label>
           {settings?.generation && <>
@@ -265,7 +266,9 @@ export default function Tutor() {
         {context && <div className="tutor-context"><BookOpen size={18} aria-hidden="true" /><div>
           <strong>Lesson context</strong><p>{linked?.title ?? context.lesson}{context.component && ' · Selected equipment component'}</p>
         </div><Link to={'/learn/' + context.lesson}>Back to lesson</Link></div>}
-        <div className="tutor-disclosure"><strong>For learning and virtual practice.</strong> AI selects passages from the reference library. Source selection can be incomplete.
+        <div className="tutor-disclosure"><strong>For learning and virtual practice.</strong> {settings?.generation
+          ? 'AI selects passages from the reference library. Source selection can be incomplete.'
+          : 'Search draws from the ImmersEE reference library.'}
           Check the cited passages and ask an instructor about material that needs verification. Keep names, contact information and private documents out of questions.</div>
         {!settings && !settingsError && <p role="status" className="tutor-empty">Checking tutor availability…</p>}
         {settingsError && <div className="tutor-empty" role="alert"><p>The tutor service is unreachable.</p>

@@ -1,6 +1,6 @@
 # ImmersEE AI Tutor architecture
 
-The tutor adds a lazy React route at `/ai-tutor` and a narrowly routed Workers API under `/api/ai/*`. The Phase 6 React routes, static assets, Three.js viewers and browser-local progress remain in the existing application. The checked-in Worker configuration disables tutor access and includes no inference or quota bindings.
+The tutor adds a lazy React route at `/ai-tutor` and a narrowly routed Workers API under `/api/ai/*`. The Phase 6 React routes, static assets, Three.js viewers and browser-local progress remain in the existing application. The production Worker configuration enables reference search. The inference and quota bindings belong only to a separately authorized evaluator configuration.
 
 ## Answer flow
 

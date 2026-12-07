@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { after, test } from 'node:test'
 import { performance } from 'node:perf_hooks'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 import { readFile, writeFile } from 'node:fs/promises'
 import { createServer } from 'vite'
@@ -134,6 +134,62 @@ test('origin, size, MIME, mode, admin and private document routes enforce bounda
   }
   const remote = await tutorApi(new Request('https://preview.example/api/ai/settings'), settings, { waitUntil() {} })
   assert.equal((await remote.json()).mode, 'disabled')
+})
+
+test('production reference mode serves citations and formulas with no inference or admin usage access', async () => {
+  const env = {
+    AI_TUTOR_MODE: 'reference', AI_TUTOR_ACTIVATION: 'owner-approved-public-inference',
+    AI: { run() { assert.fail('Reference-only must not invoke inference') } },
+    AI_TUTOR_QUOTA: { idFromName() { assert.fail('Reference-only must not invoke quota') } },
+    AI_TUTOR_ADMIN_TOKEN: 'local-release-admin-fixture'.padEnd(32, '*'),
+    AI_TUTOR_IDENTITY_KEY: 'local-release-quota-fixture'.padEnd(32, '*'),
+  }
+  const status = await tutorApi(new Request(url + '/api/ai/settings'), env, { waitUntil() {} })
+  assert.deepEqual(await status.json(), { mode: 'reference', generation: false })
+  const found = await ask({ ...base, consent: true, question: 'What does this component do?',
+    context: { lesson: 'three-phase-transformer', component: 'magnetic_core' } }, env)
+  const result = await found.json()
+  assert.equal(result.kind, 'reference')
+  assert.equal(result.reason, 'reference-only')
+  assert.equal(result.citations[0].id, 'asset:transformer:magnetic_core')
+  const formula = await ask({ ...base, calculation: { id: 'transformer-ratio', values: [1.25, 2] } }, env)
+  assert.equal((await formula.json()).calculation.result, 2.5)
+  const usage = await tutorApi(new Request(url + '/api/ai/usage', {
+    headers: { Authorization: 'Bearer ' + env.AI_TUTOR_ADMIN_TOKEN },
+  }), env, { waitUntil() {} })
+  assert.equal(usage.status, 401)
+})
+
+test('hosted beta accepts only an active individual invite and rejects revoked or expired codes', async () => {
+  const { ledger, close } = fixture()
+  const valid = randomBytes(32).toString('hex')
+  const expired = randomBytes(32).toString('hex')
+  const revoked = randomBytes(32).toString('hex')
+  const hash = value => createHash('sha256').update(value).digest('hex')
+  const env = {
+    AI_TUTOR_MODE: 'beta',
+    AI_TUTOR_BETA_INVITES: JSON.stringify({ [hash(valid)]: Date.now() + 60_000, [hash(expired)]: Date.now() - 60_000 }),
+    AI_TUTOR_BETA_TOKEN: 'local-only-beta-token-fixture'.padEnd(32, '*'),
+    AI_TUTOR_ADMIN_TOKEN: 'local-release-admin-fixture'.padEnd(32, '*'),
+    AI_TUTOR_IDENTITY_KEY: 'local-release-quota-fixture'.padEnd(32, '*'),
+    AI_TUTOR_QUOTA: { idFromName: value => value, get: () => ledger },
+    AI: { async run() { return { response: '{"status":"answered","evidence":["E1"]}' } } },
+  }
+  const remote = (code, configuration = env, consent = true) => tutorApi(new Request('https://evaluator.example/api/ai/ask', {
+    method: 'POST',
+    headers: { Origin: 'https://evaluator.example', 'Content-Type': 'application/json', 'X-ImmersEE-Beta': code, 'CF-Connecting-IP': '192.0.2.18' },
+    body: JSON.stringify({ ...base, consent }),
+  }), configuration, { waitUntil() {} }).then(result => result.json())
+  try {
+    assert.equal((await remote(valid, env, false)).reason, 'consent')
+    for (const code of [expired, revoked, env.AI_TUTOR_BETA_TOKEN, env.AI_TUTOR_ADMIN_TOKEN]) {
+      assert.equal((await remote(code)).reason, 'beta')
+    }
+    assert.equal((await remote(valid, { ...env, AI_TUTOR_BETA_INVITES: '{' })).reason, 'unavailable')
+    assert.equal((await remote(valid)).kind, 'generated')
+    const usage = await (await ledger.fetch(new Request('http://internal/summary'))).json()
+    assert.equal(usage.day.admitted, 1)
+  } finally { close() }
 })
 
 test('model output can select exact references and cannot add technical claims', () => {
