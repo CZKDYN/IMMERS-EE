@@ -36,3 +36,41 @@ After explicit authorization, an authenticated owner verifies the Workers plan, 
 Verify a real response and all fallback behavior, accountant-friendly usage reconciliation, cross-origin rejection, authorization, English/Filipino/Taglish educational quality, and safe refusals before opening access. Record approval and rights review. For separately approved public inference set `AI_TUTOR_MODE=public` and `AI_TUTOR_ACTIVATION=owner-approved-public-inference`. Restore `disabled` or remove the provider binding as a kill switch. Preview checks and `wrangler deploy --dry-run` do not activate the feature.
 
 [Cloudflare secrets](https://developers.cloudflare.com/workers/configuration/secrets/) · [Workers AI binding](https://developers.cloudflare.com/workers-ai/configuration/bindings/)
+
+## Restricted live beta on loopback
+
+1. In the Cloudflare dashboard, confirm **Compute → Workers plans → Free** and check **AI → Workers AI** for enough remaining allowance in the current UTC day. Confirm the catalog lists `@cf/openai/gpt-oss-20b`. The ten-call test plan uses about 1,411 Neurons at its conservative planning estimate. Start with at least 2,000 Neurons of account headroom.
+2. From the repository run the following commands. Approve the OAuth sign-in in the browser for the existing account. The local checkout also has Wrangler installed at `../wrangler/node_modules/wrangler/bin/wrangler.js`; use `node` with that path in place of `npx wrangler` if needed.
+
+   ```powershell
+   npx wrangler login --scopes account:read user:read workers:write ai:write --use-keyring
+   npx wrangler whoami
+   npm run build
+   ```
+
+3. Create a temporary local secret file and run the isolated QA entrypoint. Give the second terminal the path in `$betaKeys` without sharing the contents. This command runs the Worker and SQLite locally and uses the remote Workers AI binding.
+
+   ```powershell
+   $betaId = [Guid]::NewGuid().ToString('N').Substring(0,8)
+   $betaKeys = Join-Path $env:TEMP "immersee-beta-$betaId.local"
+   $betaState = Join-Path $env:TEMP "immersee-quota-$betaId"
+   $names = 'AI_TUTOR_BETA_TOKEN','AI_TUTOR_ADMIN_TOKEN','AI_TUTOR_IDENTITY_KEY'
+   [IO.File]::WriteAllLines($betaKeys, [string[]]($names | ForEach-Object {
+     $_ + '=' + [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+   }))
+   Write-Output $betaKeys
+   npx wrangler dev tests/ai/restricted-beta-worker.ts --config wrangler.ai-beta.example.jsonc --ip 127.0.0.1 --port 8789 --persist-to $betaState --env-file $betaKeys --var AI_TUTOR_MODE:beta --var AI_TUTOR_TEST_FREE_VERIFIED:yes --var AI_TUTOR_DAILY:10 --var AI_TUTOR_MONTHLY:10 --var AI_TUTOR_SESSION:10 --var AI_TUTOR_ANONYMOUS:10 --var AI_TUTOR_COOLDOWN_MS:1500
+   ```
+
+4. In a second terminal from the repository, record the run under the existing Phase 7 development folder. Use a fresh state directory for each run and count previous attempts against the account budget.
+
+   ```powershell
+   $betaKeys = '<path printed in the first terminal>'
+   $env:IMMERSEE_BETA_FREE_VERIFIED = 'yes'
+   $env:IMMERSEE_BETA_REPORT = 'C:/Users/Tiel/Downloads/TIEL FILES/BLENDER 3D/07 - AI Tutor/Restricted Beta Live.json'
+   node --env-file=$betaKeys tests/ai/restricted-beta.mjs --live
+   ```
+
+The offline failure test uses `--local`, `--var AI_TUTOR_TEST_OFFLINE:yes`, and day/month ceilings of 1. In the second terminal omit `--live`. It exercises the same HTTP authorization and SQLite paths with a simulated provider outage. Reports label offline and live runs separately. Stop the local Worker when finished.
+
+[Local and remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings) · [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
