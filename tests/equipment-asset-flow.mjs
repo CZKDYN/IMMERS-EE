@@ -271,7 +271,13 @@ try {
       const pausedStudy = await canvas.screenshot()
       await page.getByRole('button', { name: 'Play', exact: true }).click()
       await canvas.scrollIntoViewIfNeeded()
-      assert.ok(!pausedStudy.equals(await canvas.screenshot()), 'the instrument study animation moves its marker')
+      // The activity clock and the visible WebGL render can start on different frames.
+      const deadline = Date.now() + 5000
+      do {
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+        observedFrame = await canvas.screenshot()
+      } while (pausedStudy.equals(observedFrame) && Date.now() < deadline)
+      assert.ok(!pausedStudy.equals(observedFrame), 'the instrument study animation moves its marker')
     }
     await canvas.scrollIntoViewIfNeeded()
     assert.ok(!before.equals(observedFrame ?? await canvas.screenshot()), 'the scenario changes the model')

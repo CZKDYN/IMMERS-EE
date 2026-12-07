@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import { Pause, Play, RotateCcw } from 'lucide-react'
 import type { Activity } from './types'
+import AskTutorLink from '../tutor/AskTutorLink'
 import './courses.css'
 import './lessonPresentation.css'
 
@@ -8,7 +9,8 @@ type WorkspaceProps = { activity: Activity; values: number[]; onValues: Dispatch
 
 export default function Lab({ activity }: { activity: Activity }) {
   const [values, setValues] = useState(() => activity.controls.map(control => control.initial))
-  return <ActivityWorkspace activity={activity} values={values} onValues={setValues} />
+  return <ActivityWorkspace activity={activity} values={values} onValues={setValues}
+    sampling={activity.mode === 'VIS' ? <AskTutorLink state={values} /> : undefined} />
 }
 
 export function ActivityWorkspace({ activity, values, onValues, sampling }: WorkspaceProps) {

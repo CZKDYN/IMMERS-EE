@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom'
 import { categories, categoryUrl } from '../catalog'
 import { availableCurriculum } from './registry'
 import type { Course, Score } from './types'
+import AskTutorLink from '../tutor/AskTutorLink'
+import { TutorLessonContext } from '../tutor/lessonContext'
 import './lessonPresentation.css'
 
 type Props = {
@@ -31,7 +33,7 @@ export function LessonPresentation({ id, title, category, summary, quizPath, boo
   const position = lessons.findIndex(item => item.id === id)
   const previous = lessons[position - 1]
   const next = lessons[position + 1]
-  return <div className="lesson-presentation">
+  return <TutorLessonContext.Provider value={{ lesson: id, title }}><div className="lesson-presentation">
     <nav className="lesson-trail" aria-label="Breadcrumb">
       <Link to="/explore">Explore</Link><ChevronRight size={14} aria-hidden="true" />
       <Link to={categoryUrl(category)}>{categoryName}</Link>
@@ -49,6 +51,7 @@ export function LessonPresentation({ id, title, category, summary, quizPath, boo
     </header>
     <div className="lesson-status">
       <span>Lesson {position + 1} of {lessons.length} in this category</span>
+      <AskTutorLink />
       <a href="#lesson-assessment">{result ? `Latest quiz score · ${result.score}/${result.total}` : 'Jump to assessment'}</a>
     </div>
     {children}
@@ -61,5 +64,5 @@ export function LessonPresentation({ id, title, category, summary, quizPath, boo
       {next && <Link to={next.path}><span><small>Next lesson</small>{next.title}</span><ArrowRight size={17} aria-hidden="true" /></Link>}
     </nav>
     <p className="lesson-review">Educational content is pending expert review.</p>
-  </div>
+  </div></TutorLessonContext.Provider>
 }

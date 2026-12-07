@@ -20,4 +20,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run ai:corpus:check
+      - name: Install PDF extraction tools for tutor tests
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npm run test:ai
       - run: npm run build

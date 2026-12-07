@@ -10,6 +10,7 @@ import {
 } from './transformerScene'
 import './transformer.css'
 import type { InstrumentScreenMount, InstrumentScreenReading } from './instrumentScreen'
+import AskTutorLink from '../tutor/AskTutorLink'
 
 const poses = [{ id: 'assembled', label: 'Assembled', Icon: PanelTop }, { id: 'exploded', label: 'Exploded', Icon: Blend },
   { id: 'cutaway', label: 'Cutaway', Icon: PanelTop }] as const
@@ -314,6 +315,7 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
         {!assessment && part && <div className="transformer-description" aria-live="polite">
           <strong>{part.educationalLabel}</strong>
           <p>{part.description}</p>
+          <AskTutorLink component={part.componentId} />
         </div>}
         {assessment?.reveal && <p className="transformer-description">
           <strong>Expected component</strong>

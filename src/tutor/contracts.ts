@@ -1,0 +1,35 @@
+export const tutorStyles = {
+  beginner: 'Beginner',
+  academic: 'Standard academic',
+  engineering: 'Detailed engineering',
+  formula: 'Formula explanation',
+  practice: 'Practice mode',
+} as const
+export type TutorStyle = keyof typeof tutorStyles
+export type TutorLanguage = 'en' | 'fil' | 'taglish'
+export type TutorMode = 'disabled' | 'reference' | 'local' | 'beta' | 'public'
+export type Resource = { title: string; url: string; kind: string }
+export type Source = {
+  id: string; title: string; url: string; author: string; year?: number; edition?: string; chapter?: string
+  section?: string; pdfPageIndex?: number; printedPage?: string; authorization: string; version: string; status: string; review: string
+}
+export type Citation = { id: string; section: string; excerpt: string; source: Source }
+export type TutorContext = { lesson: string; component?: string; state?: number[] }
+export type TutorSettings = { mode: TutorMode; generation: boolean; model?: string }
+export type TutorRequest = {
+  question: string; style: TutorStyle; language: TutorLanguage; context?: TutorContext
+  session: string; consent: boolean; history?: string[]; calculation?: { id: string; values: number[] }
+}
+export type CalculationCard = {
+  title: string; equation: string; result: number; unit: string; substitution: string; previousStep?: string; assumptions: string
+  variables: { symbol: string; label: string; value: number; unit: string }[]
+}
+export type TutorAnswer = {
+  kind: 'reference' | 'generated' | 'calculation' | 'practice' | 'insufficient' | 'safety'
+  message: string; citations: Citation[]; resources: Resource[]; references?: Source[]
+  reason?: 'reference-only' | 'consent' | 'unavailable' | 'quota' | 'beta' | 'evidence' | 'weak-match' | 'insufficient-evidence'
+  translationCoverage?: number
+  calculation?: CalculationCard; practice?: { question: string; hint: string; explanation: string }
+  context?: { title: string; component?: string; controls?: string[] }
+}
+export const questionLimit = 600

@@ -1,0 +1,325 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { BookOpen, Calculator, ChevronRight, Copy, MessageCircleQuestion, Plus, Send, Trash2 } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
+import { useStoredState } from '../storage'
+import { formulaCatalog, formatValue, type FormulaId } from '../education/formulaCatalog'
+import { formulaForLesson } from '../education/formulaLinks'
+import { questionLimit, tutorStyles, type TutorAnswer, type TutorContext, type TutorLanguage, type TutorRequest, type TutorSettings, type TutorStyle } from './contracts'
+import './tutor.css'
+
+type HistoryItem = { id: string; question: string; answer: TutorAnswer }
+type Conversation = { id: string; items: HistoryItem[] }
+type RequestDetails = { question: string; calculation?: TutorRequest['calculation'] }
+const storageKey = 'immersee.tutor.history.v1'
+const examples = [
+  'Why is slip needed in an induction motor?', 'How does a transformer’s magnetic core guide flux?',
+  'How does a circuit breaker interrupt current?', 'How does wind speed affect power?',
+]
+const headings: Record<TutorAnswer['kind'], string> = {
+  reference: 'Reference search', generated: 'AI-assisted reference answer', calculation: 'Calculated example',
+  practice: 'Formative practice', insufficient: 'Insufficient references', safety: 'Learning and safety guidance',
+}
+const reasons: Partial<Record<NonNullable<TutorAnswer['reason']>, string>> = {
+  'reference-only': 'This site uses reference search for tutor questions.',
+  consent: 'External AI processing is off for this question.',
+  unavailable: 'AI generation is unavailable. Reference search is available.',
+  quota: 'The AI usage limit has been reached. You can keep using reference search.',
+  beta: 'An authorized beta code is required for AI generation.',
+  evidence: 'The model’s reference selection did not pass verification.',
+  'weak-match': 'These references are related, but they give limited support for this question.',
+  'insufficient-evidence': 'The selected sources do not provide enough detail for a direct answer.',
+}
+
+function sessionId() {
+  const key = 'immersee.tutor.tab'
+  const fresh = crypto.randomUUID()
+  try {
+    const saved = sessionStorage.getItem(key)
+    if (saved) return saved
+    sessionStorage.setItem(key, fresh)
+  } catch { /* Browser storage may be restricted. */ }
+  return fresh
+}
+
+function Practice({ data }: { data: NonNullable<TutorAnswer['practice']> }) {
+  const [attempt, setAttempt] = useState('')
+  const [revealed, reveal] = useState(false)
+  return <div className="tutor-practice">
+    <p><strong>{data.question}</strong></p>
+    <details><summary>Show a hint</summary><p>{data.hint}</p></details>
+    <label>Your attempt<textarea rows={2} value={attempt} maxLength={600} onChange={event => setAttempt(event.target.value)} /></label>
+    <button type="button" className="button secondary" disabled={!attempt.trim() || revealed} onClick={() => reveal(true)}>Reveal reference feedback</button>
+    {revealed && <p role="status">{data.explanation}</p>}
+  </div>
+}
+
+function Answer({ data, copy }: { data: TutorAnswer; copy: (value: string) => void }) {
+  const math = data.calculation
+  return <article className="tutor-answer" aria-label={headings[data.kind]}>
+    <div className="tutor-answer-head">
+      <h3>{headings[data.kind]}</h3>
+      <button type="button" className="tutor-quiet" onClick={() => copy([data.message, math &&
+        math.equation + '\n' + math.substitution + ' = ' + formatValue.format(math.result) + ' ' + math.unit,
+        ...data.citations.map((citation, index) => '[' + (index + 1) + '] ' + citation.source.title + ' · ' + citation.section + '\n' + citation.excerpt),
+      ].filter(Boolean).join('\n\n'))}><Copy size={15} aria-hidden="true" /> Copy response</button>
+    </div>
+    {data.reason && <p className="tutor-note">{reasons[data.reason]}</p>}
+    {data.translationCoverage !== undefined && data.translationCoverage < data.citations.length &&
+      <p className="tutor-note">Some passages are shown in the source language because a translation is unavailable.</p>}
+    {data.context && <p className="tutor-note">{[data.context.title, data.context.component, ...(data.context.controls ?? [])].filter(Boolean).join(' · ')}</p>}
+    <p className="tutor-response">{data.message}</p>
+    {data.practice && <Practice data={data.practice} />}
+    {math && <section className="tutor-math" aria-label={math.title}>
+      <h4>{math.title}</h4>
+      <p className="tutor-equation">{math.equation}</p>
+      <dl>{math.variables.map(variable => <div key={variable.symbol}>
+        <dt>{variable.symbol} · {variable.label}</dt><dd>{formatValue.format(variable.value)} {variable.unit}</dd>
+      </div>)}</dl>
+      {math.previousStep && <p>{math.previousStep}</p>}
+      <p><output>{math.substitution} = <strong>{formatValue.format(math.result)} {math.unit}</strong></output></p>
+      <p className="tutor-note">{math.assumptions}</p>
+    </section>}
+    {data.citations.length > 0 && <section className="tutor-sources" aria-label="Sources">
+      <h4><BookOpen size={16} aria-hidden="true" /> Supporting sources</h4>
+      <ol>{data.citations.map(citation => <li key={citation.id}>
+        <strong>{citation.section}</strong>
+        <p>{citation.excerpt}</p>
+        <Link to={citation.source.url}>{citation.source.title}</Link>
+        <small>{citation.source.author} · {citation.source.authorization} · {citation.source.review}
+          {citation.source.pdfPageIndex !== undefined && ' · PDF viewer page ' + (citation.source.pdfPageIndex + 1)}
+          {citation.source.printedPage && ' · Printed page ' + citation.source.printedPage}</small>
+      </li>)}</ol>
+    </section>}
+    {!!data.references?.length && <details className="tutor-reference-links">
+      <summary>Publisher references from the lesson</summary>
+      <ul>{data.references.map(source => <li key={source.id}>
+        <a href={source.url} rel="noreferrer">{source.title}</a> · {source.section} · {source.author}{source.year && ' · ' + source.year}
+      </li>)}</ul>
+      <p className="tutor-note">These links provide further reading. The search index contains bibliographic metadata for these sources.</p>
+    </details>}
+    {!!data.resources.length && <section className="tutor-related" aria-label="Related learning resources">
+      <h4>Continue learning</h4>
+      <ul>{data.resources.map(resource => <li key={resource.url}>
+        <Link to={resource.url}><span><small>{resource.kind}</small>{resource.title}</span><ChevronRight size={16} aria-hidden="true" /></Link>
+      </li>)}</ul>
+    </section>}
+  </article>
+}
+
+function FormulaInputs({ id, onChange, disabled }: { id: FormulaId; onChange: (values: number[]) => void; disabled: boolean }) {
+  const formula = formulaCatalog[id]
+  function calculate(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
+    onChange(formula.variables.map((_, index) => Number(data.get('variable-' + index))))
+  }
+  return <form className="tutor-formula-form" onSubmit={calculate}>
+    <p className="tutor-equation">{formula.equation}</p>
+    {formula.variables.map((variable, index) => <label key={variable.symbol}>
+      {variable.label} {variable.unit && '(' + variable.unit + ')'}
+      <input type="number" required name={'variable-' + index} min={variable.min} max={variable.max}
+        step={variable.unit === 'readings' ? 1 : 'any'} defaultValue={variable.initial} />
+    </label>)}
+    <button type="submit" className="button secondary" disabled={disabled}><Calculator size={16} aria-hidden="true" /> Calculate example</button>
+  </form>
+}
+
+export default function Tutor() {
+  const location = useLocation()
+  const linked = location.state as (TutorContext & { title?: string }) | null
+  const lesson = typeof linked?.lesson === 'string' ? linked.lesson : undefined
+  const context = lesson ? { lesson, component: linked?.component, state: linked?.state } : undefined
+  const [settings, setSettings] = useState<TutorSettings | null>(null)
+  const [settingsError, setSettingsError] = useState(false)
+  const [settingsAttempt, retrySettings] = useState(0)
+  const [saved, save] = useStoredState<Conversation[]>(storageKey, [])
+  const conversations = Array.isArray(saved) ? saved : []
+  const [active, activate] = useState<string | null>(() => linked ? null : conversations[0]?.id ?? null)
+  const [question, setQuestion] = useState('')
+  const [language, setLanguage] = useState<TutorLanguage>('en')
+  const [style, setStyle] = useState<TutorStyle>('academic')
+  const [consent, giveConsent] = useState(false)
+  const [beta, setBeta] = useState('')
+  const [historyContext, sendHistory] = useState(false)
+  const [formulaId, setFormula] = useState<FormulaId>(() => lesson && Object.hasOwn(formulaForLesson, lesson)
+    ? formulaForLesson[lesson] : 'transformer-ratio')
+  const [pending, setPending] = useState(false)
+  const [problem, setProblem] = useState('')
+  const [announcement, announce] = useState('')
+  const [last, setLast] = useState<RequestDetails | null>(null)
+  const [session] = useState(sessionId)
+  const request = useRef<AbortController | null>(null)
+  const input = useRef<HTMLTextAreaElement>(null)
+  const answer = useRef<HTMLDivElement>(null)
+  const cleared = useRef<HTMLDialogElement>(null)
+  const threads = conversations.find(thread => thread.id === active)?.items ?? []
+  const available = settings && settings.mode !== 'disabled'
+  const suggested = linked ? [linked.component ? 'What does this component do?' : 'Explain the operating principle for this lesson.',
+    'What assumptions does this lesson use?', ...examples.slice(0, 2)] : examples
+
+  useEffect(() => {
+    const controller = new AbortController()
+    void fetch('/api/ai/settings', { signal: controller.signal }).then(async response => {
+      if (!response.ok) throw new Error()
+      const data = await response.json() as TutorSettings
+      if (!['disabled', 'reference', 'local', 'beta', 'public'].includes(data.mode)) throw new Error()
+      setSettings(data)
+      setSettingsError(false)
+    }).catch(() => { if (!controller.signal.aborted) setSettingsError(true) })
+    return () => controller.abort()
+  }, [settingsAttempt])
+  useEffect(() => () => request.current?.abort(), [])
+
+  function newThread() {
+    request.current?.abort()
+    request.current = null
+    setPending(false)
+    activate(null)
+    setQuestion('')
+    setProblem('')
+    setLast(null)
+    input.current?.focus()
+  }
+
+  async function submit(details: RequestDetails) {
+    if (request.current || !available || details.question.trim().length < 3) return
+    const controller = new AbortController()
+    request.current = controller
+    setPending(true)
+    setProblem('')
+    setLast(details)
+    announce('')
+    try {
+      const response = await fetch('/api/ai/ask', {
+        method: 'POST', signal: controller.signal, headers: { 'Content-Type': 'application/json',
+          ...(consent && beta ? { 'X-ImmersEE-Beta': beta } : {}) },
+        body: JSON.stringify({ ...details, context, style, language, session, consent,
+          history: historyContext ? threads.slice(-2).map(item => item.question.slice(0, 300)) : undefined } satisfies TutorRequest),
+      })
+      const data = await response.json()
+      if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : 'Your request could not be completed.')
+      const id = active ?? crypto.randomUUID()
+      const item = { id: crypto.randomUUID(), question: details.question, answer: data as TutorAnswer }
+      save([{ id, items: [...threads.slice(-9), item] }, ...conversations.filter(thread => thread.id !== id).slice(0, 7)])
+      activate(id)
+      setQuestion('')
+      announce(headings[item.answer.kind] + ' received.')
+      requestAnimationFrame(() => answer.current?.focus())
+    } catch (error) {
+      if (!controller.signal.aborted) setProblem(error instanceof TypeError ? 'Could not reach the tutor. Check your connection and retry.'
+        : error instanceof Error ? error.message : 'The tutor is temporarily unavailable.')
+    } finally {
+      if (request.current === controller) {
+        request.current = null
+        setPending(false)
+      }
+    }
+  }
+
+  async function copy(value: string) {
+    try { await navigator.clipboard.writeText(value); announce('Response copied.') }
+    catch { announce('Clipboard unavailable. You can select and copy the response text.') }
+  }
+
+  return <div className="container tutor-page">
+    <header className="tutor-header">
+      <div className="tutor-title-icon"><MessageCircleQuestion size={27} aria-hidden="true" /></div>
+      <div><h1>ImmersEE AI Tutor</h1><p>Explore electrical engineering concepts using the ImmersEE reference library.</p></div>
+      {settings && <span className="tutor-mode">{settings.mode === 'disabled' ? 'Unavailable' : settings.generation ? 'AI and references' : 'Reference search'}</span>}
+    </header>
+    <div className="tutor-layout">
+      <aside className="tutor-sidebar" aria-label="Tutor settings">
+        <div className="tutor-sidebar-section">
+          <h2>Conversations</h2>
+          <button type="button" className="button secondary" onClick={newThread}><Plus size={16} aria-hidden="true" /> New conversation</button>
+          {conversations.length > 0 && <>
+            <label>Open recent conversation
+              <select value={active ?? ''} disabled={pending} onChange={event => { activate(event.target.value || null); setProblem(''); setLast(null) }}>
+                <option value="">New conversation</option>
+                {conversations.map(thread => <option key={thread.id} value={thread.id}>{thread.items[0]?.question.slice(0, 48)}</option>)}
+              </select>
+            </label>
+            <button type="button" className="tutor-quiet" onClick={() => cleared.current?.showModal()}><Trash2 size={15} aria-hidden="true" /> Clear conversation history</button>
+          </>}
+          <p className="tutor-note">Conversations are saved in this browser. ImmersEE learning progress stays separate.</p>
+        </div>
+        {available && <div className="tutor-sidebar-section">
+          <h2>Response preferences</h2>
+          <label>Explanation style<select value={style} onChange={event => setStyle(event.target.value as TutorStyle)}>
+            {Object.entries(tutorStyles).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+          </select></label>
+          {settings?.generation && <label>Answer language<select value={language} onChange={event => setLanguage(event.target.value as TutorLanguage)}>
+            <option value="en">English</option><option value="fil">Filipino</option><option value="taglish">Taglish</option>
+          </select></label>}
+          <p className="tutor-note">Reference search displays original source excerpts.</p>
+          <label className="tutor-check"><input type="checkbox" checked={historyContext} onChange={event => sendHistory(event.target.checked)} />
+            Include up to two recent questions as context</label>
+          {settings?.generation && <>
+            <label className="tutor-check"><input type="checkbox" checked={consent} onChange={event => giveConsent(event.target.checked)} />
+              Allow Cloudflare Workers AI to process my question and included context</label>
+            {settings.mode === 'beta' && <label>Restricted beta code<input type="password" autoComplete="off" maxLength={256}
+              value={beta} onChange={event => setBeta(event.target.value)} /></label>}
+          </>}
+        </div>}
+      </aside>
+      <section className="tutor-workspace" aria-label="Tutor conversation">
+        {context && <div className="tutor-context"><BookOpen size={18} aria-hidden="true" /><div>
+          <strong>Lesson context</strong><p>{linked?.title ?? context.lesson}{context.component && ' · Selected equipment component'}</p>
+        </div><Link to={'/learn/' + context.lesson}>Back to lesson</Link></div>}
+        <div className="tutor-disclosure"><strong>For learning and virtual practice.</strong> {settings?.generation
+          ? 'AI selects passages from the reference library. Source selection can be incomplete.'
+          : 'Search draws from the ImmersEE reference library.'}
+          Check the cited passages and ask an instructor about material that needs verification. Keep names, contact information and private documents out of questions.</div>
+        {!settings && !settingsError && <p role="status" className="tutor-empty">Checking tutor availability…</p>}
+        {settingsError && <div className="tutor-empty" role="alert"><p>The tutor service is unreachable.</p>
+          <button className="button secondary" type="button" onClick={() => { setSettingsError(false); retrySettings(value => value + 1) }}>Retry connection</button></div>}
+        {settings?.mode === 'disabled' && <div className="tutor-empty"><h2>Tutor access is currently off</h2>
+          <p>Explore the existing lessons, laboratories and glossary.</p><Link className="button secondary" to="/explore">Explore lessons</Link></div>}
+        {!threads.length && available && <div className="tutor-empty">
+          <h2>What would you like to understand?</h2>
+          <div className="tutor-suggestions">{suggested.map(suggestion => <button key={suggestion} className="tutor-suggestion" type="button"
+            onClick={() => { setQuestion(suggestion); input.current?.focus() }}>{suggestion}<ChevronRight size={15} aria-hidden="true" /></button>)}</div>
+        </div>}
+        {threads.length > 0 && <ol className="tutor-thread" aria-label="Conversation messages">{threads.map((item, index) => <li key={item.id}>
+          <p className="tutor-question">{item.question}</p>
+          <div tabIndex={-1} ref={index === threads.length - 1 ? answer : undefined}><Answer data={item.answer} copy={value => void copy(value)} /></div>
+        </li>)}</ol>}
+        {pending && <div className="tutor-request" role="status"><span>Looking up approved references…</span>
+          <button type="button" className="tutor-quiet" onClick={() => { request.current?.abort(); announce('Request canceled.') }}>Cancel</button></div>}
+        {problem && <div className="tutor-request" role="alert"><p>{problem}</p>
+          {last && <button type="button" className="button secondary" onClick={() => void submit(last)}>Retry question</button>}</div>}
+        {available && <div className="tutor-composer">
+          {style === 'formula' && <details open className="tutor-formula-tools">
+            <summary>Calculate an idealized example</summary>
+            <label>Formula<select value={formulaId} onChange={event => setFormula(event.target.value as FormulaId)}>
+              {Object.entries(formulaCatalog).map(([id, formula]) => <option key={id} value={id}>{formula.title}</option>)}
+            </select></label>
+            <FormulaInputs key={formulaId} id={formulaId} disabled={pending} onChange={values => void submit({
+              question: 'Calculate ' + formulaCatalog[formulaId].title, calculation: { id: formulaId, values },
+            })} />
+          </details>}
+          <form onSubmit={event => { event.preventDefault(); void submit({ question: question.trim() }) }}>
+            <label htmlFor="tutor-question">Your question</label>
+            <textarea id="tutor-question" rows={3} ref={input} maxLength={questionLimit} placeholder="Ask about a concept, component or formula…"
+              value={question} onChange={event => setQuestion(event.target.value)} />
+            <div className="tutor-send"><span className="tutor-note">{question.length}/{questionLimit}</span>
+              <button className="button primary" type="submit" disabled={pending || question.trim().length < 3}><Send size={16} aria-hidden="true" /> {consent && settings?.generation ? 'Ask tutor' : 'Search references'}</button></div>
+          </form>
+        </div>}
+        <span className="tutor-sr" role="status">{announcement}</span>
+      </section>
+    </div>
+    <dialog className="tutor-dialog" ref={cleared} aria-labelledby="tutor-clear-heading">
+      <h2 id="tutor-clear-heading">Clear conversation history?</h2>
+      <p>This deletes saved tutor conversations from this browser.</p>
+      <div><button type="button" className="button secondary" onClick={() => cleared.current?.close()}>Keep history</button>
+        <button type="button" className="button primary" onClick={() => {
+          save([])
+          try { localStorage.removeItem(storageKey) } catch { /* Current session is already cleared. */ }
+          cleared.current?.close()
+          newThread()
+          announce('Conversation history cleared.')
+        }}>Clear history</button></div>
+    </dialog>
+  </div>
+}
