@@ -1,5 +1,6 @@
 import { Clock3, Component, Gauge, Percent, Waves, Zap } from 'lucide-react'
 import type { CalculatorTool, Field, Method } from './Calculators'
+import { synchronousSpeed } from './courses/learningMath'
 
 const field = (label: string, unit: string, example: string, positive = false): Field =>
   ({ label, unit, example, positive })
@@ -61,7 +62,7 @@ export function academicCalculators(format: (value: number) => string): Calculat
     { name: 'Synchronous Speed', icon: Gauge, description: 'Find the ideal rotation rate of a magnetic-field pattern.',
       methods: [method('Synchronous speed', 'rpm', [frequency, field('Number of poles', 'poles', '4', true)],
         'nₛ = 120f ÷ p', 'Each pair of poles gives one electrical cycle per mechanical field revolution. Multiply revolutions per second by 60.',
-        (f, p) => f / p * 120, ([, p]) => Number.isSafeInteger(p) && p % 2 === 0 ? '' : 'Enter a positive even whole number of poles.')] },
+        synchronousSpeed, ([, p]) => Number.isSafeInteger(p) && p % 2 === 0 ? '' : 'Enter a positive even whole number of poles.')] },
     { name: 'Slip', icon: Gauge, description: 'Find the fractional speed difference in an ideal motoring example.',
       methods: [method('Slip', '%', [field('Synchronous speed', 'rpm', '1500', true), field('Rotor speed', 'rpm', '1440')],
         's = 100 × (nₛ − nᵣ) ÷ nₛ', 'Subtract the rotor speed from the field speed, divide by the field speed, then express the ratio as a percentage.',

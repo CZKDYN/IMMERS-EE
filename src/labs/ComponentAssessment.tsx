@@ -54,7 +54,7 @@ function Assessment({ saveLab, records, study, title, back, recordId }: Props & 
           <h2 id="component-question" tabIndex={-1}>{question.prompt}</h2>
         </section>
         <Suspense fallback={<p role="status">Loading equipment model…</p>}>
-          <Viewer asset={asset} assessment={{ locked: submitted, choice,
+          <Viewer asset={asset} requestedPose={question.pose ?? study.pose} assessment={{ locked: submitted, choice,
             reveal: submitted ? correct ? choice : question.accepts[0] : undefined, onChoose: setChoice }} />
         </Suspense>
         <section className="lab-card component-response" aria-label="Answer controls">

@@ -32,15 +32,20 @@ export default function Pathways({ progress, labProgress }: { progress: Progress
     <div className="lab-index-grid">{activeCategories.map(item => {
       const lessons = orderedLessons(item.id)
       const completed = lessons.filter(lesson => progress[lesson.id]?.result).length
+      const experiments = laboratories.filter(lab => lab.category === item.id)
+      const finished = experiments.filter(lab => labProgress?.[lab.id]?.result).length
       return <Link key={item.id} to={'/pathways/' + item.id} className="lab-card lab-index-link">
-        <h3>{item.title}</h3><p>{item.description}</p><span>{completed} of {lessons.length} lessons completed <ArrowRight size={16} aria-hidden="true" /></span>
+        <h3>{item.title}</h3><p>{item.description}</p><span>{completed}/{lessons.length} lessons · {finished}/{experiments.length} labs <ArrowRight size={16} aria-hidden="true" /></span>
       </Link>
     })}</div>
   </div>
 
   const lessons = orderedLessons(selected.id)
   const completed = lessons.filter(lesson => progress[lesson.id]?.result).length
+  const experiments = laboratories.filter(lab => lab.category === selected.id)
+  const finished = experiments.filter(lab => labProgress?.[lab.id]?.result).length
   const next = lessons.find(lesson => !progress[lesson.id]?.result)
+  const nextExperiment = experiments.find(lab => !labProgress?.[lab.id]?.result)
   return <div className="container laboratory-shell">
     <Link className="text-link" to="/pathways"><ArrowLeft size={16} aria-hidden="true" /> All pathways</Link>
     <header className="lab-heading"><h1>{selected.title}</h1><p>{selected.description} This order is a study suggestion. All lessons are open.</p></header>
@@ -62,11 +67,14 @@ export default function Pathways({ progress, labProgress }: { progress: Progress
       <aside className="lab-guidance">
         <section className="lab-card"><h2>Pathway progress</h2>
           <p>{completed} of {lessons.length} lessons completed</p>
-          <progress aria-label={selected.title + ' pathway completed'} max={lessons.length} value={completed} />
-          {next ? <Link className="button primary" to={next.path}>Next lesson <ArrowRight size={16} aria-hidden="true" /></Link> : <p>Every lesson assessment is complete.</p>}
+          <p>{finished} of {experiments.length} guided labs completed</p>
+          <progress aria-label={selected.title + ' pathway completed'} max={lessons.length + experiments.length} value={completed + finished} />
+          {next ? <Link className="button primary" to={next.path}>Next lesson <ArrowRight size={16} aria-hidden="true" /></Link>
+            : nextExperiment ? <Link className="button primary" to={laboratoryPath(nextExperiment.id)}>Next experiment <ArrowRight size={16} aria-hidden="true" /></Link>
+            : <p>Pathway complete.</p>}
         </section>
         <section className="lab-card"><h2><FlaskConical size={19} aria-hidden="true" /> Guided experiments</h2>
-          {laboratories.filter(lab => lab.category === selected.id).map(lab => <div className="pathway-experiment" key={lab.id}>
+          {experiments.map(lab => <div className="pathway-experiment" key={lab.id}>
             <Link className="text-link" to={laboratoryPath(lab.id)}>{lab.title}</Link>
             <p>{labProgress?.[lab.id]?.result ? 'Completed' : labProgress?.[lab.id]?.draft ? 'In progress' : 'Ready to explore'}</p>
           </div>)}

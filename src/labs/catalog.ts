@@ -1,6 +1,6 @@
 import { lazy } from 'react'
 import { select, slider } from '../courses/types'
-import { inductionSpeeds, lineBalance, measurementStats, relativeWindPower } from '../courses/learningMath'
+import { idealSecondaryVoltage, inductionSpeeds, lineBalance, measurementStats, periodForFrequency, relativeSolarPower, relativeWindPower } from '../courses/learningMath'
 import type { LabDefinition } from './types'
 
 const Induction = lazy(() => import('./labMachineViews').then(module => ({ default: module.InductionExperiment })))
@@ -16,7 +16,7 @@ export const laboratories: LabDefinition[] = [
     task: 'Locate the core and both windings. Compare turns ratios of 1 and 2 while keeping the initial phase unchanged.',
     observation: 'Compare the two secondary peaks and the periods of the primary and secondary curves.',
     hint: 'The ratio multiplies the primary peak. It has no effect on the frequency.',
-    metric: 'Secondary peak', unit: 'pu', parameter: 1, compare: [1, 2], sample: values => values[1],
+    metric: 'Secondary peak', unit: 'pu', parameter: 1, compare: [1, 2], sample: values => idealSecondaryVoltage(1, values[1]),
     interpretation: { prompt: 'What changes when the turns ratio doubles in this model?', options: ['The frequency doubles', 'The secondary voltage peak doubles', 'The primary voltage peak doubles'], answer: 1, explanation: 'With a fixed primary peak, the ideal secondary peak is proportional to Ns/Np.' },
     component: { slug: 'single-phase-transformer', pose: 'cutaway', questions: [
       { prompt: 'Select the part that provides a shared path for the changing magnetic flux.', accepts: ['core'], explanation: 'The laminated core provides the magnetic path common to both winding groups.' },
@@ -114,7 +114,7 @@ export const laboratories: LabDefinition[] = [
     task: 'Hold peak amplitude fixed. Compare 1 and 2 cycles per time unit. Examine the screen and labeled waveform together.',
     observation: 'Describe the changed period and compare the trace heights.',
     hint: 'Count cycles over a fixed time window, then check the reciprocal.',
-    metric: 'Period', unit: 'time units', parameter: 1, compare: [1, 2], sample: values => 1 / values[1],
+    metric: 'Period', unit: 'time units', parameter: 1, compare: [1, 2], sample: values => periodForFrequency(values[1]),
     interpretation: { prompt: 'Which change follows from doubling frequency?', options: ['The period halves and amplitude stays fixed', 'The amplitude doubles', 'The period doubles'], answer: 0, explanation: 'T = 1/f, and the amplitude is controlled independently.' },
     component: { slug: 'oscilloscope', pose: 'assembled', questions: [
       { prompt: 'Select the component that shows the waveform against a graticule.', accepts: ['display'], explanation: 'The display shows relative time horizontally and normalized signal magnitude vertically.' },
@@ -146,7 +146,7 @@ export const laboratories: LabDefinition[] = [
     task: 'Compare relative light at 0.4 and 0.8 pu. Inspect the panel layers as well as the cells.',
     observation: 'Connect the values in the table to the conversion happening in the cell array.',
     hint: 'The scale uses the same normalization for incoming light and the idealized output indicator.',
-    metric: 'Relative electrical output', unit: 'pu', parameter: 0, compare: [0.4, 0.8], sample: ([light]) => light,
+    metric: 'Relative electrical output', unit: 'pu', parameter: 0, compare: [0.4, 0.8], sample: ([light]) => relativeSolarPower(light),
     interpretation: { prompt: 'What happens to normalized output in this fixed-efficiency model?', options: ['It remains constant', 'It varies with the square of light', 'It doubles when light doubles'], answer: 2, explanation: 'The deliberately idealized relationship is linear in relative light.' },
     component: { slug: 'solar-photovoltaic-systems', pose: 'cutaway', questions: [
       { prompt: 'Select the layer that converts light to electrical energy.', accepts: ['cells'], explanation: 'The photovoltaic cells are the active conversion elements.' },

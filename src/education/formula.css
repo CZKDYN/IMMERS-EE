@@ -1,0 +1,13 @@
+.formula-panel { min-width: 0; }
+.formula-panel > summary { cursor: pointer; color: var(--accent); font-weight: 700; padding-block: 3px; }
+.formula-explorer { display: grid; gap: 12px; padding-block: 15px 3px; min-width: 0; }
+.formula-explorer h2 { margin: 0; }
+.formula-explorer p { margin: 0; }
+.formula-equation { color: var(--text); border-inline-start: 3px solid var(--teal); background: var(--surface); padding: 10px 13px; font: 650 clamp(17px, 3.2vw, 25px)/1.4 var(--display); overflow-wrap: anywhere; }
+.formula-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 184px), 1fr)); gap: 9px; }
+.formula-inputs label { display: grid; gap: 5px; padding: 10px; font-size: 13px; border: 1px solid var(--line); border-radius: 8px; }
+.formula-inputs input { width: 100%; min-height: 24px; accent-color: var(--accent); }
+.formula-substitution { margin: 0; padding-inline-start: 24px; font-size: 14px; }
+.formula-substitution li + li { margin-top: 4px; }
+.formula-substitution output { color: var(--accent); font-weight: 700; }
+.formula-source { font-size: 13px; }

@@ -1,4 +1,12 @@
-# ImmersEE Phase 5
+# ImmersEE Phase 6
+
+- Ten guided laboratories now guide learners through concept review, prediction, equipment exploration, trial capture, analysis, explanation and assessment. The resulting work can be compared across attempts, printed on A4 or exported as observation CSV.
+- Twenty-six component assessments use stable equipment metadata. Nine formula explorers share lesson calculations and provide substitution and inspectable plots. All 40 lessons have structured references, and 30 glossary terms link to related lessons and components.
+- My Learning shows experiment recommendations, pathway progress, combined activity and laboratory reports. It continues to read the browser-local version 2 progress format and its earlier migrations.
+- The oscilloscope includes a touch and keyboard waveform probe. The existing registry, 29 Blender assets, 14 standalone simulations, 24 calculators and Cloudflare routing are preserved.
+- The instructor package and voluntary evaluation guide are ready for review. Physical-device trials, Safari testing, participant evaluation, and independent instructor validation remain pending. Offline route caching is deferred.
+
+## ImmersEE Phase 5
 
 - The homepage uses a static Blender studio preview and loads the interactive motor on request.
 - Ten guided experiments add predictions, recorded synthetic comparisons, reflections and saved results across the five active categories.

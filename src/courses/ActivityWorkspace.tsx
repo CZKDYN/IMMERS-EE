@@ -63,6 +63,7 @@ export function ActivityWorkspace({ activity, values, onValues, sampling }: Work
       : <><input type="range" aria-label={c.label} aria-valuetext={`${values[i]} ${c.unit}`.trim()} min={c.min} max={c.max}
         step={c.step} value={values[i]} onChange={e=>change(i,+e.target.value)}/><output aria-hidden="true">{values[i]} {c.unit}</output></>}
     </label>)}</div>
+    {sampling}
     <div className="simulation-toolbar" role="group" aria-label="Simulation playback">
       {canAnimate && <>
         <button type="button" className="button secondary" onClick={()=>play(!playing)}>
@@ -76,7 +77,6 @@ export function ActivityWorkspace({ activity, values, onValues, sampling }: Work
         <RotateCcw size={15} aria-hidden="true" /> Reset activity
       </button>
     </div>
-    {sampling}
     <Suspense fallback={<p className="simulation-loading" role="status">Loading visualization…</p>}>
       <View key={revision} values={values} time={time} changeValue={change}/>
     </Suspense>

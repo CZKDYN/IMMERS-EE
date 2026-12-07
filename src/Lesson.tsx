@@ -1,10 +1,13 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   ArrowLeft, ArrowRight, BookOpen, Box, Check, ChevronRight, CircleHelp,
   Compass, Gauge, ListChecks, RotateCw, Target, Zap,
 } from 'lucide-react'
 import { LessonPresentation } from './courses/LessonPresentation'
 import { inductionAsset } from './courses/inductionAsset'
+import FormulaPanel from './education/FormulaPanel'
+import { LessonReferences, LessonTerms } from './education/LessonReferences'
 import type { Score } from './courses/types'
 import type { MotorPartId } from './motorModel'
 import type { MotorSections } from './progress'
@@ -143,6 +146,7 @@ function QuickCheck() {
             : 'The fan moves air over the motor housing. Think about where alternating current enters the motor.'}
         </p>
       )}
+      <Link className="text-link lesson-quick-assessment" to="/laboratory/induction-motor-speed/assessment">Try the component assessment</Link>
     </section>
   )
 }
@@ -222,7 +226,7 @@ export default function Lesson({ onVisit, bookmarked, onBookmark, progress, save
         </aside>
 
         <section className="lesson-center" aria-label="Motor visualization">
-          <Suspense fallback={<p role="status">Loading induction motor viewer</p>}>
+          <Suspense fallback={<p className="lesson-viewer-loading" role="status">Loading induction motor viewer…</p>}>
             <MotorAssetViewer asset={inductionAsset} initialPart={selected === 'stator' || selected === 'housing' ? `section_${selected}` : selected}
               selectionRequest={selectionRequest} onPart={modelSelection} />
           </Suspense>
@@ -273,7 +277,8 @@ export default function Lesson({ onVisit, bookmarked, onBookmark, progress, save
       </nav>
       <section className="lesson-detail-card"><div><h2>Predict, interact, observe and explain</h2><p>Predict whether the rotor keeps up with the rotating stator field. Animate the cutaway and compare the teal field arrow with the cage. Pause to inspect each part. Explain how relative motion induces rotor current. With a 1,500 rpm field and 8% slip, rotor speed is 1,500 × (1 − 0.08) = 1,380 rpm. Playback slows both rotations for inspection.</p></div></section>
       <p className="lesson-model-note"><ListChecks size={15} /> The cutaway and animation are schematic aids. Rotation speed and geometry are illustrative.</p>
-      <p className="lesson-references">Further reading <a href="https://ocw.mit.edu/courses/6-685-electric-machines-fall-2013/pages/course-notes/">MIT OpenCourseWare · Electric Machines course notes</a></p>
+      <FormulaPanel lesson="induction-motor" />
+      <div className="lesson-reading"><LessonTerms lesson="induction-motor" /><LessonReferences lesson="induction-motor" /></div>
     </div>
     </LessonPresentation>
   )

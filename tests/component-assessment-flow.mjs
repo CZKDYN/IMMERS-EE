@@ -7,11 +7,17 @@ const discovery = await createServer({ optimizeDeps: { noDiscovery: true, includ
   server: { middlewareMode: true, watch: null, ws: false } })
 const { laboratories } = await discovery.ssrLoadModule('/src/labs/catalog.ts')
 const { additionalAssessments } = await discovery.ssrLoadModule('/src/labs/additionalAssessments.ts')
+const { assessmentPathForLesson } = await discovery.ssrLoadModule('/src/labs/assessmentLinks.ts')
+const { availableCurriculum } = await discovery.ssrLoadModule('/src/courses/registry.ts')
 await discovery.close()
 const routes = [
   ...laboratories.map(lab => ({ path: '/laboratory/' + lab.id + '/assessment', id: lab.id, study: lab.component })),
   ...Object.entries(additionalAssessments).map(([id, study]) => ({ path: '/components/' + id, id: 'components-' + id, study })),
 ]
+const equipment = availableCurriculum.filter(lesson => lesson.level === '3D lesson')
+assert.equal(equipment.length, 26)
+assert.equal(new Set(equipment.map(lesson => assessmentPathForLesson(lesson.id))).size, routes.length)
+assert.ok(equipment.every(lesson => routes.some(route => route.path === assessmentPathForLesson(lesson.id))))
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:5173'
 const executablePath = process.env.CHROMIUM_PATH || '/usr/bin/chromium'
 const fallback = await chromium.launch({ executablePath, args: ['--no-sandbox', '--disable-webgl'] })
@@ -21,7 +27,7 @@ try {
   for (const { path, id, study } of routes) {
     const manifest = JSON.parse(fs.readFileSync(`public/models/${study.slug}/${study.slug}-components.json`))
     for (const question of study.questions) {
-      assert.ok(question.accepts.some(answer => manifest.states[study.pose].visibleComponentIds.includes(answer)), path)
+      assert.ok(manifest.states[question.pose ?? study.pose].visibleComponentIds.includes(question.accepts[0]), path)
       assert.ok(question.accepts.every(answer => manifest.components.some(component => component.componentId === answer)), path)
     }
     assert.equal((await page.goto(base + path)).status(), 200)
@@ -30,6 +36,7 @@ try {
     await viewer.getByText('3D unavailable. Showing a studio preview.').waitFor()
     const choice = viewer.getByLabel('Component', { exact: true })
     for (const [index, question] of study.questions.entries()) {
+      await page.locator('.transformer-inspector[data-pose="' + (question.pose ?? study.pose) + '"]').waitFor()
       assert.equal(await button('Check component').isDisabled(), true)
       assert.equal(await viewer.locator('.transformer-callout:visible').count(), 0)
       const available = await choice.locator('option').evaluateAll(options => options.map(option => option.value).filter(Boolean))

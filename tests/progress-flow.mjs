@@ -49,7 +49,7 @@ try {
   }
   await page.goto(base + '/my-learning')
   await page.getByRole('heading', { name: 'Quiz history' }).waitFor()
-  assert.equal(await page.locator('.learning-history li').count(), 4)
+  assert.equal(await page.getByRole('region', { name: 'Quiz history' }).getByRole('listitem').count(), 4)
   assert.equal((await data()).lessons[id].attempts.length, 3)
   assert.ok((await data()).lessons[id].attempts[2].at > 0)
   await button('Remove bookmark for Synchronous motor').click()

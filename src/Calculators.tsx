@@ -16,6 +16,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { academicCalculators } from './academicCalculators'
+import { idealSecondaryVoltage } from './courses/learningMath'
 import './calculators.css'
 
 export type Field = {
@@ -305,7 +306,7 @@ const tools: CalculatorTool[] = [
       ],
       calculate: ([volts, primary, secondary]) => {
         const ratio = secondary / primary
-        const value = volts * ratio
+        const value = idealSecondaryVoltage(volts, ratio)
         return {
           label: 'Secondary voltage', value, unit: 'V',
           steps: [

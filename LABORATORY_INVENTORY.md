@@ -1,6 +1,8 @@
-# Phase 5 laboratory and assessment inventory
+# ImmersEE laboratory and assessment inventory
 
-Every experiment includes a prediction, a comparison between two synthetic cases, reflection, an interpretation check, and a saved summary. The associated equipment identification checks use selectable metadata IDs. The list and still preview support learners whose browsers lack WebGL.
+## Guided activities and reports
+
+Every experiment has separate concept, prediction, exploration, recording, analysis, explanation and assessment steps. Trial settings and synthetic readings are kept together. My Learning and the completed attempts list open reports for print or CSV. The report route is the activity URL followed by `/report`. Completed attempts can be compared after repeating an experiment.
 
 | Category | Guided activity | Measured quantity | Idealization and equipment check |
 | --- | --- | --- | --- |
@@ -15,12 +17,18 @@ Every experiment includes a prediction, a comparison between two synthetic cases
 | Renewable Energy | [Solar photovoltaic conversion](/laboratory/solar-conversion) | Relative electrical output | Fixed efficiency and area. Identify cells and busbars. |
 | Renewable Energy | [Wind turbine conversion](/laboratory/wind-conversion) | Relative power | Fixed density, swept area and efficiency. Identify the blades and generator. |
 
-Each route also supports its matching `/assessment` URL. The laboratory directory provides three additional checks for [electrical generator](/components/electrical-generator), [three-phase transformer](/components/three-phase-transformer) and [distribution transformer](/components/distribution-transformers).
+Each route also supports its matching `/assessment` URL.
 
 ## Component assessment coverage
 
-The 26 equipment lesson routes were compared with the models serving the ten guided activities and the additional checks. Thirteen equipment lessons have direct component assessments. The transmission activity pairs its scientific line model with the transmission tower lesson’s asset. The synthetic measurement activity pairs its statistical simulation with the digital multimeter.
+The 26 equipment checks contain 52 questions. The ten lab checks and three additional Phase 5 checks are preserved. Thirteen Phase 6 checks cover the remaining equipment lessons. The transmission lab uses the transmission tower asset, and the synthetic measurement lab uses the digital multimeter. The list and still preview support learners whose browsers lack WebGL.
 
-The remaining equipment lessons retain the original knowledge checks. Single-phase induction motor, DC motor, synchronous motor, alternator, fuse, surge protection device, voltmeter, ammeter, ohmmeter, wattmeter, solar cell, hydroelectric unit, and battery storage are candidates for future instructor-reviewed questions. Several share generic enclosure or terminal details, so review should prioritize distinct educational functions over repeating identifiers.
+| Category | Component assessment routes |
+| --- | --- |
+| Electrical Machines | [Three-phase induction motor](/laboratory/induction-motor-speed/assessment), [single-phase induction motor](/components/single-phase-induction-motor), [DC motor](/components/dc-motor), [synchronous motor](/components/synchronous-motor), [generator](/components/electrical-generator), [alternator](/components/alternator), [single-phase transformer](/laboratory/transformer-voltage/assessment), [three-phase transformer](/components/three-phase-transformer) |
+| Power Systems | [Substation](/laboratory/substation-equipment/assessment), [transmission tower](/laboratory/transmission-loss/assessment), [distribution transformer](/components/distribution-transformers) |
+| Electrical Protection | [Circuit breaker](/laboratory/breaker-observation/assessment), [fuse](/components/fuses), [protective relay](/laboratory/protective-device-comparison/assessment), [surge protection device](/components/surge-protection-devices) |
+| Electrical Instrumentation | [Voltmeter](/components/voltmeter), [ammeter](/components/ammeter), [ohmmeter](/components/ohmmeter), [digital multimeter](/laboratory/synthetic-measurement/assessment), [oscilloscope](/laboratory/oscilloscope-waveforms/assessment), [wattmeter](/components/wattmeter) |
+| Renewable Energy | [Solar panel](/laboratory/solar-conversion/assessment), [solar cell](/components/solar-cell-operating-principles), [wind turbine](/laboratory/wind-conversion/assessment), [hydroelectric equipment](/components/hydroelectric-energy), [battery energy storage](/components/battery-energy-storage-concepts) |
 
-The assessment definitions record the expected component IDs and feedback. Existing course assessments retain their original options and explanations.
+The question definitions include accepted component IDs, their pose and explanatory feedback. Existing knowledge assessments retain their earlier questions and explanations. [Instructor review](INSTRUCTOR_REVIEW.md)

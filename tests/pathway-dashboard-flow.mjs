@@ -25,13 +25,21 @@ try {
     localStorage.setItem('immersee.progress.v2', JSON.stringify({
       version: 2, lessons: { 'induction-motor': { visited: true, bookmarked: true, result: {score: 4,total: 5} } },
       motorSections: { step: 1, viewed: [0, 1] }, labs: {
-        'transformer-voltage': { result: { score: 1, total: 1, at: 42 }, component: { score: 2, total: 2, at: 43 } },
+        'transformer-voltage': { result: { score: 1, total: 1, at: 42 }, component: { score: 2, total: 2, at: 43 }, attempts: [{
+          draft: { workflow: 2, step: 7, values: [0, 2], samples: [[0, 1], [0, 2]], prediction: 'Twice the peak.', analysis: '1 to 2 pu.', reflection: 'We used the ideal ratio.', interpretation: 1 },
+          result: { score: 1, total: 1, at: 42 }, reportedAt: 56,
+        }] },
+        'induction-motor-speed': { updatedAt: 57, draft: { workflow: 2, step: 4, values: [50, 8], samples: [[50, 2], [50, 8]] } },
         'components-three-phase-transformer': { component: { score: 2, total: 2, at: 44 } },
       },
     }))
   })
   await page.goto(base + '/my-learning')
   await page.getByRole('heading', { name: 'Achievements' }).waitFor()
+  await page.getByText('Resume experiment', { exact: true }).waitFor()
+  await page.getByRole('heading', { name: 'Recent activity' }).waitFor()
+  const report = page.getByRole('link', { name: 'Transformer components and ideal voltage · Attempt 1' })
+  assert.equal(await report.getAttribute('href'), '/laboratory/transformer-voltage/report?attempt=42')
   assert.equal(await page.locator('.learning-achievements li').filter({ hasText: 'Earned' }).count(), 3)
   await page.getByRole('button', { name: 'Remove bookmark for Three-Phase Induction Motor' }).waitFor()
   const download = page.waitForEvent('download')
@@ -44,6 +52,8 @@ try {
   await page.getByRole('button', { name: 'Replace progress' }).click()
   await page.reload()
   await page.getByRole('heading', { name: 'Achievements' }).waitFor()
+  await report.waitFor()
+  await page.getByText(/Export opened/).waitFor()
   assert.equal(await page.locator('.learning-achievements li').filter({ hasText: 'Earned' }).count(), 3)
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'light')
   console.log('Five pathways, achievement thresholds, tour, progress export/import and light theme verified')

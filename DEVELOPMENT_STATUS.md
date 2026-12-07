@@ -897,3 +897,61 @@ The local Phase 5 instructor inventory includes objectives, source concepts, mod
 The full regression matrix covered all 40 original lesson routes and assessments, 26 equipment integrations, three embedded substation studies, 14 standalone simulations, and 24 calculators. The layout matrix passed from 360 to 1920 px after moving the compact navigation breakpoint to accommodate the added links. Distribution-transformer and wind tests passed focused reruns. Emulated touch tests verified camera reset against rendered component anchors.
 
 The final build passed lint, type-checking and Wrangler’s deployment dry run. Existing GLBs, preview assets, model manifests, and Workers routing configuration match the Phase 4 Git tree. Desktop and mobile comparisons, test results and the benchmark are stored in the Phase 5 local reports. GitHub Actions and the branch preview are tracked on the Phase 5 pull request.
+
+## Phase 6 — Advanced laboratory and product readiness
+
+### A · Verified baseline
+
+Phase 6 starts from main commit `bbf592d`, the merge of PR #11. The production homepage returned HTTP 200 and served the verified Phase 5 application bundle. The curriculum and asset audit confirmed five active and seven upcoming categories, 40 lessons, 26 equipment lessons, 14 standalone simulations and 29 GLBs. Phase 5 adds ten guided laboratories, 13 component assessments and five study pathways to the existing 24 calculator tools. Phase 6 work proceeds on `feature/phase-06-product-readiness`.
+
+### B · Seven-step laboratories
+
+All ten labs now separate concept review, prediction, equipment exploration, trial capture, analysis, explanation and assessment. A recorded trial keeps all parameter settings and its derived reading. The analysis view plots trial readings with an equivalent table. Repeat attempts and comparisons preserve existing completion and component scores. Earlier drafts resume at the corresponding step, and complete Phase 5 submissions with saved trials are available for comparison. Chromium verified all ten workflows, reduced-motion fallback, reload, repeat and Phase 5 migration.
+
+### C · Laboratory reports
+
+Completed attempts have a dedicated report with an optional name, A4 print layout, synthetic settings and observations, graph, written responses, assessment and model limitations. CSV uses separately named parameter columns and observation units. The name stays in report-page memory. Chromium verified report history navigation, print controls, privacy and CSV content. The exported A4 example was rendered and inspected.
+
+### D · Equipment assessments
+
+There are now 26 component assessments across the 26 equipment lessons. Thirteen existing checks retain their questions and IDs. The new checks cover starting windings, commutation, excitation, stationary generation windings, protective elements, instrument signal paths, photovoltaic cells, a hydroelectric conversion chain and battery storage. The single-phase motor check uses both cutaway and assembled views. Chromium validated all 52 questions against the published state manifests, both feedback paths, fallback previews and WebGL picking.
+
+### E · Interactive formula explorers
+
+Nine formula explorers serve eleven lesson routes and seven guided labs. Each shares the relevant simulation or calculator relationship and shows assumptions, variable symbols and units, substitution, a calculated result and a keyboard-inspectable plot. The topics cover ideal transformer ratios, induced emf, rotor slip, real AC power, synthetic discrepancy, period, solar and wind conversion, and the line energy balance. Fixed-value, boundary, shared-model and mobile keyboard checks passed.
+
+### F · Glossary and educational sources
+
+The searchable glossary has 30 terms across the five active categories. It links definitions to lessons and visible components, and context panels expose common terms by keyboard or pointer. All 40 active lessons have structured references. The source audit corrected outdated instrument and geothermal links, validated the specialized protection references with their publishers, and preserves the pending instructor-review status. Chromium verified registry coverage, search, filtering, reload and contextual navigation.
+
+### G · Waveform inspection
+
+The oscilloscope includes a keyboard and touch range probe. Its time coordinate, numeric reading and plot marker use the same trace function as the virtual screen. The waveform, timebase and probe remain available in WebGL fallback. The mobile test checked the probe at a known peak, changed frequency to move that point to a zero crossing and verified the plot and numeric readout agreed.
+
+### H · My Learning and report history
+
+My Learning recommends the current unfinished experiment or the next guided lab for the learner’s category. Each pathway tracks its lesson assessments and guided labs. Recent activity shows lessons, quiz attempts, component checks and saved experiments. Completed reports can reopen the original attempt, and export activity appears in the same browser-local record. Migration, bookmarks, achievements and round-trip progress exports passed.
+
+### I · Offline feasibility
+
+The Phase 5 application and the current branch have no service-worker cache. A previously opened lesson can involve hashed route and visualization chunks, fonts, diagram images, and selectable model files. Reloading an uncached route therefore needs a matching revision of the entry shell and its dependency graph. Defer service-worker caching for this phase. A later opt-in pilot can start with a glossary or explicitly selected explanation pages, with a per-revision cache manifest, byte estimate, atomic refresh and route-level availability indicators. Browser-local progress, exported laboratory reports and CSV files are already available as personal records.
+
+### J · Interface review
+
+Desktop and mobile screenshot review showed cramped step labels and excessive separation between controlling a trial and recording it. The lab heading and mobile step strip now give the workspace more room. Trial presets, the current settings, results and capture share a single panel before the playback controls. Analysis places the chart and table alongside the response field. My Learning groups report history with prior laboratory work and uses consistent section spacing and progress colors. The ten lab workflows and dashboard regression checks passed after polish.
+
+### K · Browser matrix and performance
+
+Chromium 159.0.8154.34, Firefox 159.0 and Playwright WebKit 27.2 passed representative flows at 390, 768 and 1440 px, including emulated touch, both themes, reduced motion, direct links, local progress, real WebGL model and camera controls, and an explicit studio fallback with zero GLB requests. Chromium and Firefox verified Tab order. WebKit verified Enter activation after explicit skip-link focus. Playwright WebKit is an automated browser engine check. The device matrix remains pending.
+
+The shared viewer begins model transfer once a WebGL context is available, overlapping the remaining renderer setup. Abort and renderer initialization failures clean up the transfer and context. The induction motor reserves space while the viewer chunk loads. In three cold software-WebGL runs per route, home readiness was 177 ms in both phases with no GLB transfer. Generator callouts were 2,294 ms before and 2,299 ms after. Oscilloscope callouts were 2,098 ms before and 2,105 ms after. The oscilloscope model request started at 501 ms before and 476 ms after. The induction route showed 4,262 to 4,617 ms and startup layout shift of 0.103 to 0.119. Idle draws remained zero on all sampled routes. The local report preserves raw medians, transfer sizes, heap samples and limits of software rendering.
+
+### L · Instructor and preliminary user evaluation
+
+The review package includes data for 40 lesson objectives and knowledge checks, 29 asset component inventories, ten guided trials and reports, nine formula examples, 30 glossary terms and 52 equipment questions. The guide defines six evaluation tasks for approximately 25 voluntary participants, a questionnaire, a device matrix and an aggregate result template. It records the proposed 70% acceptance, 80% task completion, 70% satisfaction and two-of-five institutional interest targets. Independent review and participant evaluation remain pending.
+
+### M · Release verification
+
+The production candidate passes ESLint, TypeScript, Vite build and the Wrangler deployment dry run. Direct navigation through local Workers serves the SPA for lessons, laboratory and report routes, component assessments, glossary, pathways and My Learning. The oscilloscope GLB retains its binary content type and byte size. The Blender assets, fallback images, manifests and Workers routing files match main.
+
+The production Chromium matrix covers all 40 lessons and assessments, 26 equipment routes, three substation studies, 14 scientific simulations, and 24 calculators. The learning suite also covers all ten laboratory workflows, 26 component checks, formula accuracy, glossary navigation, all five pathways, progress migration, and Chromium, Firefox and Playwright WebKit. The production print recheck verified two readable one-page A4 examples and their CSVs. Local reports hold the detailed results and screenshots. The pull request tracks GitHub Actions and the hosted Workers branch preview.
