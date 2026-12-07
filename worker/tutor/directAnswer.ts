@@ -2,11 +2,11 @@ import type { TutorAnswer, TutorRequest } from '../../src/tutor/contracts.ts'
 import { citations, corpusPassage, normalizeContext, siblingComponents, type Passage } from './search.ts'
 import { translation } from './localization.ts'
 
-type Plan = { evidence: Passage[]; label?: string; reading?: string; settings?: string[]; comparison?: boolean; limitation?: string; clarification?: boolean; focusedExcerpt?: string }
+type Plan = { evidence: Passage[]; label?: string; reading?: string; settings?: string[]; comparison?: boolean; limitation?: string; clarification?: boolean; weak?: boolean }
 type Details = Pick<TutorAnswer, 'context' | 'resources' | 'references'>
 const material = /\b(?:made (?:from|of)|material|laminat\w*|eddy.currents?)\b/iu
 const compare = /\b(?:difference|compare|versus|vs\.?)\b/iu
-const simulation = /\b(?:(?:current|selected|displayed|this) (?:simulation|graph|trace|slider|reading|settings)|(?:what|why) did (?:the|this) (?:graph|trace|reading) change)\b/iu
+const simulation = /\b(?:(?:current|selected|displayed|this|these) (?:simulation|graph|trace|slider|reading|settings)|(?:what|why) did (?:the|this) (?:graph|trace|reading) change)\b/iu
 const lessonQuestion = /\b(?:this lesson|this activity|operating principle for this lesson)\b/iu
 const relatedOnly = new Set(['Learning objectives', 'Conceptual investigation', 'Objective'])
 const excerptKey = (text: string) => text.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
@@ -39,7 +39,7 @@ function componentPlan(part: Passage, question: string): Plan {
     // Show a material rationale only when the selected component explicitly describes it.
     const hasLaminationRationale = /laminat/iu.test(part.text) && /eddy.currents?/iu.test(part.text)
     if (!hasLaminationRationale || !/laminat|eddy.currents?/iu.test(question)) {
-      return { evidence: [part], clarification: true, limitation: 'The approved description explains what this component does. I don’t have a verified explanation for why this material was chosen.' }
+      return { evidence: [part], clarification: true, limitation: 'The lesson describes what this component does. It has no verified explanation for why this material was chosen, so I will not guess.' }
     }
   }
   return { evidence: [part], label: part.section }
@@ -71,35 +71,46 @@ export function planReferenceAnswer(input: TutorRequest, retrieved: Passage[], s
   }
 
   const substantive = retrieved.filter(item => !relatedOnly.has(item.section))
-  if (!strong || !substantive.length) return {
-    evidence: substantive, limitation: 'The available sources do not support a direct answer to this question. Try naming the equipment, variable, or concept you want to understand.',
+  if (!substantive.length) return {
+    evidence: [], limitation: 'This module does not cover that directly, and I will not guess. Ask about the equipment, quantity or concept in this lesson, or open a module that covers the topic.',
   }
   const [first] = substantive
-  if (/\bwhy\b[^.?]*\bslip\b[^.?]*\binduction motor\b/iu.test(input.question)) {
-    const principle = corpusPassage('lesson:induction-motor:0')
-    if (principle) return { evidence: [principle, ...substantive.filter(item => item.id !== principle.id)].slice(0, substantive.length),
-      focusedExcerpt: sentences(principle.text).slice(1).join(' ') }
-  }
-  return { evidence: substantive, label: first.kind === 'component' ? first.section : undefined }
+  return { evidence: substantive, label: first.kind === 'component' ? first.section : undefined, weak: !strong }
 }
 
 function sentences(text: string) {
   // Preserve punctuation and the exact wording of complete sentences.
-  return text.split(/(?<=[.!?])\s+(?=[\p{Lu}])/u)
+  return text.split(/(?<=[.!?])\s+(?=[\p{Lu}\p{N}])/u).map(part => part.trim()).filter(Boolean)
+}
+
+// Lead with the sentence that answers, then keep the remaining complete sentences as the explanation.
+function compose(text: string) {
+  const parts = sentences(text)
+  if (parts.length < 2) return text.trim()
+  return parts[0] + '\n\n' + parts.slice(1).join(' ')
 }
 
 export function presentReferenceAnswer(input: TutorRequest, plan: Plan, details: Details, reason?: TutorAnswer['reason']): TutorAnswer {
   if (plan.limitation) return {
     ...details, kind: plan.evidence.length ? 'reference' : 'insufficient', reason,
-    message: plan.limitation, citations: citations(plan.evidence),
+    message: plan.limitation,
+    citations: citations(plan.evidence),
+  }
+  if (plan.weak) {
+    const [closest] = plan.evidence
+    return {
+      ...details, kind: 'insufficient', reason,
+      message: 'This module does not answer that directly, so I will not guess. ' +
+        (details.context?.title ? 'It covers ' + details.context.title + '. ' : '') +
+        'The closest reviewed passage is “' + closest.section + '”, shown below. Ask about the equipment, quantity or concept in this lesson for a supported answer.',
+      citations: citations([closest]),
+    }
   }
   const chosen = plan.evidence.slice(0, plan.comparison ? 2 : 1)
   const inLanguage = chosen.map(passage => translation(passage, input.language))
   const sections = chosen.map((passage, index) => {
-    const translated = inLanguage[index]
-    const copy = translated ?? (input.style === 'engineering' || input.style === 'formula' ? passage.text
-      : plan.focusedExcerpt ?? sentences(passage.text).slice(0, 2).join(' '))
-    return (plan.comparison ? '• ' + passage.section + ' · ' : '') + copy + ' [' + (index + 1) + ']'
+    const copy = inLanguage[index] ?? passage.text
+    return (plan.comparison ? '• ' + passage.section + ' · ' : '') + compose(copy) + ' [' + (index + 1) + ']'
   })
   const message = sections.join('\n\n')
   return {

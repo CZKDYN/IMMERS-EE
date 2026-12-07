@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type UIEvent } from 'react'
 import { BookOpen, Calculator, ChevronRight, Copy, MessageCircleQuestion, Plus, Send, Trash2 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import type { TutorModule } from './LearningTutor'
@@ -18,19 +18,22 @@ type RequestDetails = Pick<TutorRequest, 'question' | 'calculation'>
 type SubmittedQuestion = RequestDetails & Pick<TutorRequest, 'context' | 'history' | 'style' | 'language'>
 const sameContext = (first?: TutorContext, second?: TutorContext) => JSON.stringify(first) === JSON.stringify(second)
 const storageKey = 'immersee.tutor.history.v1'
+// The Worker stops inference at 12 seconds; this only catches a stalled connection.
+const responseTimeout = 30_000
 const examples = [
   'Why is slip needed in an induction motor?', 'How does a transformer’s magnetic core guide flux?',
   'How does a circuit breaker interrupt current?', 'How does wind speed affect power?',
 ]
 const headings: Record<TutorAnswer['kind'], string> = {
-  reference: 'Reference-based answer', generated: 'AI-assisted reference answer', calculation: 'Calculated example',
-  practice: 'Formative practice', insufficient: 'Insufficient references', safety: 'Learning and safety guidance',
+  reference: 'Answer from this lesson', generated: 'AI-assisted answer', calculation: 'Calculated example',
+  practice: 'Formative practice', insufficient: 'Not covered by this module', safety: 'Learning and safety guidance',
 }
 const reasons: Partial<Record<NonNullable<TutorAnswer['reason']>, string>> = {
-  unavailable: 'AI assistance is unavailable. Reference-based assistance is available.',
-  quota: 'The AI usage limit has been reached. You can keep using reference-based assistance.',
+  'reference-only': 'AI generation is off in this configuration, so this answer is quoted and summarised from the module’s reviewed text.',
+  unavailable: 'AI assistance is unavailable right now, so this answer uses the module’s reviewed text.',
+  quota: 'The AI-assisted allowance for now has been reached — this can be a short cooldown or the daily limit. Lesson-based answers stay available.',
   beta: 'An authorized beta code is required for AI generation.',
-  evidence: 'The model’s reference selection did not pass verification.',
+  evidence: 'The AI draft did not pass the grounding checks, so this answer uses the module’s reviewed text.',
   'weak-match': 'These references are related, but they give limited support for this question.',
   'insufficient-evidence': 'The selected sources do not provide enough detail for a direct answer.',
 }
@@ -74,6 +77,8 @@ const Answer = memo(function Answer({ data, copy, closeOnNavigate }: {
     </div>
     {data.answerLabel && <p className="tutor-answer-label"><strong>{data.answerLabel}</strong></p>}
     <CitedExplanation message={data.message} citations={data.citations} prefix={prefix} />
+    {data.kind === 'generated' && <p className="tutor-note">AI-assisted wording. The cited passages below are the reviewed module support.</p>}
+    {data.kind === 'reference' && <p className="tutor-note">Answered from this module’s lesson text. Anything outside the cited passages is not stated by the module.</p>}
     {reason && <p className="tutor-note">{reason}</p>}
     {data.translationCoverage !== undefined && data.translationCoverage < data.citations.length &&
       <p className="tutor-note">Some passages are shown in the source language because a translation is unavailable.</p>}
@@ -137,7 +142,7 @@ function FormulaInputs({ id, onChange, disabled }: { id: FormulaId; onChange: (v
   </form>
 }
 
-type EmbeddedProps = { module: TutorModule; current: WorkspaceContext; readContext: () => WorkspaceContext; prompt?: TutorPrompt; closeOnNavigate?: () => void }
+type EmbeddedProps = { module: TutorModule; current: WorkspaceContext; readContext: () => WorkspaceContext; prompt?: TutorPrompt; active?: boolean; closeOnNavigate?: () => void }
 
 export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
   const location = useLocation()
@@ -180,6 +185,22 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
   const latestTurn = useRef<HTMLLIElement>(null)
   const cleared = useRef<HTMLDialogElement>(null)
   const threads = conversations.find(thread => thread.id === active)?.items ?? []
+  const follow = useRef(true)
+  const ignoreScroll = useRef(false)
+  const scrollArea = useRef<HTMLDivElement>(null)
+  const turns = useRef(threads.length)
+  const wasActive = useRef(Boolean(embedded?.active))
+  const revealLatest = useCallback((force = false) => {
+    if (!force && !follow.current) return
+    const box = scrollArea.current
+    if (box) box.scrollTop = box.scrollHeight
+    else latestTurn.current?.scrollIntoView({ block: 'nearest' })
+  }, [])
+  function trackScroll(event: UIEvent<HTMLDivElement>) {
+    if (ignoreScroll.current) { ignoreScroll.current = false; return }
+    const box = event.currentTarget
+    follow.current = box.scrollHeight - box.scrollTop - box.clientHeight < 96
+  }
   const available = settings && settings.mode !== 'disabled'
   const suggestions = embedded ? workspaceSuggestions(current) : linked
     ? [linked.component ? 'What does this component do?' : 'Explain the operating principle for this lesson.'] : examples
@@ -189,8 +210,8 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     item.question === 'Explain this formula using the current values.' && sameContext(item.snapshot, context) &&
     item.answer.calculation?.variables.every((variable, index) => variable.value === current.formula?.calculation.values[index]))
   const modeLabel = settingsError || settings?.mode === 'disabled' ? 'Service unavailable'
-    : settings?.generation ? (settings.mode === 'beta' ? 'AI-assisted beta' : 'AI-assisted mode')
-    : settings ? 'Reference-based assistance' : undefined
+    : settings?.generation ? (settings.mode === 'beta' ? 'AI-assisted beta' : 'AI-assisted answers')
+    : settings ? 'Lesson-based answers' : undefined
 
   useEffect(() => {
     const controller = new AbortController()
@@ -207,6 +228,39 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
   useEffect(() => {
     if (prepared?.question) input.current?.focus({ preventScroll: true })
   }, [prepared])
+  useEffect(() => {
+    const opened = Boolean(embedded?.active) && !wasActive.current
+    wasActive.current = Boolean(embedded?.active)
+    if (!opened) return
+    const frame = requestAnimationFrame(() => input.current?.focus({ preventScroll: true }))
+    return () => cancelAnimationFrame(frame)
+  }, [embedded?.active])
+  useEffect(() => {
+    const grew = threads.length > turns.current
+    turns.current = threads.length
+    if (!grew) return
+    // The status region announces the answer; keep focus in the composer while the student is still writing.
+    const composer = input.current?.closest('.tutor-composer')
+    const writing = composer && document.activeElement instanceof Node && composer.contains(document.activeElement)
+    if (!writing) latestTurn.current?.focus({ preventScroll: true })
+    if (!follow.current) return
+    // New answers arrive as a whole message: show its beginning instead of its last line.
+    const box = scrollArea.current
+    const turn = latestTurn.current
+    if (!box || !turn) { turn?.scrollIntoView({ block: 'start' }); return }
+    ignoreScroll.current = true
+    box.scrollTop = Math.max(0, turn.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 12)
+    follow.current = false
+  }, [threads.length])
+  useEffect(() => {
+    if (pending) revealLatest()
+  }, [pending, revealLatest])
+  useLayoutEffect(() => {
+    const box = input.current
+    if (!box) return
+    box.style.height = 'auto'
+    box.style.height = Math.min(Math.max(box.scrollHeight + 2, 72), 216) + 'px'
+  }, [question])
 
   function newThread() {
     request.current?.abort()
@@ -235,10 +289,13 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     if (request.current || !available || details.question.trim().length < 3) return
     const controller = new AbortController()
     request.current = controller
+    let timedOut = false
+    const timer = setTimeout(() => { timedOut = true; controller.abort() }, responseTimeout)
     setPending(true)
     setProblem('')
     setLast(details)
     announce('')
+    follow.current = true
     try {
       const response = await fetch('/api/ai/ask', {
         method: 'POST', signal: controller.signal, headers: { 'Content-Type': 'application/json',
@@ -254,11 +311,12 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
       activate(id)
       setQuestion('')
       announce(headings[item.answer.kind] + ' received.')
-      requestAnimationFrame(() => latestTurn.current?.focus())
     } catch (error) {
-      if (!controller.signal.aborted) setProblem(error instanceof TypeError ? 'Could not reach the tutor. Check your connection and retry.'
+      if (timedOut) setProblem('The tutor took too long to answer. Your question is still in the box — retry when the connection is stable.')
+      else if (!controller.signal.aborted) setProblem(error instanceof TypeError ? 'Could not reach the tutor. Check your connection and retry.'
         : error instanceof Error ? error.message : 'The tutor is temporarily unavailable.')
     } finally {
+      clearTimeout(timer)
       if (request.current === controller) {
         request.current = null
         setPending(false)
@@ -314,8 +372,10 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     </header>}
     <div className={embedded ? "embedded-chat-body" : "tutor-layout"}>
       {!embedded && preferences}
-      <section className={embedded ? 'tutor-workspace embedded-conversation' : 'tutor-workspace'} aria-label="Tutor conversation">
+      <section className={embedded ? 'tutor-workspace embedded-conversation' : 'tutor-workspace'} aria-label="Ask ImmersEE conversation"
+        aria-busy={pending}>
         {embedded && <div className="embedded-context">
+          <p className="embedded-context-lesson"><strong>Lesson</strong> · {embedded.module.title}</p>
           <p>{[embedded.module.category, current?.activity?.mode === '3D' ? '3D equipment' : current?.activity ? 'Simulation' : undefined,
             modeLabel].filter(Boolean).join(' · ')}</p>
           {current?.equipment && <p><strong>Selected component</strong> · {current.equipment.label}</p>}
@@ -329,15 +389,15 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
             {current.formula && <p>{current.formula.label} · {current.formula.reading}</p>}
           </details>}
         </div>}
-        <div className={embedded ? 'embedded-scroll' : 'tutor-messages'}>
+        <div ref={scrollArea} onScroll={trackScroll} className={embedded ? 'embedded-scroll' : 'tutor-messages'}>
         {embedded && <details className="embedded-settings"><summary>Conversation and response settings</summary>{preferences}</details>}
         {context && !embedded && <div className="tutor-context"><BookOpen size={18} aria-hidden="true" /><div>
           <strong>Lesson context</strong><p>{linked?.title ?? context.lesson}{context.component && ' · Selected equipment component'}</p>
         </div><Link to={'/learn/' + context.lesson}>Back to lesson</Link></div>}
         <details className="tutor-disclosure"><summary>About Tutor answers and privacy</summary>
           <p>For learning and virtual practice. {settings?.generation
-            ? 'AI can select approved passages. Source selection can be incomplete.'
-            : 'Answers use the ImmersEE reference library.'}
+            ? 'AI writes the answer from approved module passages; wording can be incomplete.'
+            : 'Answers are composed from the module’s reviewed lesson text.'}
             {' '}Check the cited passages and ask an instructor when you need to verify a claim. Keep names, contact information and private documents out of questions.</p>
         </details>
         {!settings && !settingsError && <p role="status" className="tutor-empty">Checking tutor availability…</p>}
@@ -345,8 +405,9 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
           <button className="button secondary" type="button" onClick={() => { setSettingsError(false); retrySettings(value => value + 1) }}>Retry connection</button></div>}
         {settings?.mode === 'disabled' && <div className="tutor-empty"><h2>Tutor access is currently off</h2>
           <p>Explore the existing lessons, laboratories and glossary.</p><Link className="button secondary" to="/explore">Explore lessons</Link></div>}
-        {(embedded || !threads.length) && available && (suggested.length > 0 || formulaSuggestion) && <div className="tutor-empty">
-          {!embedded && <h2>What would you like to understand?</h2>}
+        {!threads.length && available && (suggested.length > 0 || formulaSuggestion) && <div className="tutor-empty">
+          <h2>{embedded ? 'Ask about this lesson' : 'What would you like to understand?'}</h2>
+          {embedded && <p className="tutor-note">Answers are built from this lesson’s text and the component, simulation or formula you have open.</p>}
           <div className="tutor-suggestions">{suggested.map(suggestion => <button key={suggestion} className="tutor-suggestion" type="button"
             onClick={() => { setQuestion(suggestion); input.current?.focus() }}>{suggestion}<ChevronRight size={15} aria-hidden="true" /></button>)}
           {embedded && formulaSuggestion && <button type="button" className="tutor-suggestion" onClick={() => {
@@ -384,10 +445,17 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
           </details>}
           <form onSubmit={event => { event.preventDefault(); void submit(prepare({ question: question.trim(), calculation: displayedPrompt?.calculation ?? preparedCalculation }, true)) }}>
             <label htmlFor="tutor-question">Your question</label>
-            <textarea id="tutor-question" rows={3} ref={input} maxLength={questionLimit} placeholder="Ask about a concept, component or formula…"
-              value={question} onChange={event => setQuestion(event.target.value)} />
+            <textarea id="tutor-question" rows={3} ref={input} maxLength={questionLimit} aria-keyshortcuts="Control+Enter Meta+Enter"
+              placeholder="Ask about a concept, component or formula…"
+              value={question} onChange={event => setQuestion(event.target.value)}
+              onKeyDown={event => {
+                if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+                  event.preventDefault()
+                  event.currentTarget.form?.requestSubmit()
+                }
+              }} />
             <div className="tutor-send"><span className="tutor-note">{question.length}/{questionLimit}</span>
-              <button className="button primary" type="submit" disabled={pending || question.trim().length < 3}><Send size={16} aria-hidden="true" /> {embedded && (displayedPrompt?.calculation || preparedCalculation) ? 'Calculate and explain' : 'Ask Tutor'}</button></div>
+              <button className="button primary" type="submit" disabled={pending || question.trim().length < 3}><Send size={16} aria-hidden="true" /> {embedded && (displayedPrompt?.calculation || preparedCalculation) ? 'Calculate and explain' : 'Send'}</button></div>
           </form>
         </div>}
         <span className="tutor-sr" role="status">{announcement}</span>

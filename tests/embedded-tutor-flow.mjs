@@ -14,10 +14,10 @@ const capture = async (page, file) => {
 }
 const pane = page => page.locator('#embedded-tutor')
 const prompt = page => pane(page).getByRole('textbox', { name: 'Your question' })
-const answer = (page, name = 'Reference-based answer') => pane(page).getByRole('article', { name }).last()
+const answer = (page, name = 'Answer from this lesson') => pane(page).getByRole('article', { name }).last()
 const settings = page => pane(page).getByText('Conversation and response settings', { exact: true })
 const overflow = async page => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), page.url())
-async function send(page, question, label = 'Ask Tutor') {
+async function send(page, question, label = 'Send') {
   if (question) await prompt(page).fill(question)
   await pane(page).getByRole('button', { name: label, exact: true }).click()
 }
@@ -48,19 +48,19 @@ try {
   await parts.selectOption('magnetic_core')
   await pane(page).getByText('Selected component').waitFor()
   const dockWidth = (await pane(page).boundingBox()).width
-  await pane(page).getByRole('button', { name: 'Widen Tutor' }).click()
+  await pane(page).getByRole('button', { name: 'Widen Ask ImmersEE' }).click()
   assert.ok((await pane(page).boundingBox()).width > dockWidth)
   const docked = (await board.boundingBox()).width
   const canvasHandle = await board.elementHandle()
   const modelCount = models.length
-  await pane(page).getByRole('button', { name: 'Collapse Tutor' }).click()
+  await pane(page).getByRole('button', { name: 'Minimize Ask ImmersEE' }).click()
   await pane(page).waitFor({ state: 'hidden' })
   assert.ok((await board.boundingBox()).width > docked)
-  await page.getByRole('button', { name: 'AI Tutor', exact: true }).click()
+  await page.getByRole('button', { name: 'Ask ImmersEE', exact: true }).click()
   assert.equal(await canvasHandle.evaluate(el => el.isConnected), true)
   assert.equal(models.length, modelCount)
   assert.equal(await parts.inputValue(), 'magnetic_core')
-  await page.getByRole('button', { name: 'Ask AI Tutor about this component' }).click()
+  await page.getByRole('button', { name: 'Ask ImmersEE about this component' }).click()
   assert.match(await prompt(page).inputValue(), /component/)
   assert.equal(posts.length, 0)
   await send(page)
@@ -93,9 +93,9 @@ try {
   await page.getByRole('slider', { name: 'Normalized sending voltage' }).fill('3')
   const chart = page.getByRole('img', { name: 'Normalized line power and resistive dissipation' })
   const small = (await chart.boundingBox()).width
-  await pane(page).getByRole('button', { name: 'Collapse Tutor' }).click()
+  await pane(page).getByRole('button', { name: 'Minimize Ask ImmersEE' }).click()
   assert.ok((await chart.boundingBox()).width > small)
-  await page.getByRole('button', { name: 'Ask AI Tutor about this simulation' }).click()
+  await page.getByRole('button', { name: 'Ask ImmersEE about this simulation' }).click()
   assert.equal(posts.length, 1)
   await send(page)
   await answer(page).waitFor()
@@ -107,7 +107,7 @@ try {
   await capture(page, 'desktop-simulation-light')
   const formula = await openFormula(page)
   await formula.getByRole('slider').first().press('End')
-  await formula.getByRole('button', { name: 'Ask AI Tutor about this formula' }).click()
+  await formula.getByRole('button', { name: 'Ask ImmersEE about this formula' }).click()
   await send(page, undefined, 'Calculate and explain')
   await answer(page, 'Calculated example').waitFor()
   assert.equal(posts.at(-1).calculation.id, 'line-energy-balance')
@@ -123,7 +123,7 @@ try {
   await page.getByRole('button', { name: 'Next step' }).click()
   await page.getByRole('button', { name: 'Next step' }).click()
   await page.getByRole('slider', { name: 'Slip' }).fill('8')
-  await page.getByRole('button', { name: 'Ask AI Tutor about this step' }).click()
+  await page.getByRole('button', { name: 'Ask ImmersEE about this step' }).click()
   await send(page)
   await answer(page).waitFor()
   assert.deepEqual(posts.at(-1).context.laboratory, { id: 'induction-motor-speed', step: 3 })
@@ -156,7 +156,7 @@ try {
     await voltage.fill('4')
     const initialScroll = await touch.evaluate(() => scrollY)
     assert.ok(!requests.some(url => url.includes('/api/ai/') || url.includes('/assets/EmbeddedConversation-')))
-    const trigger = touch.getByRole('button', { name: 'AI Tutor', exact: true })
+    const trigger = touch.getByRole('button', { name: 'Ask ImmersEE', exact: true })
     await trigger.tap()
     await prompt(touch).waitFor()
     assert.equal(await pane(touch).evaluate(el => el.matches(':modal')), true)
@@ -169,7 +169,7 @@ try {
     await capture(touch, name + '-drawer')
     const conversation = pane(touch).locator('.embedded-scroll')
     await send(touch, 'Explain the operating principle for this lesson.')
-    await pane(touch).getByRole('article', { name: 'Reference-based answer' }).nth(1).waitFor()
+    await pane(touch).getByRole('article', { name: 'Answer from this lesson' }).nth(1).waitFor()
     assert.ok(await conversation.evaluate(box => {
       box.scrollTop = box.scrollHeight
       return box.scrollTop > 0
@@ -185,7 +185,7 @@ try {
     await pane(touch).waitFor({ state: 'hidden' })
     await touch.locator('#formula-explorer[open]').waitFor()
     await trigger.tap()
-    await pane(touch).getByRole('button', { name: 'Close Tutor' }).tap()
+    await pane(touch).getByRole('button', { name: 'Close Ask ImmersEE' }).tap()
     await pane(touch).waitFor({ state: 'hidden' })
     await device.close()
   }
@@ -217,7 +217,7 @@ try {
     if (lesson.formula) {
       const formula = await openFormula(audit)
       formulaIds.add(await formula.getAttribute('data-formula'))
-      await formula.getByRole('button', { name: 'Ask AI Tutor about this formula' }).click()
+      await formula.getByRole('button', { name: 'Ask ImmersEE about this formula' }).click()
       await send(audit, undefined, 'Calculate and explain')
       await answer(audit, 'Calculated example').locator('.tutor-source-card').first().waitFor()
       expectedPosts++

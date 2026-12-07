@@ -6,6 +6,8 @@ import './embedded.css'
 
 const EmbeddedConversation = lazy(() => import('./EmbeddedConversation'))
 const wideScreen = '(min-width: 1200px)'
+const dockedWidth = 420
+const wideWidth = 560
 
 export type TutorModule = { lesson: string; title: string; category?: string; lab?: string }
 
@@ -15,7 +17,7 @@ export default function LearningTutor({ module, children }: { module: TutorModul
   const [expanded, setExpanded] = useStoredState('immersee.tutor.desktop-visible', true)
   const [drawer, setDrawer] = useState(false)
   const [loaded, load] = useState(wide && expanded)
-  const [width, setWidth] = useState(380)
+  const [width, setWidth] = useState(dockedWidth)
   const [prompt, setPrompt] = useState<TutorPrompt>()
   const dialog = useRef<HTMLDialogElement>(null)
   const fallbackFocus = useRef<HTMLButtonElement>(null)
@@ -61,22 +63,36 @@ export default function LearningTutor({ module, children }: { module: TutorModul
       style={{ gridTemplateColumns: wide && expanded ? 'minmax(0, 1fr) ' + width + 'px' : undefined }}>
       <div className="embedded-learning">{children}</div>
       {!visible && <button ref={fallbackFocus} type="button" className="button primary embedded-trigger"
-        aria-expanded="false" aria-controls="embedded-tutor" onClick={() => open()}><MessageCircleQuestion size={19} /> AI Tutor</button>}
+        aria-expanded="false" aria-haspopup="dialog" aria-controls="embedded-tutor" onClick={() => open()}>
+        <MessageCircleQuestion size={19} aria-hidden="true" /> Ask ImmersEE</button>}
       <dialog ref={dialog} id="embedded-tutor" className="embedded-tutor" aria-labelledby="embedded-tutor-title"
-        onCancel={event => { event.preventDefault(); close() }}>
+        onCancel={event => { event.preventDefault(); close() }}
+        onKeyDown={event => {
+          // The docked panel is non-modal, so Escape is handled here as it is by the dialog element.
+          if (event.key !== 'Escape' || !wide || event.defaultPrevented) return
+          event.preventDefault()
+          close()
+        }}>
         <div className="embedded-panel">
           <header className="embedded-header">
-            <div><h2 id="embedded-tutor-title"><MessageCircleQuestion size={20} aria-hidden="true" /> AI Tutor</h2><p>{module.title}</p></div>
+            <div>
+              <h2 id="embedded-tutor-title"><MessageCircleQuestion size={20} aria-hidden="true" /> Ask ImmersEE</h2>
+              <p><strong>{module.title}</strong>{module.category && ' · ' + module.category}</p>
+            </div>
             <div className="embedded-actions">
-              {wide && <button type="button" className="tutor-quiet" aria-label={width === 420 ? 'Narrow Tutor' : 'Widen Tutor'}
-                onClick={() => setWidth(width === 420 ? 340 : 420)}>
-                {width === 420 ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
+              {wide && <button type="button" className="tutor-quiet"
+                aria-label={width === wideWidth ? 'Narrow Ask ImmersEE' : 'Widen Ask ImmersEE'}
+                aria-pressed={width === wideWidth}
+                onClick={() => setWidth(width === wideWidth ? dockedWidth : wideWidth)}>
+                {width === wideWidth ? <ChevronRight size={20} aria-hidden="true" /> : <ChevronLeft size={20} aria-hidden="true" />}
               </button>}
-              <button type="button" className="tutor-quiet" aria-label={wide ? 'Collapse Tutor' : 'Close Tutor'} onClick={close}><X size={20} /></button>
+              <button type="button" className="tutor-quiet" aria-label={wide ? 'Minimize Ask ImmersEE' : 'Close Ask ImmersEE'}
+                onClick={close}><X size={20} aria-hidden="true" /></button>
             </div>
           </header>
-          {(visible || loaded) && <Suspense fallback={<p role="status" className="embedded-loading">Loading Tutor…</p>}>
-            <EmbeddedConversation module={module} store={store} prompt={prompt} closeOnNavigate={wide ? undefined : closeDrawer} />
+          {(visible || loaded) && <Suspense fallback={<p role="status" className="embedded-loading">Loading Ask ImmersEE…</p>}>
+            <EmbeddedConversation key={module.lab ?? module.lesson} module={module} store={store} prompt={prompt}
+              active={visible} closeOnNavigate={wide ? undefined : closeDrawer} />
           </Suspense>}
         </div>
       </dialog>

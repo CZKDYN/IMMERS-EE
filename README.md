@@ -14,7 +14,7 @@ Phase 6 gives each guided experiment seven learning steps and a saved completion
 
 [Lab and assessment routes](LABORATORY_INVENTORY.md) · [Formula and reference inventory](EDUCATIONAL_REFERENCE_INVENTORY.md) · [Instructor review](INSTRUCTOR_REVIEW.md)
 
-Phase 7 adds the ImmersEE reference tutor with approved reference search, lesson and component context, formula examples and formative practice. The production configuration serves reference search with inference off. [Tutor architecture](AI_TUTOR_ARCHITECTURE.md) · [Local setup and evaluator access](AI_SETUP_GUIDE.md) · [Evaluation](AI_EVALUATION_REPORT.md)
+Phase 7 adds the ImmersEE reference tutor with approved reference search, lesson and component context, formula examples and formative practice. The production configuration serves reference search with inference off. [Tutor architecture](AI_TUTOR_ARCHITECTURE.md) · [Local setup and evaluator access](AI_SETUP_GUIDE.md) · [Production readiness](PRODUCTION_READINESS.md) · [Evaluation](AI_EVALUATION_REPORT.md)
 
 | Page | What you can do |
 | --- | --- |
@@ -41,7 +41,7 @@ Lessons and calculators use idealized academic models. Lesson content is pending
 
 ### Tutor in the learning workspace
 
-Each active lesson and guided laboratory has an embedded Tutor. Open it beside the lesson on desktop or from the AI Tutor button on tablet and phone. Use the component, simulation or formula action to prepare a question with the current learning context. Conversations stay in this browser and are separate for each lesson or lab. The standalone Tutor remains available at `/ai-tutor`. [Tutor setup](AI_SETUP_GUIDE.md#embedded-tutor)
+Each active lesson and guided laboratory has an embedded Tutor. Open it beside the lesson on desktop or from the **Ask ImmersEE** button on tablet and phone. Use the component, simulation or formula action to prepare a question with the current learning context. Conversations stay in this browser and are separate for each lesson or lab. The standalone Tutor remains available at `/ai-tutor`. [Tutor setup](AI_SETUP_GUIDE.md#embedded-tutor)
 
 
 ## Local development
@@ -163,7 +163,7 @@ Open the address Wrangler prints. Navigate directly to a lesson or calculator UR
 Use the existing [production website](https://immers-ee.erenreese1067.workers.dev/) from a network that can reach Cloudflare. The same checklist applies to a local production build started with Wrangler using the commands above.
 
 1. Open `/api/ai/settings` and confirm it reports `"mode":"reference"` and `"generation":false`. Open and refresh `/ai-tutor`, a lesson and a laboratory deep link.
-2. Open `/learn/three-phase-transformer` on desktop. Confirm the 3D model loads, switch to cutaway, select the magnetic core and use **Ask AI Tutor about this component**. Submit the prepared question, expand a supporting source and follow its citation. Resize or collapse the sidebar and confirm the selected component is retained.
+2. Open `/learn/three-phase-transformer` on desktop. Confirm the 3D model loads, switch to cutaway, select the magnetic core and use **Ask ImmersEE about this component**. Submit the prepared question, expand a supporting source and follow its citation. Resize or collapse the sidebar and confirm the selected component is retained.
 3. Open the Tutor at tablet and phone widths. Scroll a long conversation and confirm the question input stays accessible. Close the drawer and confirm the lesson retains its position and simulation settings.
 4. In `/learn/electrical-transmission`, use a normalized sending voltage of 3 pu. Ask about the current simulation settings and check the displayed resistive loss of approximately 0.0667 pu. Open the formula explorer and verify that the Tutor calculation agrees with the explorer at the same values.
 5. In `/laboratory/induction-motor-speed`, progress to Collect, set slip to 8% at 50 Hz and request a Tutor hint. The synthetic rotor speed is 1,380 rpm. Reopen the transformer lesson and verify its separate Tutor conversation persists.
