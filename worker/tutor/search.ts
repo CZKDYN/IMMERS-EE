@@ -1,0 +1,140 @@
+import indexedCorpus from './corpus.json'
+import type { Citation, Resource, Source, TutorContext } from '../../src/tutor/contracts.ts'
+
+export type Passage = {
+  id: string; sourceId: string; kind: string; section: string; text: string; lessons: string[]
+  category?: string; component?: string; aliases?: string
+}
+type Context = {
+  id: string; title: string; category: string; path: string; level: string; componentIds: string[]
+  controls: { index: number; label: string; unit: string; min: number; max: number; choices?: string[] }[]
+  labs: Resource[]; calculator: boolean; formula?: string; references?: string[]
+}
+const { documents, contexts, passages } = indexedCorpus as {
+  documents: Record<string, Source>; contexts: Record<string, Context>; passages: Passage[]
+}
+const stop = new Set('a an and ako ang and ano b tungkol ba bakit can could explain describe compare difference different do does for from function how i in is it ito ka kung ginagamit ginagamit ito may mga means nang ng naman of on one or paano parte part para please role sa saan same so that the their them these they thing this to use used ito ito what when where which who why will with would you change happens between show tell about ginagamit gawain purpose'.split(' '))
+const alternatives: Record<string, string> = {
+  kuriyente: 'current', kuryente: 'current', boltahe: 'voltage', boltaheya: 'voltage',
+  dalas: 'frequency', ikot: 'rotation', bilis: 'speed', init: 'heat', enerhiya: 'energy',
+  hangin: 'wind', araw: 'solar', tubig: 'water', pangsukat: 'measurement', windings: 'winding',
+  currents: 'current', voltages: 'voltage', insulators: 'insulator', contacts: 'contact',
+  losses: 'loss', frequencies: 'frequency', measured: 'measurement', measuring: 'measurement',
+  measure: 'measurement', rotates: 'rotation', rotating: 'rotation', breaker: 'breaker',
+}
+function terms(text: string) {
+  return [...new Set((text.toLowerCase().normalize('NFKC').match(/[\p{L}\p{N}]+/gu) ?? []).flatMap(word => {
+    if (word.length < 2 || stop.has(word) || /^\d+$/u.test(word)) return []
+    const singular = word.length > 4 && word.endsWith('s') && !word.endsWith('ss') ? word.slice(0, -1) : word
+    return [alternatives[word] ?? singular]
+  }))]
+}
+const indexed = passages.map(passage => {
+  const subject = new Set(terms(passage.section + ' ' + (passage.aliases ?? '')))
+  const title = new Set(terms(documents[passage.sourceId].title))
+  return { passage, subject, title, body: new Set(terms(passage.text)) }
+})
+const frequency = new Map<string, number>()
+for (const entry of indexed) for (const term of new Set([...entry.subject, ...entry.title, ...entry.body])) {
+  frequency.set(term, (frequency.get(term) ?? 0) + 1)
+}
+const weight = (term: string) => Math.log(1 + indexed.length / (4 + (frequency.get(term) ?? 0)))
+
+export function normalizeContext(context?: TutorContext) {
+  const lesson = context && Object.hasOwn(contexts, context.lesson) ? contexts[context.lesson] : undefined
+  if (!lesson) return undefined
+  const component = lesson.componentIds.includes(context?.component ?? '') ? context?.component : undefined
+  const controls = lesson.controls.map(control => {
+    const value = context?.state?.[control.index]
+    if (value === undefined || value < control.min || value > control.max) return null
+    if (control.choices) return control.choices[value] ? control.label + ' = ' + control.choices[value] : null
+    return [control.label + ' = ' + value, control.unit].filter(Boolean).join(' ')
+  }).filter((value): value is string => value !== null)
+  return { lesson, component, controls }
+}
+
+export function retrieve(question: string, inputContext?: TutorContext, limit = 4, recentQuestion?: string): Passage[] {
+  const context = normalizeContext(inputContext)
+  const tokens = terms(question).slice(0, 30)
+  const contextualQuestion = /\b(?:part|component|it|this|ito|nito|its)\b/iu.test(question)
+  const conversational = /\b(?:that|it|this|ito|nito|elaborate|more)\b/iu.test(question)
+  const previous = conversational && recentQuestion ? terms(recentQuestion).slice(0, 18) : []
+  const shownState = !!context?.controls.length && /\b(?:simulation|slider|setting|stage|trace|selected)\b/iu.test(question)
+  const ranked = []
+  for (const { passage, subject, title, body } of indexed) {
+    const inLesson = !!context && passage.lessons.includes(context.lesson.id)
+    const selected = inLesson && passage.component && passage.component === context.component
+    let matches = 0
+    let relevance = 0
+    for (const term of tokens) {
+      const strength = subject.has(term) ? 2.8 : title.has(term) ? 1.8 : body.has(term) ? 1 : 0
+      if (strength) {
+        relevance += strength * weight(term)
+        matches++
+      }
+    }
+    const priorMatches = previous.filter(term => subject.has(term) || title.has(term) || body.has(term)).length
+    const contextMatch = (selected && contextualQuestion) || (inLesson && shownState && passage.kind === 'lesson')
+    if (!contextMatch && matches === 0 && priorMatches < 2) continue
+    if (!contextMatch && matches === 1 && tokens.length > 2 && relevance < 7 && priorMatches < 2) continue
+    if (!contextMatch && relevance < 2.7 && priorMatches < 2) continue
+    const score = relevance * (tokens.length ? 0.5 + 0.5 * matches / tokens.length : 1) +
+      (inLesson ? 1.65 : 0) + (selected ? 13 : 0) + Math.min(priorMatches * 1.15, 5)
+    ranked.push({ passage, score })
+  }
+  ranked.sort((a, b) => b.score - a.score)
+  const best = ranked[0]?.score ?? 0
+  const selected = []
+  const perSource = new Map<string, number>()
+  const seen = new Set<string>()
+  for (const { passage, score } of ranked) {
+    if (score < best * .36 || seen.has(passage.text) || (perSource.get(passage.sourceId) ?? 0) >= 2) continue
+    selected.push(passage)
+    seen.add(passage.text)
+    perSource.set(passage.sourceId, (perSource.get(passage.sourceId) ?? 0) + 1)
+    if (selected.length === limit) break
+  }
+  return selected
+}
+
+export function citations(evidence: Passage[]): Citation[] {
+  return evidence.map(passage => ({
+    id: passage.id, section: passage.section, excerpt: passage.text, source: documents[passage.sourceId],
+  }))
+}
+
+export function formulaPassages(id: string) {
+  return passages.filter(passage => passage.sourceId === 'formula:' + id)
+}
+
+export function sourceContext(inputContext: TutorContext | undefined, evidence: Passage[]) {
+  const normalized = normalizeContext(inputContext)
+  const selected = normalized?.component ? passages.find(passage =>
+    passage.component === normalized.component && passage.lessons.includes(normalized.lesson.id)) : undefined
+  const primary = normalized?.lesson ?? contexts[evidence[0]?.lessons[0]]
+  const related = [...new Set([primary?.id, ...evidence.flatMap(passage => passage.lessons)])]
+    .filter((id): id is string => !!id).map(id => contexts[id]).slice(0, 3)
+  const resources: Resource[] = related.map(({ title, path, level }) => ({
+    title, url: path, kind: level === '3D lesson' ? '3D equipment lesson' : 'Scientific simulation',
+  }))
+  for (const item of related) resources.push(...item.labs)
+  if (primary?.formula) resources.push({ title: 'Explore the formula', url: primary.path + '#formula-explorer', kind: 'Formula explorer' })
+  if (related.some(item => item.calculator)) resources.push({ title: 'EE calculators', url: '/calculators', kind: 'Calculator' })
+  for (const passage of evidence.filter(item => item.kind === 'glossary').slice(0, 2)) {
+    resources.push({ title: passage.section, url: documents[passage.sourceId].url, kind: 'Glossary' })
+  }
+  if (!resources.length) resources.push({ title: 'Electrical engineering glossary', url: '/glossary', kind: 'Glossary' })
+  return {
+    resources: [...new Map(resources.map(resource => [resource.url, resource])).values()].slice(0, 10),
+    references: (primary?.references ?? []).slice(0, 3).map(id => documents[id]),
+    context: normalized ? {
+      title: normalized.lesson.title,
+      component: selected?.section,
+      controls: normalized.controls,
+    } : undefined,
+  }
+}
+
+export const publicationStats = {
+  lessons: Object.keys(contexts).length, passages: passages.length, sources: Object.keys(documents).length,
+}

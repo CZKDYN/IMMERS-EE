@@ -1,0 +1,16 @@
+{
+  // Example for local dev or an owner-approved separate preview service.
+  "name": "immers-ee-tutor-local",
+  "compatibility_date": "2025-04-01",
+  "main": "./worker/index.ts",
+  "assets": {
+    "directory": "./dist/",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/ai/*"]
+  },
+  "vars": { "AI_TUTOR_MODE": "local" },
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "AI_TUTOR_QUOTA", "class_name": "TutorQuota" }] },
+  "migrations": [{ "tag": "v1-tutor-quota", "new_sqlite_classes": ["TutorQuota"] }]
+}

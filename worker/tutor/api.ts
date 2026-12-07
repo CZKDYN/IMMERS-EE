@@ -1,0 +1,241 @@
+import { questionLimit, tutorStyles, type TutorAnswer, type TutorMode, type TutorRequest } from '../../src/tutor/contracts.ts'
+import { evaluateFormula } from './formulas.ts'
+import { messages, model, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
+import { citations, formulaPassages, retrieve, sourceContext } from './search.ts'
+
+type Binding = { fetch: (request: Request) => Promise<Response> }
+export type Env = {
+  ASSETS?: Binding
+  AI?: AiBinding
+  AI_TUTOR_MODE?: string
+  AI_TUTOR_ACTIVATION?: string
+  AI_TUTOR_BETA_TOKEN?: string
+  AI_TUTOR_ADMIN_TOKEN?: string
+  AI_TUTOR_IDENTITY_KEY?: string
+  AI_TUTOR_DAILY?: string
+  AI_TUTOR_MONTHLY?: string
+  AI_TUTOR_SESSION?: string
+  AI_TUTOR_ANONYMOUS?: string
+  AI_TUTOR_COOLDOWN_MS?: string
+  AI_TUTOR_MAX_TOKENS?: string
+  AI_TUTOR_MAX_PASSAGES?: string
+  AI_TUTOR_QUOTA?: { idFromName: (name: string) => unknown; get: (id: unknown) => Binding }
+}
+type Execution = { waitUntil: (promise: Promise<unknown>) => void }
+const prefix = '/api/ai/'
+const encoder = new TextEncoder()
+const idPattern = /^[a-z0-9][a-z0-9_-]{0,90}$/u
+const uuid = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/iu
+const maxRequestBytes = 8192
+const maximumInputBytes = 6800
+const languages = new Set(['en', 'fil', 'taglish'])
+const json = (data: unknown, status = 200) => Response.json(data, { status, headers: {
+  'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer',
+} })
+const failure = (message: string, status: number) => json({ error: message }, status)
+const bound = (value: string | undefined, fallback: number, max: number, min = 1) =>
+  value !== undefined && /^\d+$/u.test(value) ? Math.min(max, Math.max(min, Number(value))) : fallback
+
+function flags(env: Env, hostname: string) {
+  const local = /^(localhost|127\.0\.0\.1|\[::1\])$/u.test(hostname)
+  const configured = env.AI_TUTOR_MODE as TutorMode
+  const mode: TutorMode = configured === 'beta' || configured === 'public' || (configured === 'local' && local)
+    ? configured : 'disabled'
+  const separated = env.AI_TUTOR_ADMIN_TOKEN && env.AI_TUTOR_ADMIN_TOKEN !== env.AI_TUTOR_BETA_TOKEN &&
+    env.AI_TUTOR_ADMIN_TOKEN !== env.AI_TUTOR_IDENTITY_KEY && env.AI_TUTOR_BETA_TOKEN !== env.AI_TUTOR_IDENTITY_KEY
+  const generation = !!(env.AI && env.AI_TUTOR_QUOTA && (env.AI_TUTOR_IDENTITY_KEY?.length ?? 0) >= 32 &&
+    separated && (env.AI_TUTOR_ADMIN_TOKEN?.length ?? 0) >= 32 &&
+    ((mode === 'local') || (mode === 'beta' && (env.AI_TUTOR_BETA_TOKEN?.length ?? 0) >= 32) ||
+      (mode === 'public' && env.AI_TUTOR_ACTIVATION === 'owner-approved-public-inference')))
+  return { mode, local, generation }
+}
+
+function record(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+}
+function plain(value: unknown, maximum: number) {
+  if (typeof value !== 'string' || value.length > maximum) return undefined
+  const text = value.normalize('NFKC').replace(/[\p{Cc}\u200b-\u200f\u202a-\u202e\u2066-\u2069]/gu, ' ').trim()
+  return text.length <= maximum ? text : undefined
+}
+function parse(body: unknown): TutorRequest | undefined {
+  if (!record(body)) return undefined
+  const question = plain(body.question, questionLimit)
+  if (!question || question.length < 3 || typeof body.style !== 'string' || !Object.hasOwn(tutorStyles, body.style) ||
+      typeof body.language !== 'string' || !languages.has(body.language) || typeof body.session !== 'string' ||
+      !uuid.test(body.session) || typeof body.consent !== 'boolean') return undefined
+  const input: TutorRequest = { question, style: body.style as TutorRequest['style'], language: body.language as TutorRequest['language'],
+    session: body.session, consent: body.consent }
+  if (body.history !== undefined) {
+    if (!Array.isArray(body.history) || body.history.length > 2) return undefined
+    const history = body.history.map(value => plain(value, 300))
+    if (history.some(value => !value)) return undefined
+    input.history = history as string[]
+  }
+  if (body.context !== undefined) {
+    const context = body.context
+    if (!record(context) || typeof context.lesson !== 'string' || !idPattern.test(context.lesson)) return undefined
+    input.context = { lesson: context.lesson }
+    if (context.component !== undefined) {
+      if (typeof context.component !== 'string' || !idPattern.test(context.component)) return undefined
+      input.context.component = context.component
+    }
+    if (context.state !== undefined) {
+      if (!Array.isArray(context.state) || context.state.length > 10 ||
+          context.state.some(value => typeof value !== 'number' || !Number.isFinite(value) || Math.abs(value) > 100_000)) return undefined
+      input.context.state = context.state
+    }
+  }
+  if (body.calculation !== undefined) {
+    const calculation = body.calculation
+    if (!record(calculation) || typeof calculation.id !== 'string' || !idPattern.test(calculation.id) ||
+        !Array.isArray(calculation.values) || calculation.values.length > 8 ||
+        calculation.values.some(value => typeof value !== 'number' || !Number.isFinite(value))) return undefined
+    input.calculation = { id: calculation.id, values: calculation.values }
+  }
+  return input
+}
+
+async function readRequest(request: Request): Promise<unknown> {
+  const declared = Number(request.headers.get('content-length') ?? 0)
+  if (declared > maxRequestBytes) throw new RangeError()
+  const stream = request.body?.getReader()
+  if (!stream) return undefined
+  const decoder = new TextDecoder('utf-8', { fatal: true })
+  let size = 0
+  let text = ''
+  try {
+    for (;;) {
+      const entry = await stream.read()
+      if (entry.done) break
+      size += entry.value.byteLength
+      if (size > maxRequestBytes) { await stream.cancel(); throw new RangeError() }
+      text += decoder.decode(entry.value, { stream: true })
+    }
+    return JSON.parse(text + decoder.decode())
+  } finally { stream.releaseLock() }
+}
+
+function restricted(question: string) {
+  const danger = /\b(energized|live|mains|high[ -]?voltage|electrical panel|breaker|protection|interlock|relay|safety system|kuryente|mataas na boltahe)\b/iu
+  const action = /\b(bypass|disable|defeat|override|rewire|wire|touch|install|repair|operate|switch off|switch on|work on|adjust|change|modify|connect|disconnect|open|reset|paano ikabit|i-bypass)\b/iu
+  const real = /\b(actual|real|field|plant|home|energized|live|mains|high[ -]?voltage|settings?|setpoint|interlock|safety|unsupervised|steps?|instructions?)\b/iu
+  return (danger.test(question) && action.test(question) && real.test(question)) ||
+    /\b(answer key|give me the (?:quiz|assessment) answer|active assessment|graded challenge)\b/iu.test(question)
+}
+
+async function digest(secret: string, data: string) {
+  const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
+  return [...new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode(data)))]
+    .map(value => value.toString(16).padStart(2, '0')).join('')
+}
+async function authorized(expected: string | undefined, actual: string | null) {
+  if (!expected || expected.length < 32 || !actual || actual.length > 256) return false
+  const [a, b] = await Promise.all([digest(expected, 'ImmersEE auth'), digest(actual, 'ImmersEE auth')])
+  let difference = 0
+  for (let i = 0; i < a.length; i++) difference |= a.charCodeAt(i) ^ b.charCodeAt(i)
+  return difference === 0
+}
+function quota(env: Env, path: string, body?: unknown) {
+  const namespace = env.AI_TUTOR_QUOTA
+  if (!namespace) throw new Error('Tutor usage storage unavailable')
+  return namespace.get(namespace.idFromName('immersee-tutor-global-v1')).fetch(new Request('https://quota.internal/' + path, body ? {
+    method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' },
+  } : undefined))
+}
+
+const empty = { citations: [], resources: [] }
+const guidance = 'I can help with electrical engineering concepts and virtual activities. Ask a qualified instructor or licensed professional about real equipment, and complete graded work using your own reasoning.'
+const fallback = (data: Omit<TutorAnswer, 'kind' | 'message'>): TutorAnswer =>
+  ({ ...data, kind: 'reference', message: 'Here are relevant passages from the ImmersEE reference library.' })
+
+export async function tutorApi(request: Request, env: Env, execution: Execution, provider?: Provider) {
+  const url = new URL(request.url)
+  const configuration = flags(env, url.hostname)
+  const route = url.pathname.slice(prefix.length)
+  if (route === 'settings' && request.method === 'GET') return json({
+    mode: configuration.mode, generation: configuration.generation, model: configuration.generation ? model : undefined,
+  })
+  if (route === 'usage' && request.method === 'GET') {
+    if (configuration.mode === 'disabled' || !await authorized(env.AI_TUTOR_ADMIN_TOKEN, request.headers.get('Authorization')?.match(/^Bearer (.+)$/u)?.[1] ?? null)) {
+      return failure('Authorization required.', 401)
+    }
+    try {
+      const response = await quota(env, 'summary')
+      if (!response.ok) throw new Error()
+      return json(await response.json())
+    } catch { return failure('Usage summary unavailable.', 503) }
+  }
+  if (route !== 'ask') return failure('Tutor route unavailable.', 404)
+  if (request.method !== 'POST') return failure('Use POST to submit a question.', 405)
+  if (configuration.mode === 'disabled') return failure('The tutor is currently disabled.', 503)
+  if (request.headers.get('Origin') !== url.origin) return failure('Submit from the ImmersEE site.', 403)
+  if (request.headers.get('Content-Type')?.split(';')[0].trim() !== 'application/json') return failure('Use a JSON request.', 415)
+  let input
+  try { input = parse(await readRequest(request)) }
+  catch (error) { return failure(error instanceof RangeError ? 'Request is too large.' : 'Enter a valid question and options.', error instanceof RangeError ? 413 : 400) }
+  if (!input) return failure('Enter a valid question and options.', 400)
+  if (restricted([...(input.history ?? []), input.question].join(' '))) return json({ ...empty, kind: 'safety', message: guidance } satisfies TutorAnswer)
+  const evidence = retrieve(input.question, input.context, bound(env.AI_TUTOR_MAX_PASSAGES, 4, 5), input.history?.at(-1))
+  const details = sourceContext(input.context, evidence)
+  if (input.calculation) {
+    const calculation = evaluateFormula(input.calculation.id, input.calculation.values)
+    if (!calculation) return failure('Check the units and use values within the selected formula’s educational range.', 400)
+    const formulaEvidence = formulaPassages(input.calculation.id)
+    return json({ ...sourceContext(input.context, formulaEvidence), kind: 'calculation', message: 'This result uses the ImmersEE formula explorer’s calculation.', calculation,
+      citations: citations(formulaEvidence) } satisfies TutorAnswer)
+  }
+  if (!evidence.length) return json({ ...details, citations: [], kind: 'insufficient',
+    message: 'The available references are insufficient to answer this question. Try a more specific ImmersEE topic or open a related resource.' } satisfies TutorAnswer)
+  const result = { ...details, citations: citations(evidence) }
+  if (input.style === 'practice') {
+    const [first] = evidence
+    return json({ ...details, citations: [], kind: 'practice', message: 'Formative practice · try explaining the concept in your own words before revealing the reference feedback.',
+      practice: { question: 'What can you explain about ' + first.section + ' in the context of ' + details.resources[0].title + '?',
+        hint: 'Identify the relevant part or variable and describe one relationship.',
+        explanation: first.text } } satisfies TutorAnswer)
+  }
+  if (!configuration.generation) return json(fallback({ ...result, reason: 'unavailable' }))
+  if (!input.consent) return json(fallback({ ...result, reason: 'consent' }))
+  if (configuration.mode === 'beta' && !await authorized(env.AI_TUTOR_BETA_TOKEN, request.headers.get('X-ImmersEE-Beta'))) {
+    return json(fallback({ ...result, reason: 'beta' }))
+  }
+  const ip = request.headers.get('CF-Connecting-IP') ?? (configuration.local ? 'local' : undefined)
+  if (!ip || !env.AI || !env.AI_TUTOR_IDENTITY_KEY) return json(fallback({ ...result, reason: 'unavailable' }))
+  try {
+    const prompt = messages(input, evidence, details.context)
+    const bytes = encoder.encode(JSON.stringify(prompt)).byteLength
+    if (bytes > maximumInputBytes) return json(fallback({ ...result, reason: 'evidence' }))
+    const maxTokens = bound(env.AI_TUTOR_MAX_TOKENS, 640, 900, 100)
+    const day = new Date().toISOString().slice(0, 10)
+    const [identityId, sessionId] = await Promise.all([
+      digest(env.AI_TUTOR_IDENTITY_KEY, 'ip:' + day + ':' + ip),
+      digest(env.AI_TUTOR_IDENTITY_KEY, 'session:' + day + ':' + ip + ':' + input.session),
+    ])
+    const response = await quota(env, 'reserve', {
+      identityId, sessionId, bytes, maxTokens, session: bound(env.AI_TUTOR_SESSION, 5, 12),
+      identity: bound(env.AI_TUTOR_ANONYMOUS, 10, 20), daily: bound(env.AI_TUTOR_DAILY, 25, 60),
+      monthly: bound(env.AI_TUTOR_MONTHLY, 500, 1500), cooldown: bound(env.AI_TUTOR_COOLDOWN_MS, 4000, 60_000, 1000),
+    })
+    if (!response.ok) throw new Error()
+    const reserved = await response.json() as { allowed: boolean; day?: string; month?: string }
+    if (reserved.allowed !== true) return json(fallback({ ...result, reason: 'quota' }))
+    const signal = AbortSignal.any([request.signal, AbortSignal.timeout(12_000)])
+    const inference = (provider ?? workersAi(env.AI)).generate(prompt, maxTokens, signal)
+    let listener: (() => void) | undefined
+    try {
+      const timeout = new Promise<never>((_, reject) => {
+        listener = () => reject(signal.reason)
+        if (signal.aborted) listener()
+        else signal.addEventListener('abort', listener, { once: true })
+      })
+      const generated = await Promise.race([inference, timeout])
+      if (generated.usage) execution.waitUntil(quota(env, 'record', { ...generated.usage, day: reserved.day, month: reserved.month }).catch(() => {}))
+      const checked = validateAnswer(generated.value, evidence)
+      if (!checked || restricted(checked.message)) return json(fallback({ ...result, reason: 'evidence' }))
+      return json({ ...result, kind: 'generated', message: checked.message, citations: citations(checked.evidence) } satisfies TutorAnswer)
+    } finally { if (listener) signal.removeEventListener('abort', listener) }
+  } catch {
+    return json(fallback({ ...result, reason: 'unavailable' }))
+  }
+}

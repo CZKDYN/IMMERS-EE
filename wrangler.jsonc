@@ -1,9 +1,13 @@
 {
   "name": "immers-ee",
   "compatibility_date": "2025-04-01",
+  "main": "./worker/index.ts",
   "assets": {
     "directory": "./dist/",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/ai/*"]
   },
+  "vars": { "AI_TUTOR_MODE": "disabled" },
   "previews": {}
 }
