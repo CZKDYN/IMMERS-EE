@@ -27,3 +27,9 @@ Supported formats are unencrypted text-based PDF (up to 200 pages), UTF-8 TXT an
 Required metadata fields are `id`, `title`, `author`, `version`, `authorization`, `permissionNote` and `categories`. Optional fields include edition, year, chapter, section, HTTPS URL and the verified printed-page mapping. Authorization values are `original`, `public-domain`, `licensed` or `explicit-permission`. Record evidence demonstrating permission for the intended processing and audience. Never move private originals, extracted pages or the local index into `public/` or the repository. Publishing any additional rights-cleared material requires a distinct review and corpus change.
 
 The local delivery includes synthetic PDF and Markdown intake examples. They demonstrate duplicate detection, page mapping, an OCR-required result, review, approval, index rebuilding, search and retirement.
+
+## Phase 7.3 reference inventory
+
+The public corpus remains at 743 passages across 40 lessons. The index contains 492 equipment-component passages, 159 lesson passages, 33 simulation passages, 20 laboratory passages, 30 glossary definitions and nine formula excerpts. Its 145 source records include 118 indexed sources and 27 bibliography-only entries. The latter stay separate from the answer's supporting excerpts.
+
+Verified evidence pairings connect existing topics within the five active categories. The Rotor Core entry supports its flux and cage functions but does not establish the design rationale for its laminations. More material-property explanations, comparisons, examples and Filipino and Taglish translations need reviewed sources. The existing local intake accepts authorized PDF, TXT and Markdown records. No external book text or private documents were added to the public index.

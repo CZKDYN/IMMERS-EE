@@ -1,3 +1,11 @@
+# ImmersEE Phase 7.3 · Academic Tutor workspace
+
+Development preview. The Tutor adds a resizable workspace, Chat and Sources tabs, compact settings and history, and keyboard citation navigation. Reference answers can pair an approved answer with cited theory. Simple, Standard and Detailed modes preserve the learner's preference. The existing lessons, simulations, labs, model assets and browser-local progress remain part of the Version 1.0 experience. Production inference stays disabled.
+
+
+
+The matched 69-question evaluation records the supported answers, evidence coverage, cost and timing results. Browser checks cover Chat and Sources at seven widths, mobile composer focus, ten-turn scrolling, captured context and source navigation. [Evaluation report](AI_EVALUATION_REPORT.md#phase-73-workspace-evaluation)
+
 # ImmersEE Phase 7.2 · Tutor refinement
 
 Pending release approval. The embedded Tutor leads with a concise answer when the approved material supports one. Inline citations open the matching source cards. The existing detailed response style shows fuller excerpts. Public production and preview configurations remain reference-only.

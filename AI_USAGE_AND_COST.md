@@ -61,3 +61,7 @@ December 7, 2026. The refinement held the model constant and asked it for eviden
 | List-price equivalent before Free allowance | USD 0.00154 | USD 0.00105 |
 
 The retest included an additional instruction-handling control. One timed-out request had no reported token counts or measured binding duration. Its usage is excluded from the estimate. The ten measured retest calls averaged 44.7 reported output tokens versus 217.2 in the ten original records, a useful indicator for the shorter response format. The twelfth request returned reference search with zero additional admissions. The production configuration continues to disable inference. [Cloudflare pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+
+## Phase 7.3 operating cost
+
+Curated and multi-passage reference answers use the existing Worker and make zero provider calls. Numeric examples use the shared deterministic calculations. The restricted evaluator remains optional and unchanged. This implementation retains fixture-only provider testing, the existing per-session, identity, cooldown, daily and monthly ceilings, and the free-first activation procedure. The published allowance is account-wide. Account eligibility and available capacity require a dashboard check before a separately authorized live run. [Cloudflare pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) · [GPT-OSS-20B model](https://developers.cloudflare.com/workers-ai/models/gpt-oss-20b/)

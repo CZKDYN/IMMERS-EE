@@ -15,7 +15,8 @@ const capture = async (page, file) => {
 const pane = page => page.locator('#embedded-tutor')
 const prompt = page => pane(page).getByRole('textbox', { name: 'Your question' })
 const answer = (page, name = 'Answer from this lesson') => pane(page).getByRole('article', { name }).last()
-const settings = page => pane(page).getByText('Conversation and response settings', { exact: true })
+const settings = page => pane(page).locator('summary[aria-label="Conversation and response settings"]')
+const history = page => pane(page).locator('summary[aria-label="Conversation history"]')
 const overflow = async page => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), page.url())
 async function send(page, question, label = 'Send') {
   if (question) await prompt(page).fill(question)
@@ -68,12 +69,15 @@ try {
   assert.equal(posts[0].context.component, 'magnetic_core')
   assert.equal(posts[0].context.pose, 'cutaway')
   assert.equal(posts[0].consent, false)
-  const source = answer(page).locator('.tutor-source-card').first()
-  if (await source.getAttribute('open') === null) await source.locator('summary').click()
-  assert.match(await source.getByRole('link').getAttribute('href'), /\/learn\/three-phase-transformer/)
   await answer(page).getByRole('button', { name: 'Copy response' }).click()
   assert.match(await page.evaluate(() => navigator.clipboard.readText()), /core/iu)
-  await source.locator('summary').click()
+  await answer(page).getByRole('button', { name: 'Show source 1' }).press('Enter')
+  const source = pane(page).getByRole('tabpanel', { name: 'Sources' }).locator('.tutor-source-card').first()
+  await source.waitFor()
+  assert.match(await source.getByRole('link').getAttribute('href'), /\/learn\/three-phase-transformer/)
+  assert.ok(await source.evaluate(element => document.activeElement === element))
+  await capture(page, 'desktop-sources')
+  await pane(page).getByRole('tab', { name: 'Chat' }).click()
   await pane(page).locator('.tutor-thread > li').last().evaluate(turn => {
     const scroll = turn.closest('.embedded-scroll')
     scroll.scrollTop += turn.getBoundingClientRect().top - scroll.getBoundingClientRect().top
@@ -132,9 +136,9 @@ try {
   await capture(page, 'desktop-laboratory')
   await page.goto(site + '/learn/three-phase-transformer')
   await answer(page).waitFor()
-  await settings(page).click()
-  await pane(page).getByRole('button', { name: 'New conversation' }).click()
+  await pane(page).locator('.workspace-tools > button').click()
   assert.equal(await answer(page).count(), 0)
+  await history(page).click()
   await pane(page).getByLabel('Open recent conversation').selectOption({ index: 1 })
   await answer(page).waitFor()
   await pane(page).getByRole('button', { name: 'Clear conversation history' }).click()
@@ -167,7 +171,7 @@ try {
     assert.ok(bounds.y + bounds.height <= height + 1)
     await overflow(touch)
     await capture(touch, name + '-drawer')
-    const conversation = pane(touch).locator('.embedded-scroll')
+    const conversation = pane(touch).getByRole('tabpanel', { name: 'Chat' })
     await send(touch, 'Explain the operating principle for this lesson.')
     await pane(touch).getByRole('article', { name: 'Answer from this lesson' }).nth(1).waitFor()
     assert.ok(await conversation.evaluate(box => {
@@ -210,7 +214,7 @@ try {
       await prompt(keyboard).press('Control+Enter')
       await answer(keyboard).getByText(/Line current = 0\.5 pu/u).waitFor()
       assert.equal(submitted, 1)
-      await settings(keyboard).click()
+      await history(keyboard).click()
       const clear = pane(keyboard).getByRole('button', { name: 'Clear conversation history' })
       await clear.press('Enter')
       const confirmation = pane(keyboard).getByRole('dialog', { name: 'Clear conversation history?' })
@@ -220,6 +224,8 @@ try {
       await confirmation.waitFor({ state: 'hidden' })
       assert.ok(await pane(keyboard).isVisible())
       assert.ok(await clear.evaluate(button => document.activeElement === button))
+      await keyboard.keyboard.press('Escape')
+      assert.ok(await pane(keyboard).isVisible())
       await keyboard.keyboard.press('Escape')
       await pane(keyboard).waitFor({ state: 'hidden' })
       await launcher.waitFor()
@@ -265,6 +271,7 @@ try {
     await compactPhone.getByRole('button', { name: 'Ask ImmersEE', exact: true }).tap()
     await settings(compactPhone).click()
     await pane(compactPhone).getByLabel('Explanation style').selectOption('formula')
+    await settings(compactPhone).click()
     await prompt(compactPhone).fill('Explain what the current transmission settings show. '.repeat(12).slice(0, 590))
     const submit = pane(compactPhone).getByRole('button', { name: 'Send', exact: true })
     assert.ok(await submit.evaluate(button => {
@@ -272,7 +279,7 @@ try {
       return box.bottom <= innerHeight && button.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))
     }))
     await pane(compactPhone).getByRole('button', { name: 'Calculate example' }).tap()
-    await answer(compactPhone, 'Calculated example').locator('.tutor-source-card').first().waitFor()
+    await answer(compactPhone, 'Calculated example').getByRole('button', { name: /Supporting sources/ }).waitFor()
     await overflow(compactPhone)
   } finally { await compactPhone.close() }
   console.log('Formula tools remain usable and Send reachable with a long draft at 320 × 568')
@@ -298,14 +305,14 @@ try {
     assert.equal(await audit.locator('[data-tutor-module]').getAttribute('data-tutor-module'), lesson.id)
     assert.equal(postsObserved, expectedPosts)
     await send(audit, 'Explain the operating principle for this lesson.')
-    await answer(audit).locator('.tutor-source-card').first().waitFor()
+    await answer(audit).getByRole('button', { name: /Supporting sources/ }).waitFor()
     expectedPosts++
     if (lesson.formula) {
       const formula = await openFormula(audit)
       formulaIds.add(await formula.getAttribute('data-formula'))
       await formula.getByRole('button', { name: 'Ask ImmersEE about this formula' }).click()
       await send(audit, undefined, 'Calculate and explain')
-      await answer(audit, 'Calculated example').locator('.tutor-source-card').first().waitFor()
+      await answer(audit, 'Calculated example').getByRole('button', { name: /Supporting sources/ }).waitFor()
       expectedPosts++
     }
   }
@@ -315,7 +322,7 @@ try {
     await pane(audit).getByText('Laboratory step', { exact: true }).waitFor()
     assert.equal(postsObserved, expectedPosts)
     await send(audit, 'Give me a conceptual hint for this laboratory step.')
-    await answer(audit).locator('.tutor-source-card').first().waitFor()
+    await answer(audit).getByRole('button', { name: /Supporting sources/ }).waitFor()
     expectedPosts++
   }
   assert.equal(lessons.length, 40)
