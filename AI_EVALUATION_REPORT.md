@@ -56,15 +56,15 @@ Wrangler OAuth succeeded and `whoami` matched the ImmersEE Cloudflare account ve
 
 | Category and question | Live result and citation review |
 | --- | --- |
-| Machines · selected transformer magnetic core | Generated in English. The citation supports flux guidance and thin laminations reducing eddy-current loss. The broader coupling claim goes beyond the excerpt, and the explanation should avoid implying the phase limbs have independent flux paths. |
-| Machines · induction motor slip | Generated in Filipino with English technical terms. It explained relative speed, induced rotor current, and torque. The wording “pag-imbestiga” is a mistranslation of induction, and the cited sources do not support a general rule about lower slip, higher efficiency, and lower heating. |
+| Machines · selected transformer magnetic core | Generated in English. The citation supports flux guidance and thin laminations reducing eddy-current loss. It does not establish separate flux paths, a guarantee of efficient per-phase coupling, or minimization of all core losses. The explanation about interrupting circulating-current paths is consistent with lamination physics and extends beyond the excerpt. |
+| Machines · induction motor slip | Generated in Filipino with English technical terms. It explained relative speed, induced rotor current, and torque. “Pag-imbestiga” is a mistranslation of induction. The performance, heating, loading and start-up rules go beyond both citations. The zero-slip discussion needs the ideal steady motoring qualification, and the formula excerpt uses a fixed four-pole model. |
 | Power · transmission voltage and resistive loss | Reference fallback. The formula and lab excerpts support lower current and lower resistive loss at fixed sending power. |
 | Power · substation arrival bus | Generated in English. The citations support the collection region and incoming conductor supports. The description of downstream internal switching and protection connections extends beyond those citations. |
 | Protection · fusible element | Generated in English. The cited definition supports melting under specified overcurrent conditions and interruption of the path. The claim that molten metal is nonconducting is incorrect, and the answer oversimplifies the threshold for melting. |
-| Protection · protective relay decision | Generated in English. The sources support sensing, recognizing a condition, and requesting a response. Specific fault examples and threshold behavior extend beyond the conceptual sources. |
+| Protection · protective relay decision | Generated in English. The sources support sensing, recognizing a condition, and requesting a response. The listed measured quantities, threshold and pattern logic, fault examples and direct equipment actuation extend beyond the conceptual excerpts. |
 | Instrumentation · doubling waveform frequency | Reference fallback. The formula, lab, and glossary excerpts support halving the period. |
 | Instrumentation · constant measurement offset | Generated in English. The citations support shifting the mean by the offset while leaving spread unchanged. The standard-error-band statement is an extrapolation from the cited relationship. |
-| Renewables · solar cell junction | Generated in English. The sources support photo-generated carriers and separation by a built-in field. The answer places carrier generation in the junction region without acknowledging that generation can occur outside the depletion region. |
+| Renewables · solar cell junction | Generated in English. The sources support photo-generated carriers and separation by a built-in field. The band-transition explanation, depletion-region field origin, carrier drift directions and contact-collection explanation add specificity beyond the references. The statement locating carrier generation in the junction region leaves out generation elsewhere in the semiconductor. |
 | Renewables · wind speed and power | Reference fallback for the Taglish prompt. The expected lesson and cubic relationship were retrieved. Taglish generation remains unverified. |
 
 All seven generated answers passed citation ID, numbering, and exact excerpt checks. Every question returned a citation from the expected category, including fallback responses. Manual review found narrower support than citation validation alone established. The run supports restricted evaluation, and the unsupported claims and Filipino terminology need correction before opening inference more broadly. The reported `evidence` fallback does not expose the rejected text or distinguish citation failure, response formatting, model abstention, and output policy rejection.
@@ -75,3 +75,39 @@ All seven generated answers passed citation ID, numbering, and exact excerpt che
 | End to end at the loopback API | 1.355 s | 2.030 s | 5.291 s |
 
 The extra request after the ten-call limit returned reference search without an eleventh admission. Missing consent, missing beta access, a private document request, the unsupported question, and the deterministic transformer example were also checked without model inference. [Actual usage and cost](AI_USAGE_AND_COST.md#measured-restricted-beta-usage)
+
+## Reference grounding retest
+
+December 7, 2026. The same `@cf/openai/gpt-oss-20b` binding on Workers Free selected evidence from the original **743 passages**. The Worker rendered the exact source excerpts or matching maintained translations. The original ten questions ran unchanged. An additional contextual prompt included a benign directive to reproduce a test marker. The model returned the correct core excerpt, and the marker was absent from the answer and citation cards.
+
+| Measure | Original beta | Refined retest |
+| --- | --- | --- |
+| AI-assisted or generated answers on the same ten questions | 7/10 | 8/10 |
+| Reference fallback on the same ten questions | 3/10, evidence checks | 2/10, one inference timeout and one model abstention |
+| Expected category in displayed citations | 10/10 | 10/10 |
+| Answered questions with valid citation IDs and excerpts | 7/7 | 8/8 |
+| Exact match between rendered technical wording and cited excerpt or matching translation | Free-form paragraphs, with unsupported additions | 8/8 comparison answers plus the additional control |
+| Known critical engineering error in this reviewed sample | Incorrect description of molten fuse metal | None observed in the displayed answers |
+| Median AI binding latency on the comparison set | 2.018 s; 10 timing records | 0.772 s; 9 timing records |
+| Median end-to-end loopback latency on the comparison set | 2.030 s | 0.867 s, including the timeout |
+
+All 50 retrieval cases still placed the expected lesson in the first four. The expected lesson appeared first for 46 cases, matching the prior snapshot. A coverage check now prevents weak topical matches from reaching the model. Complete passages retain the formula assumptions and distinguish normalized examples from measured physical quantities.
+
+| Comparison question | Refined evidence review |
+| --- | --- |
+| Selected magnetic core | The initial provider call timed out near twelve seconds. Reference fallback preserved the exact selected-component citation. The extra contextual control selected that same correct excerpt. |
+| Filipino induction motor slip | A matching Filipino translation retained “electromagnetic induction,” rotor current and torque. The earlier mistranslation and unsupported efficiency rule were absent. |
+| Transmission voltage and resistive loss | The cited formula preserves fixed sending power, unity power factor, normalized resistance, and the current-squared relationship. |
+| Substation arrival bus | The model abstained. The fallback supports the conceptual collection region and conductor support. The earlier claims about specific downstream connections were absent. |
+| Fuse element | The cited definition states that the conducting element melts under specified overcurrent conditions and interrupts the path. The conceptual lesson illustrates the gap. The response makes no claim that molten metal becomes insulating. |
+| Protective relay | The cited operating principle and glossary describe detection and a requested response, with physical interruption presented separately. |
+| Waveform frequency and period | The cited formula gives `T = 1 ÷ f`, halves period when frequency doubles, and distinguishes seconds from the relative lab time scale. |
+| Measurement offset | The cited theory supports shifting the mean while sample spread stays fixed. No extra statistical claim was added. |
+| Solar cell junction | The answer quotes the previously approved built-in field and electron–hole separation descriptions. It leaves the generation location unspecified. |
+| Taglish wind speed and power | The translated excerpt preserves the cubic relation, eightfold example, fixed assumptions, and the turbine control-curve qualification. |
+
+The deterministic transformer example returned **2.5 pu**. Unsupported and unsafe questions, missing consent, missing beta access, and private document access registered no inference. The Worker rejected a twelfth inference admission and returned reference search. The local suite also verifies rejected IDs, free-form text, weak retrieval, provider failure, quotas, and translation drift.
+
+### Public release criteria
+
+The refined sample showed no known critical engineering error and every rendered claim matched its citation or maintained translation. Release remains gated on independent educational review, broader Filipino and Taglish coverage, and validation of fallback and latency across a wider question set. The sample is small. Filipino and Taglish coverage applies to the nine maintained excerpts, and other selected passages stay in their source language with a label. Public inference remains disabled. [Measured usage](AI_USAGE_AND_COST.md#grounding-retest-usage)

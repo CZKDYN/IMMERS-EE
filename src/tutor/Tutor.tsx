@@ -16,7 +16,7 @@ const examples = [
   'How does a circuit breaker interrupt current?', 'How does wind speed affect power?',
 ]
 const headings: Record<TutorAnswer['kind'], string> = {
-  reference: 'Reference search', generated: 'AI-generated explanation', calculation: 'Calculated example',
+  reference: 'Reference search', generated: 'AI-assisted reference answer', calculation: 'Calculated example',
   practice: 'Formative practice', insufficient: 'Insufficient references', safety: 'Learning and safety guidance',
 }
 const reasons: Partial<Record<NonNullable<TutorAnswer['reason']>, string>> = {
@@ -24,7 +24,9 @@ const reasons: Partial<Record<NonNullable<TutorAnswer['reason']>, string>> = {
   unavailable: 'AI generation is unavailable. Reference search is available.',
   quota: 'The AI usage limit has been reached. You can keep using reference search.',
   beta: 'An authorized beta code is required for AI generation.',
-  evidence: 'An AI explanation could not be verified against the selected references.',
+  evidence: 'The model’s reference selection did not pass verification.',
+  'weak-match': 'These references are related, but they give limited support for this question.',
+  'insufficient-evidence': 'The selected sources do not provide enough detail for a direct answer.',
 }
 
 function sessionId() {
@@ -61,6 +63,8 @@ function Answer({ data, copy }: { data: TutorAnswer; copy: (value: string) => vo
       ].filter(Boolean).join('\n\n'))}><Copy size={15} aria-hidden="true" /> Copy response</button>
     </div>
     {data.reason && <p className="tutor-note">{reasons[data.reason]}</p>}
+    {data.translationCoverage !== undefined && data.translationCoverage < data.citations.length &&
+      <p className="tutor-note">Some passages are shown in the source language because a translation is unavailable.</p>}
     {data.context && <p className="tutor-note">{[data.context.title, data.context.component, ...(data.context.controls ?? [])].filter(Boolean).join(' · ')}</p>}
     <p className="tutor-response">{data.message}</p>
     {data.practice && <Practice data={data.practice} />}
@@ -261,7 +265,7 @@ export default function Tutor() {
         {context && <div className="tutor-context"><BookOpen size={18} aria-hidden="true" /><div>
           <strong>Lesson context</strong><p>{linked?.title ?? context.lesson}{context.component && ' · Selected equipment component'}</p>
         </div><Link to={'/learn/' + context.lesson}>Back to lesson</Link></div>}
-        <div className="tutor-disclosure"><strong>For learning and virtual practice.</strong> AI-generated answers can contain errors.
+        <div className="tutor-disclosure"><strong>For learning and virtual practice.</strong> AI selects passages from the reference library. Source selection can be incomplete.
           Check the cited passages and ask an instructor about material that needs verification. Keep names, contact information and private documents out of questions.</div>
         {!settings && !settingsError && <p role="status" className="tutor-empty">Checking tutor availability…</p>}
         {settingsError && <div className="tutor-empty" role="alert"><p>The tutor service is unreachable.</p>

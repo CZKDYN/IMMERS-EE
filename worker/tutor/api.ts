@@ -1,7 +1,7 @@
 import { questionLimit, tutorStyles, type TutorAnswer, type TutorMode, type TutorRequest } from '../../src/tutor/contracts.ts'
 import { evaluateFormula } from './formulas.ts'
-import { messages, model, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
-import { citations, formulaPassages, retrieve, sourceContext } from './search.ts'
+import { messages, model, renderAnswer, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
+import { citations, findEvidence, formulaPassages, sourceContext } from './search.ts'
 
 type Binding = { fetch: (request: Request) => Promise<Response> }
 export type Env = {
@@ -176,8 +176,6 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   catch (error) { return failure(error instanceof RangeError ? 'Request is too large.' : 'Enter a valid question and options.', error instanceof RangeError ? 413 : 400) }
   if (!input) return failure('Enter a valid question and options.', 400)
   if (restricted([...(input.history ?? []), input.question].join(' '))) return json({ ...empty, kind: 'safety', message: guidance } satisfies TutorAnswer)
-  const evidence = retrieve(input.question, input.context, bound(env.AI_TUTOR_MAX_PASSAGES, 4, 5), input.history?.at(-1))
-  const details = sourceContext(input.context, evidence)
   if (input.calculation) {
     const calculation = evaluateFormula(input.calculation.id, input.calculation.values)
     if (!calculation) return failure('Check the units and use values within the selected formula’s educational range.', 400)
@@ -185,6 +183,9 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
     return json({ ...sourceContext(input.context, formulaEvidence), kind: 'calculation', message: 'This result uses the ImmersEE formula explorer’s calculation.', calculation,
       citations: citations(formulaEvidence) } satisfies TutorAnswer)
   }
+  const { passages: evidence, strong } = findEvidence(input.question, input.context,
+    bound(env.AI_TUTOR_MAX_PASSAGES, 4, 5), input.history?.at(-1))
+  const details = sourceContext(input.context, evidence)
   if (!evidence.length) return json({ ...details, citations: [], kind: 'insufficient',
     message: 'The available references are insufficient to answer this question. Try a more specific ImmersEE topic or open a related resource.' } satisfies TutorAnswer)
   const result = { ...details, citations: citations(evidence) }
@@ -200,13 +201,16 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   if (configuration.mode === 'beta' && !await authorized(env.AI_TUTOR_BETA_TOKEN, request.headers.get('X-ImmersEE-Beta'))) {
     return json(fallback({ ...result, reason: 'beta' }))
   }
+  const answerEvidence = evidence.filter(passage =>
+    !['Learning objectives', 'Conceptual investigation', 'Objective'].includes(passage.section))
+  if (!strong || !answerEvidence.length) return json(fallback({ ...result, reason: 'weak-match' }))
   const ip = request.headers.get('CF-Connecting-IP') ?? (configuration.local ? 'local' : undefined)
   if (!ip || !env.AI || !env.AI_TUTOR_IDENTITY_KEY) return json(fallback({ ...result, reason: 'unavailable' }))
   try {
-    const prompt = messages(input, evidence, details.context)
+    const prompt = messages(input, answerEvidence, details.context)
     const bytes = encoder.encode(JSON.stringify(prompt)).byteLength
     if (bytes > maximumInputBytes) return json(fallback({ ...result, reason: 'evidence' }))
-    const maxTokens = bound(env.AI_TUTOR_MAX_TOKENS, 640, 900, 100)
+    const maxTokens = bound(env.AI_TUTOR_MAX_TOKENS, 384, 640, 100)
     const day = new Date().toISOString().slice(0, 10)
     const [identityId, sessionId] = await Promise.all([
       digest(env.AI_TUTOR_IDENTITY_KEY, 'ip:' + day + ':' + ip),
@@ -231,9 +235,13 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
       })
       const generated = await Promise.race([inference, timeout])
       if (generated.usage) execution.waitUntil(quota(env, 'record', { ...generated.usage, day: reserved.day, month: reserved.month }).catch(() => {}))
-      const checked = validateAnswer(generated.value, evidence)
-      if (!checked || restricted(checked.message)) return json(fallback({ ...result, reason: 'evidence' }))
-      return json({ ...result, kind: 'generated', message: checked.message, citations: citations(checked.evidence) } satisfies TutorAnswer)
+      const checked = validateAnswer(generated.value, answerEvidence)
+      if (checked === 'insufficient') return json(fallback({ ...result, reason: 'insufficient-evidence' }))
+      if (!checked) return json(fallback({ ...result, reason: 'evidence' }))
+      const answer = renderAnswer(checked, input.language)
+      if (restricted(answer.message)) return json(fallback({ ...result, reason: 'evidence' }))
+      return json({ ...sourceContext(input.context, checked), ...answer,
+        kind: 'generated', citations: citations(checked) } satisfies TutorAnswer)
     } finally { if (listener) signal.removeEventListener('abort', listener) }
   } catch {
     return json(fallback({ ...result, reason: 'unavailable' }))

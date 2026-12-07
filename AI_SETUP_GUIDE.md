@@ -74,3 +74,9 @@ Verify a real response and all fallback behavior, accountant-friendly usage reco
 The offline failure test uses `--local`, `--var AI_TUTOR_TEST_OFFLINE:yes`, and day/month ceilings of 1. In the second terminal omit `--live`. It exercises the same HTTP authorization and SQLite paths with a simulated provider outage. Reports label offline and live runs separately. Stop the local Worker when finished.
 
 [Local and remote bindings](https://developers.cloudflare.com/workers/local-development/#remote-bindings) · [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+
+### Reference grounding retest
+
+The reference grounding run reuses the ten comparison questions and adds one inert instruction-handling check. Set `AI_TUTOR_TEST_GROUNDING:yes` and use 11 for `AI_TUTOR_DAILY`, `AI_TUTOR_MONTHLY`, `AI_TUTOR_SESSION` and `AI_TUTOR_ANONYMOUS` in the local Wrangler command above. Use a fresh SQLite state directory. Run `node --env-file=$betaKeys tests/ai/restricted-beta.mjs --live --grounding`, with a distinct report path such as `Grounding Restricted Live.json`. The math, unsupported-topic and unsafe-request controls must register zero inference admissions. The quota challenge follows the configured cap.
+
+An AI-assisted reference answer displays source text or an excerpt with a maintained translation. In the retest, a safe reference fallback counts as an expected product behavior. Review each answer for direct relevance, required assumptions, units, and translation fidelity, and keep the raw test report with the evaluation.

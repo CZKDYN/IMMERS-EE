@@ -11,8 +11,9 @@ const vite = await createServer({ server: { middlewareMode: true, watch: null, w
 after(() => vite.close())
 const { tutorApi } = await vite.ssrLoadModule('/worker/tutor/api.ts')
 const { TutorQuota } = await vite.ssrLoadModule('/worker/tutor/quota.ts')
-const { retrieve, normalizeContext } = await vite.ssrLoadModule('/worker/tutor/search.ts')
-const { validateAnswer, messages, workersAi, model } = await vite.ssrLoadModule('/worker/tutor/provider.ts')
+const { retrieve, findEvidence, normalizeContext } = await vite.ssrLoadModule('/worker/tutor/search.ts')
+const { validateAnswer, renderAnswer, messages, workersAi, model } = await vite.ssrLoadModule('/worker/tutor/provider.ts')
+const { localizedPassages } = await vite.ssrLoadModule('/worker/tutor/localization.ts')
 const { evaluateFormula } = await vite.ssrLoadModule('/worker/tutor/formulas.ts')
 const { availableCurriculum } = await vite.ssrLoadModule('/src/courses/registry.ts')
 const corpus = JSON.parse(await readFile('worker/tutor/corpus.json', 'utf8'))
@@ -135,15 +136,44 @@ test('origin, size, MIME, mode, admin and private document routes enforce bounda
   assert.equal((await remote.json()).mode, 'disabled')
 })
 
-test('citation validator rejects unknown, omitted and invented source details', () => {
+test('model output can select exact references and cannot add technical claims', () => {
   const evidence = retrieve(base.question)
-  const output = text => ({ status: 'answered', paragraphs: [{ text, citations: [evidence[0].id] }] })
-  assert.equal(validateAnswer(output('The rotor moves more slowly than the rotating field.'), evidence).evidence[0], evidence[0])
-  assert.equal(validateAnswer({ status: 'answered', paragraphs: [{ text: 'Fictional reference.', citations: ['fictional:source'] }] }, evidence), undefined)
-  assert.equal(validateAnswer({ status: 'answered', paragraphs: [{ text: 'Missing reference.', citations: [] }] }, evidence), undefined)
-  assert.equal(validateAnswer(output('See page 999.'), evidence), undefined)
-  assert.equal(validateAnswer(output('See https://fiction.invalid.'), evidence), undefined)
+  const selected = validateAnswer({ status: 'answered', evidence: ['E1'] }, evidence)
+  assert.deepEqual(selected, [evidence[0]])
+  assert.equal(renderAnswer(selected, 'en').message, evidence[0].text + ' [1]')
+  assert.equal(validateAnswer({ status: 'answered', evidence: ['E1'], text: 'Additional unsupported claim.' }, evidence), undefined)
+  assert.equal(validateAnswer({ status: 'answered', evidence: ['E99'] }, evidence), undefined)
+  assert.equal(validateAnswer({ status: 'answered', evidence: ['E1', 'E1'] }, evidence), undefined)
+  assert.equal(validateAnswer({ status: 'answered', evidence: [] }, evidence), undefined)
+  assert.equal(validateAnswer({ status: 'insufficient' }, evidence), 'insufficient')
   assert.equal(validateAnswer('not JSON', evidence), undefined)
+})
+
+test('fuse grounding preserves physical interruption and discards free-form claims', () => {
+  const evidence = findEvidence('What happens to the fusible element in a fuse?')
+  assert.ok(evidence.strong)
+  assert.ok(evidence.passages.some(item => item.lessons.includes('fuses') && /melt/u.test(item.text) && /interrupt|gap/u.test(item.text)))
+  const response = { status: 'answered', evidence: ['E1'], text: 'Molten fuse metal becomes a nonconducting material.' }
+  assert.equal(validateAnswer(response, evidence.passages), undefined)
+  assert.equal(findEvidence('Fuse and medieval Icelandic sagas, cuisine, and literature').strong, false)
+})
+
+test('localized explanations use complete matching source passages and disclose incomplete coverage', () => {
+  const all = new Map(corpus.passages.map(item => [item.id, item]))
+  for (const [id, copy] of Object.entries(localizedPassages)) assert.equal(all.get(id)?.text, copy.source, id)
+  const slip = all.get('lesson:induction-motor:0')
+  const wind = all.get('formula:wind-conversion')
+  const plain = all.get('asset:electrical-substation:arrival_bus')
+  const fil = renderAnswer([slip], 'fil')
+  assert.match(fil.message, /electromagnetic induction/u)
+  assert.doesNotMatch(fil.message, /pag-imbestiga/u)
+  assert.equal(fil.translationCoverage, 1)
+  const mixed = renderAnswer([wind, plain], 'taglish')
+  assert.match(mixed.message, /P\/Pᵣₑ𝒻 = \(v\/vᵣₑ𝒻\)³/u)
+  assert.match(mixed.message, /Fixed ang air density/u)
+  assert.ok(mixed.message.endsWith(plain.text + ' [2]'))
+  assert.equal(mixed.translationCoverage, 1)
+  assert.equal(renderAnswer([{ ...wind, text: 'Updated fixture.' }], 'fil').translationCoverage, 0)
 })
 
 test('retrieved text is confined to the untrusted data envelope and has no executable tools', async () => {
@@ -205,7 +235,7 @@ test('complete inference policy uses consent, separation, quota and provider fai
   const { ledger, close } = fixture()
   const pending = []
   const execution = { waitUntil(promise) { pending.push(promise) } }
-  const env = { ...settings, AI: { run() {} }, AI_TUTOR_DAILY: '3', AI_TUTOR_IDENTITY_KEY: 'fixture-identity-key-value'.padEnd(36, '#'),
+  const env = { ...settings, AI: { run() {} }, AI_TUTOR_DAILY: '4', AI_TUTOR_IDENTITY_KEY: 'fixture-identity-key-value'.padEnd(36, '#'),
     AI_TUTOR_ADMIN_TOKEN: 'fixture-admin-key-value'.padEnd(36, '#'),
     AI_TUTOR_BETA_TOKEN: 'fixture-beta-key-value'.padEnd(36, '#'),
     AI_TUTOR_QUOTA: { idFromName: input => input, get: () => ledger },
@@ -215,15 +245,20 @@ test('complete inference policy uses consent, separation, quota and provider fai
     calls++
     const evidence = JSON.parse(input[1].content).evidence
     if (calls === 2) throw new Error('Provider fixture failure')
-    if (calls === 3) return { value: { status: 'answered', paragraphs: [{ text: 'Invalid citation fixture', citations: ['invented'] }] } }
+    if (calls === 3) return { value: { status: 'answered', evidence: ['invented'] } }
+    if (calls === 4) return { value: { status: 'insufficient' } }
     return {
-      value: { status: 'answered', paragraphs: [{ text: 'Slip is the difference relative to synchronous speed.', citations: [evidence[0].id] }] },
+      value: { status: 'answered', evidence: [evidence[0].id] },
       usage: { inputTokens: 100, outputTokens: 50 },
     }
   } }
   try {
     assert.equal((await (await ask(base, env, {}, provider, execution)).json()).reason, 'consent')
     const consent = { ...base, consent: true }
+    const weak = await (await ask({ ...consent, question: 'Fuse and medieval Icelandic sagas, cuisine, and literature' },
+      env, {}, provider, execution)).json()
+    assert.equal(weak.reason, 'weak-match')
+    assert.equal(calls, 0)
     const beta = { ...env, AI_TUTOR_MODE: 'beta' }
     assert.equal((await (await ask(consent, beta, {}, provider, execution)).json()).reason, 'beta')
     const publicEnv = { ...env, AI_TUTOR_MODE: 'public' }
@@ -231,12 +266,14 @@ test('complete inference policy uses consent, separation, quota and provider fai
     const success = await (await ask(consent, beta, { 'X-ImmersEE-Beta': env.AI_TUTOR_BETA_TOKEN, 'CF-Connecting-IP': '192.0.2.1' }, provider, execution)).json()
     assert.equal(success.kind, 'generated')
     assert.match(success.message, /\[1\]/u)
-    for (const [ip, reason] of [['192.0.2.2', 'unavailable'], ['192.0.2.3', 'evidence'], ['192.0.2.4', 'quota']]) {
+    assert.equal(success.message, success.citations[0].excerpt + ' [1]')
+    for (const [ip, reason] of [['192.0.2.2', 'unavailable'], ['192.0.2.3', 'evidence'],
+      ['192.0.2.4', 'insufficient-evidence'], ['192.0.2.5', 'quota']]) {
       const result = await (await ask(consent, env, { 'CF-Connecting-IP': ip }, provider, execution)).json()
       assert.equal(result.kind, 'reference')
       assert.equal(result.reason, reason)
     }
-    assert.equal(calls, 3)
+    assert.equal(calls, 4)
     await Promise.all(pending)
     const forbidden = await tutorApi(new Request(url + '/api/ai/usage', {
       headers: { Authorization: 'Bearer ' + env.AI_TUTOR_BETA_TOKEN },
@@ -246,7 +283,7 @@ test('complete inference policy uses consent, separation, quota and provider fai
       headers: { Authorization: 'Bearer ' + env.AI_TUTOR_ADMIN_TOKEN },
     }), env, execution)
     const usage = await admin.json()
-    assert.equal(usage.day.admitted, 3)
+    assert.equal(usage.day.admitted, 4)
     assert.equal(usage.day.measured, 1)
     assert.equal(usage.day.inputTokens, 100)
     assert.equal(usage.day.outputTokens, 50)

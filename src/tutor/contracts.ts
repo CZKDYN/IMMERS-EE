@@ -27,7 +27,8 @@ export type CalculationCard = {
 export type TutorAnswer = {
   kind: 'reference' | 'generated' | 'calculation' | 'practice' | 'insufficient' | 'safety'
   message: string; citations: Citation[]; resources: Resource[]; references?: Source[]
-  reason?: 'consent' | 'unavailable' | 'quota' | 'beta' | 'evidence'
+  reason?: 'consent' | 'unavailable' | 'quota' | 'beta' | 'evidence' | 'weak-match' | 'insufficient-evidence'
+  translationCoverage?: number
   calculation?: CalculationCard; practice?: { question: string; hint: string; explanation: string }
   context?: { title: string; component?: string; controls?: string[] }
 }

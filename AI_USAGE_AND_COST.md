@@ -9,8 +9,8 @@ The checked-in configuration has **zero inference calls**. Reference search, for
 | Retrieved passages | 4 | 5 |
 | Total request body | 8,192 bytes | 8,192 |
 | Inference envelope | 6,800 UTF-8 bytes | 6,800 |
-| Output tokens | 640 | 900 |
-| Accepted response | 2,300 characters including citation markers | 2,300 |
+| Output tokens after grounding refinement | 384 | 640 |
+| Selected answer excerpts | up to 2 | 2 |
 | Requests per session per UTC day | 5 | 12 |
 | Requests per anonymous identity per UTC day | 10 | 20 |
 | Global UTC day | 25 | 60 |
@@ -46,3 +46,18 @@ The offline check reserved one simulated attempt and recorded zero provider toke
 | Admissions on the extra request | 0 |
 
 The Neuron estimate is about **1.4%** of the 10,000-Neuron daily Free allowance. It uses Cloudflare’s listed model conversions of 18,182 Neurons/M input tokens and 27,273 Neurons/M output tokens. The dollar figure is the list-price equivalent for this test alone. The account used Workers Free, with no billing change or credit purchase. The admin quota counters confirmed that the extra request returned reference search without another model call. [Cloudflare pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+
+## Grounding retest usage
+
+December 7, 2026. The refinement held the model constant and asked it for evidence IDs using a 384-token default output cap. The hosted model was available on the verified ImmersEE Workers Free account. An alternate model would need a measured educational or performance advantage against this baseline before adoption.
+
+| Measure | Original beta | Grounding retest |
+| --- | ---: | ---: |
+| Inference admissions | 10 | 11 |
+| Provider usage records | 10 | 10 |
+| Reported input tokens | 4,435 | 4,555 |
+| Reported output tokens | 2,172 | 447 |
+| Estimated Neurons from available usage records | 139.87 | 95.01 |
+| List-price equivalent before Free allowance | USD 0.00154 | USD 0.00105 |
+
+The retest included an additional instruction-handling control. One timed-out request had no reported token counts or measured binding duration. Its usage is excluded from the estimate. The ten measured retest calls averaged 44.7 reported output tokens versus 217.2 in the ten original records, a useful indicator for the shorter response format. The twelfth request returned reference search with zero additional admissions. The production configuration continues to disable inference. [Cloudflare pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)

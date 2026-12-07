@@ -13,14 +13,18 @@ type Context = {
 const { documents, contexts, passages } = indexedCorpus as {
   documents: Record<string, Source>; contexts: Record<string, Context>; passages: Passage[]
 }
-const stop = new Set('a an and ako ang ano ba bakit can could component explain describe compare difference different do does for from function ginagawa ginagamit how i in is it ito ka kung may mga means na nang ng naman of on one or paano parte part para please role sa saan same so that the their them these they thing this to tungkol use used what when where which who why will with would you change happens between show tell about gawain purpose'.split(' '))
+const stop = new Set('a an and ako ang ano ba bakit can could component explain describe compare difference different do does for from function ginagawa ginagamit how i in is it ito ka kapag kung mahalaga make may mga means na nagbago nagbabago nang ng naman of on one or paano parte part para please role sa saan same so that the their them these they thing this to tungkol use used what when where which who why will with would you change happens between show tell about gawain purpose'.split(' '))
 const alternatives: Record<string, string> = {
   kuriyente: 'current', kuryente: 'current', boltahe: 'voltage', boltaheya: 'voltage',
   dalas: 'frequency', ikot: 'rotation', bilis: 'speed', init: 'heat', enerhiya: 'energy',
-  hangin: 'wind', araw: 'solar', tubig: 'water', pangsukat: 'measurement', windings: 'winding',
+  hangin: 'wind', araw: 'solar', tubig: 'water', lakas: 'power', pagitan: 'difference',
+  sungaw: 'leakage', natutunaw: 'melt', natunaw: 'melt', melts: 'melt', melting: 'melt',
+  pangsukat: 'measurement', sukat: 'measurement', windings: 'winding', daloy: 'flow',
+  dumoble: 'double', dinoble: 'double', dodoble: 'double', doubling: 'double', doubles: 'double',
+  resistor: 'resistance', resistive: 'resistance', insulate: 'insulation',
   currents: 'current', voltages: 'voltage', insulators: 'insulator', contacts: 'contact',
   losses: 'loss', frequencies: 'frequency', measured: 'measurement', measuring: 'measurement',
-  measure: 'measurement', rotates: 'rotation', rotating: 'rotation', breaker: 'breaker',
+  measure: 'measurement', rotates: 'rotation', rotating: 'rotation', sensed: 'sense', sensing: 'sense',
 }
 function terms(text: string) {
   return [...new Set((text.toLowerCase().normalize('NFKC').match(/[\p{L}\p{N}]+/gu) ?? []).flatMap(word => {
@@ -30,9 +34,12 @@ function terms(text: string) {
   }))]
 }
 const indexed = passages.map(passage => {
-  const subject = new Set(terms(passage.section + ' ' + (passage.aliases ?? '')))
-  const title = new Set(terms(documents[passage.sourceId].title))
-  return { passage, subject, title, body: new Set(terms(passage.text)) }
+  const heading = terms(passage.section + ' ' + (passage.aliases ?? ''))
+  const sourceTitle = terms(documents[passage.sourceId].title)
+  const subject = new Set(heading)
+  const title = new Set(sourceTitle)
+  return { passage, subject, title, body: new Set(terms(passage.text)),
+    phrases: new Set([heading, sourceTitle].flatMap(words => words.slice(1).map((word, i) => words[i] + ' ' + word))) }
 })
 const frequency = new Map<string, number>()
 for (const entry of indexed) for (const term of new Set([...entry.subject, ...entry.title, ...entry.body])) {
@@ -53,7 +60,7 @@ export function normalizeContext(context?: TutorContext) {
   return { lesson, component, controls }
 }
 
-export function retrieve(question: string, inputContext?: TutorContext, limit = 4, recentQuestion?: string): Passage[] {
+export function findEvidence(question: string, inputContext?: TutorContext, limit = 4, recentQuestion?: string) {
   const context = normalizeContext(inputContext)
   const tokens = terms(question).slice(0, 30)
   const contextualQuestion = /\b(?:part|component|it|this|ito|nito|its)\b/iu.test(question)
@@ -62,16 +69,19 @@ export function retrieve(question: string, inputContext?: TutorContext, limit = 
   const previous = conversational && recentQuestion ? terms(recentQuestion).slice(0, 18) : []
   const shownState = !!context?.controls.length && /\b(?:simulation|slider|setting|stage|trace|selected)\b/iu.test(question)
   const ranked = []
-  for (const { passage, subject, title, body } of indexed) {
+  const queryPhrases = tokens.slice(1).map((word, i) => tokens[i] + ' ' + word)
+  for (const { passage, subject, title, body, phrases } of indexed) {
     const inLesson = !!context && passage.lessons.includes(context.lesson.id)
     const selected = inLesson && passage.component && passage.component === context.component
     let matches = 0
+    let directMatches = 0
     let relevance = 0
     for (const term of tokens) {
       const strength = subject.has(term) ? 2.8 : title.has(term) ? 1.8 : body.has(term) ? 1 : 0
       if (strength) {
         relevance += strength * weight(term)
         matches++
+        if (subject.has(term) || body.has(term)) directMatches++
       }
     }
     const priorMatches = previous.filter(term => subject.has(term) || title.has(term) || body.has(term)).length
@@ -80,10 +90,20 @@ export function retrieve(question: string, inputContext?: TutorContext, limit = 
     if (!contextMatch && matches === 1 && tokens.length > 2 && relevance < 7 && priorMatches < 2) continue
     if (!contextMatch && relevance < 2.7 && priorMatches < 2) continue
     const score = relevance * (tokens.length ? 0.5 + 0.5 * matches / tokens.length : 1) +
-      (inLesson ? (contextMatch && !selected ? 9 : 1.65) : 0) + (selected ? 13 : 0) + Math.min(priorMatches * 1.15, 5)
-    ranked.push({ passage, score })
+      (inLesson ? (contextMatch && !selected ? 9 : 1.65) : 0) + (selected ? 13 : 0) + Math.min(priorMatches * 1.15, 5) +
+      Math.min(queryPhrases.filter(phrase => phrases.has(phrase)).length, 2) * 1.25
+    ranked.push({ passage, score, directMatches, matches, contextMatch, priorMatches })
   }
   ranked.sort((a, b) => b.score - a.score)
+  const primary = ranked[0]
+  if (primary && !primary.contextMatch) {
+    const neighbors = ranked.slice(1)
+    for (const item of neighbors) {
+      if (item.directMatches && item.passage.lessons.some(lesson => primary.passage.lessons.includes(lesson))) item.score += .65
+    }
+    neighbors.sort((a, b) => b.score - a.score)
+    ranked.splice(1, neighbors.length, ...neighbors)
+  }
   const best = ranked[0]?.score ?? 0
   const selected = []
   const perSource = new Map<string, number>()
@@ -95,7 +115,19 @@ export function retrieve(question: string, inputContext?: TutorContext, limit = 
     perSource.set(passage.sourceId, (perSource.get(passage.sourceId) ?? 0) + 1)
     if (selected.length === limit) break
   }
-  return selected
+  const selectedIds = new Set(selected.map(passage => passage.id))
+  const strong = !!primary && (
+    Boolean(primary.contextMatch && tokens.length <= 2) ||
+    ranked.some(item => selectedIds.has(item.passage.id) &&
+      item.passage.lessons.some(lesson => primary.passage.lessons.includes(lesson)) &&
+      item.directMatches >= Math.min(2, tokens.length) && item.matches >= Math.max(1, Math.ceil(tokens.length * .4))) ||
+    (primary.priorMatches >= 2 && tokens.length <= 1)
+  )
+  return { passages: selected, strong }
+}
+
+export function retrieve(question: string, inputContext?: TutorContext, limit = 4, recentQuestion?: string): Passage[] {
+  return findEvidence(question, inputContext, limit, recentQuestion).passages
 }
 
 export function citations(evidence: Passage[]): Citation[] {
