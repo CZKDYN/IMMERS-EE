@@ -53,7 +53,7 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 25px/1 var(--display); letter-spacing: -.055em; white-space: nowrap; }
 .brand > span:last-child > span { color: var(--accent); }
 .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; color: #7daaff; background: #172e54; border: 1px solid #2d4e80; border-radius: 8px; }
-.desktop-nav { align-self: stretch; display: flex; align-items: center; gap: clamp(18px, 2.5vw, 37px); }
+.desktop-nav { align-self: stretch; display: flex; align-items: center; gap: clamp(13px, 1.65vw, 24px); }
 .desktop-nav a { position: relative; height: 100%; display: grid; place-items: center; color: var(--muted); font-size: 13px; font-weight: 550; white-space: nowrap; transition: color .18s; }
 .desktop-nav a:hover, .desktop-nav a.active { color: var(--text); }
 .desktop-nav a.active::after { position: absolute; bottom: -1px; inset-inline: 0; height: 2px; background: var(--accent); content: ''; }

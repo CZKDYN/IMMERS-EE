@@ -57,6 +57,7 @@ export function retrieve(question: string, inputContext?: TutorContext, limit = 
   const context = normalizeContext(inputContext)
   const tokens = terms(question).slice(0, 30)
   const contextualQuestion = /\b(?:part|component|it|this|ito|nito|its)\b/iu.test(question)
+  const lessonQuestion = /\b(?:this lesson|this activity|its principle|its assumptions)\b/iu.test(question)
   const conversational = /\b(?:that|it|this|ito|nito|elaborate|more)\b/iu.test(question)
   const previous = conversational && recentQuestion ? terms(recentQuestion).slice(0, 18) : []
   const shownState = !!context?.controls.length && /\b(?:simulation|slider|setting|stage|trace|selected)\b/iu.test(question)
@@ -74,12 +75,12 @@ export function retrieve(question: string, inputContext?: TutorContext, limit = 
       }
     }
     const priorMatches = previous.filter(term => subject.has(term) || title.has(term) || body.has(term)).length
-    const contextMatch = (selected && contextualQuestion) || (inLesson && shownState && passage.kind === 'lesson')
+    const contextMatch = (selected && contextualQuestion) || (inLesson && (shownState || lessonQuestion) && passage.kind === 'lesson')
     if (!contextMatch && matches === 0 && priorMatches < 2) continue
     if (!contextMatch && matches === 1 && tokens.length > 2 && relevance < 7 && priorMatches < 2) continue
     if (!contextMatch && relevance < 2.7 && priorMatches < 2) continue
     const score = relevance * (tokens.length ? 0.5 + 0.5 * matches / tokens.length : 1) +
-      (inLesson ? 1.65 : 0) + (selected ? 13 : 0) + Math.min(priorMatches * 1.15, 5)
+      (inLesson ? (contextMatch && !selected ? 9 : 1.65) : 0) + (selected ? 13 : 0) + Math.min(priorMatches * 1.15, 5)
     ranked.push({ passage, score })
   }
   ranked.sort((a, b) => b.score - a.score)

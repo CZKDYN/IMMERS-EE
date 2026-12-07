@@ -14,6 +14,7 @@ const LabReport = lazy(() => import('./labs/LabReport'))
 const ComponentAssessment = lazy(() => import('./labs/ComponentAssessment'))
 const Pathways = lazy(() => import('./labs/Pathways'))
 const Glossary = lazy(() => import('./education/Glossary'))
+const Tutor = lazy(() => import('./tutor/Tutor'))
 import RouteError from './RouteError'
 
 const Lesson = lazy(() => import('./Lesson'))
@@ -33,6 +34,7 @@ const navigation = [
   ['Virtual Laboratory', '/laboratory'],
   ['Pathways', '/pathways'],
   ['EE Calculators', '/calculators'],
+  ['AI Tutor', '/ai-tutor'],
   ['About', '/about'],
 ]
 
@@ -48,6 +50,7 @@ const searchable = [
   { title: 'Virtual Laboratory', description: 'Guided experiments', keywords: 'prediction synthetic observations experiment', url: '/laboratory' },
   { title: 'Learning Pathways', description: 'Suggested lesson sequences', keywords: 'study category order', url: '/pathways' },
   { title: 'Electrical Engineering Glossary', description: 'Definitions and related lessons', keywords: 'terms dictionary reference', url: '/glossary' },
+  { title: 'ImmersEE AI Tutor', description: 'Reference-grounded learning assistance', keywords: 'AI tutor reference search concepts practice', url: '/ai-tutor' },
   ...courses.filter(c => isCategoryAvailable(c.category)).map(c => ({
     title: c.title, description: c.activity.mode + ' lesson', keywords: c.category + ' ' + c.objectives.join(' '), url: pathFor(c.id),
   })),
@@ -218,6 +221,7 @@ function App() {
               <Route path="/pathways" element={<Pathways progress={progress} labProgress={snapshot.labs} />} />
               <Route path="/pathways/:category" element={<Pathways progress={progress} labProgress={snapshot.labs} />} />
               <Route path="/glossary" element={<Glossary />} />
+              <Route path="/ai-tutor" element={<Tutor />} />
               <Route path={lessonUrl} element={isCategoryAvailable('machines') ? <Lesson progress={snapshot.motorSections} saveProgress={saveMotorSections}
                 onVisit={() => update('induction-motor', { visited: true })} result={motor?.result}
                 bookmarked={!!motor?.bookmarked} onBookmark={() => update('induction-motor', { bookmarked: !motor?.bookmarked })} />
