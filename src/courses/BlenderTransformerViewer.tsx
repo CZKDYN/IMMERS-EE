@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Blend, Crosshair, Eye, EyeOff, Maximize, Minimize, Moon, PanelTop, Pause, Play, RotateCcw, Sun } from 'lucide-react'
 import {
   componentInPose, defaultTransformerPart, loadTransformerManifest, operationInPose, resolveTransformerSelection, transformerAssetPath,
@@ -11,6 +11,7 @@ import {
 import './transformer.css'
 import type { InstrumentScreenMount, InstrumentScreenReading } from './instrumentScreen'
 import AskTutorLink from '../tutor/AskTutorLink'
+import { useTutorContext } from '../tutor/lessonContext'
 
 const poses = [{ id: 'assembled', label: 'Assembled', Icon: PanelTop }, { id: 'exploded', label: 'Exploded', Icon: Blend },
   { id: 'cutaway', label: 'Cutaway', Icon: PanelTop }] as const
@@ -239,6 +240,12 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
   }
 
   const part = shownSelection === selected ? selectedPart : manifest?.components.find(component => component.componentId === shownSelection)
+  const screenText = screenReading && [screenReading.caption, screenReading.value].filter(Boolean).join(' · ')
+  const tutorPart = useMemo(() => part && !assessment ? {
+    kind: 'equipment' as const, id: part.componentId, label: part.educationalLabel,
+    description: part.description, pose, reading: screenText,
+  } : undefined, [part, assessment, pose, screenText])
+  useTutorContext(tutorPart)
   const visibleParts = new Set(manifest?.states[pose].visibleComponentIds)
   const replaced = new Set(manifest?.components.filter(component => visibleParts.has(component.componentId))
     .map(component => component.variantOf))

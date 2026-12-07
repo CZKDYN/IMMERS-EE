@@ -95,3 +95,9 @@ Lesson content is pending expert review. The browser audit used Chromium with so
 The development branch is `feature/immersee-complete-platform` and the release target is `main`. The existing `immers-ee` Worker configuration serves `./dist/` with the single-page-application fallback. The environment’s proxy blocked the live `workers.dev` endpoint with HTTP 403 before reaching Cloudflare. The deployed endpoint and account-level `workers.dev` setting still need verification during the owner-approved release.
 
 [Development status](DEVELOPMENT_STATUS.md) · [Deployment guide](README.md#cloudflare-workers-deployment)
+
+## Phase 7.1 · Embedded AI Tutor
+
+The ImmersEE Tutor is available alongside all 40 active lessons and ten guided labs. It also follows the current settings in 14 simulations and nine formula explorers. The desktop panel can collapse and widen. Tablet and phone layouts open a modal drawer. Component and activity shortcuts prepare a question for review before sending. Reference cards, calculated examples and separate browser-local module histories use the existing Tutor service.
+
+The production and preview configurations remain in reference mode. The standalone Tutor and separate evaluator configuration are still available. No GLBs, curriculum categories, laboratory reports, assessments or progress records were replaced. [Tutor workflow and configuration](AI_SETUP_GUIDE.md#embedded-tutor)

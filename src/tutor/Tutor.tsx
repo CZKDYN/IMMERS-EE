@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { memo, useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { BookOpen, Calculator, ChevronRight, Copy, MessageCircleQuestion, Plus, Send, Trash2 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
+import type { TutorModule } from './LearningTutor'
+import type { TutorPrompt, WorkspaceContext } from './lessonContext'
 import { useStoredState } from '../storage'
 import { formulaCatalog, formatValue, type FormulaId } from '../education/formulaCatalog'
 import { formulaForLesson } from '../education/formulaLinks'
@@ -53,7 +55,9 @@ function Practice({ data }: { data: NonNullable<TutorAnswer['practice']> }) {
   </div>
 }
 
-function Answer({ data, copy }: { data: TutorAnswer; copy: (value: string) => void }) {
+const Answer = memo(function Answer({ data, copy, embedded, closeOnNavigate }: {
+  data: TutorAnswer; copy: (value: string) => void; embedded: boolean; closeOnNavigate?: () => void
+}) {
   const math = data.calculation
   return <article className="tutor-answer" aria-label={headings[data.kind]}>
     <div className="tutor-answer-head">
@@ -66,7 +70,7 @@ function Answer({ data, copy }: { data: TutorAnswer; copy: (value: string) => vo
     {data.reason && <p className="tutor-note">{reasons[data.reason]}</p>}
     {data.translationCoverage !== undefined && data.translationCoverage < data.citations.length &&
       <p className="tutor-note">Some passages are shown in the source language because a translation is unavailable.</p>}
-    {data.context && <p className="tutor-note">{[data.context.title, data.context.component, ...(data.context.controls ?? [])].filter(Boolean).join(' · ')}</p>}
+    {data.context && <p className="tutor-note">{[data.context.title, data.context.component, ...(data.context.controls ?? []), data.context.visualization, data.context.laboratory, data.context.reading].filter(Boolean).join(' · ')}</p>}
     <p className="tutor-response">{data.message}</p>
     {data.practice && <Practice data={data.practice} />}
     {math && <section className="tutor-math" aria-label={math.title}>
@@ -81,14 +85,18 @@ function Answer({ data, copy }: { data: TutorAnswer; copy: (value: string) => vo
     </section>}
     {data.citations.length > 0 && <section className="tutor-sources" aria-label="Sources">
       <h4><BookOpen size={16} aria-hidden="true" /> Supporting sources</h4>
-      <ol>{data.citations.map(citation => <li key={citation.id}>
-        <strong>{citation.section}</strong>
-        <p>{citation.excerpt}</p>
-        <Link to={citation.source.url}>{citation.source.title}</Link>
-        <small>{citation.source.author} · {citation.source.authorization} · {citation.source.review}
-          {citation.source.pdfPageIndex !== undefined && ' · PDF viewer page ' + (citation.source.pdfPageIndex + 1)}
-          {citation.source.printedPage && ' · Printed page ' + citation.source.printedPage}</small>
-      </li>)}</ol>
+      <ol>{data.citations.map((citation, index) => {
+        const excerpt = <>
+          <p>{citation.excerpt}</p>
+          <Link to={citation.source.url} onClick={closeOnNavigate}>{citation.source.title}</Link>
+          <small>{citation.source.author} · {citation.source.authorization} · {citation.source.review}
+            {citation.source.pdfPageIndex !== undefined && ' · PDF viewer page ' + (citation.source.pdfPageIndex + 1)}
+            {citation.source.printedPage && ' · Printed page ' + citation.source.printedPage}</small>
+        </>
+        return <li key={citation.id}>{embedded
+          ? <details className="tutor-source-card" open={data.kind === 'reference' && index === 0 ? true : undefined}><summary>[{index + 1}] {citation.section}</summary>{excerpt}</details>
+          : <><strong>{citation.section}</strong>{excerpt}</>}</li>
+      })}</ol>
     </section>}
     {!!data.references?.length && <details className="tutor-reference-links">
       <summary>Publisher references from the lesson</summary>
@@ -100,11 +108,11 @@ function Answer({ data, copy }: { data: TutorAnswer; copy: (value: string) => vo
     {!!data.resources.length && <section className="tutor-related" aria-label="Related learning resources">
       <h4>Continue learning</h4>
       <ul>{data.resources.map(resource => <li key={resource.url}>
-        <Link to={resource.url}><span><small>{resource.kind}</small>{resource.title}</span><ChevronRight size={16} aria-hidden="true" /></Link>
+        <Link to={resource.url} onClick={closeOnNavigate}><span><small>{resource.kind}</small>{resource.title}</span><ChevronRight size={16} aria-hidden="true" /></Link>
       </li>)}</ul>
     </section>}
   </article>
-}
+})
 
 function FormulaInputs({ id, onChange, disabled }: { id: FormulaId; onChange: (values: number[]) => void; disabled: boolean }) {
   const formula = formulaCatalog[id]
@@ -124,18 +132,36 @@ function FormulaInputs({ id, onChange, disabled }: { id: FormulaId; onChange: (v
   </form>
 }
 
-export default function Tutor() {
+type EmbeddedProps = { module: TutorModule; current: WorkspaceContext; prompt?: TutorPrompt; closeOnNavigate?: () => void }
+
+export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
   const location = useLocation()
-  const linked = location.state as (TutorContext & { title?: string }) | null
-  const lesson = typeof linked?.lesson === 'string' ? linked.lesson : undefined
-  const context = lesson ? { lesson, component: linked?.component, state: linked?.state } : undefined
+  const linked = (embedded ? null : location.state) as (TutorContext & { title?: string }) | null
+  const lesson = embedded?.module.lesson ?? (typeof linked?.lesson === 'string' ? linked.lesson : undefined)
+  const current = embedded?.current
+  const room = embedded ? storageKey + ':module:' + (embedded.module.lab ? 'lab:' + embedded.module.lab : lesson) : storageKey
+  const prepared = embedded?.prompt
+  const [usedPrompt, setUsedPrompt] = useState<TutorPrompt>()
+  const pose = current?.equipment?.pose
+  const context: TutorContext | undefined = lesson ? { lesson, component: current?.equipment?.id ?? linked?.component,
+    pose: pose === 'assembled' || pose === 'cutaway' || pose === 'exploded' ? pose : undefined,
+    state: current?.activity?.values ?? current?.lab?.values ?? linked?.state,
+    laboratory: embedded?.module.lab && current?.lab ? { id: embedded.module.lab, step: current.lab.step } : undefined } : undefined
   const [settings, setSettings] = useState<TutorSettings | null>(null)
   const [settingsError, setSettingsError] = useState(false)
   const [settingsAttempt, retrySettings] = useState(0)
-  const [saved, save] = useStoredState<Conversation[]>(storageKey, [])
+  const [saved, save] = useStoredState<Conversation[]>(room, [])
   const conversations = Array.isArray(saved) ? saved : []
-  const [active, activate] = useState<string | null>(() => linked ? null : conversations[0]?.id ?? null)
-  const [question, setQuestion] = useState('')
+  const [active, activate] = useStoredState<string | null>(room + ':active', linked ? null : conversations[0]?.id ?? null)
+  const [draft, setDraft] = useState('')
+  const [preparedCalculation, setCalculation] = useState<TutorRequest['calculation']>()
+  const displayedPrompt = prepared !== usedPrompt ? prepared : undefined
+  const question = displayedPrompt?.question ?? draft
+  function setQuestion(value: string) {
+    setUsedPrompt(prepared)
+    setDraft(value)
+    setCalculation(undefined)
+  }
   const [language, setLanguage] = useState<TutorLanguage>('en')
   const [style, setStyle] = useState<TutorStyle>('academic')
   const [consent, giveConsent] = useState(false)
@@ -154,7 +180,11 @@ export default function Tutor() {
   const cleared = useRef<HTMLDialogElement>(null)
   const threads = conversations.find(thread => thread.id === active)?.items ?? []
   const available = settings && settings.mode !== 'disabled'
-  const suggested = linked ? [linked.component ? 'What does this component do?' : 'Explain the operating principle for this lesson.',
+  const suggested = embedded ? (current?.equipment
+    ? ['What does this component do?', 'How does this component contribute to equipment operation?']
+    : current?.lab ? ['Give me a conceptual hint for this laboratory step.', 'What assumptions does this activity use?']
+    : current?.activity ? ['What do the current simulation settings show?', 'What assumptions does this activity use?']
+    : ['Explain the operating principle for this lesson.', 'What assumptions does this lesson use?']) : linked ? [linked.component ? 'What does this component do?' : 'Explain the operating principle for this lesson.',
     'What assumptions does this lesson use?', ...examples.slice(0, 2)] : examples
 
   useEffect(() => {
@@ -169,6 +199,9 @@ export default function Tutor() {
     return () => controller.abort()
   }, [settingsAttempt])
   useEffect(() => () => request.current?.abort(), [])
+  useEffect(() => {
+    if (prepared?.question) input.current?.focus({ preventScroll: true })
+  }, [prepared])
 
   function newThread() {
     request.current?.abort()
@@ -183,6 +216,10 @@ export default function Tutor() {
 
   async function submit(details: RequestDetails) {
     if (request.current || !available || details.question.trim().length < 3) return
+    const calculation = details.calculation?.id && details.calculation.id === current?.formula?.calculation.id
+      ? current.formula.calculation : details.calculation
+    const payloadContext = displayedPrompt?.component && context
+      ? { ...context, component: displayedPrompt.component } : context
     const controller = new AbortController()
     request.current = controller
     setPending(true)
@@ -193,10 +230,11 @@ export default function Tutor() {
       const response = await fetch('/api/ai/ask', {
         method: 'POST', signal: controller.signal, headers: { 'Content-Type': 'application/json',
           ...(consent && beta ? { 'X-ImmersEE-Beta': beta } : {}) },
-        body: JSON.stringify({ ...details, context, style, language, session, consent,
+        body: JSON.stringify({ ...details, calculation, context: payloadContext, style, language, session, consent,
           history: historyContext ? threads.slice(-2).map(item => item.question.slice(0, 300)) : undefined } satisfies TutorRequest),
       })
       const data = await response.json()
+      if (controller.signal.aborted) return
       if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : 'Your request could not be completed.')
       const id = active ?? crypto.randomUUID()
       const item = { id: crypto.randomUUID(), question: details.question, answer: data as TutorAnswer }
@@ -216,19 +254,12 @@ export default function Tutor() {
     }
   }
 
-  async function copy(value: string) {
+  const copy = useCallback(async (value: string) => {
     try { await navigator.clipboard.writeText(value); announce('Response copied.') }
     catch { announce('Clipboard unavailable. You can select and copy the response text.') }
-  }
+  }, [announce])
 
-  return <div className="container tutor-page">
-    <header className="tutor-header">
-      <div className="tutor-title-icon"><MessageCircleQuestion size={27} aria-hidden="true" /></div>
-      <div><h1>ImmersEE AI Tutor</h1><p>Explore electrical engineering concepts using the ImmersEE reference library.</p></div>
-      {settings && <span className="tutor-mode">{settings.mode === 'disabled' ? 'Unavailable' : settings.generation ? 'AI and references' : 'Reference search'}</span>}
-    </header>
-    <div className="tutor-layout">
-      <aside className="tutor-sidebar" aria-label="Tutor settings">
+  const preferences = <aside className="tutor-sidebar" aria-label="Tutor settings">
         <div className="tutor-sidebar-section">
           <h2>Conversations</h2>
           <button type="button" className="button secondary" onClick={newThread}><Plus size={16} aria-hidden="true" /> New conversation</button>
@@ -262,8 +293,33 @@ export default function Tutor() {
           </>}
         </div>}
       </aside>
-      <section className="tutor-workspace" aria-label="Tutor conversation">
-        {context && <div className="tutor-context"><BookOpen size={18} aria-hidden="true" /><div>
+
+  return <div className={embedded ? "embedded-chat" : "container tutor-page"}>
+    {!embedded && <header className="tutor-header">
+      <div className="tutor-title-icon"><MessageCircleQuestion size={27} aria-hidden="true" /></div>
+      <div><h1>ImmersEE AI Tutor</h1><p>Explore electrical engineering concepts using the ImmersEE reference library.</p></div>
+      {settings && <span className="tutor-mode">{settings.mode === 'disabled' ? 'Unavailable' : settings.generation ? 'AI and references' : 'Reference search'}</span>}
+    </header>}
+    <div className={embedded ? "embedded-chat-body" : "tutor-layout"}>
+      {!embedded && preferences}
+      <section className={embedded ? 'tutor-workspace embedded-conversation' : 'tutor-workspace'} aria-label="Tutor conversation">
+        {embedded && <div className="embedded-context">
+          <p>{[embedded.module.category, current?.activity?.mode === '3D' ? '3D equipment' : current?.activity ? 'Simulation' : undefined,
+            settings?.mode === 'disabled' ? 'Unavailable' : settings?.generation ? 'AI and references' : settings ? 'Reference search' : undefined].filter(Boolean).join(' · ')}</p>
+          {current?.equipment && <p><strong>Selected component</strong> · {current.equipment.label}</p>}
+          {current?.lab && <p><strong>Laboratory step</strong> · {current.lab.label}</p>}
+          {(current?.equipment || current?.activity || current?.formula || current?.lab) && <details>
+            <summary>Current learning context</summary>
+            {current.equipment && <p>{current.equipment.pose} · {current.equipment.description}</p>}
+            {current.equipment?.reading && <p>{current.equipment.reading}</p>}
+            {current.activity?.controls.map(control => <p key={control}>{control}</p>)}
+            {current.lab && <p>{current.lab.reading}</p>}
+            {current.formula && <p>{current.formula.label} · {current.formula.reading}</p>}
+          </details>}
+        </div>}
+        <div className={embedded ? 'embedded-scroll' : 'tutor-messages'}>
+        {embedded && <details className="embedded-settings"><summary>Conversation and response settings</summary>{preferences}</details>}
+        {context && !embedded && <div className="tutor-context"><BookOpen size={18} aria-hidden="true" /><div>
           <strong>Lesson context</strong><p>{linked?.title ?? context.lesson}{context.component && ' · Selected equipment component'}</p>
         </div><Link to={'/learn/' + context.lesson}>Back to lesson</Link></div>}
         <div className="tutor-disclosure"><strong>For learning and virtual practice.</strong> {settings?.generation
@@ -275,19 +331,26 @@ export default function Tutor() {
           <button className="button secondary" type="button" onClick={() => { setSettingsError(false); retrySettings(value => value + 1) }}>Retry connection</button></div>}
         {settings?.mode === 'disabled' && <div className="tutor-empty"><h2>Tutor access is currently off</h2>
           <p>Explore the existing lessons, laboratories and glossary.</p><Link className="button secondary" to="/explore">Explore lessons</Link></div>}
-        {!threads.length && available && <div className="tutor-empty">
-          <h2>What would you like to understand?</h2>
+        {(embedded || !threads.length) && available && <div className="tutor-empty">
+          {!embedded && <h2>What would you like to understand?</h2>}
           <div className="tutor-suggestions">{suggested.map(suggestion => <button key={suggestion} className="tutor-suggestion" type="button"
-            onClick={() => { setQuestion(suggestion); input.current?.focus() }}>{suggestion}<ChevronRight size={15} aria-hidden="true" /></button>)}</div>
+            onClick={() => { setQuestion(suggestion); input.current?.focus() }}>{suggestion}<ChevronRight size={15} aria-hidden="true" /></button>)}
+          {embedded && current?.formula && <button type="button" className="tutor-suggestion" onClick={() => {
+            setQuestion('Explain this formula using the current values.')
+            setCalculation(current.formula?.calculation)
+            input.current?.focus()
+          }}>Explain the current formula<ChevronRight size={15} aria-hidden="true" /></button>}
+          </div>
         </div>}
         {threads.length > 0 && <ol className="tutor-thread" aria-label="Conversation messages">{threads.map((item, index) => <li key={item.id}>
           <p className="tutor-question">{item.question}</p>
-          <div tabIndex={-1} ref={index === threads.length - 1 ? answer : undefined}><Answer data={item.answer} copy={value => void copy(value)} /></div>
+          <div tabIndex={-1} ref={index === threads.length - 1 ? answer : undefined}><Answer embedded={!!embedded} closeOnNavigate={embedded?.closeOnNavigate} data={item.answer} copy={copy} /></div>
         </li>)}</ol>}
         {pending && <div className="tutor-request" role="status"><span>Looking up approved references…</span>
           <button type="button" className="tutor-quiet" onClick={() => { request.current?.abort(); announce('Request canceled.') }}>Cancel</button></div>}
         {problem && <div className="tutor-request" role="alert"><p>{problem}</p>
           {last && <button type="button" className="button secondary" onClick={() => void submit(last)}>Retry question</button>}</div>}
+        </div>
         {available && <div className="tutor-composer">
           {style === 'formula' && <details open className="tutor-formula-tools">
             <summary>Calculate an idealized example</summary>
@@ -298,12 +361,12 @@ export default function Tutor() {
               question: 'Calculate ' + formulaCatalog[formulaId].title, calculation: { id: formulaId, values },
             })} />
           </details>}
-          <form onSubmit={event => { event.preventDefault(); void submit({ question: question.trim() }) }}>
+          <form onSubmit={event => { event.preventDefault(); void submit({ question: question.trim(), calculation: displayedPrompt?.calculation ?? preparedCalculation }) }}>
             <label htmlFor="tutor-question">Your question</label>
             <textarea id="tutor-question" rows={3} ref={input} maxLength={questionLimit} placeholder="Ask about a concept, component or formula…"
               value={question} onChange={event => setQuestion(event.target.value)} />
             <div className="tutor-send"><span className="tutor-note">{question.length}/{questionLimit}</span>
-              <button className="button primary" type="submit" disabled={pending || question.trim().length < 3}><Send size={16} aria-hidden="true" /> {consent && settings?.generation ? 'Ask tutor' : 'Search references'}</button></div>
+              <button className="button primary" type="submit" disabled={pending || question.trim().length < 3}><Send size={16} aria-hidden="true" /> {embedded && (displayedPrompt?.calculation || preparedCalculation) ? 'Calculate and explain' : consent && settings?.generation ? 'Ask tutor' : 'Search references'}</button></div>
           </form>
         </div>}
         <span className="tutor-sr" role="status">{announcement}</span>
@@ -311,11 +374,11 @@ export default function Tutor() {
     </div>
     <dialog className="tutor-dialog" ref={cleared} aria-labelledby="tutor-clear-heading">
       <h2 id="tutor-clear-heading">Clear conversation history?</h2>
-      <p>This deletes saved tutor conversations from this browser.</p>
+      <p>{embedded ? 'This clears Tutor conversations for this module.' : 'This deletes saved tutor conversations from this browser.'}</p>
       <div><button type="button" className="button secondary" onClick={() => cleared.current?.close()}>Keep history</button>
         <button type="button" className="button primary" onClick={() => {
           save([])
-          try { localStorage.removeItem(storageKey) } catch { /* Current session is already cleared. */ }
+          try { localStorage.removeItem(room) } catch { /* Current session is already cleared. */ }
           cleared.current?.close()
           newThread()
           announce('Conversation history cleared.')

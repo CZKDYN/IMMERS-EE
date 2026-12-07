@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import AskTutorLink from '../tutor/AskTutorLink'
+import { useTutorContext } from '../tutor/lessonContext'
 import { Plot } from '../courses/graphics'
 import { formatValue, formulaCatalog, type Formula, type FormulaId } from './formulaCatalog'
 
@@ -8,6 +10,12 @@ export default function FormulaExplorer({ id }: { id: FormulaId }) {
   const model: Formula = formulaCatalog[id]
   const [values, setValues] = useState(() => model.variables.map(item => item.initial))
   const { value, substitution, previousStep } = model.evaluate(values)
+  const calculation = useMemo(() => ({ id, values }), [id, values])
+  const tutorFormula = useMemo(() => ({
+    kind: 'formula' as const, calculation, label: model.title,
+    reading: number(value) + ' ' + model.unit,
+  }), [calculation, model, value])
+  useTutorContext(tutorFormula)
   const axis = model.variables[model.axis]
   const evaluateAt = (x: number) => model.evaluate(values.map((value, index) => index === model.axis ? x : value)).value
   const points = Array.from({ length: 33 }, (_, i) => evaluateAt(axis.min + (axis.max - axis.min) * i / 32))
@@ -33,6 +41,7 @@ export default function FormulaExplorer({ id }: { id: FormulaId }) {
     <Plot label={model.output + ' versus ' + axis.label.toLowerCase()} xLabel={axis.label + (axis.unit ? ' (' + axis.unit + ')' : '')}
       yLabel={model.output + ' (' + model.unit + ')'} xMin={axis.min} xMax={axis.max} yMin={min - margin} yMax={max + margin}
       fn={evaluateAt} marker={values[model.axis]} legend={[model.output]} yUnit={model.unit} summary={model.relationship} />
+    <AskTutorLink calculation={calculation} />
     <p className="formula-source"><a className="text-link" href={model.source.url}>{model.source.title} · {model.source.section}</a></p>
   </section>
 }

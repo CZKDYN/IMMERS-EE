@@ -1,6 +1,6 @@
 import { lazy } from 'react'
 import { select, slider } from '../courses/types'
-import { idealSecondaryVoltage, inductionSpeeds, lineBalance, measurementStats, periodForFrequency, relativeSolarPower, relativeWindPower } from '../courses/learningMath'
+import { labReadings } from './labReadings'
 import type { LabDefinition } from './types'
 
 const Induction = lazy(() => import('./labMachineViews').then(module => ({ default: module.InductionExperiment })))
@@ -16,7 +16,7 @@ export const laboratories: LabDefinition[] = [
     task: 'Locate the core and both windings. Compare turns ratios of 1 and 2 while keeping the initial phase unchanged.',
     observation: 'Compare the two secondary peaks and the periods of the primary and secondary curves.',
     hint: 'The ratio multiplies the primary peak. It has no effect on the frequency.',
-    metric: 'Secondary peak', unit: 'pu', parameter: 1, compare: [1, 2], sample: values => idealSecondaryVoltage(1, values[1]),
+    ...labReadings['transformer-voltage'], parameter: 1, compare: [1, 2],
     interpretation: { prompt: 'What changes when the turns ratio doubles in this model?', options: ['The frequency doubles', 'The secondary voltage peak doubles', 'The primary voltage peak doubles'], answer: 1, explanation: 'With a fixed primary peak, the ideal secondary peak is proportional to Ns/Np.' },
     component: { slug: 'single-phase-transformer', pose: 'cutaway', questions: [
       { prompt: 'Select the part that provides a shared path for the changing magnetic flux.', accepts: ['core'], explanation: 'The laminated core provides the magnetic path common to both winding groups.' },
@@ -32,7 +32,7 @@ export const laboratories: LabDefinition[] = [
     task: 'Keep frequency at 50 Hz. Compare 2% and 8% slip and identify the stator winding groups in cutaway.',
     observation: 'Compare rotor speed with field speed. Explain which speed changes across the two samples.',
     hint: 'Convert percent slip to a fraction before subtracting it from 1.',
-    metric: 'Rotor speed', unit: 'rpm', parameter: 1, compare: [2, 8], sample: ([f, s]) => inductionSpeeds(f, s).rotor,
+    ...labReadings['induction-motor-speed'], parameter: 1, compare: [2, 8],
     interpretation: { prompt: 'With fixed frequency, what happens as motoring slip increases?', options: ['Field speed and rotor speed both rise', 'Rotor speed becomes synchronous', 'Rotor speed falls while field speed is fixed'], answer: 2, explanation: 'At fixed frequency and pole count the field speed stays fixed. Increasing s reduces nₛ(1 − s).' },
     component: { slug: 'three-phase-induction-motor', pose: 'cutaway', questions: [
       { prompt: 'Select one of the winding groups that produces the rotating magnetic field.', accepts: ['section_winding_a', 'section_winding_b', 'section_winding_c', 'winding_a', 'winding_b', 'winding_c'], explanation: 'The three displaced stator windings carry phase currents that create the rotating field.' },
@@ -49,7 +49,7 @@ export const laboratories: LabDefinition[] = [
     task: 'Keep Substation overview selected. Compare Arrival and Voltage conversion, then find Departure in the viewer.',
     observation: 'Describe how the path reaches the conversion stage and leaves the substation. Stage numbers indicate sequence only.',
     hint: 'The main transformer links the two sides of the substation model.',
-    metric: 'Path stage', unit: '', parameter: 0, compare: [0, 1], sample: values => values[0] + 1,
+    ...labReadings['substation-equipment'], parameter: 0, compare: [0, 1],
     interpretation: { prompt: 'Which stage represents the voltage change?', options: ['Voltage conversion', 'Arrival', 'Departure'], answer: 0, explanation: 'The model separates incoming and outgoing routes from the central conversion transformer.' },
     component: { slug: 'electrical-substation', pose: 'assembled', questions: [
       { prompt: 'Select the tank of the equipment that represents voltage conversion.', accepts: ['transformer', 'section_transformer'], explanation: 'The substation transformer is the equipment represented at the voltage conversion stage.' },
@@ -65,7 +65,7 @@ export const laboratories: LabDefinition[] = [
     task: 'Compare sending voltage at 1 and 2 pu. Play the transfer marker and examine the dissipated share.',
     observation: 'Check how the two received powers and losses add to the same input.',
     hint: 'Doubling voltage halves current. The loss depends on the square of current.',
-    metric: 'Resistive loss', unit: 'pu', parameter: 0, compare: [1, 2], sample: ([voltage]) => lineBalance(voltage).loss,
+    ...labReadings['transmission-loss'], parameter: 0, compare: [1, 2],
     interpretation: { prompt: 'At fixed sending power, what does doubling voltage do to the idealized resistive loss?', options: ['It doubles loss', 'It reduces loss to one quarter', 'It reduces loss to one half'], answer: 1, explanation: 'Halving current reduces I² by a factor of four.' },
     component: { slug: 'transmission-tower', pose: 'assembled', questions: [
       { prompt: 'Select the spans that represent the conductors carrying electrical energy.', accepts: ['spans'], explanation: 'The conductor spans illustrate the electrical route supported between towers.' },
@@ -81,7 +81,7 @@ export const laboratories: LabDefinition[] = [
     task: 'Observe the normal path, then the fictional interruption. Compare the contact geometry in cutaway.',
     observation: 'Describe the visible change associated with the change from continuity 1 to 0.',
     hint: 'Look for a gap between the fixed and moving contacts.',
-    metric: 'Continuity indicator', unit: '', parameter: 0, compare: [0, 1], sample: ([state]) => 1 - state,
+    ...labReadings['breaker-observation'], parameter: 0, compare: [0, 1],
     interpretation: { prompt: 'Which feature distinguishes the interrupted state?', options: ['A larger case', 'A hidden latch', 'A gap between contacts'], answer: 2, explanation: 'In the simplified geometry the moving contact separates from the fixed contact and the path is interrupted.' },
     component: { slug: 'circuit-breaker', pose: 'cutaway', questions: [
       { prompt: 'Select the contact that moves away to open the modeled path.', accepts: ['moving_contact'], explanation: 'The moving contact follows the mechanism to create a break in the path.' },
@@ -97,7 +97,7 @@ export const laboratories: LabDefinition[] = [
     task: 'Record the reference and recognized cases. Switch between Relay and Circuit breaker to compare what changes in each view.',
     observation: 'Explain how the same case produces a decision in one view and a physical gap in the other.',
     hint: 'A relay output is a response signal. The breaker contains the contacts.',
-    metric: 'Fictional event recognized', unit: '', parameter: 0, compare: [0, 1], sample: ([state]) => state,
+    ...labReadings['protective-device-comparison'], parameter: 0, compare: [0, 1],
     interpretation: { prompt: 'Which statement describes the illustrated roles?', options: ['The relay recognizes a case and the breaker represents interruption', 'The breaker interprets the input and the relay is a contact gap', 'Both views show the same physical mechanism'], answer: 0, explanation: 'The signal decision and the interrupted path are separate conceptual functions.' },
     component: { slug: 'protective-relay', pose: 'cutaway', questions: [
       { prompt: 'Select the block that classifies the sensed case.', accepts: ['decision'], explanation: 'The decision block represents classification of the fictional input.' },
@@ -114,7 +114,7 @@ export const laboratories: LabDefinition[] = [
     task: 'Hold peak amplitude fixed. Compare 1 and 2 cycles per time unit. Examine the screen and labeled waveform together.',
     observation: 'Describe the changed period and compare the trace heights.',
     hint: 'Count cycles over a fixed time window, then check the reciprocal.',
-    metric: 'Period', unit: 'time units', parameter: 1, compare: [1, 2], sample: values => periodForFrequency(values[1]),
+    ...labReadings['oscilloscope-waveforms'], parameter: 1, compare: [1, 2],
     interpretation: { prompt: 'Which change follows from doubling frequency?', options: ['The period halves and amplitude stays fixed', 'The amplitude doubles', 'The period doubles'], answer: 0, explanation: 'T = 1/f, and the amplitude is controlled independently.' },
     component: { slug: 'oscilloscope', pose: 'assembled', questions: [
       { prompt: 'Select the component that shows the waveform against a graticule.', accepts: ['display'], explanation: 'The display shows relative time horizontally and normalized signal magnitude vertically.' },
@@ -130,7 +130,7 @@ export const laboratories: LabDefinition[] = [
     task: 'Keep the sample count and noise scale fixed. Compare added offsets of 0 and 1 unit.',
     observation: 'Compare the mean minus reference with the sample spread in both cases.',
     hint: 'The difference between any pair of samples stays the same when a shared constant is added.',
-    metric: 'Mean minus reference', unit: 'units', parameter: 2, compare: [0, 1], sample: ([noise, count, offset]) => measurementStats(noise, count, offset).error,
+    ...labReadings['synthetic-measurement'], parameter: 2, compare: [0, 1],
     interpretation: { prompt: 'What changes when every sample receives the same positive offset?', options: ['The spread increases by the offset', 'The mean rises and the spread stays fixed', 'The reference value changes'], answer: 1, explanation: 'Adding a constant moves the mean and every sample equally, so deviations from the mean are unchanged.' },
     component: { slug: 'digital-multimeter', pose: 'assembled', questions: [
       { prompt: 'Select the component that reports a synthetic reading and unit.', accepts: ['display'], explanation: 'The display represents the reading and its unit. The unit is required to interpret the number.' },
@@ -146,7 +146,7 @@ export const laboratories: LabDefinition[] = [
     task: 'Compare relative light at 0.4 and 0.8 pu. Inspect the panel layers as well as the cells.',
     observation: 'Connect the values in the table to the conversion happening in the cell array.',
     hint: 'The scale uses the same normalization for incoming light and the idealized output indicator.',
-    metric: 'Relative electrical output', unit: 'pu', parameter: 0, compare: [0.4, 0.8], sample: ([light]) => relativeSolarPower(light),
+    ...labReadings['solar-conversion'], parameter: 0, compare: [0.4, 0.8],
     interpretation: { prompt: 'What happens to normalized output in this fixed-efficiency model?', options: ['It remains constant', 'It varies with the square of light', 'It doubles when light doubles'], answer: 2, explanation: 'The deliberately idealized relationship is linear in relative light.' },
     component: { slug: 'solar-photovoltaic-systems', pose: 'cutaway', questions: [
       { prompt: 'Select the layer that converts light to electrical energy.', accepts: ['cells'], explanation: 'The photovoltaic cells are the active conversion elements.' },
@@ -162,7 +162,7 @@ export const laboratories: LabDefinition[] = [
     task: 'Compare relative wind speeds of 0.4 and 0.8 pu. Play the animation and inspect the drivetrain.',
     observation: 'Compare the ratios of the two speeds and their corresponding output values.',
     hint: 'A factor of two in the input becomes 2³ in the output.',
-    metric: 'Relative power', unit: 'pu', parameter: 0, compare: [0.4, 0.8], sample: ([speed]) => relativeWindPower(speed),
+    ...labReadings['wind-conversion'], parameter: 0, compare: [0.4, 0.8],
     interpretation: { prompt: 'At unchanged ideal efficiency, doubling speed multiplies the modeled power by what factor?', options: ['Eight', 'Two', 'Four'], answer: 0, explanation: 'The cubic relationship gives 2³ = 8 under the stated assumptions.' },
     component: { slug: 'wind-energy-systems', pose: 'cutaway', questions: [
       { prompt: 'Select the part that first receives energy from moving air.', accepts: ['blades'], explanation: 'Moving air transfers energy to the blades, applying torque to the rotor.' },

@@ -1,6 +1,9 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, FlaskConical, Save } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
+import LearningTutor from '../tutor/LearningTutor'
+import AskTutorLink from '../tutor/AskTutorLink'
+import { useTutorContext } from '../tutor/lessonContext'
 import { activeCategories } from '../catalog'
 import { MissingPage } from '../Home'
 import { ActivityWorkspace } from '../courses/ActivityWorkspace'
@@ -43,9 +46,17 @@ function LabIndex({ records }: Pick<Props, 'records'>) {
   </div>
 }
 
-function GuidedLab({ lab, activity, saved, saveLab }: {
-  lab: LabDefinition; activity: Activity; saved?: LabRecord; saveLab: Props['saveLab']
-}) {
+type GuidedProps = { lab: LabDefinition; activity: Activity; saved?: LabRecord; saveLab: Props['saveLab'] }
+
+function GuidedLab(props: GuidedProps) {
+  const { lab } = props
+  return <LearningTutor module={{ lesson: lab.lesson, lab: lab.id, title: lab.title,
+    category: activeCategories.find(category => category.id === lab.category)?.title }}>
+    <GuidedLabBody {...props} />
+  </LearningTutor>
+}
+
+function GuidedLabBody({ lab, activity, saved, saveLab }: GuidedProps) {
   const [draft, setDraft] = useState(() => restoreLabDraft(saved?.draft, activity))
   const [status, setStatus] = useState('')
   const [confirmReset, setConfirmReset] = useState(false)
@@ -54,6 +65,12 @@ function GuidedLab({ lab, activity, saved, saveLab }: {
   const detail = availableCurriculum.find(item => item.id === lab.lesson)!
   const reference = referencesByLesson[lab.lesson]?.[0]
   const parameter = activity.controls[lab.parameter]
+  const practiceStep = draft.step < summaryStep - 1
+  const tutorLab = useMemo(() => ({
+    kind: 'lab' as const, step: draft.step, label: labSteps[draft.step], values: practiceStep ? draft.values : [],
+    reading: practiceStep ? lab.metric + ' · ' + labReading(lab, draft.values) : 'Conceptual guidance is available.',
+  }), [draft.step, draft.values, lab, practiceStep])
+  useTutorContext(tutorLab)
   const distinct = new Set(draft.samples.map(row => row[lab.parameter])).size
   const mayAdvance = [true, Boolean(draft.prediction.trim()), true, distinct >= 2,
     Boolean(draft.analysis.trim()), Boolean(draft.reflection.trim())][draft.step]
@@ -158,6 +175,7 @@ function GuidedLab({ lab, activity, saved, saveLab }: {
             <button className="button secondary" type="button" aria-expanded={hint} aria-controls="experiment-hint" onClick={() => showHint(!hint)}>{hint ? 'Hide hint' : 'Show hint'}</button>
           </div>}
           <p id="experiment-hint" hidden={!hint || draft.step === summaryStep} className="lab-hint">{lab.hint}</p>
+          <AskTutorLink topic="laboratory" />
           {draft.step !== 3 && <p className="lab-inline-status" role="status">{status}</p>}
         </section>
         {(draft.step === 0 || graphicalStep) && <FormulaPanel lesson={lab.lesson} />}

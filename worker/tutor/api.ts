@@ -1,3 +1,4 @@
+import { labSteps } from '../../src/labs/labSteps.ts'
 import { questionLimit, tutorStyles, type TutorAnswer, type TutorMode, type TutorRequest } from '../../src/tutor/contracts.ts'
 import { evaluateFormula } from './formulas.ts'
 import { messages, model, renderAnswer, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
@@ -104,6 +105,16 @@ function parse(body: unknown): TutorRequest | undefined {
           context.state.some(value => typeof value !== 'number' || !Number.isFinite(value) || Math.abs(value) > 100_000)) return undefined
       input.context.state = context.state
     }
+    if (context.pose !== undefined) {
+      if (context.pose !== 'assembled' && context.pose !== 'cutaway' && context.pose !== 'exploded') return undefined
+      input.context.pose = context.pose
+    }
+    if (context.laboratory !== undefined) {
+      const lab = context.laboratory
+      if (!record(lab) || typeof lab.id !== 'string' || !idPattern.test(lab.id) ||
+          typeof lab.step !== 'number' || !Number.isInteger(lab.step) || lab.step < 0 || lab.step >= labSteps.length) return undefined
+      input.context.laboratory = { id: lab.id, step: lab.step }
+    }
   }
   if (body.calculation !== undefined) {
     const calculation = body.calculation
@@ -200,7 +211,8 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   try { input = parse(await readRequest(request)) }
   catch (error) { return failure(error instanceof RangeError ? 'Request is too large.' : 'Enter a valid question and options.', error instanceof RangeError ? 413 : 400) }
   if (!input) return failure('Enter a valid question and options.', 400)
-  if (restricted([...(input.history ?? []), input.question].join(' '))) return json({ ...empty, kind: 'safety', message: guidance } satisfies TutorAnswer)
+  if (restricted([...(input.history ?? []), input.question].join(' ')) ||
+      (input.context?.laboratory?.step === 6 && /\b(answer|pick|choose|option|correct|solve)\b/iu.test(input.question))) return json({ ...empty, kind: 'safety', message: guidance } satisfies TutorAnswer)
   if (input.calculation) {
     const calculation = evaluateFormula(input.calculation.id, input.calculation.values)
     if (!calculation) return failure('Check the units and use values within the selected formula’s educational range.', 400)

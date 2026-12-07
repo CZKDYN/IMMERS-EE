@@ -14,7 +14,7 @@ export type Source = {
   section?: string; pdfPageIndex?: number; printedPage?: string; authorization: string; version: string; status: string; review: string
 }
 export type Citation = { id: string; section: string; excerpt: string; source: Source }
-export type TutorContext = { lesson: string; component?: string; state?: number[] }
+export type TutorContext = { lesson: string; component?: string; state?: number[]; pose?: 'assembled' | 'cutaway' | 'exploded'; laboratory?: { id: string; step: number } }
 export type TutorSettings = { mode: TutorMode; generation: boolean; model?: string }
 export type TutorRequest = {
   question: string; style: TutorStyle; language: TutorLanguage; context?: TutorContext
@@ -30,6 +30,6 @@ export type TutorAnswer = {
   reason?: 'reference-only' | 'consent' | 'unavailable' | 'quota' | 'beta' | 'evidence' | 'weak-match' | 'insufficient-evidence'
   translationCoverage?: number
   calculation?: CalculationCard; practice?: { question: string; hint: string; explanation: string }
-  context?: { title: string; component?: string; controls?: string[] }
+  context?: { title: string; component?: string; controls?: string[]; laboratory?: string; reading?: string; visualization?: string }
 }
 export const questionLimit = 600

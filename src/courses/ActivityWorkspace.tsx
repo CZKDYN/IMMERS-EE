@@ -1,7 +1,8 @@
-import { Suspense, useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
 import { Pause, Play, RotateCcw } from 'lucide-react'
 import type { Activity } from './types'
 import AskTutorLink from '../tutor/AskTutorLink'
+import { useTutorContext } from '../tutor/lessonContext'
 import './courses.css'
 import './lessonPresentation.css'
 
@@ -9,12 +10,18 @@ type WorkspaceProps = { activity: Activity; values: number[]; onValues: Dispatch
 
 export default function Lab({ activity }: { activity: Activity }) {
   const [values, setValues] = useState(() => activity.controls.map(control => control.initial))
-  return <ActivityWorkspace activity={activity} values={values} onValues={setValues}
-    sampling={activity.mode === 'VIS' ? <AskTutorLink state={values} /> : undefined} />
+  return <ActivityWorkspace activity={activity} values={values} onValues={setValues} />
 }
 
 export function ActivityWorkspace({ activity, values, onValues, sampling }: WorkspaceProps) {
   const surface = useRef<HTMLElement>(null)
+  const tutorActivity = useMemo(() => ({
+    kind: 'activity' as const, mode: activity.mode, values,
+    controls: activity.controls.flatMap((control, i) => control.visibleWhen && !control.visibleWhen(values) ? [] : [
+      control.label + ' = ' + (control.choices?.[values[i]] ?? [values[i], control.unit].filter(value => value !== '').join(' ')),
+    ]),
+  }), [activity, values])
+  useTutorContext(tutorActivity)
   const [playing, play] = useState(false)
   const [time, setTime] = useState(0)
   const [revision, resetView] = useState(0)
@@ -66,6 +73,7 @@ export function ActivityWorkspace({ activity, values, onValues, sampling }: Work
         step={c.step} value={values[i]} onChange={e=>change(i,+e.target.value)}/><output aria-hidden="true">{values[i]} {c.unit}</output></>}
     </label>)}</div>
     {sampling}
+    {activity.mode === 'VIS' && <AskTutorLink topic="simulation" />}
     <div className="simulation-toolbar" role="group" aria-label="Simulation playback">
       {canAnimate && <>
         <button type="button" className="button secondary" onClick={()=>play(!playing)}>

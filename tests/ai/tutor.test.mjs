@@ -345,3 +345,26 @@ test('complete inference policy uses consent, separation, quota and provider fai
     assert.equal(usage.day.outputTokens, 50)
   } finally { close() }
 })
+
+test('embedded laboratory context validates the lesson, step and deterministic reading', async () => {
+  const input = { ...base, question: 'Give me a conceptual hint for this laboratory step.',
+    context: { lesson: 'induction-motor', state: [50, 8], laboratory: { id: 'induction-motor-speed', step: 3 } } }
+  const response = await ask(input)
+  assert.equal(response.status, 200)
+  const answer = await response.json()
+  assert.equal(answer.kind, 'reference')
+  assert.match(answer.context.laboratory, /Collect$/u)
+  assert.equal(answer.context.reading, 'Rotor speed = 1380 rpm')
+  assert.ok(answer.citations.some(item => item.id.startsWith('lab:induction-motor-speed')))
+  assert.ok(answer.context.controls.includes('Supply frequency = 50 Hz'))
+  const ownWork = await ask({ ...input, question: 'Which option is correct?', context: {
+    ...input.context, laboratory: { ...input.context.laboratory, step: 6 },
+  } }).then(item => item.json())
+  assert.equal(ownWork.kind, 'safety')
+  const other = normalizeContext({ ...input.context, lesson: 'electrical-generator' })
+  assert.equal(other.laboratory, undefined)
+  const invalid = await ask({ ...input, context: { ...input.context, laboratory: { id: 'induction-motor-speed', step: 99 } } })
+  assert.equal(invalid.status, 400)
+  const transmission = normalizeContext({ lesson: 'electrical-transmission', state: [2] })
+  assert.equal(transmission.reading, 'Resistive loss = 0.15 pu')
+})

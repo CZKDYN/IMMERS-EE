@@ -963,3 +963,39 @@ The review package includes data for 40 lesson objectives and knowledge checks, 
 The production candidate passes ESLint, TypeScript, Vite build and the Wrangler deployment dry run. Direct navigation through local Workers serves the SPA for lessons, laboratory and report routes, component assessments, glossary, pathways and My Learning. The oscilloscope GLB retains its binary content type and byte size. The Blender assets, fallback images, manifests and Workers routing files match main.
 
 The production Chromium matrix covers all 40 lessons and assessments, 26 equipment routes, three substation studies, 14 scientific simulations, and 24 calculators. The learning suite also covers all ten laboratory workflows, 26 component checks, formula accuracy, glossary navigation, all five pathways, progress migration, and Chromium, Firefox and Playwright WebKit. The production print recheck verified two readable one-page A4 examples and their CSVs. Local reports hold the detailed results and screenshots. The pull request tracks GitHub Actions and the hosted Workers branch preview.
+
+## Phase 7.1 · Embedded Tutor
+
+### A · Recovery
+
+PR #13 merged into `main` at `cb05212`. The previous local branch was clean. No remote Phase 7.1 branch existed, so `feature/phase-07-embedded-ai-tutor` was created from that merge. GitHub reports write access for the connected account. The Linux checkout contains the 29 existing GLBs. The Windows assets directory and the screenshot named in the brief were not available in this session. The design follows the written brief and existing theme. The production domain returned a cloud proxy CONNECT 403 during verification. No deployment was attempted.
+
+### B–H · Embedded learning workspace
+
+The shared Tutor component now renders in a docked desktop workspace and in a modal tablet or phone drawer, using the existing Tutor API. Shared lesson, equipment, simulation, formula and laboratory entry points publish bounded learning context. Each module or laboratory has its own browser-local conversations. The original standalone storage key is preserved. Lesson and activity state remain mounted while the Tutor is open or closed. The Worker validates laboratory identifiers and steps and calculates supported readings through the same pure functions used by the activities. The published corpus still contains 743 passages. All 22 AI unit tests passed. Next: finish the browser matrix, local Worker verification, performance measurement and release documentation.
+
+### I · Availability and security
+
+Production and preview configuration still set `AI_TUTOR_MODE=reference`. The 22 AI tests passed, including 50 multilingual retrieval cases, exact citation selection, validated context, deterministic calculations, invalid and revoked invites, consent, origin checks, private access, quota ceilings and provider-failure fallback. The browser tests ran against local reference and disabled Workers. Restricted inference security used test providers. This Cloud session had no authenticated Wrangler account, so Phase 7.1 made no live model calls. The groundwork from the Phase 7 evaluation is recorded separately.
+
+### J · Responsive layout and performance
+
+Desktop docks at 1200 px and supports 340, 380 and 420 px widths, with a full-width collapsed state. Tablet and mobile use a native modal drawer. The composer stays at the bottom, the conversation scrolls independently and the model remains mounted. Current formulas open from inline Tutor links and the mobile drawer releases the lesson view. Existing GLBs and animation assets match the baseline.
+
+Three cold Chromium runs per sample compared local Wrangler reference Workers built from `cb05212` and the release candidate. Software WebGL was disabled for timing. Decoded JavaScript is the total observed at the lesson heading or, on the open desktop Tutor, after settings loaded. Timings are the median to the main heading and include local browser and Worker overhead.
+
+| Route and viewport | Decoded JS before → after | Heading time before → after |
+| --- | --- | --- |
+| Home, 1440 px | 560,471 → 560,473 B | 566 → 553 ms |
+| Transmission, 390 px, closed | 641,975 → 646,684 B | 667 → 836 ms |
+| Transmission, 1440 px, open | 641,975 → 673,842 B | 751 → 830 ms |
+
+The closed phone route sent zero Tutor API requests. The open desktop route sent one settings GET. Both sent zero automatic questions. Live network and physical-device timing remain unverified.
+
+### K · Regression
+
+Chromium verified all 40 lesson routes, 26 equipment routes and 14 other simulations, all ten guided lab routes and nine unique formula explorers. Representative WebGL checks exercised transformer cutaway, component context, fullscreen and geometry reuse on sidebar resize, and generator diagrams and labels on desktop and phone widths. Equipment, simulation, formula and laboratory demonstrations produced reference or deterministic results. Tablet and phone checks covered focus, Escape, touch, pinned input, opening a formula link, and preserving slider values and scroll position. The standalone Tutor, all ten lab workflows and reports, formula explorer, curriculum, six-width lesson layout, calculators, pathways and saved progress tests passed. Baseline counts are five active and seven upcoming categories, 29 GLB files, 26 equipment assessments, 24 calculators, 30 glossary passages and five pathways. The indexed corpus still contains 743 passages.
+
+### L · Review package
+
+Updated setup, architecture, security, README and release notes. ESLint, frontend and Worker type-checking, exact corpus regeneration, production build and Wrangler 4.171.0 dry-run passed. The dry-run accepted 302 assets, and a local reference Worker confirmed direct lesson and laboratory routes. GitHub tracks remote review and any connected preview. The cloud proxy blocks direct verification of the live `workers.dev` endpoint. Review, live production verification and any deployment remain separate owner actions.

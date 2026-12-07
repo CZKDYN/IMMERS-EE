@@ -113,3 +113,11 @@ The approved Cloudflare configuration for `immers-ee` is root `wrangler.jsonc` w
 The reference grounding run reuses the ten comparison questions and adds one inert instruction-handling check. Set `AI_TUTOR_TEST_GROUNDING:yes` and use 11 for `AI_TUTOR_DAILY`, `AI_TUTOR_MONTHLY`, `AI_TUTOR_SESSION` and `AI_TUTOR_ANONYMOUS` in the local Wrangler command above. Use a fresh SQLite state directory. Run `node --env-file=$betaKeys tests/ai/restricted-beta.mjs --live --grounding`, with a distinct report path such as `Grounding Restricted Live.json`. The math, unsupported-topic and unsafe-request controls must register zero inference admissions. The quota challenge follows the configured cap.
 
 An AI-assisted reference answer displays source text or an excerpt with a maintained translation. In the retest, a safe reference fallback counts as an expected product behavior. Review each answer for direct relevance, required assumptions, units, and translation fidelity, and keep the raw test report with the evaluation.
+
+## Embedded Tutor
+
+Open any active lesson or guided laboratory on the same Worker origin. At widths of 1200 px and above, the Tutor docks beside the learning content. Below that width, the AI Tutor button opens a modal drawer. Equipment, simulation, formula and lab actions prepare questions in the composer for students to review and submit.
+
+The sidebar uses the same `/api/ai/settings` and `/api/ai/ask` endpoints as `/ai-tutor`. Use the production-style `reference` configuration for a local walkthrough. On a separately configured evaluator Worker, open **Conversation and response settings** in either Tutor interface to opt into Workers AI processing and enter the assigned invitation. The code and consent stay in page memory. Reference mode has no inference allowance to consume.
+
+Run `CHROMIUM_PATH=/usr/bin/chromium node tests/embedded-tutor-flow.mjs` against the built app served by Wrangler. Override `BASE_URL` and set `IMMERSEE_AI_SCREENSHOTS` to capture demonstration images. This suite checks reference mode. The independent `npm run test:ai` suite exercises evaluator admission, quota, evidence verification and provider-failure fallback using test providers.

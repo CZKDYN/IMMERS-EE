@@ -27,3 +27,11 @@ The tutor adds a lazy React route at `/ai-tutor` and a narrowly routed Workers A
 The quota store uses one SQLite Durable Object to make admission atomic across sessions and Worker instances. It is only configured in the optional example. The checked-in deployment needs no AI, database, storage bucket or vector-service provisioning. [SQLite Durable Objects](https://developers.cloudflare.com/durable-objects/)
 
 [Setup](AI_SETUP_GUIDE.md) · [Security](AI_SECURITY.md) · [Reference library](AI_REFERENCE_LIBRARY.md) · [Usage and cost](AI_USAGE_AND_COST.md) · [Evaluation](AI_EVALUATION_REPORT.md)
+
+## Learning workspace integration
+
+The lesson and laboratory shells own a small external context store. Activity controls, the shared Blender viewer, formula explorers and the guided lab publish read-only context to the embedded Tutor. Only the sidebar subscribes. Opening, collapsing, widening or closing the Tutor leaves the lesson and its renderer mounted. The renderer’s existing resize observer recalculates its projection and labels. CSS container queries adapt the narrower content column.
+
+The embedded and standalone interfaces share request handling, response rendering, consent, invitation handling and cancellation. Only a submitted question makes a POST. Requests use published lesson and component IDs, numeric controls, an allowed model pose and an optional registered lab ID and step. The Worker reconstructs context against its registry and derives supported synthetic readings from the same formulas used by the activities. Formula assistance submits an explicitly selected deterministic calculation. Lab student drafts, quiz responses and answer keys stay outside the request.
+
+The original standalone conversation key is preserved. Embedded histories are namespaced by lesson or lab and retain up to eight threads per module, with ten turns per thread. Clear history affects the open module. Only questions from the selected thread can be sent as optional history, and the provider still requires authorization and explicit consent.
