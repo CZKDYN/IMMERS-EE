@@ -33,7 +33,8 @@ function metadata(input) {
   }
   if (input.printedPages !== undefined && (!input.printedPages || Array.isArray(input.printedPages) ||
       typeof input.printedPages !== 'object' || Object.entries(input.printedPages).some(([key, value]) =>
-        !/^\d{1,3}$/u.test(key) || +key >= maxPages || !/^[\dA-Za-z–-]{1,20}$/u.test(String(value))))) {
+        !/^(?:0|[1-9]\d{0,2})$/u.test(key) || +key >= maxPages ||
+        !['number', 'string'].includes(typeof value) || !/^[\dA-Za-z–-]{1,20}$/u.test(String(value))))) {
     throw new Error('Use verified zero-based PDF indexes mapped to printed labels.')
   }
   return input

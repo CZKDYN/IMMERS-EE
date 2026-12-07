@@ -13,7 +13,7 @@ type Context = {
 const { documents, contexts, passages } = indexedCorpus as {
   documents: Record<string, Source>; contexts: Record<string, Context>; passages: Passage[]
 }
-const stop = new Set('a an and ako ang and ano b tungkol ba bakit can could explain describe compare difference different do does for from function how i in is it ito ka kung ginagamit ginagamit ito may mga means nang ng naman of on one or paano parte part para please role sa saan same so that the their them these they thing this to use used ito ito what when where which who why will with would you change happens between show tell about ginagamit gawain purpose'.split(' '))
+const stop = new Set('a an and ako ang ano ba bakit can could component explain describe compare difference different do does for from function ginagawa ginagamit how i in is it ito ka kung may mga means na nang ng naman of on one or paano parte part para please role sa saan same so that the their them these they thing this to tungkol use used what when where which who why will with would you change happens between show tell about gawain purpose'.split(' '))
 const alternatives: Record<string, string> = {
   kuriyente: 'current', kuryente: 'current', boltahe: 'voltage', boltaheya: 'voltage',
   dalas: 'frequency', ikot: 'rotation', bilis: 'speed', init: 'heat', enerhiya: 'energy',

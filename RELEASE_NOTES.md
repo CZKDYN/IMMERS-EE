@@ -1,4 +1,10 @@
-# ImmersEE Phase 6
+# ImmersEE Phase 7 prototype
+
+- The tutor adds browser-local conversations, source cards, related learning resources and contextual entry points on active lessons. Selected 3D components and supported simulation values can accompany a question.
+- The curriculum index covers all 40 active lessons. Deterministic calculations reuse the nine formula explorers, and a local tool supports authorized PDF, TXT and Markdown intake and review.
+- The optional Workers AI adapter requires consent, server-side quotas and deployment authorization. The checked-in deployment is disabled. Live model quality, account entitlement and independent educational validation remain pending.
+
+## ImmersEE Phase 6
 
 - Ten guided laboratories now guide learners through concept review, prediction, equipment exploration, trial capture, analysis, explanation and assessment. The resulting work can be compared across attempts, printed on A4 or exported as observation CSV.
 - Twenty-six component assessments use stable equipment metadata. Nine formula explorers share lesson calculations and provide substitution and inspectable plots. All 40 lessons have structured references, and 30 glossary terms link to related lessons and components.

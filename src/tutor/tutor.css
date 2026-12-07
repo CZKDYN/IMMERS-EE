@@ -66,9 +66,8 @@
   .tutor-sidebar-section + .tutor-sidebar-section { border-top: 0; border-inline-start: 1px solid var(--line); }
 }
 @media (max-width: 500px) {
-  .tutor-header { flex-wrap: wrap; gap: 9px; }
-  .tutor-header > div:nth-child(2) { flex: 1; }
-  .tutor-mode { margin-inline-start: 0; }
+  .tutor-header { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px; }
+  .tutor-mode { grid-column: 2; justify-self: start; margin-inline-start: 0; }
   .tutor-sidebar, .tutor-suggestions, .tutor-related ul { grid-template-columns: minmax(0, 1fr); }
   .tutor-sidebar-section + .tutor-sidebar-section { border-inline-start: 0; border-top: 1px solid var(--line); }
   .tutor-context, .tutor-disclosure, .tutor-empty, .tutor-thread, .tutor-composer { padding-inline: 13px; }

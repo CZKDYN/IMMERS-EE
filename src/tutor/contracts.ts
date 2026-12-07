@@ -1,7 +1,7 @@
 export const tutorStyles = {
-  beginner: 'Beginner explanation',
-  academic: 'Standard academic explanation',
-  engineering: 'Detailed engineering explanation',
+  beginner: 'Beginner',
+  academic: 'Standard academic',
+  engineering: 'Detailed engineering',
   formula: 'Formula explanation',
   practice: 'Practice mode',
 } as const

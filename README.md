@@ -10,6 +10,8 @@ Phase 6 gives each guided experiment seven learning steps and a saved completion
 
 [Lab and assessment routes](LABORATORY_INVENTORY.md) · [Formula and reference inventory](EDUCATIONAL_REFERENCE_INVENTORY.md) · [Instructor review](INSTRUCTOR_REVIEW.md)
 
+Phase 7 adds a tutor prototype with approved reference search, lesson and component context, formula examples and formative practice. The checked-in Cloudflare configuration keeps tutor access disabled. [Tutor architecture](AI_TUTOR_ARCHITECTURE.md) · [Local setup and activation](AI_SETUP_GUIDE.md) · [Evaluation](AI_EVALUATION_REPORT.md)
+
 | Page | What you can do |
 | --- | --- |
 | `/` | Browse platform features, featured learning content, and links to core tools. |
@@ -20,6 +22,7 @@ Phase 6 gives each guided experiment seven learning steps and a saved completion
 | `/laboratory/:id/report` | Review a completed attempt, print an A4 report, or export observation CSV. |
 | `/laboratory/:id/assessment` and `/components/:id` | Identify equipment by selecting its mesh or using a component list. |
 | `/glossary` | Search definitions, equipment components and related lessons. |
+| `/ai-tutor` | Explore conceptual questions and source passages when enabled using the tutor configuration. |
 | `/learn/induction-motor` | Inspect labeled Blender components, compare equipment states, and explore the rotating field and rotor slip. |
 | `/learn/electrical-substations` | Trace three energy-transfer stages, inspect the conversion transformer, and open the current transformer, voltage transformer, or disconnect switch study. |
 | `/learn/oscilloscope` | Compare synthetic amplitude and frequency on a modeled instrument screen and an accessible waveform graph. |

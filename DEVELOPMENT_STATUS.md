@@ -1,4 +1,12 @@
-# Phase 1 development status
+# Phase 7 development status
+
+Phase 7 starts from the Phase 6 production merge `1d96c3b` on `feature/phase-07-ai-tutor`. The active registry still includes five active and seven upcoming categories, 40 active lessons, 26 equipment lessons, 29 GLBs, 14 scientific simulations, 24 calculators, ten guided laboratories, 26 component assessments, nine formula explorers, 30 glossary terms and five pathways.
+
+The tutor prototype adds 743 approved curriculum passages, lesson and component context, deterministic formula cards, local formative practice and local reference intake. The default Workers configuration leaves tutor access disabled. See the [architecture](AI_TUTOR_ARCHITECTURE.md), [security controls](AI_SECURITY.md), [evaluation](AI_EVALUATION_REPORT.md) and [setup guide](AI_SETUP_GUIDE.md).
+
+The 50-question retrieval suite found the expected lesson in the first four passages for every question. Automated API and document checks, the local tutor browser flow and Wrangler dry runs passed. Live provider use, role authorization on the owner’s account, educational review and physical-device evaluation remain pending. [Draft PR #13](https://github.com/CZKDYN/IMMERS-EE/pull/13)
+
+## Phase 1 development status
 
 Development branch: `feature/immersee-complete-platform`, created from main at `8551618`. All educational content is pending expert review. Routes, identifiers, activity inputs, outputs and verification are recorded below as checkpoints finish.
 
