@@ -38,21 +38,29 @@ try {
       if (width >= 1200) {
         const divider = page.getByRole('separator', { name: 'Resize Tutor workspace' })
         const box = await divider.boundingBox()
+        const waitForPaneWidth = (target, direction = 'equal') => page.waitForFunction(({ target, direction }) => {
+          const actual = document.getElementById('embedded-tutor')?.getBoundingClientRect().width
+          if (actual === undefined) return false
+          if (direction === 'smaller') return actual < target
+          if (direction === 'larger') return actual > target
+          return Math.abs(actual - target) < 1
+        }, { target, direction })
+        const minimum = Number(await divider.getAttribute('aria-valuemin'))
+        const maximum = Number(await divider.getAttribute('aria-valuemax'))
         await divider.press('Home')
-        const narrow = (await pane.boundingBox()).width
+        await waitForPaneWidth(minimum)
         await divider.press('End')
-        assert.ok((await pane.boundingBox()).width > narrow)
-        const maximum = (await pane.boundingBox()).width
+        await waitForPaneWidth(maximum)
         if (width === 1440) {
           const handle = await divider.boundingBox()
           await page.mouse.move(handle.x + handle.width / 2, box.y + 100)
           await page.mouse.down()
           await page.mouse.move(handle.x + handle.width / 2 + 50, box.y + 100, { steps: 4 })
           await page.mouse.up()
-          assert.ok((await pane.boundingBox()).width < maximum)
+          await waitForPaneWidth(maximum, 'smaller')
         }
         await pane.getByRole('button', { name: 'Widen Ask ImmersEE' }).click()
-        assert.ok((await pane.boundingBox()).width > maximum)
+        await waitForPaneWidth(maximum, 'larger')
         await pane.getByRole('button', { name: 'Narrow Ask ImmersEE' }).click()
       }
       const chat = pane.getByRole('tab', { name: 'Chat', exact: true })
