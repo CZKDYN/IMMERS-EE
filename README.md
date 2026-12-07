@@ -2,7 +2,11 @@
 
 **Experience Electrical Engineering.**
 
-ImmersEE is a free learning platform for electrical engineering students. The MVP opens five categories: Electrical Machines, Power Systems, Electrical Protection, Electrical Instrumentation and Renewable Energy. Explore the current lesson counts, models, simulations and assessments in the [curriculum inventory](CURRICULUM_INVENTORY.md).
+ImmersEE Version 1.0 is the completed free learning MVP for electrical engineering students. Its five active categories cover Electrical Machines, Power Systems, Electrical Protection, Electrical Instrumentation and Renewable Energy. Explore the current lesson counts, models, simulations and assessments in the [curriculum inventory](CURRICULUM_INVENTORY.md).
+
+## Version 1.0 feature freeze
+
+The Phase 7.1 release completed the Version 1.0 MVP. The freeze covers the active curriculum, embedded Tutor, guided laboratories, reports and browser-local learning data. Work during the freeze focuses on correcting verified defects, maintaining security and preserving compatibility. Phases 8–10 are deferred indefinitely pending explicit owner approval. [Version 1.0 release notes](RELEASE_NOTES.md#immersee-version-10)
 
 ## What’s inside
 
@@ -153,6 +157,19 @@ npx wrangler@4 dev --local
 ```
 
 Open the address Wrangler prints. Navigate directly to a lesson or calculator URL and reload it to confirm routing. For an owner-approved release, authenticate with `npx wrangler@4 login` and run `npx wrangler@4 deploy` after building. After deployment, repeat the route checks at the Worker's URL.
+
+### Version 1.0 deployment verification
+
+Use the existing [production website](https://immers-ee.erenreese1067.workers.dev/) from a network that can reach Cloudflare. The same checklist applies to a local production build started with Wrangler using the commands above.
+
+1. Open `/api/ai/settings` and confirm it reports `"mode":"reference"` and `"generation":false`. Open and refresh `/ai-tutor`, a lesson and a laboratory deep link.
+2. Open `/learn/three-phase-transformer` on desktop. Confirm the 3D model loads, switch to cutaway, select the magnetic core and use **Ask AI Tutor about this component**. Submit the prepared question, expand a supporting source and follow its citation. Resize or collapse the sidebar and confirm the selected component is retained.
+3. Open the Tutor at tablet and phone widths. Scroll a long conversation and confirm the question input stays accessible. Close the drawer and confirm the lesson retains its position and simulation settings.
+4. In `/learn/electrical-transmission`, use a normalized sending voltage of 3 pu. Ask about the current simulation settings and check the displayed resistive loss of approximately 0.0667 pu. Open the formula explorer and verify that the Tutor calculation agrees with the explorer at the same values.
+5. In `/laboratory/induction-motor-speed`, progress to Collect, set slip to 8% at 50 Hz and request a Tutor hint. The synthetic rotor speed is 1,380 rpm. Reopen the transformer lesson and verify its separate Tutor conversation persists.
+6. In the existing browser profile on the same site origin, verify saved bookmarks, assessments and laboratory progress in My Learning. Open a completed laboratory attempt and verify both the A4 print or PDF view and observation CSV export. Use a separate profile for new test entries when preserving existing learner records.
+
+For automated checks against the local build, start Wrangler on port 8787 and run `node tests/embedded-tutor-flow.mjs`, `node tests/progress-flow.mjs`, and `node tests/laboratory-report-flow.mjs`. Set `BASE_URL` if you use another port and `CHROMIUM_PATH` to the Chromium executable when required.
 
 ## Troubleshooting
 

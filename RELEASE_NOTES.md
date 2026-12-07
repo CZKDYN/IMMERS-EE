@@ -1,4 +1,16 @@
-# ImmersEE Phase 7 controlled release
+# ImmersEE Version 1.0
+
+Released December 7, 2026. [PR #14](https://github.com/CZKDYN/IMMERS-EE/pull/14) merged as [`5b82c6e`](https://github.com/CZKDYN/IMMERS-EE/commit/5b82c6ebe19ee7ed38afc9bb2ee8f0dd76209514). GitHub Validate and Cloudflare Workers Builds passed for the production revision. [Production build](https://dash.cloudflare.com/805ba3a879020cd3283c1c5fbe7314fc/workers/services/view/immers-ee/production/builds/3b0fd4f5-c03e-4517-887b-18f53a958414)
+
+- Five active categories, 40 interactive lessons, 26 equipment lessons and assessments, 29 Blender GLBs, 14 scientific simulations, nine formula explorers, 24 calculators and ten guided laboratories.
+- The embedded Tutor supports equipment, simulation, formula and lab context in the desktop sidebar and tablet or phone drawer. The existing standalone Tutor, reference citations, browser-local conversations, progress and A4 or CSV lab reports are available.
+- Public production uses reference search and deterministic calculations. The separate restricted evaluator architecture and its consent, authorization, quota and fallback controls are preserved. No live inference requests were made for this release.
+
+The Version 1.0 feature freeze is in effect. Phases 8–10 are deferred indefinitely pending explicit owner approval.
+
+The cloud proxy blocked HTTPS CONNECT to the production `workers.dev` hostname with 403 before requests reached the Worker. Production build status was verified through the Cloudflare Git integration. Browser verification used a local Worker with the identical release tree. [Verification checklist](README.md#version-10-deployment-verification)
+
+## ImmersEE Phase 7 controlled release
 
 - The tutor adds browser-local conversations, source cards, related learning resources and contextual entry points on active lessons. Selected 3D components and supported simulation values can accompany a question.
 - The curriculum index covers all 40 active lessons. Deterministic calculations reuse the nine formula explorers, and a local tool supports authorized PDF, TXT and Markdown intake and review.
