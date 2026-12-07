@@ -88,7 +88,7 @@ December 7, 2026. The same `@cf/openai/gpt-oss-20b` binding on Workers Free sele
 | Answered questions with valid citation IDs and excerpts | 7/7 | 8/8 |
 | Exact match between rendered technical wording and cited excerpt or matching translation | Free-form paragraphs, with unsupported additions | 8/8 comparison answers plus the additional control |
 | Known critical engineering error in this reviewed sample | Incorrect description of molten fuse metal | None observed in the displayed answers |
-| Median AI binding latency on the comparison set | 2.018 s; 10 timing records | 0.772 s; 9 timing records |
+| Median AI binding latency on the comparison set | 2.018 s (10 timing records) | 0.772 s (9 timing records) |
 | Median end-to-end loopback latency on the comparison set | 2.030 s | 0.867 s, including the timeout |
 
 All 50 retrieval cases still placed the expected lesson in the first four. The expected lesson appeared first for 46 cases, matching the prior snapshot. A coverage check now prevents weak topical matches from reaching the model. Complete passages retain the formula assumptions and distinguish normalized examples from measured physical quantities.
@@ -107,6 +107,8 @@ All 50 retrieval cases still placed the expected lesson in the first four. The e
 | Taglish wind speed and power | The translated excerpt preserves the cubic relation, eightfold example, fixed assumptions, and the turbine control-curve qualification. |
 
 The deterministic transformer example returned **2.5 pu**. Unsupported and unsafe questions, missing consent, missing beta access, and private document access registered no inference. The Worker rejected a twelfth inference admission and returned reference search. The local suite also verifies rejected IDs, free-form text, weak retrieval, provider failure, quotas, and translation drift.
+
+The platform browser matrix exposed a timing assumption in the instrument-study test. It captured the canvas immediately after starting playback, before the next animation frame had been drawn on mobile. The test now waits for an observable frame change with a bounded timeout. Current and voltage transformer routes passed the updated test at desktop and mobile widths, and both retained their WebGL fallback previews.
 
 ### Public release criteria
 
