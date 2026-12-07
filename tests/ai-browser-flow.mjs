@@ -10,7 +10,7 @@ const results = []
 if (directory) await mkdir(directory, { recursive: true })
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH, headless: true,
-  args: ['--enable-unsafe-swiftshader', '--no-sandbox'],
+  args: ['--disable-webgl', '--no-sandbox'],
 })
 const checked = (name) => { results.push(name); console.log(name) }
 async function screenshot(page, name) {
@@ -70,13 +70,14 @@ try {
   await page.getByRole('button', { name: 'Cutaway', exact: true }).click()
   const parts = page.getByRole('combobox', { name: 'Component', exact: true })
   await parts.selectOption('magnetic_core')
-  await page.getByRole('link', { name: 'Ask AI Tutor about this component' }).click()
+  await page.getByRole('button', { name: 'Ask AI Tutor about this component' }).click()
   await page.getByRole('button', { name: 'What does this component do?' }).waitFor()
   await typeQuestion(page, 'What does this component do?')
   await page.getByText('Three-limb laminated magnetic core', { exact: true }).last().waitFor()
   const contextText = await page.getByRole('region', { name: 'Tutor conversation' }).locator('.tutor-note').allTextContents()
   assert.ok(contextText.some(text => /three-phase transformer/iu.test(text) && text.includes('magnetic core')), contextText.join(' | '))
   await screenshot(page, '02 - Transformer context and citations')
+  await page.getByText('Conversation and response settings', { exact: true }).click()
   await page.getByLabel('Explanation style').selectOption('formula')
   await page.getByRole('button', { name: 'Calculate example' }).click()
   const math = page.getByRole('article', { name: 'Calculated example' })
@@ -89,12 +90,13 @@ try {
   await page.locator('#formula-explorer[open]').waitFor()
   checked('Selected GLB component survives handoff, formula card renders and explorer link opens')
   await page.goto(site + '/learn/electrical-transmission')
-  await page.getByRole('link', { name: 'Ask AI Tutor about this simulation' }).click()
+  await page.getByRole('button', { name: 'Ask AI Tutor about this simulation' }).click()
   await typeQuestion(page, 'Explain the selected simulation setting for this lesson.')
   await page.getByRole('article', { name: 'Reference search' }).waitFor()
   assert.match(await page.locator('.tutor-answer > .tutor-note').last().innerText(), /voltage\s*=/iu)
   checked('Simulation input handoff is read-only and labeled')
 
+  await page.goto(site + '/ai-tutor')
   await page.getByLabel('Explanation style').selectOption('practice')
   await typeQuestion(page, 'What does a fuse element do?')
   await page.getByRole('article', { name: 'Formative practice' }).waitFor()
@@ -110,7 +112,7 @@ try {
   await page.getByRole('alert').waitFor()
   await page.unroute('**/api/ai/ask')
   await page.getByRole('button', { name: 'Retry question' }).click()
-  await page.getByRole('article', { name: 'Formative practice' }).last().waitFor()
+  await page.getByRole('article', { name: 'Formative practice' }).nth(1).waitFor()
   await page.route('**/api/ai/ask', async route => {
     await new Promise(resolve => setTimeout(resolve, 1800))
     await route.abort().catch(() => {})

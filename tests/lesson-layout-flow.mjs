@@ -35,11 +35,13 @@ try {
       const box = await page.locator('.lesson-presentation').evaluate(element => {
         const rect = element.getBoundingClientRect()
         const bookmark = element.querySelector('.lesson-save')
-        return { left: rect.left, right: innerWidth - rect.right, width: innerWidth,
+        const docked = element.closest('[data-dock="open"]')
+        const parent = docked && element.closest('.embedded-learning').getBoundingClientRect()
+        return { left: rect.left - (parent?.left ?? 0), right: (parent?.right ?? innerWidth) - rect.right, width: innerWidth,
           scrolling: document.documentElement.scrollWidth, theme: document.documentElement.dataset.theme,
           radius: parseFloat(getComputedStyle(bookmark).borderRadius), targets: bookmark.offsetHeight }
       })
-      assert.ok(box.left >= 12 && Math.abs(box.left - box.right) < 2, `${route} is centered at ${width}`)
+      assert.ok(box.left >= (width >= 1200 ? 0 : 12) && Math.abs(box.left - box.right) < 2, `${route} is centered at ${width}`)
       assert.ok(box.scrolling <= box.width && box.radius > 0 && box.targets >= 40, JSON.stringify({ route, ...box }))
       assert.equal(box.theme, theme)
       if (route.endsWith('/induction-motor')) {

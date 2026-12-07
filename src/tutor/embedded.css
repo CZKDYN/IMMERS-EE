@@ -10,6 +10,7 @@
   max-width: 100%; max-height: 100dvh; margin: 0; padding: 0; overflow: hidden;
   background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 16px 0 0 0;
 }
+html:has(.embedded-tutor:modal) { overflow: hidden; }
 .embedded-tutor::backdrop { background: #0713268a; }
 .embedded-panel { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 .embedded-header {

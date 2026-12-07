@@ -1,4 +1,6 @@
 import type { Score } from '../courses/types'
+import { summaryStep } from './labSteps'
+export { labSteps, summaryStep } from './labSteps'
 
 export type LabDraft = {
   workflow: 2
@@ -20,8 +22,6 @@ export type LabRecord = {
 }
 export type LabProgress = Record<string, LabRecord>
 
-import { summaryStep } from './labSteps'
-export { labSteps, summaryStep } from './labSteps'
 export const attemptLimit = 50
 export const labReportPath = (id: string, at?: number) => '/laboratory/' + id + '/report' + (at === undefined ? '' : '?attempt=' + at)
 export const emptyDraft = (values: number[]): LabDraft =>

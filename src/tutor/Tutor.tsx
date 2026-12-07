@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { memo, useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { BookOpen, Calculator, ChevronRight, Copy, MessageCircleQuestion, Plus, Send, Trash2 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import type { TutorModule } from './LearningTutor'
@@ -55,7 +55,9 @@ function Practice({ data }: { data: NonNullable<TutorAnswer['practice']> }) {
   </div>
 }
 
-function Answer({ data, copy, embedded }: { data: TutorAnswer; copy: (value: string) => void; embedded: boolean }) {
+const Answer = memo(function Answer({ data, copy, embedded, closeOnNavigate }: {
+  data: TutorAnswer; copy: (value: string) => void; embedded: boolean; closeOnNavigate?: () => void
+}) {
   const math = data.calculation
   return <article className="tutor-answer" aria-label={headings[data.kind]}>
     <div className="tutor-answer-head">
@@ -86,13 +88,13 @@ function Answer({ data, copy, embedded }: { data: TutorAnswer; copy: (value: str
       <ol>{data.citations.map((citation, index) => {
         const excerpt = <>
           <p>{citation.excerpt}</p>
-          <Link to={citation.source.url}>{citation.source.title}</Link>
+          <Link to={citation.source.url} onClick={closeOnNavigate}>{citation.source.title}</Link>
           <small>{citation.source.author} · {citation.source.authorization} · {citation.source.review}
             {citation.source.pdfPageIndex !== undefined && ' · PDF viewer page ' + (citation.source.pdfPageIndex + 1)}
             {citation.source.printedPage && ' · Printed page ' + citation.source.printedPage}</small>
         </>
         return <li key={citation.id}>{embedded
-          ? <details className="tutor-source-card"><summary>[{index + 1}] {citation.section}</summary>{excerpt}</details>
+          ? <details className="tutor-source-card" open={data.kind === 'reference' && index === 0 ? true : undefined}><summary>[{index + 1}] {citation.section}</summary>{excerpt}</details>
           : <><strong>{citation.section}</strong>{excerpt}</>}</li>
       })}</ol>
     </section>}
@@ -106,11 +108,11 @@ function Answer({ data, copy, embedded }: { data: TutorAnswer; copy: (value: str
     {!!data.resources.length && <section className="tutor-related" aria-label="Related learning resources">
       <h4>Continue learning</h4>
       <ul>{data.resources.map(resource => <li key={resource.url}>
-        <Link to={resource.url}><span><small>{resource.kind}</small>{resource.title}</span><ChevronRight size={16} aria-hidden="true" /></Link>
+        <Link to={resource.url} onClick={closeOnNavigate}><span><small>{resource.kind}</small>{resource.title}</span><ChevronRight size={16} aria-hidden="true" /></Link>
       </li>)}</ul>
     </section>}
   </article>
-}
+})
 
 function FormulaInputs({ id, onChange, disabled }: { id: FormulaId; onChange: (values: number[]) => void; disabled: boolean }) {
   const formula = formulaCatalog[id]
@@ -130,7 +132,7 @@ function FormulaInputs({ id, onChange, disabled }: { id: FormulaId; onChange: (v
   </form>
 }
 
-type EmbeddedProps = { module: TutorModule; current: WorkspaceContext; prompt?: TutorPrompt }
+type EmbeddedProps = { module: TutorModule; current: WorkspaceContext; prompt?: TutorPrompt; closeOnNavigate?: () => void }
 
 export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
   const location = useLocation()
@@ -252,10 +254,10 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     }
   }
 
-  async function copy(value: string) {
+  const copy = useCallback(async (value: string) => {
     try { await navigator.clipboard.writeText(value); announce('Response copied.') }
     catch { announce('Clipboard unavailable. You can select and copy the response text.') }
-  }
+  }, [announce])
 
   const preferences = <aside className="tutor-sidebar" aria-label="Tutor settings">
         <div className="tutor-sidebar-section">
@@ -342,7 +344,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
         </div>}
         {threads.length > 0 && <ol className="tutor-thread" aria-label="Conversation messages">{threads.map((item, index) => <li key={item.id}>
           <p className="tutor-question">{item.question}</p>
-          <div tabIndex={-1} ref={index === threads.length - 1 ? answer : undefined}><Answer embedded={!!embedded} data={item.answer} copy={value => void copy(value)} /></div>
+          <div tabIndex={-1} ref={index === threads.length - 1 ? answer : undefined}><Answer embedded={!!embedded} closeOnNavigate={embedded?.closeOnNavigate} data={item.answer} copy={copy} /></div>
         </li>)}</ol>}
         {pending && <div className="tutor-request" role="status"><span>Looking up approved references…</span>
           <button type="button" className="tutor-quiet" onClick={() => { request.current?.abort(); announce('Request canceled.') }}>Cancel</button></div>}

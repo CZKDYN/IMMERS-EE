@@ -35,6 +35,11 @@ Phase 7 adds the ImmersEE reference tutor with approved reference search, lesson
 
 Lessons and calculators use idealized academic models. Lesson content is pending expert review.
 
+### Tutor in the learning workspace
+
+Each active lesson and guided laboratory has an embedded Tutor. Open it beside the lesson on desktop or from the AI Tutor button on tablet and phone. Use the component, simulation or formula action to prepare a question with the current learning context. Conversations stay in this browser and are separate for each lesson or lab. The standalone Tutor remains available at `/ai-tutor`. [Tutor setup](AI_SETUP_GUIDE.md#embedded-tutor)
+
+
 ## Local development
 
 Use Node.js 24 and npm. The Node major version is recorded in `.node-version` for development, CI, and Cloudflare Workers Builds.

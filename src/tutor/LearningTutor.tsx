@@ -28,6 +28,7 @@ export default function LearningTutor({ module, children }: { module: TutorModul
     else setDrawer(true)
     load(true)
   }, [wide, setExpanded])
+  const closeDrawer = useCallback(() => setDrawer(false), [])
   const close = useCallback(() => {
     if (wide) setExpanded(false)
     else setDrawer(false)
@@ -47,9 +48,10 @@ export default function LearningTutor({ module, children }: { module: TutorModul
   useEffect(() => {
     const panel = dialog.current
     if (!panel) return
-    if (panel.open) panel.close()
+    if (panel.matches(':modal')) panel.close()
+    else panel.removeAttribute('open')
     if (!visible) return
-    if (wide) panel.show()
+    if (wide) panel.setAttribute('open', '')
     else panel.showModal()
   }, [visible, wide])
 
@@ -74,7 +76,7 @@ export default function LearningTutor({ module, children }: { module: TutorModul
             </div>
           </header>
           {(visible || loaded) && <Suspense fallback={<p role="status" className="embedded-loading">Loading Tutor…</p>}>
-            <EmbeddedConversation module={module} store={store} prompt={prompt} />
+            <EmbeddedConversation module={module} store={store} prompt={prompt} closeOnNavigate={wide ? undefined : closeDrawer} />
           </Suspense>}
         </div>
       </dialog>
