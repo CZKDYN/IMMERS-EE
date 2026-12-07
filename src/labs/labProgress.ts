@@ -20,8 +20,8 @@ export type LabRecord = {
 }
 export type LabProgress = Record<string, LabRecord>
 
-export const labSteps = ['Understand', 'Predict', 'Explore', 'Collect', 'Analyze', 'Explain', 'Assessment', 'Summary'] as const
-export const summaryStep = labSteps.length - 1
+import { summaryStep } from './labSteps'
+export { labSteps, summaryStep } from './labSteps'
 export const attemptLimit = 50
 export const labReportPath = (id: string, at?: number) => '/laboratory/' + id + '/report' + (at === undefined ? '' : '?attempt=' + at)
 export const emptyDraft = (values: number[]): LabDraft =>

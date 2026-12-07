@@ -40,12 +40,12 @@
 .tutor-request { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 21px; background: var(--surface); }
 .tutor-composer { border-top: 1px solid var(--line); padding: 16px 21px; }
 .tutor-composer form, .tutor-practice { display: grid; gap: 10px; }
-.tutor-page label { display: grid; gap: 5px; font-size: .85rem; font-weight: 600; min-width: 0; }
-.tutor-page textarea, .tutor-page select, .tutor-page input:not([type='checkbox']) { color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; width: 100%; max-width: 100%; min-height: 40px; padding: 8px 10px; }
-.tutor-page textarea { resize: vertical; }
-.tutor-page .tutor-check { display: flex; align-items: flex-start; gap: 7px; font-weight: 500; line-height: 1.5; }
+:is(.tutor-page, .embedded-chat) label { display: grid; gap: 5px; font-size: .85rem; font-weight: 600; min-width: 0; }
+:is(.tutor-page, .embedded-chat) textarea, :is(.tutor-page, .embedded-chat) select, :is(.tutor-page, .embedded-chat) input:not([type='checkbox']) { color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; width: 100%; max-width: 100%; min-height: 40px; padding: 8px 10px; }
+:is(.tutor-page, .embedded-chat) textarea { resize: vertical; }
+:is(.tutor-page, .embedded-chat) .tutor-check { display: flex; align-items: flex-start; gap: 7px; font-weight: 500; line-height: 1.5; }
 .tutor-send { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.tutor-page button:disabled { opacity: .56; }
+:is(.tutor-page, .embedded-chat) button:disabled { opacity: .56; }
 .tutor-practice, .tutor-math, .tutor-formula-tools { background: var(--bg); padding: 13px; border: 1px solid var(--line); border-radius: 10px; }
 .tutor-formula-tools { margin-bottom: 14px; }
 .tutor-formula-tools > label, .tutor-formula-form { margin-top: 10px; }

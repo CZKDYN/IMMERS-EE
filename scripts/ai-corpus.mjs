@@ -17,6 +17,9 @@ try {
   const documents = {}
   const passages = []
   const contexts = {}
+  const labControls = {}
+  const publishControl = (control, index) => ({ index, label: control.label, unit: control.unit,
+    min: control.min, max: control.max, choices: control.choices })
   const calculatorLessons = new Set([
     'induction-motor', 'single-phase-induction-motor', 'synchronous-motor', 'electrical-generator',
     'single-phase-transformer', 'three-phase-transformer', 'distribution-transformers', 'electrical-transmission',
@@ -60,7 +63,7 @@ try {
     }
     for (const [i, [section, copy]] of Object.entries(sections).entries()) add(sourceId, sourceId + ':' + i, 'lesson', section, copy, [id], { category })
     for (const [index, control] of (course?.activity.controls ?? []).entries()) {
-      if (level === 'VIS lesson') contexts[id].controls.push({ index, label: control.label, unit: control.unit, min: control.min, max: control.max, choices: control.choices })
+      contexts[id].controls.push(publishControl(control, index))
       if (control.choices?.length) add(sourceId, sourceId + ':control-' + index, 'simulation', control.label,
         'The conceptual ' + title + ' activity compares ' + control.choices.join(', ') + '.', [id], { category })
     }
@@ -103,6 +106,8 @@ try {
     const resource = { title: lab.title, url: '/laboratory/' + lab.id, kind: 'Virtual laboratory' }
     source(id, lab.title, resource.url)
     contexts[lab.lesson].labs.push(resource)
+    if (!lab.activity) contexts[lab.lesson].reading = lab.id
+    labControls[lab.id] = (lab.activity?.controls ?? courses.find(course => course.id === lab.lesson)?.activity.controls ?? []).map(publishControl)
     add(id, id + ':theory', 'lab', 'Theory', lab.theory, [lab.lesson], { category: lab.category })
     add(id, id + ':objective', 'lab', 'Objective', lab.objective, [lab.lesson], { category: lab.category })
   }
@@ -121,7 +126,7 @@ try {
     add(id, id, 'formula', formula.title, [formula.equation, formula.relationship, formula.assumptions].join(' '), lessons)
   }
   assert.equal(new Set(passages.map(item => item.id)).size, passages.length, 'Passage IDs must be unique')
-  const json = JSON.stringify({ version: 1, categories, documents, contexts, passages })
+  const json = JSON.stringify({ version: 1, categories, documents, contexts, labControls, passages })
   const target = 'worker/tutor/corpus.json'
   if (process.argv.includes('--check')) {
     assert.equal((await readFile(target, 'utf8')).trim(), json, 'Run npm run ai:corpus to rebuild the index.')

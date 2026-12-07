@@ -963,3 +963,13 @@ The review package includes data for 40 lesson objectives and knowledge checks, 
 The production candidate passes ESLint, TypeScript, Vite build and the Wrangler deployment dry run. Direct navigation through local Workers serves the SPA for lessons, laboratory and report routes, component assessments, glossary, pathways and My Learning. The oscilloscope GLB retains its binary content type and byte size. The Blender assets, fallback images, manifests and Workers routing files match main.
 
 The production Chromium matrix covers all 40 lessons and assessments, 26 equipment routes, three substation studies, 14 scientific simulations, and 24 calculators. The learning suite also covers all ten laboratory workflows, 26 component checks, formula accuracy, glossary navigation, all five pathways, progress migration, and Chromium, Firefox and Playwright WebKit. The production print recheck verified two readable one-page A4 examples and their CSVs. Local reports hold the detailed results and screenshots. The pull request tracks GitHub Actions and the hosted Workers branch preview.
+
+## Phase 7.1 · Embedded Tutor
+
+### A · Recovery
+
+PR #13 merged into `main` at `cb05212`. The previous local branch was clean. No remote Phase 7.1 branch existed, so `feature/phase-07-embedded-ai-tutor` was created from that merge. GitHub reports write access for the connected account. The Linux checkout contains the 29 existing GLBs. The Windows assets directory and the screenshot named in the brief were not available in this session. The design follows the written brief and existing theme. The production domain returned a cloud proxy CONNECT 403 during verification. No deployment was attempted.
+
+### B–H · Embedded learning workspace
+
+The shared Tutor component now renders in a docked desktop workspace and in a modal tablet or phone drawer, using the existing Tutor API. Shared lesson, equipment, simulation, formula and laboratory entry points publish bounded learning context. Each module or laboratory has its own browser-local conversations. The original standalone storage key is preserved. Lesson and activity state remain mounted while the Tutor is open or closed. The Worker validates laboratory identifiers and steps and calculates supported readings through the same pure functions used by the activities. The published corpus still contains 743 passages. All 22 AI unit tests passed. Next: finish the browser matrix, local Worker verification, performance measurement and release documentation.

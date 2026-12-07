@@ -1,4 +1,4 @@
-import type { TutorLanguage, TutorRequest } from '../../src/tutor/contracts.ts'
+import type { TutorAnswer, TutorLanguage, TutorRequest } from '../../src/tutor/contracts.ts'
 import { translation } from './localization.ts'
 import type { Passage } from './search.ts'
 
@@ -24,7 +24,7 @@ function object(value: unknown): Record<string, unknown> | undefined {
 
 const answerId = (index: number) => 'E' + (index + 1)
 
-export function messages(input: TutorRequest, evidence: Passage[], context?: { title: string; component?: string; controls?: string[] }): Message[] {
+export function messages(input: TutorRequest, evidence: Passage[], context?: TutorAnswer['context']): Message[] {
   return [
     { role: 'system', content: system },
     { role: 'user', content: JSON.stringify({

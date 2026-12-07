@@ -1,3 +1,5 @@
+import { labReadings } from '../../src/labs/labReadings.ts'
+import { labSteps, summaryStep } from '../../src/labs/labSteps.ts'
 import indexedCorpus from './corpus.json'
 import type { Citation, Resource, Source, TutorContext } from '../../src/tutor/contracts.ts'
 
@@ -8,10 +10,10 @@ export type Passage = {
 type Context = {
   id: string; title: string; category: string; path: string; level: string; componentIds: string[]
   controls: { index: number; label: string; unit: string; min: number; max: number; choices?: string[] }[]
-  labs: Resource[]; calculator: boolean; formula?: string; references?: string[]
+  labs: Resource[]; calculator: boolean; formula?: string; reading?: string; references?: string[]
 }
-const { documents, contexts, passages } = indexedCorpus as {
-  documents: Record<string, Source>; contexts: Record<string, Context>; passages: Passage[]
+const { documents, contexts, labControls, passages } = indexedCorpus as {
+  documents: Record<string, Source>; contexts: Record<string, Context>; labControls: Record<string, Context['controls']>; passages: Passage[]
 }
 const stop = new Set('a an and ako ang ano ba bakit can could component explain describe compare difference different do does for from function ginagawa ginagamit how i in is it ito ka kapag kung mahalaga make may mga means na nagbago nagbabago nang ng naman of on one or paano parte part para please role sa saan same so that the their them these they thing this to tungkol use used what when where which who why will with would you change happens between show tell about gawain purpose'.split(' '))
 const alternatives: Record<string, string> = {
@@ -51,13 +53,26 @@ export function normalizeContext(context?: TutorContext) {
   const lesson = context && Object.hasOwn(contexts, context.lesson) ? contexts[context.lesson] : undefined
   if (!lesson) return undefined
   const component = lesson.componentIds.includes(context?.component ?? '') ? context?.component : undefined
-  const controls = lesson.controls.map(control => {
+  const labId = context?.laboratory?.id
+  const lab = labId && lesson.labs.find(item => item.url === '/laboratory/' + labId)
+  const step = context?.laboratory?.step
+  const schema = lab && labId && step !== undefined && step < summaryStep - 1 ? labControls[labId]
+    : lab ? [] : lesson.controls
+  const controls = schema.map(control => {
     const value = context?.state?.[control.index]
     if (value === undefined || value < control.min || value > control.max) return null
     if (control.choices) return control.choices[value] ? control.label + ' = ' + control.choices[value] : null
     return [control.label + ' = ' + value, control.unit].filter(Boolean).join(' ')
   }).filter((value): value is string => value !== null)
-  return { lesson, component, controls }
+  const readingKey = lab ? labId : lesson.reading
+  const metric = readingKey ? labReadings[readingKey] : undefined
+  const value = metric && context?.state && schema.length && controls.length === schema.length
+    ? metric.sample(context.state) : undefined
+  const reading = metric && value !== undefined && Number.isFinite(value)
+    ? [metric.metric + ' = ' + Number(value.toFixed(4)), metric.unit].filter(Boolean).join(' ') : undefined
+  return { lesson, component, controls, reading, labId: lab ? labId : undefined,
+    laboratory: lab && step !== undefined ? lab.title + ' · ' + labSteps[step] : undefined }
+
 }
 
 export function findEvidence(question: string, inputContext?: TutorContext, limit = 4, recentQuestion?: string) {
@@ -85,12 +100,14 @@ export function findEvidence(question: string, inputContext?: TutorContext, limi
       }
     }
     const priorMatches = previous.filter(term => subject.has(term) || title.has(term) || body.has(term)).length
-    const contextMatch = (selected && contextualQuestion) || (inLesson && (shownState || lessonQuestion) && passage.kind === 'lesson')
+    const labMatch = context?.labId && passage.sourceId === 'lab:' + context.labId &&
+      /\b(?:lab|laboratory|experiment|step|hint|reading)\b/iu.test(question)
+    const contextMatch = Boolean(labMatch) || (selected && contextualQuestion) || (inLesson && (shownState || lessonQuestion) && passage.kind === 'lesson')
     if (!contextMatch && matches === 0 && priorMatches < 2) continue
     if (!contextMatch && matches === 1 && tokens.length > 2 && relevance < 7 && priorMatches < 2) continue
     if (!contextMatch && relevance < 2.7 && priorMatches < 2) continue
     const score = relevance * (tokens.length ? 0.5 + 0.5 * matches / tokens.length : 1) +
-      (inLesson ? (contextMatch && !selected ? 9 : 1.65) : 0) + (selected ? 13 : 0) + Math.min(priorMatches * 1.15, 5) +
+      (inLesson ? (contextMatch && !selected ? 9 : 1.65) : 0) + (selected ? 13 : 0) + (labMatch ? 11 : 0) + Math.min(priorMatches * 1.15, 5) +
       Math.min(queryPhrases.filter(phrase => phrases.has(phrase)).length, 2) * 1.25
     ranked.push({ passage, score, directMatches, matches, contextMatch, priorMatches })
   }
@@ -163,7 +180,8 @@ export function sourceContext(inputContext: TutorContext | undefined, evidence: 
     context: normalized ? {
       title: normalized.lesson.title,
       component: selected?.section,
-      controls: normalized.controls,
+      controls: normalized.controls, laboratory: normalized.laboratory, reading: normalized.reading,
+      visualization: normalized.lesson.level === '3D lesson' ? inputContext?.pose : undefined,
     } : undefined,
   }
 }
