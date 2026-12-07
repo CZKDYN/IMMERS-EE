@@ -24,10 +24,25 @@ For budgeting, an example with 2,000 input tokens and 400 output tokens uses abo
 
 [Workers limits](https://developers.cloudflare.com/workers/platform/limits/) · [Durable Object pricing](https://developers.cloudflare.com/durable-objects/platform/pricing/)
 
-## Restricted beta plan check
+## Restricted beta plan check before Wrangler authorization
 
 On December 7, 2026 the ImmersEE account dashboard showed **Workers Free** as current. The selected `gpt-oss-20b` model is listed at $0.20/M input and $0.30/M output tokens before the free allowance. Cloudflare lists **10,000 free Neurons per account per UTC day** and a default ceiling of **300 text-generation requests per minute** for eligible models. The Workers Free dashboard also lists 100,000 requests per day and 10 ms of CPU per invocation. The isolation test uses local SQLite and only the AI binding may reach Cloudflare during a live run. [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) · [Workers AI limits](https://developers.cloudflare.com/workers-ai/platform/limits/) · [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
 
 The QA entrypoint requires ten-call daily and monthly limits. At 2,000 input and 400 output tokens per call, ten calls project about **473 Neurons** or **$0.0052** at list price before the free allocation. At a conservative planning assumption of 6,800 input tokens and 640 output tokens per call, the equivalent is about **1,411 Neurons** or **$0.0155** before the free allocation. The input byte limit is separate from provider token accounting. Check the current UTC-day balance before any run, and reconcile provider-reported token totals against the dashboard, including other account usage.
 
 The offline check reserved one simulated attempt and recorded zero provider tokens. This beta checkpoint sent **zero real inference requests**, so actual latency and provider usage are unmeasured. Wrangler authorization is required before sending model requests. Billing changes, credits, and production activation were outside this checkpoint.
+
+## Measured restricted beta usage
+
+**December 7, 2026** · Wrangler verified the ImmersEE account. The isolated beta Worker recorded usage for all ten live calls to `@cf/openai/gpt-oss-20b`, including the three whose generated output was withheld in favor of reference search.
+
+| Measure | Observed |
+| --- | ---: |
+| Inference admissions and provider usage records | 10 |
+| Provider-reported input tokens | 4,435 |
+| Provider-reported output tokens | 2,172 |
+| Estimated Neurons from reported tokens | 139.87 |
+| Estimated list price before the Free allowance | USD 0.00154 |
+| Admissions on the extra request | 0 |
+
+The Neuron estimate is about **1.4%** of the 10,000-Neuron daily Free allowance. It uses Cloudflare’s listed model conversions of 18,182 Neurons/M input tokens and 27,273 Neurons/M output tokens. The dollar figure is the list-price equivalent for this test alone. The account used Workers Free, with no billing change or credit purchase. The admin quota counters confirmed that the extra request returned reference search without another model call. [Cloudflare pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)

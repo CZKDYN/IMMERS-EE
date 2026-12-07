@@ -29,7 +29,7 @@ Vite serves the React application. Use Wrangler for tutor API calls. `npm run ai
 
 ## Restricted beta requirements
 
-The branch submission and local tests require no Cloudflare account credentials. `wrangler whoami` reports unauthenticated in the current local environment. A connected Cloudflare Git build does not establish the account’s usage allowance or the provider’s runtime behavior.
+The branch submission and offline tests require no Cloudflare account credentials. Use `wrangler whoami` to confirm the intended account before live tests. The restricted live evaluation succeeded in authenticating and calling the selected model on December 7, 2026. A connected Cloudflare Git build alone does not establish the account’s usage allowance or the provider’s runtime behavior. [Live evaluation](AI_EVALUATION_REPORT.md#restricted-live-beta-results)
 
 After explicit authorization, an authenticated owner verifies the Workers plan, model availability, billing and account-level free usage in the Cloudflare dashboard. Start from `wrangler.ai-beta.example.jsonc` for an isolated beta service. Keep the production configuration disabled. Configure the `AI` binding and the SQLite `AI_TUTOR_QUOTA` binding with its migration. Store separate high-entropy secrets (`AI_TUTOR_BETA_TOKEN`, `AI_TUTOR_ADMIN_TOKEN`, `AI_TUTOR_IDENTITY_KEY`) in Cloudflare Secret Management, with a minimum of 32 characters each. For approved local-only configuration, use the git-ignored `.dev.vars`.
 

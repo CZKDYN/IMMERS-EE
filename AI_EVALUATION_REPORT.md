@@ -31,7 +31,7 @@ An instructor should review original reference passages and evaluate representat
 
 [Cost estimates](AI_USAGE_AND_COST.md) · [Activation requirements](AI_SETUP_GUIDE.md)
 
-## Restricted beta checkpoint
+## Restricted beta checkpoint before Wrangler authorization
 
 **December 7, 2026 · Draft PR #13**
 
@@ -47,3 +47,31 @@ The authenticated Cloudflare dashboard showed **Workers Free** as the active pla
 | Actual model behavior and accounting | **Pending local Cloudflare authorization.** Zero real inference calls were submitted. No live inference latency, actual provider token usage, generated language quality, or claim-level grounding results are available. |
 
 The live suite is ready to exercise ten questions, two per active category, across English, Filipino and Taglish. It retains response text, cited passage IDs, API latency, AI binding latency, and aggregate provider-reported token counts where available. Its citation checks establish provenance. Use the expected-claim notes in the results for manual relevance and entailment review. The production bundle remains Phase 6, and the public PR preview reports disabled mode.
+
+## Restricted live beta results
+
+**December 7, 2026 · Draft PR #13**
+
+Wrangler OAuth succeeded and `whoami` matched the ImmersEE Cloudflare account verified on Workers Free. The local Worker used the authenticated `@cf/openai/gpt-oss-20b` binding, the published 743-passage corpus, and a local SQLite quota store. Ten inference requests completed and returned usage metadata. Seven became generated answers and three returned the reference-search fallback with the `evidence` reason. The harness completed its checks and exited nonzero because its ten-generated-answer criterion was unmet.
+
+| Category and question | Live result and citation review |
+| --- | --- |
+| Machines · selected transformer magnetic core | Generated in English. The citation supports flux guidance and thin laminations reducing eddy-current loss. The broader coupling claim goes beyond the excerpt, and the explanation should avoid implying the phase limbs have independent flux paths. |
+| Machines · induction motor slip | Generated in Filipino with English technical terms. It explained relative speed, induced rotor current, and torque. The wording “pag-imbestiga” is a mistranslation of induction, and the cited sources do not support a general rule about lower slip, higher efficiency, and lower heating. |
+| Power · transmission voltage and resistive loss | Reference fallback. The formula and lab excerpts support lower current and lower resistive loss at fixed sending power. |
+| Power · substation arrival bus | Generated in English. The citations support the collection region and incoming conductor supports. The description of downstream internal switching and protection connections extends beyond those citations. |
+| Protection · fusible element | Generated in English. The cited definition supports melting under specified overcurrent conditions and interruption of the path. The claim that molten metal is nonconducting is incorrect, and the answer oversimplifies the threshold for melting. |
+| Protection · protective relay decision | Generated in English. The sources support sensing, recognizing a condition, and requesting a response. Specific fault examples and threshold behavior extend beyond the conceptual sources. |
+| Instrumentation · doubling waveform frequency | Reference fallback. The formula, lab, and glossary excerpts support halving the period. |
+| Instrumentation · constant measurement offset | Generated in English. The citations support shifting the mean by the offset while leaving spread unchanged. The standard-error-band statement is an extrapolation from the cited relationship. |
+| Renewables · solar cell junction | Generated in English. The sources support photo-generated carriers and separation by a built-in field. The answer places carrier generation in the junction region without acknowledging that generation can occur outside the depletion region. |
+| Renewables · wind speed and power | Reference fallback for the Taglish prompt. The expected lesson and cubic relationship were retrieved. Taglish generation remains unverified. |
+
+All seven generated answers passed citation ID, numbering, and exact excerpt checks. Every question returned a citation from the expected category, including fallback responses. Manual review found narrower support than citation validation alone established. The run supports restricted evaluation, and the unsupported claims and Filipino terminology need correction before opening inference more broadly. The reported `evidence` fallback does not expose the rejected text or distinguish citation failure, response formatting, model abstention, and output policy rejection.
+
+| Latency across ten model attempts | Minimum | Median | Maximum |
+| --- | ---: | ---: | ---: |
+| Workers AI binding | 1.343 s | 2.018 s | 5.279 s |
+| End to end at the loopback API | 1.355 s | 2.030 s | 5.291 s |
+
+The extra request after the ten-call limit returned reference search without an eleventh admission. Missing consent, missing beta access, a private document request, the unsupported question, and the deterministic transformer example were also checked without model inference. [Actual usage and cost](AI_USAGE_AND_COST.md#measured-restricted-beta-usage)
