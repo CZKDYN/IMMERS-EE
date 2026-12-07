@@ -83,7 +83,7 @@ try {
           const label = item.educationalLabel || item.label || item.title
           assert.ok(component && label && item.description, folder + ' component schema')
           contexts[id].componentIds.push(component)
-          add(assetId, assetId + ':' + component, 'component', label, item.description, [id], { category, component })
+          add(assetId, assetId + ':' + component, 'component', label, item.description, [id], { category, component, ...(item.variantOf ? { variantOf: item.variantOf } : {}) })
         }
       }
       contexts[id].componentIds = [...new Set(contexts[id].componentIds)]

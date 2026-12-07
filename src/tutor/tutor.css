@@ -73,3 +73,21 @@
   .tutor-context, .tutor-disclosure, .tutor-empty, .tutor-thread, .tutor-composer { padding-inline: 13px; }
   .tutor-title-icon { padding: 8px; }
 }
+
+.tutor-answer-label { font-size: 1.04rem; line-height: 1.35; }
+.tutor-response { display: grid; gap: .65rem; font-size: .94rem; line-height: 1.58; }
+.tutor-response p, .tutor-response ul { margin: 0; }
+.tutor-response ul { padding-inline-start: 1.15rem; }
+.tutor-response li + li { margin-block-start: .45rem; }
+.tutor-inline-citation {
+  display: inline-block; min-width: 24px; min-height: 24px; border: 1px solid var(--line);
+  border-radius: 5px; padding-inline: 3px; color: var(--accent); background: var(--surface);
+  font: 650 .72rem/1.25 var(--display); vertical-align: baseline; cursor: pointer;
+}
+.tutor-inline-citation:hover { border-color: var(--accent); }
+.tutor-turn-context { width: fit-content; max-width: 100%; margin-block: .35rem; color: var(--muted); font-size: .77rem; }
+.tutor-turn-context summary { cursor: pointer; overflow-wrap: anywhere; }
+.tutor-turn-context p { overflow-wrap: anywhere; }
+.tutor-disclosure summary { padding-block: 3px; color: var(--accent); cursor: pointer; }
+.tutor-disclosure p { margin-block: .35rem 0; }
+.tutor-source-card summary { overflow-wrap: anywhere; cursor: pointer; }

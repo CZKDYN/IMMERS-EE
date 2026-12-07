@@ -368,3 +368,89 @@ test('embedded laboratory context validates the lesson, step and deterministic r
   const transmission = normalizeContext({ lesson: 'electrical-transmission', state: [2] })
   assert.equal(transmission.reading, 'Resistive loss = 0.15 pu')
 })
+
+test('direct component answers are scoped to the exact asset and preserve distinct cutaway definitions', async () => {
+  const optionalCompare = ['assembled', 'exploded', 'cutaway']
+  const equipment = [
+    'induction-motor', 'single-phase-induction-motor', 'dc-motor', 'three-phase-transformer', 'distribution-transformers',
+    'circuit-breakers', 'electrical-generator', 'oscilloscope', 'solar-photovoltaic-systems', 'wind-energy-systems',
+  ]
+  for (const lesson of equipment) {
+    const parts = corpus.passages.filter(item => item.kind === 'component' && item.lessons.includes(lesson))
+    assert.ok(parts.length > 2, lesson)
+    for (const [index, pose] of optionalCompare.entries()) {
+      const part = pose === 'cutaway' ? parts.find(item => item.variantOf) ?? parts[index] : parts[index]
+      const asset = part.sourceId.slice('asset:'.length)
+      const result = await ask({ ...base, style: 'engineering', question: 'What does this component do?',
+        context: { lesson, component: part.component, pose, asset } }).then(response => response.json())
+      assert.equal(result.answerLabel, part.section, lesson + '/' + pose)
+      assert.equal(result.message, part.text + ' [1]')
+      assert.equal(result.citations[0].id, part.id)
+      assert.deepEqual([result.context.asset, result.context.componentId, result.context.visualization], [asset, part.component, pose])
+      assert.equal(result.context.description, part.text)
+    }
+  }
+  const select = (component) => ({ lesson: 'induction-motor', asset: 'three-phase-induction-motor', component, pose: 'cutaway' })
+  const first = await ask({ ...base, question: 'What does this component do?', context: select('section_stator') }).then(response => response.json())
+  const second = await ask({ ...base, question: 'What does this component do?', context: select('rotor') }).then(response => response.json())
+  assert.equal(first.context.component, 'Sectioned stator core')
+  assert.equal(second.context.component, 'Laminated rotor core')
+  assert.doesNotMatch(second.message, /sectioned stator core/iu)
+  assert.notEqual(first.citations[0].id, second.citations[0].id)
+  const principle = await ask({ ...base, question: 'What is its operating principle?', context: select('rotor') })
+    .then(response => response.json())
+  assert.equal(principle.citations[0].id, second.citations[0].id)
+
+  const isolated = (asset) => ({ lesson: 'electrical-substations', asset, component: 'core', pose: 'cutaway' })
+  for (const asset of ['current-transformer', 'voltage-transformer']) {
+    const result = await ask({ ...base, question: 'What does this component do?', context: isolated(asset) }).then(response => response.json())
+    assert.equal(result.citations[0].id, 'asset:' + asset + ':core')
+  }
+  for (const asset of [undefined, 'electrical-generator']) {
+    const result = await ask({ ...base, question: 'What does this component do?', context: isolated(asset) }).then(response => response.json())
+    assert.match(result.message, /Select a component/u)
+    assert.deepEqual(result.citations, [])
+  }
+  const comparison = await ask({ ...base, question: 'What is the difference between this component and the stator?',
+    context: select('rotor') }).then(response => response.json())
+  assert.equal(comparison.citations[0].id, 'asset:three-phase-induction-motor:rotor')
+  assert.equal(comparison.citations[1].id, 'asset:three-phase-induction-motor:stator')
+  const material = await ask({ ...base, question: 'Why is it made from this material?', context: select('rotor') }).then(response => response.json())
+  assert.match(material.message, /don’t have a verified explanation/u)
+})
+
+test('direct lesson, lab and formula responses cite published material and use validated settings', async () => {
+  for (const lesson of availableCurriculum) {
+    const answer = await ask({ ...base, question: 'Explain the operating principle for this lesson.', context: { lesson: lesson.id } })
+      .then(response => response.json())
+    assert.equal(answer.context.lesson, lesson.id)
+    const id = 'lesson:' + lesson.id + ':0'
+    assert.equal(answer.citations[0].id, id)
+    const first = answer.message.replace(/ \[1\]$/u, '')
+    assert.ok(corpus.passages.find(item => item.id === id).text.startsWith(first), lesson.id)
+  }
+  const labs = await vite.ssrLoadModule('/src/labs/catalog.ts')
+  for (const lab of labs.laboratories) {
+    const answer = await ask({ ...base, question: 'Give me a conceptual hint for this laboratory step.',
+      context: { lesson: lab.lesson, laboratory: { id: lab.id, step: 2 } } }).then(response => response.json())
+    assert.equal(answer.citations[0].id, 'lab:' + lab.id + ':theory')
+    assert.match(answer.context.laboratory, /Explore$/u)
+  }
+  const answer = await ask({ ...base, question: 'What do the current simulation settings show?',
+    context: { lesson: 'electrical-transmission', state: [3] } }).then(response => response.json())
+  assert.match(answer.message, /^At the selected settings, the idealized model gives Resistive loss = 0\.0667 pu/u)
+  assert.equal(answer.citations[0].id, 'lab:transmission-loss:theory')
+  const slip = await ask({ ...base, question: 'Why is slip needed in an induction motor?' }).then(response => response.json())
+  assert.match(slip.message, /Relative motion induces currents.*produces torque.*Positive slip/u)
+  assert.equal(slip.citations[0].id, 'lesson:induction-motor:0')
+  const language = await ask({ ...base, question: 'What does this component do?', language: 'fil',
+    context: { lesson: 'three-phase-transformer', asset: 'transformer', component: 'magnetic_core' } })
+    .then(response => response.json())
+  assert.equal(language.translationCoverage, 1)
+  assert.match(language.message, /^Ginagabayan/u)
+  const untranslated = await ask({ ...base, question: 'What does this component do?', language: 'taglish',
+    context: { lesson: 'induction-motor', asset: 'three-phase-induction-motor', component: 'rotor' } })
+    .then(response => response.json())
+  assert.equal(untranslated.translationCoverage, 0)
+  assert.match(untranslated.message, /^The rotating electrical-steel core/u)
+})

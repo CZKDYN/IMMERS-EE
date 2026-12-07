@@ -1,8 +1,8 @@
-import { createContext, useContext, useEffect } from 'react'
-import type { TutorRequest } from './contracts'
+import { createContext, useContext, useLayoutEffect } from 'react'
+import type { TutorPose, TutorRequest } from './contracts'
 
 type WorkspaceValue =
-  | { kind: 'equipment'; id: string; label: string; description: string; pose: string; reading?: string }
+  | { kind: 'equipment'; asset: string; id: string; label: string; description: string; pose: TutorPose; reading?: string }
   | { kind: 'activity'; values: number[]; mode: '3D' | 'VIS'; controls: string[] }
   | { kind: 'formula'; calculation: NonNullable<TutorRequest['calculation']>; label: string; reading: string }
   | { kind: 'lab'; step: number; label: string; reading: string; values: number[] }
@@ -34,7 +34,7 @@ export function createTutorContextStore() {
   }
 }
 
-export type TutorPrompt = { question: string; calculation?: TutorRequest['calculation']; component?: string }
+export type TutorPrompt = { question: string; calculation?: TutorRequest['calculation'] }
 export const TutorLessonContext = createContext<{
   store: ReturnType<typeof createTutorContextStore>
   open(prompt?: TutorPrompt): void
@@ -43,5 +43,5 @@ export const TutorLessonContext = createContext<{
 export function useTutorContext(value: WorkspaceValue | undefined) {
   const workspace = useContext(TutorLessonContext)
   const store = workspace?.store
-  useEffect(() => value ? store?.report(value) : undefined, [store, value])
+  useLayoutEffect(() => value ? store?.report(value) : undefined, [store, value])
 }

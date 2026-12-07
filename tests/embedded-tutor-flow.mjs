@@ -14,10 +14,10 @@ const capture = async (page, file) => {
 }
 const pane = page => page.locator('#embedded-tutor')
 const prompt = page => pane(page).getByRole('textbox', { name: 'Your question' })
-const answer = (page, name = 'Reference search') => pane(page).getByRole('article', { name }).last()
+const answer = (page, name = 'Reference-based answer') => pane(page).getByRole('article', { name }).last()
 const settings = page => pane(page).getByText('Conversation and response settings', { exact: true })
 const overflow = async page => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), page.url())
-async function send(page, question, label = 'Search references') {
+async function send(page, question, label = 'Ask Tutor') {
   if (question) await prompt(page).fill(question)
   await pane(page).getByRole('button', { name: label, exact: true }).click()
 }
@@ -73,6 +73,11 @@ try {
   assert.match(await source.getByRole('link').getAttribute('href'), /\/learn\/three-phase-transformer/)
   await answer(page).getByRole('button', { name: 'Copy response' }).click()
   assert.match(await page.evaluate(() => navigator.clipboard.readText()), /core/iu)
+  await source.locator('summary').click()
+  await pane(page).locator('.tutor-thread > li').last().evaluate(turn => {
+    const scroll = turn.closest('.embedded-scroll')
+    scroll.scrollTop += turn.getBoundingClientRect().top - scroll.getBoundingClientRect().top
+  })
   await page.evaluate(() => window.scrollTo(0, 0))
   await capture(page, 'desktop-transformer')
   await page.getByRole('button', { name: 'Fullscreen', exact: true }).click()
@@ -162,6 +167,14 @@ try {
     assert.ok(bounds.y + bounds.height <= height + 1)
     await overflow(touch)
     await capture(touch, name + '-drawer')
+    const conversation = pane(touch).locator('.embedded-scroll')
+    await send(touch, 'Explain the operating principle for this lesson.')
+    await pane(touch).getByRole('article', { name: 'Reference-based answer' }).nth(1).waitFor()
+    assert.ok(await conversation.evaluate(box => {
+      box.scrollTop = box.scrollHeight
+      return box.scrollTop > 0
+    }))
+    assert.equal((await composer.boundingBox()).y, bounds.y)
     await touch.keyboard.press('Escape')
     await pane(touch).waitFor({ state: 'hidden' })
     assert.equal(await voltage.inputValue(), '4')
@@ -180,8 +193,8 @@ try {
 
   const coverage = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' })
   const audit = await coverage.newPage()
-  const automaticQuestions = []
-  audit.on('request', request => { if (request.url().endsWith('/api/ai/ask')) automaticQuestions.push(request.url()) })
+  let postsObserved = 0
+  audit.on('request', request => { if (request.url().endsWith('/api/ai/ask')) postsObserved++ })
   await audit.addInitScript(() => {
     const get = HTMLCanvasElement.prototype.getContext
     HTMLCanvasElement.prototype.getContext = function (name, ...args) {
@@ -192,27 +205,39 @@ try {
   const lessons = Object.values(corpus.contexts)
   const labs = lessons.flatMap(lesson => lesson.labs)
   const formulaIds = new Set()
+  let expectedPosts = 0
   for (const lesson of lessons) {
     await audit.goto(site + lesson.path)
     await prompt(audit).waitFor()
     assert.equal(await audit.locator('[data-tutor-module]').getAttribute('data-tutor-module'), lesson.id)
+    assert.equal(postsObserved, expectedPosts)
+    await send(audit, 'Explain the operating principle for this lesson.')
+    await answer(audit).locator('.tutor-source-card').first().waitFor()
+    expectedPosts++
     if (lesson.formula) {
       const formula = await openFormula(audit)
       formulaIds.add(await formula.getAttribute('data-formula'))
-      assert.equal(await formula.getByRole('button', { name: 'Ask AI Tutor about this formula' }).count(), 1)
+      await formula.getByRole('button', { name: 'Ask AI Tutor about this formula' }).click()
+      await send(audit, undefined, 'Calculate and explain')
+      await answer(audit, 'Calculated example').locator('.tutor-source-card').first().waitFor()
+      expectedPosts++
     }
   }
   for (const lab of labs) {
     await audit.goto(site + lab.url)
     await prompt(audit).waitFor()
     await pane(audit).getByText('Laboratory step', { exact: true }).waitFor()
+    assert.equal(postsObserved, expectedPosts)
+    await send(audit, 'Give me a conceptual hint for this laboratory step.')
+    await answer(audit).locator('.tutor-source-card').first().waitFor()
+    expectedPosts++
   }
   assert.equal(lessons.length, 40)
   assert.equal(lessons.filter(lesson => lesson.level === '3D lesson').length, 26)
   assert.equal(labs.length, 10)
   assert.equal(formulaIds.size, 9)
-  assert.deepEqual(automaticQuestions, [])
-  console.log('Tutor route coverage passed for all 40 lessons, 26 equipment routes, 14 simulations, 10 labs and 9 formula explorers')
+  assert.equal(postsObserved, expectedPosts)
+  console.log('Reference answers passed on all 40 lessons and 10 labs, with deterministic answers for 9 unique formula explorers')
 } finally {
   await browser.close()
 }

@@ -12,10 +12,10 @@ export function evaluateFormula(id: string, values: number[]): CalculationCard |
   const result = formula.evaluate(values)
   if (!Number.isFinite(result.value)) return undefined
   return {
-    title: formula.title, equation: formula.equation, result: result.value, unit: formula.unit,
+    title: formula.title, output: formula.output, equation: formula.equation, result: result.value, unit: formula.unit,
     substitution: result.substitution,
     previousStep: 'previousStep' in result && typeof result.previousStep === 'string' ? result.previousStep : undefined,
-    assumptions: formula.assumptions,
+    assumptions: formula.assumptions, relationship: formula.relationship,
     variables: formula.variables.map(({ symbol, label, unit }, i) => ({ symbol, label, unit, value: values[i] })),
   }
 }

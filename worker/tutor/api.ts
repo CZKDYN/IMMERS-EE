@@ -1,6 +1,7 @@
 import { labSteps } from '../../src/labs/labSteps.ts'
 import { questionLimit, tutorStyles, type TutorAnswer, type TutorMode, type TutorRequest } from '../../src/tutor/contracts.ts'
 import { evaluateFormula } from './formulas.ts'
+import { planReferenceAnswer, presentReferenceAnswer } from './directAnswer.ts'
 import { messages, model, renderAnswer, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
 import { citations, findEvidence, formulaPassages, sourceContext } from './search.ts'
 
@@ -96,6 +97,10 @@ function parse(body: unknown): TutorRequest | undefined {
     const context = body.context
     if (!record(context) || typeof context.lesson !== 'string' || !idPattern.test(context.lesson)) return undefined
     input.context = { lesson: context.lesson }
+    if (context.asset !== undefined) {
+      if (typeof context.asset !== 'string' || !idPattern.test(context.asset)) return undefined
+      input.context.asset = context.asset
+    }
     if (context.component !== undefined) {
       if (typeof context.component !== 'string' || !idPattern.test(context.component)) return undefined
       input.context.component = context.component
@@ -181,9 +186,6 @@ function quota(env: Env, path: string, body?: unknown) {
 
 const empty = { citations: [], resources: [] }
 const guidance = 'I can help with electrical engineering concepts and virtual activities. Ask a qualified instructor or licensed professional about real equipment, and complete graded work using your own reasoning.'
-const fallback = (data: Omit<TutorAnswer, 'kind' | 'message'>): TutorAnswer =>
-  ({ ...data, kind: 'reference', message: 'Here are relevant passages from the ImmersEE reference library.' })
-
 export async function tutorApi(request: Request, env: Env, execution: Execution, provider?: Provider) {
   const url = new URL(request.url)
   const configuration = flags(env, url.hostname)
@@ -217,15 +219,19 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
     const calculation = evaluateFormula(input.calculation.id, input.calculation.values)
     if (!calculation) return failure('Check the units and use values within the selected formula’s educational range.', 400)
     const formulaEvidence = formulaPassages(input.calculation.id)
-    return json({ ...sourceContext(input.context, formulaEvidence), kind: 'calculation', message: 'This result uses the ImmersEE formula explorer’s calculation.', calculation,
-      citations: citations(formulaEvidence) } satisfies TutorAnswer)
+    const printed = new Intl.NumberFormat('en', { maximumFractionDigits: 4 }).format(calculation.result)
+    const quantity = calculation.output
+    return json({ ...sourceContext(input.context, formulaEvidence), kind: 'calculation', answerLabel: quantity,
+      message: 'With these inputs, the model gives ' + printed + ' ' + calculation.unit + '. [1]',
+      calculation, citations: citations(formulaEvidence) } satisfies TutorAnswer)
   }
-  const { passages: evidence, strong } = findEvidence(input.question, input.context,
+  const { passages: retrieved, strong } = findEvidence(input.question, input.context,
     bound(env.AI_TUTOR_MAX_PASSAGES, 4, 5), input.history?.at(-1))
+  const plan = planReferenceAnswer(input, retrieved, strong)
+  const evidence = plan.evidence
   const details = sourceContext(input.context, evidence)
-  if (!evidence.length) return json({ ...details, citations: [], kind: 'insufficient',
-    message: 'The available references are insufficient to answer this question. Try a more specific ImmersEE topic or open a related resource.' } satisfies TutorAnswer)
-  const result = { ...details, citations: citations(evidence) }
+  const fallback = (reason: TutorAnswer['reason']) => presentReferenceAnswer(input, plan, details, reason)
+  if (plan.clarification || !evidence.length) return json(fallback(undefined))
   if (input.style === 'practice') {
     const [first] = evidence
     return json({ ...details, citations: [], kind: 'practice', message: 'Formative practice · try explaining the concept in your own words before revealing the reference feedback.',
@@ -233,25 +239,25 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
         hint: 'Identify the relevant part or variable and describe one relationship.',
         explanation: first.text } } satisfies TutorAnswer)
   }
-  if (configuration.mode === 'reference') return json(fallback({ ...result, reason: 'reference-only' }))
-  if (!configuration.generation) return json(fallback({ ...result, reason: 'unavailable' }))
-  if (!input.consent) return json(fallback({ ...result, reason: 'consent' }))
+  if (configuration.mode === 'reference') return json(fallback('reference-only'))
+  if (!configuration.generation) return json(fallback('unavailable'))
+  if (!input.consent) return json(fallback('consent'))
   if (configuration.mode === 'beta') {
     const betaCode = request.headers.get('X-ImmersEE-Beta')
     if (!await evaluatorCode(betaCode, configuration.invites) &&
         !(configuration.localBeta && await authorized(env.AI_TUTOR_BETA_TOKEN, betaCode))) {
-      return json(fallback({ ...result, reason: 'beta' }))
+      return json(fallback('beta'))
     }
   }
   const answerEvidence = evidence.filter(passage =>
     !['Learning objectives', 'Conceptual investigation', 'Objective'].includes(passage.section))
-  if (!strong || !answerEvidence.length) return json(fallback({ ...result, reason: 'weak-match' }))
+  if (!strong || !answerEvidence.length) return json(fallback('weak-match'))
   const ip = request.headers.get('CF-Connecting-IP') ?? (configuration.local ? 'local' : undefined)
-  if (!ip || !env.AI || !env.AI_TUTOR_IDENTITY_KEY) return json(fallback({ ...result, reason: 'unavailable' }))
+  if (!ip || !env.AI || !env.AI_TUTOR_IDENTITY_KEY) return json(fallback('unavailable'))
   try {
     const prompt = messages(input, answerEvidence, details.context)
     const bytes = encoder.encode(JSON.stringify(prompt)).byteLength
-    if (bytes > maximumInputBytes) return json(fallback({ ...result, reason: 'evidence' }))
+    if (bytes > maximumInputBytes) return json(fallback('evidence'))
     const maxTokens = bound(env.AI_TUTOR_MAX_TOKENS, 384, 640, 100)
     const day = new Date().toISOString().slice(0, 10)
     const [identityId, sessionId] = await Promise.all([
@@ -265,7 +271,7 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
     })
     if (!response.ok) throw new Error()
     const reserved = await response.json() as { allowed: boolean; day?: string; month?: string }
-    if (reserved.allowed !== true) return json(fallback({ ...result, reason: 'quota' }))
+    if (reserved.allowed !== true) return json(fallback('quota'))
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(12_000)])
     const inference = (provider ?? workersAi(env.AI)).generate(prompt, maxTokens, signal)
     let listener: (() => void) | undefined
@@ -278,14 +284,14 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
       const generated = await Promise.race([inference, timeout])
       if (generated.usage) execution.waitUntil(quota(env, 'record', { ...generated.usage, day: reserved.day, month: reserved.month }).catch(() => {}))
       const checked = validateAnswer(generated.value, answerEvidence)
-      if (checked === 'insufficient') return json(fallback({ ...result, reason: 'insufficient-evidence' }))
-      if (!checked) return json(fallback({ ...result, reason: 'evidence' }))
+      if (checked === 'insufficient') return json(fallback('insufficient-evidence'))
+      if (!checked) return json(fallback('evidence'))
       const answer = renderAnswer(checked, input.language)
-      if (restricted(answer.message)) return json(fallback({ ...result, reason: 'evidence' }))
+      if (restricted(answer.message)) return json(fallback('evidence'))
       return json({ ...sourceContext(input.context, checked), ...answer,
-        kind: 'generated', citations: citations(checked) } satisfies TutorAnswer)
+        kind: 'generated', answerLabel: plan.label, citations: citations(checked) } satisfies TutorAnswer)
     } finally { if (listener) signal.removeEventListener('abort', listener) }
   } catch {
-    return json(fallback({ ...result, reason: 'unavailable' }))
+    return json(fallback('unavailable'))
   }
 }
