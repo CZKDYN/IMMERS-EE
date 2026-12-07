@@ -77,7 +77,7 @@ test('reference fallback uses approved citations, internal routes and context', 
   assert.equal(result.context.component, 'Three-limb laminated magnetic core')
   assert.match(result.citations[0].excerpt, /flux/u)
   assert.equal(result.citations[0].id, 'asset:transformer:magnetic_core')
-  assert.equal(result.citations.length, 1)
+  assert.equal(result.citations[1].id, 'lesson:three-phase-transformer:0')
   assert.ok(result.references.length)
   for (const resource of result.resources) {
     if (resource.url.startsWith('/learn/')) assert.ok(active.has(resource.url.split('#')[0]))
@@ -516,7 +516,7 @@ test('direct component answers are scoped to the exact asset and preserve distin
       const result = await ask({ ...base, style: 'engineering', question: 'What does this component do?',
         context: { lesson, component: part.component, pose, asset } }).then(response => response.json())
       assert.equal(result.answerLabel, part.section, lesson + '/' + pose)
-      assert.equal(result.message, referenceMessage(part.text), lesson + '/' + pose)
+      assert.ok(result.message.startsWith(referenceMessage(part.text)), lesson + '/' + pose)
       assert.equal(result.citations[0].id, part.id)
       assert.deepEqual([result.context.asset, result.context.componentId, result.context.visualization], [asset, part.component, pose])
       assert.equal(result.context.description, part.text)
@@ -549,6 +549,39 @@ test('direct component answers are scoped to the exact asset and preserve distin
   assert.equal(comparison.citations[1].id, 'asset:three-phase-induction-motor:stator')
   const material = await ask({ ...base, question: 'Why is it made from this material?', context: select('rotor') }).then(response => response.json())
   assert.match(material.message, /no verified explanation/u)
+})
+
+test('workspace synthesis uses bounded approved evidence, distinct modes and same-snapshot follow-ups', async () => {
+  const context = { lesson: 'induction-motor', asset: 'three-phase-induction-motor', component: 'rotor', pose: 'cutaway' }
+  const question = 'What does this component do?'
+  const request = { ...base, context, question }
+  const respond = async body => (await ask({ ...request, ...body }, { AI_TUTOR_MODE: 'reference' })).json()
+  const simple = await respond({ style: 'beginner' })
+  const standard = await respond({})
+  const detailed = await respond({ style: 'engineering' })
+  assert.deepEqual(simple.citations.map(item => item.id), ['asset:three-phase-induction-motor:rotor'])
+  assert.deepEqual(standard.citations.map(item => item.id), ['asset:three-phase-induction-motor:rotor', 'lesson:induction-motor:0'])
+  assert.equal(detailed.citations.at(-1).id, 'formula:induction-slip')
+  assert.match(standard.message, /rotating electrical-steel core.*\[1\][\s\S]*produces torque.*\[2\]/u)
+  for (const answer of [simple, standard, detailed]) {
+    for (const [index, citation] of answer.citations.entries()) {
+      assert.equal(citation.excerpt, corpus.passages.find(item => item.id === citation.id).text)
+      assert.ok(answer.message.includes('[' + (index + 1) + ']'))
+    }
+  }
+  const followUp = await respond({ question: 'Can you explain further?', history: [question] })
+  assert.equal(followUp.citations.at(-1).id, 'formula:induction-slip')
+  const unknown = await respond({ question: 'Why?' })
+  assert.equal(unknown.kind, 'insufficient')
+  const name = await respond({ context: { ...context, component: 'stator' }, question: 'What is the rotor core?' })
+  assert.equal(name.citations[0].id, 'asset:three-phase-induction-motor:rotor')
+  const comparison = await respond({ question: 'What is the difference between the rotor core and stator core?' })
+  assert.deepEqual(comparison.citations.map(item => item.id), ['asset:three-phase-induction-motor:rotor', 'asset:three-phase-induction-motor:stator'])
+  const material = await respond({ question: 'Why is the rotor core laminated?' })
+  assert.match(material.message, /no verified explanation/u)
+  assert.doesNotMatch(material.message, /eddy-current/u)
+  const formula = await respond({ question: 'What formula is related to this?' })
+  assert.equal(formula.citations[0].id, 'formula:induction-slip')
 })
 
 test('direct lesson, lab and formula responses cite published material and use validated settings', async () => {
@@ -587,6 +620,6 @@ test('direct lesson, lab and formula responses cite published material and use v
   const untranslated = await ask({ ...base, question: 'What does this component do?', language: 'taglish',
     context: { lesson: 'induction-motor', asset: 'three-phase-induction-motor', component: 'rotor' } })
     .then(response => response.json())
-  assert.equal(untranslated.translationCoverage, 0)
+  assert.equal(untranslated.translationCoverage, 1)
   assert.match(untranslated.message, /^The rotating electrical-steel core/u)
 })

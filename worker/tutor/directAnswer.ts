@@ -1,10 +1,11 @@
 import { inductionSpeeds, lineBalance } from '../../src/courses/learningMath.ts'
 import { labReadings } from '../../src/labs/labReadings.ts'
 import type { TutorAnswer, TutorRequest } from '../../src/tutor/contracts.ts'
-import { citations, corpusPassage, normalizeContext, siblingComponents, type Passage } from './search.ts'
+import { citations, corpusPassage, namedComponents, normalizeContext, siblingComponents, type Passage } from './search.ts'
 import { translation } from './localization.ts'
+import { asksForExample, asksForFormula, supplementalPassages } from './explanationEvidence.ts'
 
-type Plan = { evidence: Passage[]; label?: string; reading?: string; settings?: string[]; comparison?: boolean; limitation?: string; clarification?: boolean; weak?: boolean; lead?: { start: number; count: number } }
+type Plan = { evidence: Passage[]; supplement?: Passage[]; label?: string; reading?: string; settings?: string[]; comparison?: boolean; limitation?: string; clarification?: boolean; weak?: boolean; lead?: { start: number; count: number } }
 type Details = Pick<TutorAnswer, 'context' | 'resources' | 'references'>
 const material = /\b(?:made (?:from|of)|material|laminat\w*|eddy.currents?)\b/iu
 const compare = /\b(?:difference|compare|versus|vs\.?)\b/iu
@@ -102,7 +103,7 @@ function componentPlan(part: Passage, question: string): Plan {
   return { evidence: [part], label: part.section }
 }
 
-export function planReferenceAnswer(input: TutorRequest, retrieved: Passage[], strong: boolean): Plan {
+function chooseAnswer(input: TutorRequest, retrieved: Passage[], strong: boolean): Plan {
   const current = normalizeContext(input.context)
   const part = current?.componentPassage
   const deictic = componentIntent(input.question)
@@ -113,6 +114,16 @@ export function planReferenceAnswer(input: TutorRequest, retrieved: Passage[], s
   }
 
   if (current) {
+    const named = namedComponents(current.lesson.id, input.question)
+    if (named.length === 1) return componentPlan(named[0], input.question)
+    if (named.length === 2 && compare.test(input.question) && named[0].sourceId === named[1].sourceId) {
+      return { evidence: named, comparison: true, label: named.map(item => item.section).join(' and ') }
+    }
+    if (asksForFormula(input.question) || asksForExample(input.question)) {
+      const formula = current.lesson.formula && corpusPassage('formula:' + current.lesson.formula)
+      if (formula) return { evidence: [formula], label: formula.section }
+      return { evidence: [], limitation: 'This lesson has no verified formula example for that question. Try asking about its operating principle.' }
+    }
     const activity = simulationPlan(input.question, current)
     if (activity) return activity
   }
@@ -149,6 +160,13 @@ export function planReferenceAnswer(input: TutorRequest, retrieved: Passage[], s
   return { evidence: substantive, label: first.kind === 'component' ? first.section : undefined, weak: !strong }
 }
 
+export function planReferenceAnswer(input: TutorRequest, retrieved: Passage[], strong: boolean): Plan {
+  const plan = chooseAnswer(input, retrieved, strong)
+  const [primary] = plan.evidence
+  if (!primary || plan.comparison || plan.limitation || plan.weak) return plan
+  return { ...plan, supplement: supplementalPassages(input, primary, retrieved) }
+}
+
 function sentences(text: string) {
   // Preserve punctuation and the exact wording of complete sentences.
   return text.split(/(?<=[.!?])\s+(?=[\p{Lu}\p{N}])/u).map(part => part.trim()).filter(Boolean)
@@ -179,11 +197,14 @@ export function presentReferenceAnswer(input: TutorRequest, plan: Plan, details:
       citations: citations([closest]),
     }
   }
-  const chosen = plan.evidence.slice(0, plan.comparison ? 2 : 1)
+  const chosen = [...plan.evidence.slice(0, plan.comparison ? 2 : 1), ...(plan.supplement ?? [])]
   const inLanguage = chosen.map(passage => translation(passage, input.language))
   const sections = chosen.map((passage, index) => {
     const copy = inLanguage[index] ?? passage.text
-    return (plan.comparison ? '• ' + passage.section + ' · ' + copy : compose(copy, plan.lead)) + ' [' + (index + 1) + ']'
+    const content = plan.comparison ? '• ' + passage.section + ' · ' + copy
+      : index > 0 ? (index === 1 ? 'Supporting theory · ' : 'Model relationship · ') + copy
+        : compose(copy, plan.lead)
+    return content + ' [' + (index + 1) + ']'
   })
   const message = sections.join('\n\n')
   return {

@@ -28,6 +28,17 @@ for (const item of components) {
 export const corpusPassage = (id: string) => byId.get(id)
 export const componentAsset = (part: Passage) => part.sourceId.slice('asset:'.length)
 export const siblingComponents = (part: Passage) => components.filter(item => item.sourceId === part.sourceId)
+export function namedComponents(lesson: string, question: string) {
+  const normalize = (text: string) => ' ' + text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' '
+  const query = normalize(question)
+  return components.flatMap(item => {
+    if (!item.lessons.includes(lesson)) return []
+    const exact = query.indexOf(normalize(item.section))
+    const offset = exact < 0 && !item.variantOf && (item.component === 'rotor' || item.component === 'stator')
+      ? query.indexOf(' ' + item.component + ' core ') : exact
+    return offset < 0 ? [] : [{ item, offset }]
+  }).sort((a, b) => a.offset - b.offset).map(({ item }) => item)
+}
 const stop = new Set('a an and ako ang ano ba bakit can could component explain describe compare difference different do does for from function ginagawa ginagamit how i in is it ito ka kapag kung mahalaga make may mga means na nagbago nagbabago nang ng naman of on one or paano parte part para please role sa saan same so that the their them these they thing this to tungkol use used what when where which who why will with would you change happens between show tell about gawain purpose'.split(' '))
 const alternatives: Record<string, string> = {
   kuriyente: 'current', kuryente: 'current', boltahe: 'voltage', boltaheya: 'voltage',

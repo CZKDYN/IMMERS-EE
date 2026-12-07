@@ -2,6 +2,7 @@ import { labSteps } from '../../src/labs/labSteps.ts'
 import { questionLimit, tutorStyles, type TutorAnswer, type TutorMode, type TutorRequest } from '../../src/tutor/contracts.ts'
 import { evaluateFormula } from './formulas.ts'
 import { planReferenceAnswer, presentReferenceAnswer } from './directAnswer.ts'
+import { followUpRequest } from './explanationEvidence.ts'
 import { messages, model, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
 import { citations, findEvidence, formulaPassages, sourceContext } from './search.ts'
 
@@ -225,12 +226,13 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
       message: 'With these inputs, the model gives ' + printed + ' ' + calculation.unit + '. [1]',
       calculation, citations: citations(formulaEvidence) } satisfies TutorAnswer)
   }
-  const { passages: retrieved, strong } = findEvidence(input.question, input.context,
+  const interpreted = followUpRequest(input)
+  const { passages: retrieved, strong } = findEvidence(interpreted.question, interpreted.context,
     bound(env.AI_TUTOR_MAX_PASSAGES, 4, 5), input.history?.at(-1))
-  const plan = planReferenceAnswer(input, retrieved, strong)
+  const plan = planReferenceAnswer(interpreted, retrieved, strong)
   const evidence = plan.evidence
-  const details = sourceContext(input.context, evidence)
-  const fallback = (reason: TutorAnswer['reason']) => presentReferenceAnswer(input, plan, details, reason)
+  const details = sourceContext(input.context, [...evidence, ...(plan.supplement ?? [])])
+  const fallback = (reason: TutorAnswer['reason']) => presentReferenceAnswer(interpreted, plan, details, reason)
   if (plan.clarification || !evidence.length) return json(fallback(undefined))
   if (input.style === 'practice') {
     const [first] = evidence
@@ -240,7 +242,7 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
         explanation: first.text } } satisfies TutorAnswer)
   }
   if (configuration.mode === 'reference') return json(fallback('reference-only'))
-  if (plan.reading) return json(fallback(undefined))
+  if (plan.reading || plan.supplement?.length) return json(fallback(undefined))
   if (!configuration.generation) return json(fallback('unavailable'))
   if (!input.consent) return json(fallback('consent'))
   if (configuration.mode === 'beta') {

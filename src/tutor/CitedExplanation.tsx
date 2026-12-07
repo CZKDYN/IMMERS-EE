@@ -8,20 +8,27 @@ export function useCitationPrefix() {
 type Block = { kind: 'p' | 'ul' | 'ol'; lines: string[] }
 const item = /^(?:[•\-*]|\d+[.)])\s+(.*)$/u
 
-export function CitedExplanation({ message, citations, prefix }: { message: string; citations: Citation[]; prefix: string }) {
+export function CitedExplanation({ message, citations, prefix, onCitation }: {
+  message: string; citations: Citation[]; prefix: string; onCitation?: (index: number) => void
+}) {
   function link(text: string, index: number): ReactNode {
     const marker = /^\[(\d+)\]$/u.exec(text)
     const number = Number(marker?.[1])
     if (!marker || !citations[number - 1]) return text
     return <button key={index} type="button" className="tutor-inline-citation" aria-label={'Show source ' + number}
       onClick={() => {
+        if (onCitation) { onCitation(number - 1); return }
         const details = document.getElementById(prefix + number) as HTMLDetailsElement | null
         if (!details) return
         details.open = true
         details.querySelector('summary')?.focus()
       }}>{text}</button>
   }
-  const inline = (text: string) => text.split(/(\[\d+\])/u).map(link)
+  const inline = (text: string) => {
+    const heading = /^(Supporting theory|Model relationship) · /u.exec(text)
+    if (heading) return [<strong key="heading">{heading[1]} · </strong>, ...text.slice(heading[0].length).split(/(\[\d+\])/u).map(link)]
+    return text.split(/(\[\d+\])/u).map(link)
+  }
   const blocks: Block[] = []
   for (const paragraph of message.split(/\n{2,}/u)) {
     let list: Block | undefined
