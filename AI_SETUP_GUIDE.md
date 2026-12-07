@@ -106,7 +106,7 @@ The offline failure test uses `--local`, `--var AI_TUTOR_TEST_OFFLINE:yes`, and 
 
 ## Verify the production configuration
 
-The approved Cloudflare configuration for `immers-ee` is root `wrangler.jsonc` with `AI_TUTOR_MODE=reference`, the static assets binding, and no inference or quota binding. Check the actual deployment in Cloudflare **Workers & Pages → immers-ee → Deployments** against the approved GitHub merge. On the production URL, `GET /api/ai/settings` should return reference mode with `generation:false`, `GET /api/ai/usage` should return 401, and `GET /api/ai/documents` should return 404. Open `/ai-tutor` and exercise a lesson launch, its source cards, and a formula calculation. Verify evaluator secrets and test codes exist only on the separate evaluator Worker.
+The approved Cloudflare configuration for `immers-ee` is root `wrangler.jsonc` with `AI_TUTOR_MODE=reference`, the static assets binding, and no inference or quota binding. Set the same reference mode explicitly in `previews.vars` because previews have separate runtime settings. Check the actual deployment in Cloudflare **Workers & Pages → immers-ee → Deployments** against the approved GitHub merge. On the production URL, `GET /api/ai/settings` should return reference mode with `generation:false`, `GET /api/ai/usage` should return 401, and `GET /api/ai/documents` should return 404. Open `/ai-tutor` and exercise a lesson launch, its source cards, and a formula calculation. Verify evaluator secrets and test codes exist only on the separate evaluator Worker. [Cloudflare Preview configuration](https://developers.cloudflare.com/workers/previews/configuration/)
 
 ### Reference grounding retest
 

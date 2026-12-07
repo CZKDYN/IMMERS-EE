@@ -9,5 +9,7 @@
     "run_worker_first": ["/api/ai/*"]
   },
   "vars": { "AI_TUTOR_MODE": "reference" },
-  "previews": {}
+  "previews": {
+    "vars": { "AI_TUTOR_MODE": "reference" }
+  }
 }
