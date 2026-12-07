@@ -85,11 +85,11 @@ export function normalizeContext(context?: TutorContext) {
   }).filter((value): value is string => value !== null)
   const readingKey = lab ? labId : lesson.reading
   const metric = readingKey ? labReadings[readingKey] : undefined
-  const value = metric && context?.state && schema.length && controls.length === schema.length
-    ? metric.sample(context.state) : undefined
+  const values = schema.length && controls.length === schema.length ? context?.state : undefined
+  const value = metric && values ? metric.sample(values) : undefined
   const reading = metric && value !== undefined && Number.isFinite(value)
     ? [metric.metric + ' = ' + Number(value.toFixed(4)), metric.unit].filter(Boolean).join(' ') : undefined
-  return { lesson, component: componentPassage?.component, componentPassage, controls, reading, labId: lab ? labId : undefined,
+  return { lesson, component: componentPassage?.component, componentPassage, controls, reading, readingKey, values, labId: lab ? labId : undefined,
     laboratory: lab && step !== undefined ? lab.title + ' · ' + labSteps[step] : undefined }
 
 }

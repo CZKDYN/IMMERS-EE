@@ -14,10 +14,10 @@ const capture = async (page, file) => {
 }
 const pane = page => page.locator('#embedded-tutor')
 const prompt = page => pane(page).getByRole('textbox', { name: 'Your question' })
-const answer = (page, name = 'Reference-based answer') => pane(page).getByRole('article', { name }).last()
+const answer = (page, name = 'Answer from this lesson') => pane(page).getByRole('article', { name }).last()
 const settings = page => pane(page).getByText('Conversation and response settings', { exact: true })
 const overflow = async page => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), page.url())
-async function send(page, question, label = 'Ask Tutor') {
+async function send(page, question, label = 'Send') {
   if (question) await prompt(page).fill(question)
   await pane(page).getByRole('button', { name: label, exact: true }).click()
 }
@@ -48,19 +48,19 @@ try {
   await parts.selectOption('magnetic_core')
   await pane(page).getByText('Selected component').waitFor()
   const dockWidth = (await pane(page).boundingBox()).width
-  await pane(page).getByRole('button', { name: 'Widen Tutor' }).click()
+  await pane(page).getByRole('button', { name: 'Widen Ask ImmersEE' }).click()
   assert.ok((await pane(page).boundingBox()).width > dockWidth)
   const docked = (await board.boundingBox()).width
   const canvasHandle = await board.elementHandle()
   const modelCount = models.length
-  await pane(page).getByRole('button', { name: 'Collapse Tutor' }).click()
+  await pane(page).getByRole('button', { name: 'Minimize Ask ImmersEE' }).click()
   await pane(page).waitFor({ state: 'hidden' })
   assert.ok((await board.boundingBox()).width > docked)
-  await page.getByRole('button', { name: 'AI Tutor', exact: true }).click()
+  await page.getByRole('button', { name: 'Ask ImmersEE', exact: true }).click()
   assert.equal(await canvasHandle.evaluate(el => el.isConnected), true)
   assert.equal(models.length, modelCount)
   assert.equal(await parts.inputValue(), 'magnetic_core')
-  await page.getByRole('button', { name: 'Ask AI Tutor about this component' }).click()
+  await page.getByRole('button', { name: 'Ask ImmersEE about this component' }).click()
   assert.match(await prompt(page).inputValue(), /component/)
   assert.equal(posts.length, 0)
   await send(page)
@@ -93,9 +93,9 @@ try {
   await page.getByRole('slider', { name: 'Normalized sending voltage' }).fill('3')
   const chart = page.getByRole('img', { name: 'Normalized line power and resistive dissipation' })
   const small = (await chart.boundingBox()).width
-  await pane(page).getByRole('button', { name: 'Collapse Tutor' }).click()
+  await pane(page).getByRole('button', { name: 'Minimize Ask ImmersEE' }).click()
   assert.ok((await chart.boundingBox()).width > small)
-  await page.getByRole('button', { name: 'Ask AI Tutor about this simulation' }).click()
+  await page.getByRole('button', { name: 'Ask ImmersEE about this simulation' }).click()
   assert.equal(posts.length, 1)
   await send(page)
   await answer(page).waitFor()
@@ -107,7 +107,7 @@ try {
   await capture(page, 'desktop-simulation-light')
   const formula = await openFormula(page)
   await formula.getByRole('slider').first().press('End')
-  await formula.getByRole('button', { name: 'Ask AI Tutor about this formula' }).click()
+  await formula.getByRole('button', { name: 'Ask ImmersEE about this formula' }).click()
   await send(page, undefined, 'Calculate and explain')
   await answer(page, 'Calculated example').waitFor()
   assert.equal(posts.at(-1).calculation.id, 'line-energy-balance')
@@ -123,7 +123,7 @@ try {
   await page.getByRole('button', { name: 'Next step' }).click()
   await page.getByRole('button', { name: 'Next step' }).click()
   await page.getByRole('slider', { name: 'Slip' }).fill('8')
-  await page.getByRole('button', { name: 'Ask AI Tutor about this step' }).click()
+  await page.getByRole('button', { name: 'Ask ImmersEE about this step' }).click()
   await send(page)
   await answer(page).waitFor()
   assert.deepEqual(posts.at(-1).context.laboratory, { id: 'induction-motor-speed', step: 3 })
@@ -156,7 +156,7 @@ try {
     await voltage.fill('4')
     const initialScroll = await touch.evaluate(() => scrollY)
     assert.ok(!requests.some(url => url.includes('/api/ai/') || url.includes('/assets/EmbeddedConversation-')))
-    const trigger = touch.getByRole('button', { name: 'AI Tutor', exact: true })
+    const trigger = touch.getByRole('button', { name: 'Ask ImmersEE', exact: true })
     await trigger.tap()
     await prompt(touch).waitFor()
     assert.equal(await pane(touch).evaluate(el => el.matches(':modal')), true)
@@ -169,7 +169,7 @@ try {
     await capture(touch, name + '-drawer')
     const conversation = pane(touch).locator('.embedded-scroll')
     await send(touch, 'Explain the operating principle for this lesson.')
-    await pane(touch).getByRole('article', { name: 'Reference-based answer' }).nth(1).waitFor()
+    await pane(touch).getByRole('article', { name: 'Answer from this lesson' }).nth(1).waitFor()
     assert.ok(await conversation.evaluate(box => {
       box.scrollTop = box.scrollHeight
       return box.scrollTop > 0
@@ -185,11 +185,97 @@ try {
     await pane(touch).waitFor({ state: 'hidden' })
     await touch.locator('#formula-explorer[open]').waitFor()
     await trigger.tap()
-    await pane(touch).getByRole('button', { name: 'Close Tutor' }).tap()
+    await pane(touch).getByRole('button', { name: 'Close Ask ImmersEE' }).tap()
     await pane(touch).waitFor({ state: 'hidden' })
     await device.close()
   }
   console.log('Tablet and mobile drawer, pinned composer, escape, touch and preserved lesson state passed')
+
+  for (const [name, viewport] of [
+    ['desktop', { width: 1440, height: 850 }], ['phone', { width: 390, height: 844 }],
+  ]) {
+    const keyboard = await browser.newPage({ viewport, hasTouch: name === 'phone', reducedMotion: 'reduce' })
+    try {
+      await keyboard.goto(site + '/learn/electrical-transmission')
+      if (name === 'desktop') await pane(keyboard).getByRole('button', { name: 'Minimize Ask ImmersEE' }).click()
+      const launcher = keyboard.getByRole('button', { name: 'Ask ImmersEE', exact: true })
+      await launcher.press('Enter')
+      await keyboard.waitForFunction(() => document.activeElement?.id === 'tutor-question', null, { timeout: 8_000 })
+      let submitted = 0
+      await keyboard.route('**/api/ai/ask', async route => {
+        submitted++
+        await route.continue()
+      })
+      await prompt(keyboard).fill('What is the line current at these settings?')
+      await prompt(keyboard).press('Control+Enter')
+      await answer(keyboard).getByText(/Line current = 0\.5 pu/u).waitFor()
+      assert.equal(submitted, 1)
+      await settings(keyboard).click()
+      const clear = pane(keyboard).getByRole('button', { name: 'Clear conversation history' })
+      await clear.press('Enter')
+      const confirmation = pane(keyboard).getByRole('dialog', { name: 'Clear conversation history?' })
+      await confirmation.getByRole('button', { name: 'Keep history' }).waitFor()
+      assert.ok(await confirmation.evaluate(dialog => dialog.matches(':modal')))
+      await keyboard.keyboard.press('Escape')
+      await confirmation.waitFor({ state: 'hidden' })
+      assert.ok(await pane(keyboard).isVisible())
+      assert.ok(await clear.evaluate(button => document.activeElement === button))
+      await keyboard.keyboard.press('Escape')
+      await pane(keyboard).waitFor({ state: 'hidden' })
+      await launcher.waitFor()
+      await keyboard.waitForFunction(() => document.activeElement?.textContent?.trim() === 'Ask ImmersEE')
+    } catch (error) {
+      throw new Error(name + ' keyboard flow failed', { cause: error })
+    } finally { await keyboard.close() }
+  }
+  console.log('First-open composer focus, keyboard submission and nested Escape order passed on desktop and phone')
+
+  const long = await browser.newPage({ viewport: { width: 1440, height: 850 }, reducedMotion: 'reduce' })
+  try {
+    await long.goto(site + '/learn/electrical-transmission')
+    const posts = () => pane(long).locator('.tutor-turn-context')
+    const note = 'What do the current simulation settings show?'
+    for (let turn = 0; turn < 12; turn++) {
+      const previousTurn = await posts().last().elementHandles().then(items => items[0] ?? null)
+      let response
+      try {
+        response = long.waitForResponse(result => result.url().endsWith('/api/ai/ask') && result.request().method() === 'POST')
+        await send(long, note)
+        assert.equal((await response).status(), 200)
+        await long.waitForFunction(({ previous, count }) => {
+          const list = document.querySelectorAll('#embedded-tutor .tutor-turn-context')
+          return list.length === count && list[list.length - 1] !== previous
+        }, { previous: previousTurn, count: Math.min(turn + 1, 10) })
+      } finally { await previousTurn?.dispose() }
+      await long.waitForFunction(() => {
+        const box = document.querySelector('#embedded-tutor .embedded-scroll')?.getBoundingClientRect()
+        const lead = document.querySelector('#embedded-tutor .tutor-thread > li:last-child .tutor-response p')?.getBoundingClientRect()
+        return box && lead && lead.top >= box.top - 1 && lead.top < box.bottom
+      })
+    }
+    await long.reload()
+    await answer(long).waitFor()
+    assert.equal(await posts().count(), 10)
+  } finally { await long.close() }
+  console.log('New answer leads remain visible after the tenth turn and the retained thread survives reload')
+
+  const compactPhone = await browser.newPage({ viewport: { width: 320, height: 568 }, hasTouch: true, reducedMotion: 'reduce' })
+  try {
+    await compactPhone.goto(site + '/learn/electrical-transmission')
+    await compactPhone.getByRole('button', { name: 'Ask ImmersEE', exact: true }).tap()
+    await settings(compactPhone).click()
+    await pane(compactPhone).getByLabel('Explanation style').selectOption('formula')
+    await prompt(compactPhone).fill('Explain what the current transmission settings show. '.repeat(12).slice(0, 590))
+    const submit = pane(compactPhone).getByRole('button', { name: 'Send', exact: true })
+    assert.ok(await submit.evaluate(button => {
+      const box = button.getBoundingClientRect()
+      return box.bottom <= innerHeight && button.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2))
+    }))
+    await pane(compactPhone).getByRole('button', { name: 'Calculate example' }).tap()
+    await answer(compactPhone, 'Calculated example').locator('.tutor-source-card').first().waitFor()
+    await overflow(compactPhone)
+  } finally { await compactPhone.close() }
+  console.log('Formula tools remain usable and Send reachable with a long draft at 320 × 568')
 
   const coverage = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' })
   const audit = await coverage.newPage()
@@ -217,7 +303,7 @@ try {
     if (lesson.formula) {
       const formula = await openFormula(audit)
       formulaIds.add(await formula.getAttribute('data-formula'))
-      await formula.getByRole('button', { name: 'Ask AI Tutor about this formula' }).click()
+      await formula.getByRole('button', { name: 'Ask ImmersEE about this formula' }).click()
       await send(audit, undefined, 'Calculate and explain')
       await answer(audit, 'Calculated example').locator('.tutor-source-card').first().waitFor()
       expectedPosts++

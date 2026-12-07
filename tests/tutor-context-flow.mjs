@@ -16,8 +16,8 @@ const question = 'What does this component do?'
 if (out) await mkdir(out, { recursive: true })
 const label = page => page.locator('.tutor-answer-label')
 const pane = page => page.locator('#embedded-tutor')
-const preview = page => page.getByRole('button', { name: 'Ask AI Tutor about this component', exact: true }).first()
-const send = page => pane(page).getByRole('button', { name: 'Ask Tutor', exact: true }).click()
+const preview = page => page.getByRole('button', { name: 'Ask ImmersEE about this component', exact: true }).first()
+const send = page => pane(page).getByRole('button', { name: 'Send', exact: true }).click()
 const dropdown = page => page.getByRole('combobox', { name: 'Component', exact: true }).first()
 const messages = page => page.locator('.tutor-thread > li')
 const capture = async (page, name) => {

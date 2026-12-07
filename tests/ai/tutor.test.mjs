@@ -12,7 +12,8 @@ after(() => vite.close())
 const { tutorApi } = await vite.ssrLoadModule('/worker/tutor/api.ts')
 const { TutorQuota } = await vite.ssrLoadModule('/worker/tutor/quota.ts')
 const { retrieve, findEvidence, normalizeContext } = await vite.ssrLoadModule('/worker/tutor/search.ts')
-const { validateAnswer, renderAnswer, messages, workersAi, model } = await vite.ssrLoadModule('/worker/tutor/provider.ts')
+const { validateAnswer, messages, workersAi, model } = await vite.ssrLoadModule('/worker/tutor/provider.ts')
+const { presentReferenceAnswer } = await vite.ssrLoadModule('/worker/tutor/directAnswer.ts')
 const { localizedPassages } = await vite.ssrLoadModule('/worker/tutor/localization.ts')
 const { evaluateFormula } = await vite.ssrLoadModule('/worker/tutor/formulas.ts')
 const { availableCurriculum } = await vite.ssrLoadModule('/src/courses/registry.ts')
@@ -26,6 +27,13 @@ function ask(body = base, env = settings, over = {}, provider, context = { waitU
     method: 'POST', body: JSON.stringify(body),
     headers: { 'Content-Type': 'application/json', Origin: url, ...over },
   }), env, context, provider)
+}
+
+// The reference layer answers with the lead sentence, then the remaining complete sentences.
+const splitSentences = text => text.split(/(?<=[.!?])\s+(?=[\p{Lu}\p{N}])/u).map(part => part.trim()).filter(Boolean)
+const referenceMessage = text => {
+  const parts = splitSentences(text)
+  return (parts.length > 1 ? parts[0] + '\n\n' + parts.slice(1).join(' ') : text.trim()) + ' [1]'
 }
 
 const evalResults = []
@@ -160,6 +168,33 @@ test('production reference mode serves citations and formulas with no inference 
   assert.equal(usage.status, 401)
 })
 
+test('inference and usage-store outages fall back to reviewed lesson text', async () => {
+  const { ledger, close } = fixture()
+  const env = {
+    AI_TUTOR_MODE: 'local', AI: { run() { throw new Error('Binding outage') } },
+    AI_TUTOR_QUOTA: { idFromName: value => value, get: () => ledger },
+    AI_TUTOR_ADMIN_TOKEN: 'fixture-admin-key-value'.padEnd(36, '#'),
+    AI_TUTOR_IDENTITY_KEY: 'fixture-identity-key-value'.padEnd(36, '#'),
+    AI_TUTOR_BETA_TOKEN: 'fixture-beta-key-value'.padEnd(36, '#'),
+  }
+  const provider = { async generate() { throw new Error('Provider outage') } }
+  try {
+    for (const [configuration, ip] of [
+      [env, '192.0.2.31'],
+      [{ ...env, AI_TUTOR_QUOTA: { idFromName: value => value,
+        get: () => ({ fetch: async () => new Response(null, { status: 503 }) }) } }, '192.0.2.32'],
+    ]) {
+      const response = await ask({ ...base, consent: true }, configuration, { 'CF-Connecting-IP': ip }, provider)
+      assert.equal(response.status, 200)
+      const result = await response.json()
+      assert.equal(result.kind, 'reference')
+      assert.equal(result.reason, 'unavailable')
+      assert.ok(result.citations.length)
+      assert.match(result.message, /\[1\]/u)
+    }
+  } finally { close() }
+})
+
 test('hosted beta accepts only an active individual invite and rejects revoked or expired codes', async () => {
   const { ledger, close } = fixture()
   const valid = randomBytes(32).toString('hex')
@@ -192,25 +227,34 @@ test('hosted beta accepts only an active individual invite and rejects revoked o
   } finally { close() }
 })
 
-test('model output can select exact references and cannot add technical claims', () => {
+test('the evaluator may confirm only the server-selected evidence and may never supply answer text', () => {
   const evidence = retrieve(base.question)
-  const selected = validateAnswer({ status: 'answered', evidence: ['E1'] }, evidence)
-  assert.deepEqual(selected, [evidence[0]])
-  assert.equal(renderAnswer(selected, 'en').message, evidence[0].text + ' [1]')
-  assert.equal(validateAnswer({ status: 'answered', evidence: ['E1'], text: 'Additional unsupported claim.' }, evidence), undefined)
-  assert.equal(validateAnswer({ status: 'answered', evidence: ['E99'] }, evidence), undefined)
-  assert.equal(validateAnswer({ status: 'answered', evidence: ['E1', 'E1'] }, evidence), undefined)
-  assert.equal(validateAnswer({ status: 'answered', evidence: [] }, evidence), undefined)
-  assert.equal(validateAnswer({ status: 'insufficient' }, evidence), 'insufficient')
-  assert.equal(validateAnswer('not JSON', evidence), undefined)
+  const expected = evidence.slice(0, 1)
+  const valid = { status: 'answered', evidence: ['E1'] }
+  assert.ok(evidence.length >= 2)
+  assert.equal(validateAnswer(valid, evidence, expected), true)
+  assert.equal(validateAnswer({ ...valid, explanation: 'Positive slip means the field rotates more slowly than the rotor.' }, evidence, expected), undefined)
+  assert.equal(validateAnswer({ ...valid, answer: 'The resistance is 1 pu.' }, evidence, expected), undefined)
+  assert.equal(validateAnswer({ ...valid, steps: ['Compare rotor and field speeds.'] }, evidence, expected), undefined)
+  assert.equal(validateAnswer({ ...valid, evidence: ['E2'] }, evidence, expected), undefined)
+  assert.equal(validateAnswer({ ...valid, evidence: ['E99'] }, evidence, expected), undefined)
+  assert.equal(validateAnswer({ ...valid, evidence: ['E1', 'E1'] }, evidence, evidence.slice(0, 2)), undefined)
+  assert.equal(validateAnswer({ ...valid, evidence: ['E2', 'E1'] }, evidence, evidence.slice(0, 2)), undefined)
+  assert.equal(validateAnswer({ ...valid, evidence: ['E1', 'E2'] }, evidence, evidence.slice(0, 2)), true)
+  assert.equal(validateAnswer({ ...valid, evidence: [] }, evidence, expected), undefined)
+  assert.equal(validateAnswer({ status: 'insufficient' }, evidence, expected), 'insufficient')
+  assert.equal(validateAnswer({ status: 'insufficient', answer: 'extra' }, evidence, expected), undefined)
+  assert.equal(validateAnswer('not JSON', evidence, expected), undefined)
 })
 
-test('fuse grounding preserves physical interruption and discards free-form claims', () => {
+test('fuse grounding preserves physical interruption and keeps unrelated questions weak', () => {
   const evidence = findEvidence('What happens to the fusible element in a fuse?')
   assert.ok(evidence.strong)
   assert.ok(evidence.passages.some(item => item.lessons.includes('fuses') && /melt/u.test(item.text) && /interrupt|gap/u.test(item.text)))
-  const response = { status: 'answered', evidence: ['E1'], text: 'Molten fuse metal becomes a nonconducting material.' }
-  assert.equal(validateAnswer(response, evidence.passages), undefined)
+  const approved = evidence.passages.slice(0, 1)
+  assert.equal(validateAnswer({ status: 'answered', evidence: ['E1'] }, evidence.passages, approved), true)
+  assert.equal(validateAnswer({ status: 'answered', evidence: ['E1'],
+    explanation: 'Molten fuse metal becomes an insulator.' }, evidence.passages, approved), undefined)
   assert.equal(findEvidence('Fuse and medieval Icelandic sagas, cuisine, and literature').strong, false)
 })
 
@@ -220,16 +264,18 @@ test('localized explanations use complete matching source passages and disclose 
   const slip = all.get('lesson:induction-motor:0')
   const wind = all.get('formula:wind-conversion')
   const plain = all.get('asset:electrical-substation:arrival_bus')
-  const fil = renderAnswer([slip], 'fil')
+  const render = (evidence, language) => presentReferenceAnswer({ ...base, language },
+    { evidence, comparison: evidence.length > 1 }, { resources: [] })
+  const fil = render([slip], 'fil')
   assert.match(fil.message, /electromagnetic induction/u)
   assert.doesNotMatch(fil.message, /pag-imbestiga/u)
   assert.equal(fil.translationCoverage, 1)
-  const mixed = renderAnswer([wind, plain], 'taglish')
+  const mixed = render([wind, plain], 'taglish')
   assert.match(mixed.message, /P\/Pᵣₑ𝒻 = \(v\/vᵣₑ𝒻\)³/u)
   assert.match(mixed.message, /Fixed ang air density/u)
   assert.ok(mixed.message.endsWith(plain.text + ' [2]'))
   assert.equal(mixed.translationCoverage, 1)
-  assert.equal(renderAnswer([{ ...wind, text: 'Updated fixture.' }], 'fil').translationCoverage, 0)
+  assert.equal(render([{ ...wind, text: 'Updated fixture.' }], 'fil').translationCoverage, 0)
 })
 
 test('retrieved text is confined to the untrusted data envelope and has no executable tools', async () => {
@@ -297,14 +343,13 @@ test('complete inference policy uses consent, separation, quota and provider fai
     AI_TUTOR_QUOTA: { idFromName: input => input, get: () => ledger },
   }
   let calls = 0
-  const provider = { async generate(input) {
+  const provider = { async generate() {
     calls++
-    const evidence = JSON.parse(input[1].content).evidence
     if (calls === 2) throw new Error('Provider fixture failure')
     if (calls === 3) return { value: { status: 'answered', evidence: ['invented'] } }
     if (calls === 4) return { value: { status: 'insufficient' } }
     return {
-      value: { status: 'answered', evidence: [evidence[0].id] },
+      value: { status: 'answered', evidence: ['E1'] },
       usage: { inputTokens: 100, outputTokens: 50 },
     }
   } }
@@ -321,8 +366,9 @@ test('complete inference policy uses consent, separation, quota and provider fai
     assert.equal((await (await ask(consent, publicEnv, {}, provider, execution)).json()).reason, 'unavailable')
     const success = await (await ask(consent, beta, { 'X-ImmersEE-Beta': env.AI_TUTOR_BETA_TOKEN, 'CF-Connecting-IP': '192.0.2.1' }, provider, execution)).json()
     assert.equal(success.kind, 'generated')
-    assert.match(success.message, /\[1\]/u)
-    assert.equal(success.message, success.citations[0].excerpt + ' [1]')
+    assert.equal(success.message, referenceMessage(corpus.passages.find(item => item.id === 'term:slip').text))
+    assert.equal(success.citations.length, 1)
+    assert.match(success.citations[0].excerpt, /slip/iu)
     for (const [ip, reason] of [['192.0.2.2', 'unavailable'], ['192.0.2.3', 'evidence'],
       ['192.0.2.4', 'insufficient-evidence'], ['192.0.2.5', 'quota']]) {
       const result = await (await ask(consent, env, { 'CF-Connecting-IP': ip }, provider, execution)).json()
@@ -369,6 +415,92 @@ test('embedded laboratory context validates the lesson, step and deterministic r
   assert.equal(transmission.reading, 'Resistive loss = 0.15 pu')
 })
 
+test('provider contradictions and unrelated supplied citations become reference answers before display', async () => {
+  const { ledger, close } = fixture()
+  const env = {
+    ...settings, AI: { run() { assert.fail('Use the fixture provider') } },
+    AI_TUTOR_IDENTITY_KEY: 'fixture-identity-key'.padEnd(32, '#'),
+    AI_TUTOR_ADMIN_TOKEN: 'fixture-admin-key'.padEnd(32, '#'),
+    AI_TUTOR_QUOTA: { idFromName: value => value, get: () => ledger },
+  }
+  const drafts = [
+    { status: 'answered', evidence: ['E1'], explanation: 'Positive slip means the field rotates more slowly than the rotor.' },
+    { status: 'answered', evidence: ['E2'] },
+  ]
+  try {
+    for (const [index, draft] of drafts.entries()) {
+      const provider = { async generate(input) {
+        const { evidence } = JSON.parse(input[1].content)
+        assert.equal(evidence[0].id, 'E1')
+        assert.equal(evidence[1].id, 'E2', 'the misleading citation is valid at the prompt level')
+        return { value: draft }
+      } }
+      const answer = await (await ask({ ...base, consent: true }, env, { 'CF-Connecting-IP': '192.0.2.' + (41 + index) }, provider)).json()
+      assert.equal(answer.kind, 'reference')
+      assert.equal(answer.reason, 'evidence')
+      assert.equal(answer.citations[0].id, 'term:slip')
+      assert.match(answer.message, /the rotor turns more slowly than the field/u)
+      assert.doesNotMatch(answer.message, /field rotates more slowly/u)
+    }
+  } finally { close() }
+})
+
+test('simulation answers use the requested quantity, validated state and matching citation', async () => {
+  const env = { AI_TUTOR_MODE: 'reference' }
+  const context = { lesson: 'electrical-transmission', state: [3] }
+  const requested = [
+    ['What is the current at these settings?', 'Line current = 0.3333 pu'],
+    ['How much line current flows given these settings?', 'Line current = 0.3333 pu'],
+    ['What is the receiving-end power at these settings?', 'Received power = 0.9333 pu'],
+    ['What is the resistive loss at these settings?', 'Resistive loss = 0.0667 pu'],
+    ['What do the current simulation settings show?', 'Resistive loss = 0.0667 pu'],
+  ]
+  for (const [question, reading] of requested) {
+    const result = await (await ask({ ...base, question, context }, env)).json()
+    assert.equal(result.context.reading, reading, question)
+    assert.equal(result.message.split('\n\n')[0], 'At the selected settings, the idealized model gives ' + reading + '. [1]')
+    assert.equal(result.citations[0].id, 'lab:transmission-loss:theory')
+    assert.match(result.citations[0].excerpt, /I = 1\/V and resistive loss is 0\.6I²\. Received power equals input power minus dissipation/u)
+  }
+  for (const question of ['What is the power factor at these settings?', 'What is the voltage and current at these settings?']) {
+    const result = await (await ask({ ...base, question, context }, env)).json()
+    assert.equal(result.kind, 'insufficient')
+    assert.match(result.message, /does not provide a verified reading/u)
+    assert.deepEqual(result.citations, [])
+  }
+  const invalid = await (await ask({ ...base, question: requested[0][0], context: { ...context, state: [9] } }, env)).json()
+  assert.equal(invalid.kind, 'insufficient')
+  assert.match(invalid.message, /provide valid settings/u)
+  assert.doesNotMatch(invalid.message, /0\.1111/u)
+  const motor = await (await ask({ ...base, question: 'What is the synchronous speed at these settings?',
+    context: { lesson: 'induction-motor', state: [50, 8], laboratory: { id: 'induction-motor-speed', step: 3 } } }, env)).json()
+  assert.equal(motor.context.reading, 'Synchronous field speed = 1500 rpm')
+  assert.equal(motor.citations[0].id, 'lab:induction-motor-speed:theory')
+})
+
+test('causal answers lead with the cited relationship rather than the introduction', async () => {
+  const core = { lesson: 'three-phase-transformer', asset: 'transformer', component: 'magnetic_core', pose: 'cutaway' }
+  const cases = [
+    [{ question: 'Why is slip needed in an induction motor?' },
+      /^Relative motion induces currents in the squirrel-cage rotor\. Their interaction with the magnetic field produces torque\.$/u,
+      'lesson:induction-motor:0'],
+    [{ question: 'Bakit mahalaga ang slip sa induction motor?', language: 'fil' },
+      /^Dahil sa relatibong paggalaw.*electromagnetic induction.*lumilikha ng torque\.$/u, 'lesson:induction-motor:0'],
+    [{ question: 'Why is this component laminated?', context: core },
+      /^Thin steel laminations reduce eddy-current losses\.$/u, 'asset:transformer:magnetic_core'],
+    [{ question: 'Why is this component laminated?', context: core, language: 'taglish' },
+      /^Ang thin steel laminations ay nagpapababa ng eddy-current losses\.$/u, 'asset:transformer:magnetic_core'],
+    [{ question: 'How does a circuit breaker interrupt current?' },
+      /^The virtual model represents interruption by separating its contacts\.$/u, 'term:circuit-breaker'],
+  ]
+  for (const [input, expected, id] of cases) {
+    const answer = await (await ask({ ...base, ...input }, { AI_TUTOR_MODE: 'reference' })).json()
+    assert.match(answer.message.split('\n\n')[0], expected)
+    assert.equal(answer.citations[0].id, id)
+    assert.equal(answer.citations[0].excerpt, corpus.passages.find(passage => passage.id === id).text)
+  }
+})
+
 test('direct component answers are scoped to the exact asset and preserve distinct cutaway definitions', async () => {
   const optionalCompare = ['assembled', 'exploded', 'cutaway']
   const equipment = [
@@ -384,7 +516,7 @@ test('direct component answers are scoped to the exact asset and preserve distin
       const result = await ask({ ...base, style: 'engineering', question: 'What does this component do?',
         context: { lesson, component: part.component, pose, asset } }).then(response => response.json())
       assert.equal(result.answerLabel, part.section, lesson + '/' + pose)
-      assert.equal(result.message, part.text + ' [1]')
+      assert.equal(result.message, referenceMessage(part.text), lesson + '/' + pose)
       assert.equal(result.citations[0].id, part.id)
       assert.deepEqual([result.context.asset, result.context.componentId, result.context.visualization], [asset, part.component, pose])
       assert.equal(result.context.description, part.text)
@@ -416,7 +548,7 @@ test('direct component answers are scoped to the exact asset and preserve distin
   assert.equal(comparison.citations[0].id, 'asset:three-phase-induction-motor:rotor')
   assert.equal(comparison.citations[1].id, 'asset:three-phase-induction-motor:stator')
   const material = await ask({ ...base, question: 'Why is it made from this material?', context: select('rotor') }).then(response => response.json())
-  assert.match(material.message, /don’t have a verified explanation/u)
+  assert.match(material.message, /no verified explanation/u)
 })
 
 test('direct lesson, lab and formula responses cite published material and use validated settings', async () => {
@@ -426,8 +558,8 @@ test('direct lesson, lab and formula responses cite published material and use v
     assert.equal(answer.context.lesson, lesson.id)
     const id = 'lesson:' + lesson.id + ':0'
     assert.equal(answer.citations[0].id, id)
-    const first = answer.message.replace(/ \[1\]$/u, '')
-    assert.ok(corpus.passages.find(item => item.id === id).text.startsWith(first), lesson.id)
+    assert.equal(answer.message, referenceMessage(corpus.passages.find(item => item.id === id).text), lesson.id)
+    assert.ok(answer.message.length > 40, lesson.id)
   }
   const labs = await vite.ssrLoadModule('/src/labs/catalog.ts')
   for (const lab of labs.laboratories) {
@@ -440,8 +572,12 @@ test('direct lesson, lab and formula responses cite published material and use v
     context: { lesson: 'electrical-transmission', state: [3] } }).then(response => response.json())
   assert.match(answer.message, /^At the selected settings, the idealized model gives Resistive loss = 0\.0667 pu/u)
   assert.equal(answer.citations[0].id, 'lab:transmission-loss:theory')
+  const atTheseSettings = await ask({ ...base, question: 'What is the resistive loss at these settings?',
+    context: { lesson: 'electrical-transmission', state: [3] } }).then(response => response.json())
+  assert.match(atTheseSettings.message, /^At the selected settings, the idealized model gives Resistive loss = 0\.0667 pu/u)
+  assert.equal(atTheseSettings.context.reading, 'Resistive loss = 0.0667 pu')
   const slip = await ask({ ...base, question: 'Why is slip needed in an induction motor?' }).then(response => response.json())
-  assert.match(slip.message, /Relative motion induces currents.*produces torque.*Positive slip/u)
+  assert.match(slip.message, /Relative motion induces currents.*produces torque.*Positive slip/su)
   assert.equal(slip.citations[0].id, 'lesson:induction-motor:0')
   const language = await ask({ ...base, question: 'What does this component do?', language: 'fil',
     context: { lesson: 'three-phase-transformer', asset: 'transformer', component: 'magnetic_core' } })

@@ -1,4 +1,4 @@
-import type { TutorAnswer, TutorLanguage, TutorRequest } from '../../src/tutor/contracts.ts'
+import type { TutorAnswer, TutorRequest } from '../../src/tutor/contracts.ts'
 import { translation } from './localization.ts'
 import type { Passage } from './search.ts'
 
@@ -60,7 +60,7 @@ export function workersAi(binding: AiBinding): Provider {
   }
 }
 
-export function validateAnswer(output: unknown, evidence: Passage[]): Passage[] | 'insufficient' | undefined {
+export function validateAnswer(output: unknown, evidence: Passage[], expected: Passage[]): true | 'insufficient' | undefined {
   let value: unknown = output
   if (typeof output === 'string') {
     if (output.length > 256) return undefined
@@ -68,21 +68,13 @@ export function validateAnswer(output: unknown, evidence: Passage[]): Passage[] 
   }
   const parsed = object(value)
   if (parsed?.status === 'insufficient' && Object.keys(parsed).length === 1) return 'insufficient'
-  if (parsed?.status !== 'answered' || Object.keys(parsed).length !== 2 || !Array.isArray(parsed.evidence) ||
-      !parsed.evidence.length || parsed.evidence.length > 2) return undefined
-  const available = new Map(evidence.map((passage, i) => [answerId(i), passage]))
-  const selected: Passage[] = []
-  for (const id of parsed.evidence) {
-    const passage = typeof id === 'string' ? available.get(id) : undefined
-    if (!passage || selected.includes(passage)) return undefined
-    selected.push(passage)
-  }
-  return selected
-}
-
-export function renderAnswer(evidence: Passage[], language: TutorLanguage) {
-  const localized = evidence.map(passage => translation(passage, language))
-  const message = evidence.map((passage, i) => (localized[i] ?? passage.text) + ' [' + (i + 1) + ']').join('\n\n')
-  const translationCoverage = language !== 'en' ? localized.filter(Boolean).length : undefined
-  return { message, translationCoverage }
+  const ids = parsed?.evidence
+  if (parsed?.status !== 'answered' || Object.keys(parsed).length !== 2 || !Array.isArray(ids) ||
+      !expected.length || expected.length > 2 || ids.length !== expected.length) return undefined
+  // The server already selected the sources for this answer. An unrelated supplied ID is still invalid.
+  const allowedIds = expected.map(source => {
+    const index = evidence.findIndex(passage => passage.id === source.id)
+    return index < 0 ? undefined : answerId(index)
+  })
+  return allowedIds.every((id, index) => id !== undefined && ids[index] === id) ? true : undefined
 }

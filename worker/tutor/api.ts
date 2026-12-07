@@ -2,7 +2,7 @@ import { labSteps } from '../../src/labs/labSteps.ts'
 import { questionLimit, tutorStyles, type TutorAnswer, type TutorMode, type TutorRequest } from '../../src/tutor/contracts.ts'
 import { evaluateFormula } from './formulas.ts'
 import { planReferenceAnswer, presentReferenceAnswer } from './directAnswer.ts'
-import { messages, model, renderAnswer, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
+import { messages, model, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
 import { citations, findEvidence, formulaPassages, sourceContext } from './search.ts'
 
 type Binding = { fetch: (request: Request) => Promise<Response> }
@@ -240,6 +240,7 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
         explanation: first.text } } satisfies TutorAnswer)
   }
   if (configuration.mode === 'reference') return json(fallback('reference-only'))
+  if (plan.reading) return json(fallback(undefined))
   if (!configuration.generation) return json(fallback('unavailable'))
   if (!input.consent) return json(fallback('consent'))
   if (configuration.mode === 'beta') {
@@ -283,13 +284,12 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
       })
       const generated = await Promise.race([inference, timeout])
       if (generated.usage) execution.waitUntil(quota(env, 'record', { ...generated.usage, day: reserved.day, month: reserved.month }).catch(() => {}))
-      const checked = validateAnswer(generated.value, answerEvidence)
+      const checked = validateAnswer(generated.value, answerEvidence, evidence.slice(0, plan.comparison ? 2 : 1))
       if (checked === 'insufficient') return json(fallback('insufficient-evidence'))
       if (!checked) return json(fallback('evidence'))
-      const answer = renderAnswer(checked, input.language)
+      const answer = fallback(undefined)
       if (restricted(answer.message)) return json(fallback('evidence'))
-      return json({ ...sourceContext(input.context, checked), ...answer,
-        kind: 'generated', answerLabel: plan.label, citations: citations(checked) } satisfies TutorAnswer)
+      return json({ ...answer, kind: 'generated' } satisfies TutorAnswer)
     } finally { if (listener) signal.removeEventListener('abort', listener) }
   } catch {
     return json(fallback('unavailable'))

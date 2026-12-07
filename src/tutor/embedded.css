@@ -1,8 +1,8 @@
 .embedded-workspace { position: relative; min-width: 0; }
-.embedded-learning { min-width: 0; container-type: inline-size; }
+.embedded-learning { min-width: 0; container-type: inline-size; padding-bottom: 84px; }
 .embedded-trigger {
   position: fixed; z-index: 22; inset-inline-end: clamp(12px, 3vw, 34px);
-  bottom: max(14px, env(safe-area-inset-bottom)); min-height: 46px;
+  bottom: max(16px, env(safe-area-inset-bottom)); min-height: 48px; gap: 8px;
   border: 1px solid var(--line); box-shadow: 0 5px 24px #030c2045;
 }
 .embedded-tutor {
@@ -30,6 +30,8 @@ html:has(.embedded-tutor:modal) { overflow: hidden; }
   border: 0; border-radius: 0; min-width: 0; padding: 0; background: transparent;
 }
 .embedded-context { padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: .8rem; }
+.embedded-context p.embedded-context-lesson { color: var(--text); }
+.embedded-context-lesson strong { color: var(--teal); }
 .embedded-context p { margin: 2px 0; color: var(--muted); }
 .embedded-context summary, .embedded-settings summary { cursor: pointer; color: var(--accent); }
 .embedded-context details p { overflow-wrap: anywhere; }
@@ -45,13 +47,13 @@ html:has(.embedded-tutor:modal) { overflow: hidden; }
   margin: 0 0 12px; padding: 8px 10px; font-size: .78rem;
 }
 .embedded-chat .tutor-answer-head { flex-wrap: wrap; }
-.embedded-chat .tutor-formula-tools { max-height: 155px; overflow: auto; }
+.embedded-scroll > .tutor-formula-tools { margin-bottom: 12px; }
 .embedded-settings { margin: 0 0 9px; }
 .embedded-settings summary { padding-block: 7px; font-size: .83rem; }
 .embedded-settings .tutor-sidebar { padding: 10px; }
 .embedded-chat .tutor-suggestions { grid-template-columns: minmax(0, 1fr); }
 .embedded-chat .tutor-suggestion { font-size: .81rem; min-height: 39px; }
-.embedded-chat .tutor-response { white-space: pre-wrap; }
+.embedded-chat .tutor-response { white-space: normal; }
 .tutor-source-card summary { cursor: pointer; }
 .tutor-source-card a { display: inline-flex; padding-block: 4px; }
 
@@ -70,7 +72,8 @@ html:has(.embedded-tutor:modal) { overflow: hidden; }
 @media (max-width: 600px) {
   .embedded-tutor { width: 100%; height: 100dvh; border-radius: 0; }
   .embedded-header { padding-top: max(14px, env(safe-area-inset-top)); }
-  .embedded-learning { padding-bottom: 56px; }
+  .embedded-learning { padding-bottom: 96px; }
+  .embedded-trigger { inset-inline-end: 12px; }
 }
 @container (max-width: 1000px) {
   .embedded-learning .lesson-workspace { grid-template-columns: minmax(0, 1fr); }
@@ -87,7 +90,7 @@ html:has(.embedded-tutor:modal) { overflow: hidden; }
 .embedded-chat .tutor-sidebar { display: block; }
 .embedded-chat .tutor-sidebar-section { padding: 7px; gap: 9px; }
 .embedded-chat .tutor-sidebar-section + .tutor-sidebar-section { border-inline-start: 0; border-top: 1px solid var(--line); }
-.embedded-chat .tutor-composer textarea { min-height: 60px; max-height: 150px; }
+.embedded-chat .tutor-composer textarea { min-height: 72px; max-height: min(216px, 30dvh); }
 .embedded-chat .tutor-related ul { grid-template-columns: minmax(0, 1fr); }
 @media (prefers-reduced-motion: no-preference) and (max-width: 1199px) {
   .embedded-tutor[open] { animation: tutor-enter 180ms ease-out; }
@@ -96,11 +99,13 @@ html:has(.embedded-tutor:modal) { overflow: hidden; }
 
 .embedded-header, .embedded-context, .embedded-chat .tutor-composer { flex: none; }
 .embedded-header h2, .embedded-header p, .embedded-context p { overflow-wrap: anywhere; }
-.embedded-context details[open] { max-height: clamp(84px, 18dvh, 156px); overflow: auto; overscroll-behavior: contain; }
+.embedded-context details[open] { max-height: clamp(64px, 18dvh, 156px); overflow: auto; overscroll-behavior: contain; }
 .embedded-scroll { scrollbar-width: thin; scrollbar-color: var(--muted) var(--panel); scrollbar-gutter: stable; }
 .embedded-chat .tutor-thread { gap: 18px; padding-block-start: .5rem; }
 .embedded-chat .tutor-answer { gap: .55rem; margin-top: .5rem; }
 .embedded-chat .tutor-answer h3 { font-size: .83rem; }
 .embedded-chat .tutor-empty { gap: 8px; padding-block-end: .35rem; }
+.embedded-chat .tutor-empty h2 { font-size: 1rem; }
+.embedded-chat .tutor-note { font-size: .79rem; line-height: 1.45; }
 .embedded-chat .tutor-suggestion { line-height: 1.35; padding: 7px 10px; }
 .embedded-chat .tutor-send .button { min-height: 40px; }

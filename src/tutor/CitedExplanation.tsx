@@ -5,6 +5,9 @@ export function useCitationPrefix() {
   return useId() + '-source-'
 }
 
+type Block = { kind: 'p' | 'ul' | 'ol'; lines: string[] }
+const item = /^(?:[•\-*]|\d+[.)])\s+(.*)$/u
+
 export function CitedExplanation({ message, citations, prefix }: { message: string; citations: Citation[]; prefix: string }) {
   function link(text: string, index: number): ReactNode {
     const marker = /^\[(\d+)\]$/u.exec(text)
@@ -19,10 +22,31 @@ export function CitedExplanation({ message, citations, prefix }: { message: stri
       }}>{text}</button>
   }
   const inline = (text: string) => text.split(/(\[\d+\])/u).map(link)
-  const paragraphs = message.split(/\n\n+/u)
+  const blocks: Block[] = []
+  for (const paragraph of message.split(/\n{2,}/u)) {
+    let list: Block | undefined
+    for (const raw of paragraph.split('\n')) {
+      const line = raw.trim()
+      if (!line) continue
+      const entry = item.exec(line)
+      if (entry) {
+        const ordered = /^\d+[.)]/u.test(line)
+        if (!list || (list.kind === 'ol') !== ordered) {
+          list = { kind: ordered ? 'ol' : 'ul', lines: [] }
+          blocks.push(list)
+        }
+        list.lines.push(entry[1])
+      } else {
+        list = undefined
+        blocks.push({ kind: 'p', lines: [line] })
+      }
+    }
+  }
   return <div className="tutor-response">
-    {paragraphs.every(text => text.startsWith('• '))
-      ? <ul>{paragraphs.map((text, index) => <li key={index}>{inline(text.slice(2))}</li>)}</ul>
-      : paragraphs.map((text, index) => <p key={index}>{inline(text)}</p>)}
+    {blocks.map((block, index) => block.kind === 'p'
+      ? <p key={index}>{inline(block.lines.join(' '))}</p>
+      : block.kind === 'ul'
+        ? <ul key={index}>{block.lines.map((line, index) => <li key={index}>{inline(line)}</li>)}</ul>
+        : <ol key={index}>{block.lines.map((line, index) => <li key={index}>{inline(line)}</li>)}</ol>)}
   </div>
 }

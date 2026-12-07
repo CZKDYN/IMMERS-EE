@@ -23,16 +23,16 @@
 .tutor-suggestion, .tutor-related a { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; text-align: start; background: var(--bg); color: var(--text); font-size: .88rem; gap: 10px; }
 .tutor-suggestion:hover, .tutor-related a:hover { border-color: var(--accent); }
 .tutor-thread { list-style: none; margin: 0; padding: 20px 21px; display: grid; gap: 22px; }
-.tutor-question { width: fit-content; max-width: 94%; margin-inline-start: auto; border: 1px solid var(--line); border-radius: 12px 12px 3px 12px; padding: 10px 13px; background: var(--surface); white-space: pre-wrap; }
+.tutor-question { width: fit-content; max-width: 94%; margin-inline-start: auto; border: 1px solid var(--line); border-radius: 12px 12px 3px 12px; padding: 10px 13px; background: var(--surface); white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
 .tutor-answer { display: grid; gap: 11px; margin-top: 10px; line-height: 1.55; }
 .tutor-answer-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .tutor-answer h3 { font: 650 1.14rem var(--display); color: var(--teal); }
 .tutor-answer h4 { margin: 0 0 8px; font: 650 1rem var(--display); }
-.tutor-response { white-space: pre-wrap; }
+.tutor-response { white-space: normal; overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
 .tutor-quiet { border: 0; background: transparent; color: var(--accent); padding: 6px 2px; text-align: start; font-size: .83rem; }
 .tutor-quiet:hover { text-decoration: underline; }
 .tutor-sources ol { display: grid; gap: 8px; margin: 0; padding-inline-start: 26px; }
-.tutor-sources li { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.tutor-sources li { padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); overflow-wrap: anywhere; }
 .tutor-sources li::marker { color: var(--teal); font-weight: 650; }
 .tutor-sources p { margin-block: 4px; font-size: .9rem; }
 .tutor-sources small, .tutor-related small { display: block; color: var(--muted); font-size: .78rem; }
@@ -42,7 +42,9 @@
 .tutor-composer form, .tutor-practice { display: grid; gap: 10px; }
 :is(.tutor-page, .embedded-chat) label { display: grid; gap: 5px; font-size: .85rem; font-weight: 600; min-width: 0; }
 :is(.tutor-page, .embedded-chat) textarea, :is(.tutor-page, .embedded-chat) select, :is(.tutor-page, .embedded-chat) input:not([type='checkbox']) { color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; width: 100%; max-width: 100%; min-height: 40px; padding: 8px 10px; }
-:is(.tutor-page, .embedded-chat) textarea { resize: vertical; }
+:is(.tutor-page, .embedded-chat) textarea { resize: vertical; min-height: 72px; max-height: 216px; overflow-y: auto; line-height: 1.5; }
+.tutor-answer, .tutor-answer-head { min-width: 0; }
+.tutor-sources p, .tutor-sources small, .tutor-answer-label { overflow-wrap: anywhere; }
 :is(.tutor-page, .embedded-chat) .tutor-check { display: flex; align-items: flex-start; gap: 7px; font-weight: 500; line-height: 1.5; }
 .tutor-send { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 :is(.tutor-page, .embedded-chat) button:disabled { opacity: .56; }
@@ -76,9 +78,10 @@
 
 .tutor-answer-label { font-size: 1.04rem; line-height: 1.35; }
 .tutor-response { display: grid; gap: .65rem; font-size: .94rem; line-height: 1.58; }
-.tutor-response p, .tutor-response ul { margin: 0; }
-.tutor-response ul { padding-inline-start: 1.15rem; }
-.tutor-response li + li { margin-block-start: .45rem; }
+.tutor-response p, .tutor-response ul, .tutor-response ol { margin: 0; }
+.tutor-response ul, .tutor-response ol { padding-inline-start: 1.3rem; display: grid; gap: .4rem; }
+.tutor-response li + li { margin-block-start: .1rem; }
+.tutor-response a { overflow-wrap: anywhere; color: var(--accent); }
 .tutor-inline-citation {
   display: inline-block; min-width: 24px; min-height: 24px; border: 1px solid var(--line);
   border-radius: 5px; padding-inline: 3px; color: var(--accent); background: var(--surface);
