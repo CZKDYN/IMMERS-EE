@@ -48,6 +48,20 @@ try {
   const parts = page.getByRole('combobox', { name: 'Component', exact: true })
   await parts.selectOption('magnetic_core')
   await pane(page).getByText('Selected component').waitFor()
+  const initialCanvas = await board.evaluate(canvas => canvas.width)
+  const resizeHandle = page.getByRole('separator', { name: 'Resize Tutor workspace' })
+  await resizeHandle.press('End')
+  await page.waitForFunction(initial => {
+    const canvas = document.querySelector('.transformer-canvas canvas')
+    return canvas.width !== initial && canvas.width === canvas.parentElement.clientWidth
+  }, initialCanvas)
+  const resizedCanvas = await board.evaluate(canvas => canvas.width)
+  const callout = page.locator('.transformer-callout[aria-pressed="true"]:visible').first()
+  await callout.waitFor()
+  const labelBox = await callout.boundingBox()
+  const canvasBox = await board.boundingBox()
+  assert.ok(labelBox.x >= canvasBox.x && labelBox.x + labelBox.width <= canvasBox.x + canvasBox.width + 1)
+  console.log('WebGL drawing buffer ' + initialCanvas + ' → ' + resizedCanvas + ' px, with the selected callout inside the model frame')
   const dockWidth = (await pane(page).boundingBox()).width
   await pane(page).getByRole('button', { name: 'Widen Ask ImmersEE' }).click()
   assert.ok((await pane(page).boundingBox()).width > dockWidth)
@@ -82,7 +96,7 @@ try {
     const scroll = turn.closest('.embedded-scroll')
     scroll.scrollTop += turn.getBoundingClientRect().top - scroll.getBoundingClientRect().top
   })
-  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.locator('.embedded-learning').evaluate(element => { element.scrollTop = 0 })
   await capture(page, 'desktop-transformer')
   await page.getByRole('button', { name: 'Fullscreen', exact: true }).click()
   await page.waitForFunction(() => Boolean(document.fullscreenElement))

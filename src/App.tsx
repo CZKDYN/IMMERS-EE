@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
-import { ArrowUpRight, BookOpen, ChevronRight, Menu, Moon, Search, Sun, X, Zap } from 'lucide-react'
+import { BookOpen, ChevronRight, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { Explore, MissingPage } from './Home'
 import Home from './HomeLanding'
 import { categoryUrl, circuitUrl, lessonUrl, orderedCategories } from './catalog'
@@ -8,6 +8,7 @@ import { isCategoryAvailable } from './categoryAvailability'
 import { useStoredState } from './storage'
 import { courses, pathFor } from './courses/registry'
 import { useProgress } from './progress'
+import { Logo, SiteFooter } from './SiteChrome'
 const CoursePage = lazy(() => import('./courses/CoursePage'))
 const Laboratory = lazy(() => import('./labs/Laboratory'))
 const LabReport = lazy(() => import('./labs/LabReport'))
@@ -61,17 +62,6 @@ const searchable = [
     url: categoryUrl(category.id),
   })),
 ]
-
-const repo = 'https://github.com/CZKDYN/IMMERS-EE'
-
-function Logo() {
-  return (
-    <Link className="brand" to="/" aria-label="ImmersEE home">
-      <span className="brand-mark"><Zap size={20} strokeWidth={2.3} /></span>
-      <span>Immers<span>EE</span></span>
-    </Link>
-  )
-}
 
 function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -155,23 +145,6 @@ function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
   )
 }
 
-function Footer() {
-  return (
-    <footer className="site-footer">
-      <div className="container footer-content">
-        <div><Logo /><p>Experience Electrical Engineering.</p></div>
-        <nav aria-label="Footer">
-          <Link to="/about">About</Link>
-          <Link to="/glossary">Glossary</Link>
-          <Link to="/support">Support ImmersEE</Link>
-          <Link to="/feedback">Feedback</Link>
-          <a href={repo}>GitHub <ArrowUpRight size={14} /></a>
-        </nav>
-      </div>
-    </footer>
-  )
-}
-
 function CategoryPage() {
   const { category } = useParams()
   return <Explore category={category} />
@@ -242,7 +215,7 @@ function App() {
           </Suspense>
         </RouteError>
       </main>
-      <Footer />
+      <SiteFooter />
     </>
   )
 }

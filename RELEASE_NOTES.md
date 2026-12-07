@@ -1,3 +1,9 @@
+# ImmersEE Phase 7.3.1 · Docked Tutor
+
+Development preview. The desktop Tutor fills the right side of the application directly below the global navigation. Lessons and Tutor content scroll independently while the composer stays visible. The resize handle remembers the preferred width on this browser. Reading mode and collapse preserve the open lesson and Tutor state.
+
+Phones and tablets use the existing full-height drawer. Desktop and mobile preserve Chat, Sources, the three answer styles and reference-based responses. The release adds no assets or inference services.
+
 # ImmersEE Phase 7.3 · Academic Tutor workspace
 
 Development preview. The Tutor adds a resizable workspace, Chat and Sources tabs, compact settings and history, and keyboard citation navigation. Reference answers can pair an approved answer with cited theory. Simple, Standard and Detailed modes preserve the learner's preference. The existing lessons, simulations, labs, model assets and browser-local progress remain part of the Version 1.0 experience. Production inference stays disabled.
