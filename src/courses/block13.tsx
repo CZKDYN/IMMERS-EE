@@ -1,3 +1,4 @@
+import { readGroundingAndBondingConcepts } from '../simulationBench/readings'
 import { lazy } from 'react'
 import { Frame, Plot } from './graphics'
 import SystemStudyReadout from './SystemStudyReadout'
@@ -37,10 +38,6 @@ export function GroundBond({ values: [view] }: ActivityProps) {
       <text x="260" y="40" textAnchor="middle">Grounding · reference to earth</text>
       <text x="260" y="205" textAnchor="middle">Earth reference plane (conceptual)</text></>}
   </Frame>
-    <SystemStudyReadout title="Continuity and reference" metrics={[
-      { label: 'Concept', value: view === 0 ? 'Bonding' : 'Grounding', emphasis: true },
-      { label: 'Compared regions', value: view === 0 ? 'Two conductive cases' : 'System and earth' },
-      { label: 'Outcome shown', value: view === 0 ? 'Shared potential in the ideal model' : 'An electrical reference to earth' },
-    ]} />
+    <SystemStudyReadout title="Continuity and reference" metrics={readGroundingAndBondingConcepts([view])} />
   </>
 }

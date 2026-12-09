@@ -1,12 +1,9 @@
+import { flowCases, readOvercurrentAndFaultConcepts, readProtectionCoordinationFundamentals } from '../simulationBench/readings'
 import { Frame } from './graphics'
 import SystemStudyReadout from './SystemStudyReadout'
 import type { ActivityProps } from './types'
 
-const flowCases = [
-  ['Normal', 'The intended path carries its ordinary conceptual demand.'],
-  ['Overload', 'The intended path still carries the load, but the illustration shows increased demand along it.'],
-  ['Fault', 'The illustration highlights an unintended path. It assigns no magnitude to the fault current.'],
-]
+
 export function Overcurrent({ values: [scenario] }: ActivityProps) {
   const [name, summary] = flowCases[scenario]
   return <><Frame label="Qualitative flow comparison" summary={summary+' Arrow thickness shows a qualitative change.'}>
@@ -24,11 +21,7 @@ export function Overcurrent({ values: [scenario] }: ActivityProps) {
     </g>}
     <text x="23" y="213">Branch shapes show concepts and give no current values.</text>
   </Frame>
-    <SystemStudyReadout title="Qualitative current path" metrics={[
-      { label: 'Condition', value: name },
-      { label: 'Highlighted route', value: scenario === 2 ? 'Unintended path' : 'Intended path', emphasis: true },
-      { label: 'Pattern', value: ['Reference demand', 'Higher demand along the load path', 'Current flows along an unintended route'][scenario] },
-    ]} />
+    <SystemStudyReadout title="Qualitative current path" metrics={readOvercurrentAndFaultConcepts([scenario])} />
   </>
 }
 
@@ -52,10 +45,6 @@ export function Coordination({ values: [mode] }: ActivityProps) {
     <path d="M442 150l11 11m0 -11l-11 11" fill="none" stroke="var(--science-amber)" strokeWidth="3" />
     <text x="29" y="213">Gap · interrupted path</text>
   </Frame>
-    <SystemStudyReadout title="Availability after interruption" metrics={[
-      { label: 'Branches supplied', value: selective ? '1 of 2' : '0 of 2', emphasis: true },
-      { label: 'Affected branch', value: 'Interrupted' },
-      { label: 'Unaffected branch', value: selective ? 'Supplied' : 'Interrupted' },
-    ]} />
+    <SystemStudyReadout title="Availability after interruption" metrics={readProtectionCoordinationFundamentals([mode])} />
   </>
 }

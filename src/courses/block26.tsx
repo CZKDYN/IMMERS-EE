@@ -1,3 +1,4 @@
+import { readMeasurementAccuracyAndUncertainty } from '../simulationBench/readings'
 import { measurementStats } from './learningMath'
 import { lazy } from 'react'
 import { Frame, fmt } from './graphics'
@@ -8,11 +9,10 @@ const Meter=lazy(()=>import('./MeterAssetViewer'))
 export const Wattmeter=(props:ActivityProps)=><Meter {...props} kind="wattmeter"/>
 
 export function Uncertainty({values:[noise,count,bias]}:ActivityProps){
-  const { samples, mean, deviation: sd, standardError: se, error } = measurementStats(noise,count,bias)
+  const { samples, mean, deviation: sd, standardError: se } = measurementStats(noise,count,bias)
   const y=(value:number)=>112-24*(value-10)
   const counts = Array.from({ length: 6 }, (_, index) => samples.filter(value => value >= 7+index && value < 8+index).length)
   function asUnits(value:number) { return fmt(value)+' units' }
-  const interval = fmt(mean-se)+' to '+asUnits(mean+se)
   return <>
   <Frame label="Synthetic measurements around a known reference"
     summary={'Known reference 10 units. Mean '+fmt(mean)+', difference from reference '+fmt(mean-10)+', sample spread s '+fmt(sd)+
@@ -39,14 +39,6 @@ export function Uncertainty({values:[noise,count,bias]}:ActivityProps){
     </rect>)}
     <text x="24" y="210" fill="var(--muted)">Dashed · reference  |  Teal · mean ± standard error</text>
   </Frame>
-  <SystemStudyReadout title="Spread, offset and uncertainty" metrics={[
-    { label: 'Reference', value: '10 units' },
-    { label: 'Sample count', value: String(count) },
-    { label: 'Sample mean', value: asUnits(mean), emphasis: true },
-    { label: 'Mean minus reference', value: (error>0?'+':'')+asUnits(error), emphasis: true },
-    { label: 'Sample spread s', value: asUnits(sd) },
-    { label: 'Illustrative s/√n', value: asUnits(se) },
-    { label: 'Mean ± one standard error', value: interval },
-  ]} note="The points show sample order. Distribution bars show the share in each one-unit bin. A shared offset shifts the mean and the band together." />
+  <SystemStudyReadout title="Spread, offset and uncertainty" metrics={readMeasurementAccuracyAndUncertainty([noise,count,bias])} note="The points show sample order. Distribution bars show the share in each one-unit bin. A shared offset shifts the mean and the band together." />
   </>
 }

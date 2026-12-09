@@ -1,15 +1,10 @@
+import { conversionExamples, inverterTrace, readRenewableEnergyConversion, readIntroductionToInverters } from '../simulationBench/readings'
 import { Frame, Plot, fmt } from './graphics'
 import SystemStudyReadout from './SystemStudyReadout'
 import type { ActivityProps } from './types'
 
-const examples=[
-  {name:'Solar PV',steps:['Sunlight','Semiconductor','Electric output'], fraction:0.3},
-  {name:'Wind',steps:['Moving air','Rotor motion','Electric output'], fraction:0.5},
-  {name:'Geothermal heat',steps:['Underground heat','Heat transfer','Useful heat'], fraction:0.6},
-] as const
-
 export function RenewableConversion({values:[source,input],time}:ActivityProps){
-  const scenario=examples[source]
+  const scenario=conversionExamples[source]
   const converted=input*scenario.fraction
   const remainder=input-converted
   const cursor=time*.7%1
@@ -38,31 +33,19 @@ export function RenewableConversion({values:[source,input],time}:ActivityProps){
       <circle cx={308+74*cursor} cy={111+44*cursor} r="4" fill="var(--accent)" />
       <text x="26" y="211" fill="var(--muted)">Named output + other forms = fictional input</text>
     </Frame>
-    <SystemStudyReadout title="Conversion energy accounting" metrics={[
-      { label: 'Input energy', value: input+' units' },
-      { label: scenario.steps[2], value: fmt(converted)+' units', emphasis: true, share: scenario.fraction*100 },
-      { label: 'Other forms', value: fmt(remainder)+' units', share: (1-scenario.fraction)*100 },
-      { label: 'Output fraction', value: fmt(scenario.fraction*100)+'%' },
-    ]} note="The assigned fractions are fictional and support comparison across these examples." />
+    <SystemStudyReadout title="Conversion energy accounting" metrics={readRenewableEnergyConversion([source,input])} note="The assigned fractions are fictional and support comparison across these conversionExamples." />
   </>
 }
 
 export function Inverter({values:[mode],time}:ActivityProps){
-  const dc=()=>0.7
-  const ac=(t:number)=>0.8*Math.sin(t*2*Math.PI)
-  const dot=(time*0.6)%2
+  const {dc,ac,dot}=inverterTrace(time)
   return <>
     <Plot label="DC input and ideal AC representation" xLabel="Time (cycles)" yLabel="Voltage (pu)"
       xMax={2} yMax={1} yMin={-1} fn={mode===0?dc:ac} second={mode===1?dc:undefined} marker={dot}
       legend={mode===0?['DC input']:['Ideal AC output','DC input']} yUnit="pu"
       summary={mode===0?'The marker traverses the steady DC input of +0.7 pu.'
         :'The solid ideal AC output alternates above and below zero. The dashed DC input remains at +0.7 pu.'}/>
-    <SystemStudyReadout title="Inverter waveform comparison" metrics={[
-      { label: 'DC input', value: '+0.7 pu' },
-      { label: 'Displayed trace', value: mode===0?'Steady DC':'Ideal AC', emphasis: true },
-      { label: 'Voltage at cursor', value: (mode===0?'+0.7':fmt(ac(dot)))+' pu' },
-      { label: 'Trace range', value: mode===0?'Constant':'−0.8 to +0.8 pu' },
-    ]} note={mode===0?'The input stays positive across the two-cycle window.'
+    <SystemStudyReadout title="Inverter waveform comparison" metrics={readIntroductionToInverters([mode], time)} note={mode===0?'The input stays positive across the two-cycle window.'
       :'The ideal output is +0.8 pu at a quarter cycle and −0.8 pu at three quarters.'}/>
   </>
 }

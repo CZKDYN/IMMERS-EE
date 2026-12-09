@@ -6,8 +6,8 @@ import { stationState, type Layout, type LabSpec, type Metric } from './labState
 import type { createBench } from './benchRenderer'
 import './simulationBench.css'
 
-type Props={spec: LabSpec; values: number[]; time: number; metrics: readonly Metric[]}
-export default function SimulationBench({spec,values,time,metrics}: Props) {
+type Props={spec: LabSpec; values: number[]; revision: number; time: number; metrics: readonly Metric[]}
+export default function SimulationBench({spec,values,time,metrics,revision: resetNumber}: Props) {
   const view=useRef<HTMLDivElement>(null)
   const engine=useRef<ReturnType<typeof createBench> | undefined>(undefined)
   const [selected,select]=useState(-1)
@@ -35,7 +35,7 @@ export default function SimulationBench({spec,values,time,metrics}: Props) {
         const response=await fetch('/simulation-labs/'+spec.id+'.json',{signal:abort.signal})
         if(!response.ok) throw Error('Laboratory layout unavailable')
         const layout:Layout=await response.json()
-        if(layout.id!==spec.id || layout.slots.length!==spec.slots.length) throw Error('Incorrect laboratory layout')
+        if(layout.id!==spec.id || layout.slots.length!==spec.slots.length || layout.paths?.length!==layout.links.length) throw Error('Incorrect laboratory layout')
         const {createBench}=await import('./benchRenderer')
         if(abort.signal.aborted)return
         setLegend(layout.pathLegend)
@@ -58,6 +58,7 @@ export default function SimulationBench({spec,values,time,metrics}: Props) {
     const key=(e:KeyboardEvent)=>{if(e.key==='Escape' && !document.querySelector('[aria-modal="true"]')) expand(false)}
     window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)
   },[expanded])
+  useEffect(()=>{engine.current?.preset(false)},[resetNumber])
   const station=spec.slots[selected]
   const read=station && stationState(spec,selected,values,metrics)
   const reading=read?.reading
@@ -85,7 +86,7 @@ export default function SimulationBench({spec,values,time,metrics}: Props) {
       </select></label>
       <button type="button" className="text-link" onClick={toggleMode}>{status==='fallback'?'Load interactive 3D':'Use lightweight view'}</button>
       <p>{station ? <><strong>{station.title}</strong> · {station.description} {reading && <output>{reading}</output>}</> :
-        status==='fallback'?'Default studio view. Use the controls and scientific diagram below to follow the current experiment.':legend}</p>
+        status==='fallback'?'Default studio view. Use the controls and scientific diagram below to follow the current experiment.':legend+(spec.slots.some(s=>s.assets.includes('wind-energy-systems')) ? ' Rotor motion is illustrative.' : '')}</p>
       {station && <AskTutorLink component={station.title}/>}
     </div>
   </section>

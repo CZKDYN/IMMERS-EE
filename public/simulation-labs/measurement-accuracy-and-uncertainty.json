@@ -71,5 +71,23 @@
   "depth": 2.44,
   "units": "m",
   "scale": "Tabletop teaching miniatures; sizes are individually normalized.",
-  "pathLegend": "Conceptual single-line study paths; no conductor count, phase or installation wiring is implied."
+  "pathLegend": "Conceptual single-line study paths; no conductor count, phase or installation wiring is implied.",
+  "revision": 3,
+  "paths": [],
+  "motion": [],
+  "screens": [
+    {
+      "node": "model_recorder_0",
+      "station": "recorder",
+      "variant": 0,
+      "center": [
+        0.0,
+        1.2815337181091309,
+        0.3541459801197052
+      ],
+      "width": 0.6573594808578491,
+      "height": 0.317211389541626,
+      "asset": "digital-multimeter"
+    }
+  ]
 }

@@ -18,4 +18,9 @@
 .bench-details output{margin-left:.3rem;color:#82e3df;font-weight:650}
 .bench-expanded .bench-view{height:clamp(370px,68dvh,850px)}
 @media(max-width:520px){.bench-bar button{width:40px;height:40px}.bench-details{align-items:flex-start;gap:.55rem}.bench-view{height:265px}}
+.bench-details button.text-link{background:transparent;border:0;cursor:pointer}
+.lab:has(.bench-workspace){container-type:inline-size}
+.bench-workspace,.bench-host,.bench-control-panel{min-width:0}
+.bench-diagram>summary{font-weight:650;color:var(--text);cursor:pointer;padding:.8rem 0}
+@container(min-width: 960px){.bench-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(185px,23%);gap:14px;align-items:start}.bench-control-panel{padding:.25rem .7rem;border:1px solid var(--line);border-radius:9px}.bench-control-panel .lab-controls{display:grid}}
 

@@ -73,5 +73,49 @@
   "depth": 2.44,
   "units": "m",
   "scale": "Tabletop teaching miniatures; sizes are individually normalized.",
-  "pathLegend": "Conceptual single-line study paths; no conductor count, phase or installation wiring is implied."
+  "pathLegend": "Conceptual single-line study paths; no conductor count, phase or installation wiring is implied.",
+  "revision": 3,
+  "paths": [],
+  "motion": [],
+  "screens": [
+    {
+      "node": "model_meter_0",
+      "station": "meter",
+      "variant": 0,
+      "center": [
+        0.0,
+        0.5689484626054764,
+        0.4638771178722382
+      ],
+      "width": 1.3692330121994019,
+      "height": 0.3677651584148407,
+      "asset": "voltmeter"
+    },
+    {
+      "node": "model_meter_1",
+      "station": "meter",
+      "variant": 1,
+      "center": [
+        0.0,
+        1.028402328491211,
+        0.5261877837181091
+      ],
+      "width": 0.8696470260620117,
+      "height": 0.2830815315246582,
+      "asset": "ammeter"
+    },
+    {
+      "node": "model_meter_2",
+      "station": "meter",
+      "variant": 2,
+      "center": [
+        -0.17607653141021729,
+        0.43732281029224396,
+        0.47724867486953737
+      ],
+      "width": 0.9306505918502808,
+      "height": 0.24090728163719177,
+      "asset": "ohmmeter"
+    }
+  ]
 }

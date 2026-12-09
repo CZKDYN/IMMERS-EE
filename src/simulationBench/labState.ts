@@ -2,7 +2,7 @@ export type Metric = {label: string; value: string; share?: number; emphasis?: b
 export type Station = {id: string; title: string; assets: string[]; metric: string | null; description: string}
 export type LabSpec = {id: string; title: string; kind: string; slots: Station[]; links: number[][]}
 export type PlacedStation = Station & {position: [number,number,number]; anchor: [number,number,number]; ports: Record<'left'|'right',[number,number,number]>}
-export type Layout = Omit<LabSpec, 'slots'> & {width: number; depth: number; pathLegend: string; slots: PlacedStation[]}
+export type Layout = Omit<LabSpec, 'slots'> & {width: number; depth: number; screens?: {node: string; station: string; variant: number; center: [number,number,number]; width: number; height: number; asset: string}[]; paths: {node: string; points: [number,number,number][]}[]; motion: {node: string; station: string; variant: number; axis: 'x'; radiansPerIllustrativeSecond: number}[]; pathLegend: string; slots: PlacedStation[]}
 
 export function stationState(spec: LabSpec, index: number, values: number[], metrics: readonly Metric[]) {
   const slot = spec.slots[index]
@@ -37,7 +37,7 @@ export function stationState(spec: LabSpec, index: number, values: number[], met
       active = index === 0 || index === (mode === 2 ? 2 : 1)
       break
   }
-  return {asset, variant, active, reading, share: metric?.share}
+  return {asset, variant, active, reading, quantity: metric?.label, share: metric?.share}
 }
 
 export function pathState(kind: string, edge: number, mode: number) {

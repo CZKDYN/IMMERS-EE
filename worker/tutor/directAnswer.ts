@@ -43,6 +43,9 @@ function simulationPlan(question: string, current: NonNullable<ReturnType<typeof
     ? (requested === excerptKey(primary.metric) || primaryAliases[key]?.test(requested)
         ? primary : additionalReadings[key]?.find(metric => metric.names.test(requested)))
     : undefined
+  const matched = requested && current.metrics.find(metric => excerptKey(metric.label) === requested)
+  const lessonSource = corpusPassage('lesson:' + current.lesson.id + ':0')
+  if (!named && matched && lessonSource) return { evidence: [lessonSource], reading: matched.label + ' = ' + matched.value }
   if (!named && !simulation.test(question)) return undefined
   const source = corpusPassage('lab:' + key + ':theory') ?? corpusPassage('lesson:' + current.lesson.id + ':0')
   if (!source) return undefined
@@ -54,7 +57,9 @@ function simulationPlan(question: string, current: NonNullable<ReturnType<typeof
     return { evidence: [], limitation: 'Open the activity and provide valid settings before asking for ' + named.metric.toLowerCase() + '.' }
   }
   if (generalReading.test(question)) {
-    return { evidence: [source], reading: current.reading, settings: current.reading ? undefined : current.controls }
+    const readings = current.metrics.filter(metric => metric.emphasis).map(metric => metric.label + ' = ' + metric.value)
+    const reading = current.reading ?? (readings.length ? readings.join(' · ') : undefined)
+    return { evidence: [source], reading, settings: reading ? undefined : current.controls }
   }
   if (requested) {
     const available = primary && key
@@ -114,6 +119,8 @@ function chooseAnswer(input: TutorRequest, retrieved: Passage[], strong: boolean
   }
 
   if (current) {
+    const activity = simulationPlan(input.question, current)
+    if (activity) return activity
     const named = namedComponents(current.lesson.id, input.question)
     if (named.length === 1) return componentPlan(named[0], input.question)
     if (named.length === 2 && compare.test(input.question) && named[0].sourceId === named[1].sourceId) {
@@ -124,8 +131,6 @@ function chooseAnswer(input: TutorRequest, retrieved: Passage[], strong: boolean
       if (formula) return { evidence: [formula], label: formula.section }
       return { evidence: [], limitation: 'This lesson has no verified formula example for that question. Try asking about its operating principle.' }
     }
-    const activity = simulationPlan(input.question, current)
-    if (activity) return activity
   }
 
   if (current?.labId && /\b(?:lab|laboratory|step|hint|reading|assumption)\w*\b/iu.test(input.question)) {

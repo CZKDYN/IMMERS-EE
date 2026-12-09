@@ -12,6 +12,14 @@ const results=[]
 try {
   for(const width of (process.env.BENCH_WIDTHS ?? '1440,768,390').split(',').map(Number)){
     const page=await browser.newPage({viewport:{width,height:950},hasTouch:width<1000,reducedMotion:'reduce'})
+    await page.addInitScript(()=>{
+      window.__benchDraws=0
+      const draw=WebGL2RenderingContext.prototype.drawElements
+      WebGL2RenderingContext.prototype.drawElements=function(...args){
+        if(this.canvas.closest?.('.bench-view')) window.__benchDraws++
+        return draw.apply(this,args)
+      }
+    })
     const errors=[]
     page.on('pageerror',error=>errors.push(error.message))
     for(const lab of cases){
@@ -21,10 +29,20 @@ try {
       await bench.scrollIntoViewIfNeeded()
       await bench.locator('[data-status="ready"]').waitFor({timeout:45000})
       const readyMs=Date.now()-start
+      const assetBytes=await page.evaluate(()=>performance.getEntriesByType('resource').find(e=>new URL(e.name).pathname.endsWith('.glb'))?.decodedBodySize)
+      assert.ok(assetBytes>10000)
       const canvas=bench.locator('canvas')
       assert.ok(await canvas.evaluate(el=>el.width>0 && el.height>0))
       const requests=()=>page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>new URL(e.name).pathname.endsWith('.glb')).length)
       assert.equal(await requests(),1,lab.id+' requests a single GLB')
+      await page.waitForFunction(()=>window.__benchDraws>0)
+      const idleDraws=await page.evaluate(async()=>{
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+        const start=window.__benchDraws
+        await new Promise(resolve=>setTimeout(resolve,180))
+        return window.__benchDraws-start
+      })
+      assert.equal(idleDraws,0,'paused bench does not draw continuously')
       const selector=bench.getByRole('combobox',{name:'Inspect station'})
       for(const [i,slot] of lab.slots.entries()){
         await selector.selectOption(String(i))
@@ -35,6 +53,14 @@ try {
       if(await control.evaluate(el=>el.tagName==='SELECT')) await control.selectOption({index:1})
       else await control.press('End')
       await bench.getByRole('button',{name:'Top view',exact:true}).click()
+      // A projected label locates the corresponding physical sled after switching to plan view.
+      await bench.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
+      const rect=await bench.locator('.bench-callout:visible').boundingBox()
+      const bounds=await canvas.boundingBox()
+      await selector.selectOption('-1')
+      await canvas.click({position:{x:rect.x+rect.width/2-bounds.x,y:rect.y-8-bounds.y}})
+      assert.notEqual(await selector.inputValue(),'-1',lab.id+' mesh picking')
+      const frameWaitMs=await page.evaluate(()=>new Promise(resolve=>{const t=performance.now();requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(performance.now()-t))) }))
       await bench.getByRole('button',{name:'Expand bench'}).click()
       await page.keyboard.press('Escape')
       await bench.getByRole('button',{name:'Reset bench camera'}).click()
@@ -50,7 +76,7 @@ try {
       await poster.evaluate(el=>el.decode())
       assert.equal(await canvas.count(),0)
       assert.ok(await page.locator('.system-study-readout dd').count()>1)
-      results.push({id:lab.id,width,navigationToEquipmentMs:readyMs})
+      results.push({id:lab.id,width,decodedGlbBytes:assetBytes,idleDrawsDuring180Ms:idleDraws,navigationToEquipmentMs:readyMs,twoFrameWaitMs:frameWaitMs})
     }
     assert.deepEqual(errors,[])
     await page.close()

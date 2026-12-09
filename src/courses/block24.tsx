@@ -1,3 +1,4 @@
+import { readElectricalMeasurementFundamentals } from '../simulationBench/readings'
 import { lazy } from 'react'
 import { Frame } from './graphics'
 import { quantities } from './instrumentData'
@@ -26,11 +27,6 @@ export function Measurement({values:[quantity,sample]}:ActivityProps){
     </g>)}
     <text x="27" y="209" fill="var(--muted)">Common scale for these four {info.unit} readings</text>
   </Frame>
-  <SystemStudyReadout title="Measurement sample details" metrics={[
-    { label: 'Quantity', value: info.name },
-    { label: 'Selected sample', value: 'Sample '+(sample+1), emphasis: true },
-    { label: 'Reading', value: unit(info.values[sample]), emphasis: true },
-    { label: 'Sample range', value: Math.min(...info.values)+' to '+unit(scale) },
-  ]} note={info.explanation} />
+  <SystemStudyReadout title="Measurement sample details" metrics={readElectricalMeasurementFundamentals([quantity,sample])} note={info.explanation} />
   </>
 }

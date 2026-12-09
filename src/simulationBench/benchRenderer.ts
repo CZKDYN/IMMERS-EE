@@ -1,6 +1,8 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { mountInstrumentScreen } from '../courses/instrumentScreen'
+import { qualityTrace, inverterTrace } from './readings'
 import { pathState, stationState, type Layout, type Metric } from './labState'
 
 function release(group: THREE.Object3D) {
@@ -20,8 +22,10 @@ function release(group: THREE.Object3D) {
 
 export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLElement[], select: (index: number) => void,
   lost: () => void) {
-  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, powerPreference: 'low-power'})
-  const canvas = renderer.domElement
+  const canvas=document.createElement('canvas')
+  const context=canvas.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'low-power'})
+  if(!context) throw Error('WebGL 2 unavailable')
+  const renderer = new THREE.WebGLRenderer({canvas,context})
   canvas.setAttribute('aria-label',layout.title+' equipment. Use the station selector for keyboard access.')
   host.prepend(canvas)
   renderer.setPixelRatio(Math.min(devicePixelRatio, host.clientWidth < 600 ? 1.35 : 1.65))
@@ -44,10 +48,12 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
   const ray = new THREE.Raycaster()
   const pickables: THREE.Object3D[] = []
   const displays: {canvas: HTMLCanvasElement; texture: THREE.CanvasTexture; previous: string}[]=[]
+  const instruments: {index: number; variant: number; scope: boolean; previous: string; update: ReturnType<typeof mountInstrumentScreen>}[]=[]
   const markers: THREE.Mesh[]=[]
   const rings: THREE.Mesh[]=[]
   const bars: THREE.Mesh[]=[]
   const links: {node: THREE.Object3D; material: THREE.MeshStandardMaterial}[]=[]
+  const paths=layout.paths.map(path=>new THREE.CatmullRomCurve3(path.points.map(p=>new THREE.Vector3(...p))))
   const projection = layout.slots.map(s=>new THREE.Vector3(...s.anchor))
   function draw() {
     if (disposed || frame || !visible || document.hidden) return
@@ -69,13 +75,13 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
   function size() {
     const w=host.clientWidth,h=host.clientHeight
     if (!w || !h) return
-    const aspect=w/h, span=Math.max(2.85,layout.depth*.9+1.6,(layout.width+1.12)/aspect)
+    const aspect=w/h, span=Math.max(2.85,layout.depth*.78+1.13,(layout.width+1.12)/aspect)
     camera.left=-span*aspect/2;camera.right=-camera.left;camera.top=span/2;camera.bottom=-camera.top
     camera.updateProjectionMatrix();renderer.setSize(w,h,false);draw()
   }
   const resize=new ResizeObserver(size);resize.observe(host)
   function preset(top: boolean) {
-    controls.target.set(0,.49,0); camera.position.set(top?0:1.1,top?10:6.4,top?.001:8.4)
+    controls.target.set(0,.49,0); camera.position.set(top ? 0 : 1.7, top ? 10 : 7.5, top ? .001 : 8.4)
     camera.zoom=1;camera.updateProjectionMatrix();controls.update();draw()
   }
   size();preset(false); controls.addEventListener('change',draw)
@@ -89,15 +95,16 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
         if(node) node.visible=k===s.variant
       })
       const display=displays[i]
-      const caption=s.reading || (s.active ? slot.title : 'Outside study path')
-      const displayKey=[caption,s.active,selected===i].join('|')
+      const caption=s.reading || (s.active ? 'Study station' : 'Outside study path')
+      const heading=s.quantity && s.reading ? s.quantity : slot.title
+      const displayKey=[heading,caption,s.active,selected===i].join('|')
       if(display.previous!==displayKey) {
         display.previous=displayKey
         const ctx=display.canvas.getContext('2d')!
         ctx.fillStyle='#101e26';ctx.fillRect(0,0,640,128)
         ctx.fillStyle=s.active?'#74dedb':'#abb7bf'
         ctx.fillRect(14,17,6,90)
-        ctx.fillStyle='#b8c9d3';ctx.font='bold 32px Arial';ctx.fillText(slot.title.toUpperCase(),34,51,585)
+        ctx.fillStyle='#b8c9d3';ctx.font='bold 32px Arial';ctx.fillText(heading.toUpperCase(),34,51,585)
         ctx.fillStyle=s.active?'#a6fff0':'#bdc8d1';ctx.font='bold 39px Arial'
         ctx.fillText(caption,34,101,585);display.texture.needsUpdate=true
       }
@@ -109,7 +116,25 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
         bar.scale.x=length;bar.position.x=slot.position[0]-.7+length/2
       }
     })
-    layout.links.forEach(([from,to],i)=>{
+    for(const instrument of instruments) {
+      const station=stationState(layout,instrument.index,values,metrics)
+      if(station.variant!==instrument.variant) continue
+      const key=station.reading+'|'+values.join(',')
+      if(instrument.previous===key) continue
+      instrument.previous=key
+      let trace: number[] | undefined
+      if(instrument.scope) {
+        const quality=layout.id==='introduction-to-power-quality'
+        const wave=quality ? qualityTrace(values[0],time).measured : (values[0]===0 ? inverterTrace(time).dc : inverterTrace(time).ac)
+        trace=Array.from({length:101},(_,i)=>wave((quality?3:2)*i/100)/(quality?1.5:1))
+      }
+      instrument.update({caption:station.quantity ?? layout.slots[instrument.index].title,value:station.reading,trace})
+    }
+    for(const movement of layout.motion){
+      const rotor=model.getObjectByName(movement.node)
+      if(rotor) rotor.rotation[movement.axis]=time*movement.radiansPerIllustrativeSecond
+    }
+    layout.links.forEach((_,i)=>{
       const path=links[i]
       const s=pathState(layout.kind,i,values[0])
       path.node.visible=s.visible
@@ -117,8 +142,7 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
       const marker=markers[i]
       marker.visible=s.active && s.visible && ['power','stages','thermal','branches','conversion'].includes(layout.kind)
       if (marker.visible) {
-        const start=layout.slots[from].ports.right,end=layout.slots[to].ports.left,t=(time*.65)%1
-        marker.position.set(start[0]+(end[0]-start[0])*t,.20,end[2]*t+start[2]*(1-t))
+        paths[i].getPointAt((time*.65)%1,marker.position)
       }
     })
     draw()
@@ -130,6 +154,12 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
     const gltf=await new GLTFLoader().parseAsync(await response.arrayBuffer(),'/simulation-labs/')
     if (disposed || signal.aborted) {release(gltf.scene);return}
     model=gltf.scene;scene.add(model)
+    const shadowImage=document.createElement('canvas');shadowImage.width=128;shadowImage.height=128
+    const ctx=shadowImage.getContext('2d')!
+    const grad=ctx.createRadialGradient(64,64,8,64,64,64)
+    grad.addColorStop(0,'rgba(0,0,0,.65)');grad.addColorStop(.55,'rgba(0,0,0,.34)');grad.addColorStop(1,'rgba(0,0,0,0)')
+    ctx.fillStyle=grad;ctx.fillRect(0,0,128,128)
+    const contact=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shadowImage),transparent:true,depthWrite:false})
     const ringMat=new THREE.MeshBasicMaterial({color:0x65e6ed})
     const barMat=new THREE.MeshBasicMaterial({color:0x49c2cc})
     const markerMat=new THREE.MeshBasicMaterial({color:0xffbe78})
@@ -141,6 +171,8 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
       })
       const mount=model.getObjectByName('mount_'+slot.id)
       if(mount) {mount.userData.stationIndex=i;pickables.push(mount)}
+      const shadow=new THREE.Mesh(new THREE.PlaneGeometry(1.82,1.49),contact);shadow.rotation.x=-Math.PI/2
+      shadow.position.set(x,.121,z-.08);scene.add(shadow)
       const face=document.createElement('canvas');face.width=640;face.height=128
       const texture=new THREE.CanvasTexture(face);texture.colorSpace=THREE.SRGBColorSpace
       const plate=new THREE.Mesh(new THREE.PlaneGeometry(1.72,.345),new THREE.MeshBasicMaterial({map:texture,toneMapped:false}))
@@ -151,6 +183,14 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
       ring.rotation.x=-Math.PI/2;ring.position.set(x,.155,z);scene.add(ring);rings.push(ring)
       const bar=new THREE.Mesh(new THREE.BoxGeometry(1,.023,.045),barMat)
       bar.position.set(x,.15,z+.60);scene.add(bar);bars.push(bar)
+    }
+    for (const mount of layout.screens ?? []) {
+      const parent=model.getObjectByName(mount.node)
+      if(!parent) throw Error('Missing instrument face.')
+      parent.traverse(child=>{if(/^Reading[ _]/.test(child.name)) child.visible=false})
+      const index=layout.slots.findIndex(s=>s.id===mount.station)
+      instruments.push({index,variant:mount.variant,scope:mount.asset==='oscilloscope',previous:'',
+        update:mountInstrumentScreen(parent,{part:mount.station,size:[mount.width,mount.height],offset:[mount.center[0],mount.center[1],mount.center[2]+.008],color:'#9debcf'})})
     }
     for(const [i] of layout.links.entries()){
       const node=model.getObjectByName('path_'+i)

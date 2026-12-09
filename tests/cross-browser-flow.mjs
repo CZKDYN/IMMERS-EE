@@ -42,7 +42,7 @@ for (const engine of [chromium, firefox, webkit]) {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), engine.name() + ' at ' + width)
       await page.goto(base + '/laboratory/oscilloscope-waveforms')
       await page.getByRole('button', { name: 'Next step' }).click()
-      const prediction = page.getByRole('textbox')
+      const prediction = page.getByRole('textbox', { name: /What does doubling frequency/ })
       await prediction.fill('Period will halve when frequency doubles.')
       await page.getByRole('button', { name: 'Save progress' }).click()
       await page.reload()
