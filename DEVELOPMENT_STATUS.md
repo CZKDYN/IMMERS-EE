@@ -1,5 +1,10 @@
 # Phase 7 development status
 
+## Phase 7.4 development branch
+
+Fourteen Blender benches now use the controls, readings and playback clock of their existing scientific lessons. Coverage remains 40 lessons across five active categories, with seven archived categories. The branch adds 14 bench GLBs alongside the 29 equipment GLBs. Versioned Blender masters and full-resolution evidence are in `08 - Interactive Simulation Enhancement`. The production baseline for this work is the Phase 7.3.1 merge. [Checkpoint](PHASE_7_4_CHECKPOINT.md) · [Delivery report](docs/phase-7-4/DELIVERY.md)
+
+
 Phase 7 starts from the Phase 6 production merge `1d96c3b` on `feature/phase-07-ai-tutor`. The active registry still includes five active and seven upcoming categories, 40 active lessons, 26 equipment lessons, 29 GLBs, 14 scientific simulations, 24 calculators, ten guided laboratories, 26 component assessments, nine formula explorers, 30 glossary terms and five pathways.
 
 The tutor adds 743 approved curriculum passages, lesson and component context, deterministic formula cards, local formative practice and local reference intake. The production Worker serves reference search with live inference off. The optional hosted evaluator configuration uses individually revocable and expiring invites. See the [architecture](AI_TUTOR_ARCHITECTURE.md), [security controls](AI_SECURITY.md), [evaluation](AI_EVALUATION_REPORT.md) and [setup guide](AI_SETUP_GUIDE.md).

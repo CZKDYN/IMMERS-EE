@@ -1,5 +1,10 @@
 # AI Tutor evaluation
 
+## Phase 7.4 station context
+
+The checked corpus has 782 passages across 40 lessons, including 39 station descriptions. The Worker validates the lesson, station, scenario and cursor time and recomputes the readings. The complete Node test run passed 31 of 31, including PDF extraction, evidence matching, captured component context, waveform samples and scenario coverage. Browser regressions exercised citations, retry, persisted history and the mobile workspace. The local release Worker reported `mode: reference` and `generation: false`. [Delivery evidence](docs/phase-7-4/DELIVERY.md)
+
+
 **Snapshot** · December 7, 2026 · Phase 7 branch
 
 ## Retrieval evaluation

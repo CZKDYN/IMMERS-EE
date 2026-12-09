@@ -4,6 +4,11 @@
 
 ImmersEE Version 1.0 is the completed free learning MVP for electrical engineering students. Its five active categories cover Electrical Machines, Power Systems, Electrical Protection, Electrical Instrumentation and Renewable Energy. Explore the current lesson counts, models, simulations and assessments in the [curriculum inventory](CURRICULUM_INVENTORY.md).
 
+
+## Phase 7.4 review build
+
+The 14 scientific activities pair their existing live measurements and diagrams with selectable Blender equipment. Open **Electrical transmission**, change the sending voltage and inspect the transmission line to see how the line loss changes. The station selector also works with a keyboard. Choose **Use lightweight view** to study the same measurements without interactive 3D. [Simulation inventory](docs/phase-7-4/INVENTORY.md) · [Verification and comparison images](docs/phase-7-4/DELIVERY.md)
+
 ## Version 1.0 feature freeze
 
 The Phase 7.1 release completed the Version 1.0 MVP. The freeze covers the active curriculum, embedded Tutor, guided laboratories, reports and browser-local learning data. Work during the freeze focuses on correcting verified defects, maintaining security and preserving compatibility. Phases 8–10 are deferred indefinitely pending explicit owner approval. [Version 1.0 release notes](RELEASE_NOTES.md#immersee-version-10)

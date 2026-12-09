@@ -1,5 +1,10 @@
 # ImmersEE laboratory and assessment inventory
 
+## Phase 7.4 lesson benches
+
+Fourteen lesson activities now include a Blender equipment bench. The ten guided experiments retain their observation, report and export workflow. [Bench inventory, routes and interactions](docs/phase-7-4/INVENTORY.md)
+
+
 ## Guided activities and reports
 
 Every experiment has separate concept, prediction, exploration, recording, analysis, explanation and assessment steps. Trial settings and synthetic readings are kept together. My Learning and the completed attempts list open reports for print or CSV. The report route is the activity URL followed by `/report`. Completed attempts can be compared after repeating an experiment.

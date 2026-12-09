@@ -1,5 +1,11 @@
 # Phase 7.4 laboratory checkpoint
 
+## Final checkpoint
+
+Local acceptance complete. All 14 masters matched their published exports. The resumed work corrected tablet top-view framing and completed 42 viewport cases, 14 WebGL-unavailable cases, phone gestures and studio/browser inspection. The release build, Wrangler dry run and 31 Tutor tests passed. The next decision is the owner’s review of the development pull request. [Delivery report](docs/phase-7-4/DELIVERY.md) · [Accepted asset inventory](docs/phase-7-4/INVENTORY.md)
+
+## Starting baseline
+
 Baseline `6e7ab61` includes PR #18. The active curriculum has 40 lessons, 26 equipment lessons and the 14 VIS activities listed below. Electrical Machines has no active VIS-only lesson. The series/parallel image guides presentation only. Existing activity values, timed playback, SVG figures, readouts, Tutor snapshot and laboratory sampling share the ActivityWorkspace entry point.
 
 Baseline passed build, lint, TypeScript, corpus (743 passages), and AI tests (28 passed, one optional PDF test skipped). Blender 5.3 MCP connected using protocol 18. Reuse assembled equipment from the 29 published models. New equipment supplies missing instructional roles. The branch is based on the production merge. Production inference remains in Reference Mode.
@@ -21,9 +27,9 @@ Baseline passed build, lint, TypeScript, corpus (743 passages), and AI tests (28
 | D | [/learn/renewable-energy-conversion](/learn/renewable-energy-conversion) | solar-photovoltaic-systems, wind-energy-systems, heat-exchanger, load-bank |
 | D | [/learn/introduction-to-inverters](/learn/introduction-to-inverters) | battery-energy-storage-concepts, inverter, oscilloscope |
 
-## Resume point
+## Historical implementation checkpoints
 
-Foundation under development. Each station requires a source master, verified GLB, render, scene/terminal metadata, state synchronization and browser test. No simulation accepted yet.
+The initial acceptance criteria were a source master, verified GLB, render, scene and terminal metadata, synchronized state and browser test. The entries below record first-pass verification. Use the final inventory for the accepted export sizes.
 
 Foundation verified with electrical transmission. Its 1,385,712-byte export re-imported with all teaching nodes. Chromium exercised live WebGL selection, scenario changes, camera presets and fallback. Per-lesson asset and browser results are retained in the Phase 7.4 master directory.
 Verified electrical-distribution: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.

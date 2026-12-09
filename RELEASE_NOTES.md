@@ -1,3 +1,7 @@
+# ImmersEE Phase 7.4 · Interactive simulation benches
+
+Development branch for review. The 14 scientific simulations now feature selectable Blender equipment and teaching paths synchronized with scenario choices and readings. Students can use the scientific diagram, live values and lightweight studio view on devices with limited graphics support. The Tutor can explain a selected station from the captured lesson state in Reference Mode. [Comparison images, checks and limitations](docs/phase-7-4/DELIVERY.md)
+
 # ImmersEE Phase 7.3.1 · Docked Tutor
 
 Development preview. The desktop Tutor fills the right side of the application directly below the global navigation. Lessons and Tutor content scroll independently while the composer stays visible. The resize handle remembers the preferred width on this browser. Reading mode and collapse preserve the open lesson and Tutor state.

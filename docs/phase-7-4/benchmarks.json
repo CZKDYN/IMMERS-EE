@@ -1,0 +1,338 @@
+[
+  {
+    "id": "electrical-transmission",
+    "width": 1440,
+    "decodedGlbBytes": 1385732,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 1331,
+    "twoFrameWaitMs": 11
+  },
+  {
+    "id": "electrical-distribution",
+    "width": 1440,
+    "decodedGlbBytes": 1377200,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 988,
+    "twoFrameWaitMs": 10.900000000372529
+  },
+  {
+    "id": "fundamentals-of-electrical-protection",
+    "width": 1440,
+    "decodedGlbBytes": 1211064,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 1012,
+    "twoFrameWaitMs": 23
+  },
+  {
+    "id": "protection-coordination-fundamentals",
+    "width": 1440,
+    "decodedGlbBytes": 1169600,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 908,
+    "twoFrameWaitMs": 19.5
+  },
+  {
+    "id": "introduction-to-power-systems",
+    "width": 1440,
+    "decodedGlbBytes": 1861472,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 879,
+    "twoFrameWaitMs": 16.700000000186265
+  },
+  {
+    "id": "power-generation",
+    "width": 1440,
+    "decodedGlbBytes": 2040600,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 910,
+    "twoFrameWaitMs": 13.299999999813735
+  },
+  {
+    "id": "introduction-to-power-quality",
+    "width": 1440,
+    "decodedGlbBytes": 784004,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 920,
+    "twoFrameWaitMs": 13
+  },
+  {
+    "id": "grounding-and-bonding-concepts",
+    "width": 1440,
+    "decodedGlbBytes": 614632,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 896,
+    "twoFrameWaitMs": 15.5
+  },
+  {
+    "id": "overcurrent-and-fault-concepts",
+    "width": 1440,
+    "decodedGlbBytes": 1026180,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 898,
+    "twoFrameWaitMs": 15.099999999627471
+  },
+  {
+    "id": "electrical-measurement-fundamentals",
+    "width": 1440,
+    "decodedGlbBytes": 1542516,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 878,
+    "twoFrameWaitMs": 21.899999999441206
+  },
+  {
+    "id": "measurement-accuracy-and-uncertainty",
+    "width": 1440,
+    "decodedGlbBytes": 742116,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 918,
+    "twoFrameWaitMs": 16.700000000186265
+  },
+  {
+    "id": "geothermal-energy",
+    "width": 1440,
+    "decodedGlbBytes": 455932,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 879,
+    "twoFrameWaitMs": 15.599999999627471
+  },
+  {
+    "id": "renewable-energy-conversion",
+    "width": 1440,
+    "decodedGlbBytes": 1635376,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 1029,
+    "twoFrameWaitMs": 17.700000000186265
+  },
+  {
+    "id": "introduction-to-inverters",
+    "width": 1440,
+    "decodedGlbBytes": 1365248,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 928,
+    "twoFrameWaitMs": 17.40000000037253
+  },
+  {
+    "id": "electrical-transmission",
+    "width": 768,
+    "decodedGlbBytes": 1385732,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 964,
+    "twoFrameWaitMs": 18.09999999962747
+  },
+  {
+    "id": "electrical-distribution",
+    "width": 768,
+    "decodedGlbBytes": 1377200,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 889,
+    "twoFrameWaitMs": 11.400000000372529
+  },
+  {
+    "id": "fundamentals-of-electrical-protection",
+    "width": 768,
+    "decodedGlbBytes": 1211064,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 878,
+    "twoFrameWaitMs": 19.40000000037253
+  },
+  {
+    "id": "protection-coordination-fundamentals",
+    "width": 768,
+    "decodedGlbBytes": 1169600,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 898,
+    "twoFrameWaitMs": 16.09999999962747
+  },
+  {
+    "id": "introduction-to-power-systems",
+    "width": 768,
+    "decodedGlbBytes": 1861472,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 908,
+    "twoFrameWaitMs": 8.700000000186265
+  },
+  {
+    "id": "power-generation",
+    "width": 768,
+    "decodedGlbBytes": 2040600,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 899,
+    "twoFrameWaitMs": 19.100000000558794
+  },
+  {
+    "id": "introduction-to-power-quality",
+    "width": 768,
+    "decodedGlbBytes": 784004,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 897,
+    "twoFrameWaitMs": 17.700000000186265
+  },
+  {
+    "id": "grounding-and-bonding-concepts",
+    "width": 768,
+    "decodedGlbBytes": 614632,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 887,
+    "twoFrameWaitMs": 10.700000000186265
+  },
+  {
+    "id": "overcurrent-and-fault-concepts",
+    "width": 768,
+    "decodedGlbBytes": 1026180,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 898,
+    "twoFrameWaitMs": 10.300000000745058
+  },
+  {
+    "id": "electrical-measurement-fundamentals",
+    "width": 768,
+    "decodedGlbBytes": 1542516,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 898,
+    "twoFrameWaitMs": 15.299999999813735
+  },
+  {
+    "id": "measurement-accuracy-and-uncertainty",
+    "width": 768,
+    "decodedGlbBytes": 742116,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 930,
+    "twoFrameWaitMs": 18.299999999813735
+  },
+  {
+    "id": "geothermal-energy",
+    "width": 768,
+    "decodedGlbBytes": 455932,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 909,
+    "twoFrameWaitMs": 9.200000000186265
+  },
+  {
+    "id": "renewable-energy-conversion",
+    "width": 768,
+    "decodedGlbBytes": 1635376,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 919,
+    "twoFrameWaitMs": 11.800000000745058
+  },
+  {
+    "id": "introduction-to-inverters",
+    "width": 768,
+    "decodedGlbBytes": 1365248,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 931,
+    "twoFrameWaitMs": 13.5
+  },
+  {
+    "id": "electrical-transmission",
+    "width": 390,
+    "decodedGlbBytes": 1385732,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 975,
+    "twoFrameWaitMs": 12.700000000186265
+  },
+  {
+    "id": "electrical-distribution",
+    "width": 390,
+    "decodedGlbBytes": 1377200,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 911,
+    "twoFrameWaitMs": 11.700000000186265
+  },
+  {
+    "id": "fundamentals-of-electrical-protection",
+    "width": 390,
+    "decodedGlbBytes": 1211064,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 926,
+    "twoFrameWaitMs": 10.700000000186265
+  },
+  {
+    "id": "protection-coordination-fundamentals",
+    "width": 390,
+    "decodedGlbBytes": 1169600,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 899,
+    "twoFrameWaitMs": 11.5
+  },
+  {
+    "id": "introduction-to-power-systems",
+    "width": 390,
+    "decodedGlbBytes": 1861472,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 872,
+    "twoFrameWaitMs": 13.099999999627471
+  },
+  {
+    "id": "power-generation",
+    "width": 390,
+    "decodedGlbBytes": 2040600,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 887,
+    "twoFrameWaitMs": 15
+  },
+  {
+    "id": "introduction-to-power-quality",
+    "width": 390,
+    "decodedGlbBytes": 784004,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 920,
+    "twoFrameWaitMs": 17.299999999813735
+  },
+  {
+    "id": "grounding-and-bonding-concepts",
+    "width": 390,
+    "decodedGlbBytes": 614632,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 973,
+    "twoFrameWaitMs": 13.600000000558794
+  },
+  {
+    "id": "overcurrent-and-fault-concepts",
+    "width": 390,
+    "decodedGlbBytes": 1026180,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 906,
+    "twoFrameWaitMs": 12.599999999627471
+  },
+  {
+    "id": "electrical-measurement-fundamentals",
+    "width": 390,
+    "decodedGlbBytes": 1542516,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 882,
+    "twoFrameWaitMs": 13.700000000186265
+  },
+  {
+    "id": "measurement-accuracy-and-uncertainty",
+    "width": 390,
+    "decodedGlbBytes": 742116,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 894,
+    "twoFrameWaitMs": 13.099999999627471
+  },
+  {
+    "id": "geothermal-energy",
+    "width": 390,
+    "decodedGlbBytes": 455932,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 900,
+    "twoFrameWaitMs": 12.900000000372529
+  },
+  {
+    "id": "renewable-energy-conversion",
+    "width": 390,
+    "decodedGlbBytes": 1635376,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 895,
+    "twoFrameWaitMs": 11.5
+  },
+  {
+    "id": "introduction-to-inverters",
+    "width": 390,
+    "decodedGlbBytes": 1365248,
+    "idleDrawsDuring180Ms": 0,
+    "navigationToEquipmentMs": 898,
+    "twoFrameWaitMs": 13.200000000186265
+  }
+]
