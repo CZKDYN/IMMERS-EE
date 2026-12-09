@@ -2,7 +2,7 @@
 
 The curriculum registry exposes **40 lessons** across **5 active categories**. 26 are registered as 3D equipment activities and 14 as scientific simulations or diagrams. Question totals come from the lesson definitions and the legacy induction motor assessment.
 
-| Active category | Lessons | 3D | Simulations | Verified Blender lessons |
+| Active category | Lessons | 3D | Simulations | Equipment lessons using Blender |
 | --- | ---: | ---: | ---: | ---: |
 | Electrical Machines | 8 | 8 | 0 | 8 |
 | Power Systems | 8 | 3 | 5 | 3 |
@@ -10,7 +10,7 @@ The curriculum registry exposes **40 lessons** across **5 active categories**. 2
 | Electrical Instrumentation | 8 | 6 | 2 | 6 |
 | Renewable Energy | 8 | 5 | 3 | 5 |
 
-Timed activities retain play, pause and reset controls. All 26 equipment lesson routes use verified Blender assets. Three additional equipment studies share the substation route. All 14 science activities have reviewed interactive visualizations. Across the active curriculum, 29 distinct GLB assets support the 26 equipment routes and the three additional studies.
+Timed activities retain play, pause and reset controls. All 26 equipment lesson routes use verified Blender assets. Three additional equipment studies share the substation route. All 14 science activities have reviewed interactive visualizations. The 26 equipment routes and three additional studies use 29 distinct equipment GLBs. On the Phase 7.4 review branch each of the 14 scientific activities pairs its original diagram and controls with a separate Blender bench. The site therefore ships 43 GLBs across the same 40 routes. [Per-lesson simulation and asset inventory](docs/phase-7-4/INVENTORY.md)
 
 Phase 4 uses a shared presentation on all 40 routes and audits both the 14 standalone science activities and the diagrams or readouts embedded in equipment lessons. The calculator inventory remains a separate set of 24 academic tools.
 

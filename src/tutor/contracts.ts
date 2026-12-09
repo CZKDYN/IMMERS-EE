@@ -15,7 +15,7 @@ export type Source = {
 }
 export type Citation = { id: string; section: string; excerpt: string; source: Source }
 export type TutorPose = 'assembled' | 'cutaway' | 'exploded'
-export type TutorContext = { lesson: string; asset?: string; component?: string; state?: number[]; pose?: TutorPose; laboratory?: { id: string; step: number } }
+export type TutorContext = { lesson: string; asset?: string; component?: string; state?: number[]; cursorTime?: number; pose?: TutorPose; laboratory?: { id: string; step: number } }
 export type TutorSettings = { mode: TutorMode; generation: boolean; model?: string }
 export type TutorRequest = {
   question: string; style: TutorStyle; language: TutorLanguage; context?: TutorContext

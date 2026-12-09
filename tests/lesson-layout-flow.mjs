@@ -36,8 +36,9 @@ try {
         const rect = element.getBoundingClientRect()
         const bookmark = element.querySelector('.lesson-save')
         const docked = element.closest('[data-dock="open"]')
-        const parent = docked && element.closest('.embedded-learning').getBoundingClientRect()
-        return { left: rect.left - (parent?.left ?? 0), right: (parent?.right ?? innerWidth) - rect.right, width: innerWidth,
+        const scroller = docked && element.closest('.embedded-learning')
+        const parent = scroller?.getBoundingClientRect()
+        return { left: rect.left - (parent?.left ?? 0), right: (parent ? parent.left + scroller.clientWidth : document.documentElement.clientWidth) - rect.right, width: innerWidth,
           scrolling: document.documentElement.scrollWidth, theme: document.documentElement.dataset.theme,
           radius: parseFloat(getComputedStyle(bookmark).borderRadius), targets: bookmark.offsetHeight }
       })

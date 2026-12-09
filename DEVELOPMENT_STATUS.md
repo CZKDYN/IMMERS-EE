@@ -1,5 +1,10 @@
 # Phase 7 development status
 
+## Phase 7.4 development branch
+
+Fourteen Blender benches now use the controls, readings and playback clock of their existing scientific lessons. Coverage remains 40 lessons across five active categories, with seven archived categories. The branch adds 14 bench GLBs alongside the 29 equipment GLBs. Versioned Blender masters and full-resolution evidence are in `08 - Interactive Simulation Enhancement`. The production baseline for this work is the Phase 7.3.1 merge. [Checkpoint](PHASE_7_4_CHECKPOINT.md) · [Delivery report](docs/phase-7-4/DELIVERY.md)
+
+
 Phase 7 starts from the Phase 6 production merge `1d96c3b` on `feature/phase-07-ai-tutor`. The active registry still includes five active and seven upcoming categories, 40 active lessons, 26 equipment lessons, 29 GLBs, 14 scientific simulations, 24 calculators, ten guided laboratories, 26 component assessments, nine formula explorers, 30 glossary terms and five pathways.
 
 The tutor adds 743 approved curriculum passages, lesson and component context, deterministic formula cards, local formative practice and local reference intake. The production Worker serves reference search with live inference off. The optional hosted evaluator configuration uses individually revocable and expiring invites. See the [architecture](AI_TUTOR_ARCHITECTURE.md), [security controls](AI_SECURITY.md), [evaluation](AI_EVALUATION_REPORT.md) and [setup guide](AI_SETUP_GUIDE.md).
@@ -1043,3 +1048,20 @@ The change is limited to the learning shell, Tutor presentation and related brow
 The desktop comparison measured a 22 px Tutor inset at 1440 px and a 75 px inset at 1920 px on the production baseline. Both are 0 px in the candidate. At 1920 px the lesson region grew from 1258 px to 1439 px while the Tutor remained 480 px wide. The embedded layout adds 2,960 uncompressed bytes across its lazy JavaScript and CSS. A keyboard resize changed the transformer drawing buffer from 884 px to 836 px, and the selected callout stayed within the frame. The viewer kept its canvas, one model load and selected component through the layout changes.
 
 Lint, both TypeScript checks, corpus validation, all 29 AI tests, the production build and Wrangler dry run passed. The Tutor browser regressions exercised all 40 lessons, ten labs, nine formula explorers and ten equipment routes with assembled, exploded and cutaway context. The equipment assessment, simulation, calculator and progress checks also ran. Browser mobile coverage used Chromium emulation. Physical devices and Safari remain unverified.
+
+## Phase 7.4 · Blender-powered scientific laboratories
+
+The equipment bench shares the existing controls, diagrams, readouts and timed state on VIS routes. The electrical transmission pilot passed Blender re-import and desktop Chromium interaction checks. See PHASE_7_4_CHECKPOINT.md for progress.
+Verified electrical-distribution: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified fundamentals-of-electrical-protection: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified protection-coordination-fundamentals: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified introduction-to-power-systems: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified power-generation: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified introduction-to-power-quality: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified grounding-and-bonding-concepts: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified overcurrent-and-fault-concepts: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified electrical-measurement-fundamentals: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified measurement-accuracy-and-uncertainty: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified geothermal-energy: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified renewable-energy-conversion: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified introduction-to-inverters: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.

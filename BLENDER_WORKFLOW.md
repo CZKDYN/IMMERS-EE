@@ -1,5 +1,12 @@
 # ImmersEE Blender workflow
 
+## Phase 7.4 simulation benches
+
+Keep the native sources in `C:\Users\Tiel\Downloads\TIEL FILES\BLENDER 3D\08 - Interactive Simulation Enhancement`. Each `Simulation_NN - <lesson>/rNN/` folder holds the editable master, GLB, `metadata.json`, `preview.png`, `implementation.md` and `validation.json`. The shared library supplies the 21 equipment roles used by the lessons. `Preview_Renders`, `Development_Checkpoints` and `Validation_Reports` keep comparison images, revision records and browser evidence.
+
+When a native revision is necessary, use a new numbered folder. Save the master, re-import its GLB separately and verify teaching nodes, sampled paths and instrument-screen orientation. Compare the browser asset with the approved export by SHA-256. Publish the lesson GLB, layout JSON and lightweight WebP in `public/simulation-labs`. The viewer supplies lighting, camera, station selection, motion and live readings. [Accepted revisions and sizes](docs/phase-7-4/INVENTORY.md)
+
+
 Phase 4 uses `feature/blender-phase-04` and starts from the merged Phase 3 registry. This phase refines the shared renderer and lesson interfaces using the verified assets. Finish and verify any future equipment revision before starting another.
 
 ## Local storage

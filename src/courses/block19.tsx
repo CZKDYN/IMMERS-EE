@@ -1,3 +1,4 @@
+import { geothermalStages, readGeothermalEnergy } from '../simulationBench/readings'
 import { lazy } from 'react'
 import { Frame } from './graphics'
 import SystemStudyReadout from './SystemStudyReadout'
@@ -7,16 +8,6 @@ const HydroViewer=lazy(()=>import('./HydroAssetViewer'))
 const StorageViewer=lazy(()=>import('./StorageAssetViewer'))
 export const Hydro=(props:ActivityProps)=><HydroViewer {...props}/>
 export const Storage=(props:ActivityProps)=><StorageViewer {...props}/>
-
-const geothermalStages = [
-  { label: 'Heat source', energy: 'Thermal energy stored in Earth',
-    note: 'Rock and underground fluids contain thermal energy.', from: [105, 149], to: [149, 111] },
-  { label: 'Heat transfer', energy: 'Thermal energy in transit',
-    note: 'A transfer process moves heat toward a point of use.', from: [149, 111], to: [326, 111] },
-  { label: 'Useful output', energy: 'Useful heat or input to a heat engine',
-    note: 'Useful heat can be delivered directly. Electricity generation needs a separate mechanical conversion stage.',
-    from: [326, 111], to: [414, 91] },
-] as const
 
 export function Geothermal({values:[stage],time}:ActivityProps) {
   const selected = geothermalStages[stage]
@@ -50,9 +41,6 @@ export function Geothermal({values:[stage],time}:ActivityProps) {
       <circle data-heat-marker cx={x} cy={y} r="6" fill="#f7c587" stroke="var(--bg)" strokeWidth="2"/>
       <text x="27" y="210" fill="var(--muted)">Follow the amber marker through the selected stage.</text>
     </Frame>
-    <SystemStudyReadout title="Geothermal energy transfer" metrics={[
-      { label: 'Selected stage', value: selected.label, emphasis: true },
-      { label: 'Energy at this stage', value: selected.energy },
-    ]} note={selected.note} />
+    <SystemStudyReadout title="Geothermal energy transfer" metrics={readGeothermalEnergy([stage])} note={selected.note} />
   </>
 }

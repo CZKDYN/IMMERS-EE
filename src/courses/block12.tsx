@@ -1,3 +1,4 @@
+import { readFundamentalsOfElectricalProtection } from '../simulationBench/readings'
 import { lazy } from 'react'
 import { Frame } from './graphics'
 import SystemStudyReadout from './SystemStudyReadout'
@@ -28,11 +29,7 @@ export function ProtectionConcept({ values: [caseIndex] }: ActivityProps) {
       <text x={x-67} y="181">{index?'Affected path interrupted':'Affected path highlighted'}</text>
     </g>)}
   </Frame>
-    <SystemStudyReadout title="Branch availability" metrics={[
-      { label: 'Branches supplied before response', value: '2 of 2' },
-      { label: 'Branches supplied after response', value: caseIndex === 2 ? '0 of 2' : '1 of 2', emphasis: true },
-      { label: 'Interrupted path', value: ['First branch', 'Second branch', 'Shared supply'][caseIndex] },
-    ]} />
+    <SystemStudyReadout title="Branch availability" metrics={readFundamentalsOfElectricalProtection([caseIndex])} />
   </>
 }
 

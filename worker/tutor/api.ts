@@ -111,6 +111,10 @@ function parse(body: unknown): TutorRequest | undefined {
           context.state.some(value => typeof value !== 'number' || !Number.isFinite(value) || Math.abs(value) > 100_000)) return undefined
       input.context.state = context.state
     }
+    if (context.cursorTime !== undefined) {
+      if (typeof context.cursorTime !== 'number' || !Number.isFinite(context.cursorTime) || context.cursorTime < 0 || context.cursorTime > 1e8) return undefined
+      input.context.cursorTime = context.cursorTime
+    }
     if (context.pose !== undefined) {
       if (context.pose !== 'assembled' && context.pose !== 'cutaway' && context.pose !== 'exploded') return undefined
       input.context.pose = context.pose

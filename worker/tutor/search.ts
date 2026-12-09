@@ -1,3 +1,4 @@
+import { benchReadings } from '../../src/simulationBench/readings.ts'
 import { labReadings } from '../../src/labs/labReadings.ts'
 import { labSteps, summaryStep } from '../../src/labs/labSteps.ts'
 import indexedCorpus from './corpus.json'
@@ -100,7 +101,10 @@ export function normalizeContext(context?: TutorContext) {
   const value = metric && values ? metric.sample(values) : undefined
   const reading = metric && value !== undefined && Number.isFinite(value)
     ? [metric.metric + ' = ' + Number(value.toFixed(4)), metric.unit].filter(Boolean).join(' ') : undefined
-  return { lesson, component: componentPassage?.component, componentPassage, controls, reading, readingKey, values, labId: lab ? labId : undefined,
+  const calculate = Object.hasOwn(benchReadings, lesson.id) ? benchReadings[lesson.id] : undefined
+  const metrics = calculate && values && values.length === schema.length && !schema.some(c => c.label === 'Sample count' && !Number.isInteger(values[c.index]))
+    ? calculate(values, context?.cursorTime ?? 0) : []
+  return { lesson, metrics, component: componentPassage?.component, componentPassage, controls, reading, readingKey, values, labId: lab ? labId : undefined,
     laboratory: lab && step !== undefined ? lab.title + ' · ' + labSteps[step] : undefined }
 
 }
@@ -118,6 +122,7 @@ export function findEvidence(question: string, inputContext?: TutorContext, limi
   for (const { passage, subject, title, body, phrases } of indexed) {
     const inLesson = !!context && passage.lessons.includes(context.lesson.id)
     const selected = passage.id === context?.componentPassage?.id
+    if (passage.sourceId.startsWith('asset:bench-') && !inLesson) continue
     let matches = 0
     let directMatches = 0
     let relevance = 0

@@ -1,4 +1,4 @@
-import { sinusoidalRealPower } from './learningMath'
+import { sinusoidalRealPower } from './learningMath.ts'
 
 export type MeterKind = 'voltmeter' | 'ammeter' | 'ohmmeter' | 'multimeter' | 'wattmeter'
 

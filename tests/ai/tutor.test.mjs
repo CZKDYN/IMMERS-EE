@@ -246,7 +246,6 @@ test('the evaluator may confirm only the server-selected evidence and may never 
   assert.equal(validateAnswer({ status: 'insufficient', answer: 'extra' }, evidence, expected), undefined)
   assert.equal(validateAnswer('not JSON', evidence, expected), undefined)
 })
-
 test('fuse grounding preserves physical interruption and keeps unrelated questions weak', () => {
   const evidence = findEvidence('What happens to the fusible element in a fuse?')
   assert.ok(evidence.strong)
@@ -622,4 +621,20 @@ test('direct lesson, lab and formula responses cite published material and use v
     .then(response => response.json())
   assert.equal(untranslated.translationCoverage, 1)
   assert.match(untranslated.message, /^The rotating electrical-steel core/u)
+})
+
+test('bench Tutor cites the selected station and recomputes readings at the captured waveform cursor', async () => {
+  const env = { AI_TUTOR_MODE: 'reference' }
+  const context = { lesson: 'introduction-to-inverters', asset: 'bench-introduction-to-inverters',
+    component: 'monitor', state: [1], cursorTime: 1 / 2.4 }
+  const send = (question, snapshot = context) => ask({ ...base, question, context: snapshot }, env).then(response => response.json())
+  const station = await send('What does this component do?')
+  assert.equal(station.citations[0].id, 'asset:bench-introduction-to-inverters:monitor')
+  assert.equal(station.context.component, 'Waveform monitor')
+  const question = 'What is the voltage at cursor?'
+  assert.equal((await send(question)).context.reading, 'Voltage at cursor = 0.8 pu')
+  assert.equal((await send(question, { ...context, state: [0] })).context.reading, 'Voltage at cursor = +0.7 pu')
+  assert.equal((await send(question)).context.reading, 'Voltage at cursor = 0.8 pu')
+  const unrelated = await send('What does this component do?', { ...context, asset: 'bench-power-generation' })
+  assert.equal(unrelated.kind, 'insufficient')
 })

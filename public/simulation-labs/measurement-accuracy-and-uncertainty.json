@@ -1,0 +1,93 @@
+{
+  "id": "measurement-accuracy-and-uncertainty",
+  "title": "Measurement accuracy and uncertainty",
+  "kind": "sampling",
+  "slots": [
+    {
+      "id": "standard",
+      "title": "Reference standard",
+      "assets": [
+        "signal-source"
+      ],
+      "metric": "Reference",
+      "description": "The known comparison level is ten model units.",
+      "position": [
+        -1.075,
+        0.12,
+        -0.0
+      ],
+      "anchor": [
+        -1.075,
+        0.19,
+        0.78
+      ],
+      "ports": {
+        "left": [
+          -1.975,
+          0.175,
+          -0.0
+        ],
+        "right": [
+          -0.17499999999999993,
+          0.175,
+          -0.0
+        ]
+      }
+    },
+    {
+      "id": "recorder",
+      "title": "Sample recorder",
+      "assets": [
+        "digital-multimeter"
+      ],
+      "metric": "Sample mean",
+      "description": "Repeated synthetic observations determine mean, spread and uncertainty.",
+      "position": [
+        1.075,
+        0.12,
+        -0.0
+      ],
+      "anchor": [
+        1.075,
+        0.19,
+        0.78
+      ],
+      "ports": {
+        "left": [
+          0.17499999999999993,
+          0.175,
+          -0.0
+        ],
+        "right": [
+          1.975,
+          0.175,
+          -0.0
+        ]
+      }
+    }
+  ],
+  "links": [],
+  "width": 4.38,
+  "depth": 2.44,
+  "units": "m",
+  "scale": "Tabletop teaching miniatures; sizes are individually normalized.",
+  "pathLegend": "Conceptual single-line study paths; no conductor count, phase or installation wiring is implied.",
+  "revision": 3,
+  "paths": [],
+  "motion": [],
+  "screens": [
+    {
+      "node": "model_recorder_0",
+      "station": "recorder",
+      "variant": 0,
+      "center": [
+        0.0,
+        1.2815337181091309,
+        0.3541459801197052
+      ],
+      "width": 0.6573594808578491,
+      "height": 0.317211389541626,
+      "asset": "digital-multimeter"
+    }
+  ]
+}

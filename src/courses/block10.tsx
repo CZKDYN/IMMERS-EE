@@ -1,3 +1,4 @@
+import { consumers, illustrativePower, readElectricalDistribution } from '../simulationBench/readings'
 import { lazy } from 'react'
 import { Frame } from './graphics'
 import SystemStudyReadout from './SystemStudyReadout'
@@ -7,8 +8,6 @@ const SubstationAssetViewer = lazy(() => import('./SubstationAssetViewer'))
 const SubstationStudy = lazy(() => import('./SubstationStudyViewer'))
 const DisconnectStudy = lazy(() => import('./SubstationStudyViewer').then(module => ({ default: module.DisconnectStudy })))
 const TowerAssetViewer = lazy(() => import('./TowerAssetViewer'))
-const consumers = ['Homes', 'School', 'Workshops']
-const illustrativePower = [2,3,5]
 
 export function Distribution({ values: [branch], time }: ActivityProps) {
   const marker = (time*0.85)%1
@@ -29,10 +28,7 @@ export function Distribution({ values: [branch], time }: ActivityProps) {
     <text x="25" y="208">Assigned branches · 2 + 3 + 5 = 10</text>
   </Frame>
     <SystemStudyReadout title="Assigned branch shares" note="The branch powers add to the 10 fictional units supplied."
-      metrics={consumers.map((label, index) => ({
-        label, value: illustrativePower[index] + ' of 10 units', share: 10 * illustrativePower[index],
-        emphasis: branch === index,
-      }))} />
+      metrics={readElectricalDistribution([branch])} />
   </>
 }
 
