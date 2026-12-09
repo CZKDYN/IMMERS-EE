@@ -29,3 +29,8 @@ Foundation verified with electrical transmission. Its 1,385,712-byte export re-i
 Verified electrical-distribution: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
 Verified fundamentals-of-electrical-protection: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
 Verified protection-coordination-fundamentals: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified introduction-to-power-systems: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified power-generation: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified introduction-to-power-quality: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified grounding-and-bonding-concepts: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified overcurrent-and-fault-concepts: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.

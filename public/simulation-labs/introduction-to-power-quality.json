@@ -1,0 +1,80 @@
+{
+  "id": "introduction-to-power-quality",
+  "title": "Introduction to power quality",
+  "kind": "signal",
+  "slots": [
+    {
+      "id": "source",
+      "title": "Signal source",
+      "assets": [
+        "signal-source"
+      ],
+      "metric": "Example",
+      "description": "The signal source supplies the selected normalized waveform.",
+      "position": [
+        -1.075,
+        0.12,
+        -0.0
+      ],
+      "anchor": [
+        -1.075,
+        0.19,
+        0.78
+      ],
+      "ports": {
+        "left": [
+          -1.975,
+          0.175,
+          -0.0
+        ],
+        "right": [
+          -0.17499999999999993,
+          0.175,
+          -0.0
+        ]
+      }
+    },
+    {
+      "id": "instrument",
+      "title": "Waveform monitor",
+      "assets": [
+        "oscilloscope"
+      ],
+      "metric": "Measured at cursor",
+      "description": "The measured waveform can be compared with the ideal reference at the same phase.",
+      "position": [
+        1.075,
+        0.12,
+        -0.0
+      ],
+      "anchor": [
+        1.075,
+        0.19,
+        0.78
+      ],
+      "ports": {
+        "left": [
+          0.17499999999999993,
+          0.175,
+          -0.0
+        ],
+        "right": [
+          1.975,
+          0.175,
+          -0.0
+        ]
+      }
+    }
+  ],
+  "links": [
+    [
+      0,
+      1
+    ]
+  ],
+  "width": 4.38,
+  "depth": 2.44,
+  "units": "m",
+  "scale": "Tabletop teaching miniatures; sizes are individually normalized.",
+  "pathLegend": "Signal or conversion path."
+}

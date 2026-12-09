@@ -1,0 +1,150 @@
+{
+  "id": "introduction-to-power-systems",
+  "title": "Introduction to electrical power systems",
+  "kind": "stages",
+  "slots": [
+    {
+      "id": "generation",
+      "title": "Generation",
+      "assets": [
+        "electrical-generator"
+      ],
+      "metric": null,
+      "description": "A generator converts mechanical energy into electrical energy.",
+      "position": [
+        -3.2249999999999996,
+        0.12,
+        -0.0
+      ],
+      "anchor": [
+        -3.2249999999999996,
+        0.19,
+        0.78
+      ],
+      "ports": {
+        "left": [
+          -4.125,
+          0.175,
+          -0.0
+        ],
+        "right": [
+          -2.3249999999999997,
+          0.175,
+          -0.0
+        ]
+      }
+    },
+    {
+      "id": "transmission",
+      "title": "Transmission",
+      "assets": [
+        "transmission-tower"
+      ],
+      "metric": null,
+      "description": "Transmission carries bulk energy between regions.",
+      "position": [
+        -1.075,
+        0.12,
+        -0.0
+      ],
+      "anchor": [
+        -1.075,
+        0.19,
+        0.78
+      ],
+      "ports": {
+        "left": [
+          -1.975,
+          0.175,
+          -0.0
+        ],
+        "right": [
+          -0.17499999999999993,
+          0.175,
+          -0.0
+        ]
+      }
+    },
+    {
+      "id": "distribution",
+      "title": "Distribution",
+      "assets": [
+        "distribution-transformer"
+      ],
+      "metric": null,
+      "description": "Distribution networks deliver power to local consumers.",
+      "position": [
+        1.075,
+        0.12,
+        -0.0
+      ],
+      "anchor": [
+        1.075,
+        0.19,
+        0.78
+      ],
+      "ports": {
+        "left": [
+          0.17499999999999993,
+          0.175,
+          -0.0
+        ],
+        "right": [
+          1.975,
+          0.175,
+          -0.0
+        ]
+      }
+    },
+    {
+      "id": "consumption",
+      "title": "Consumption",
+      "assets": [
+        "load-bank"
+      ],
+      "metric": null,
+      "description": "The load converts electrical energy to useful output.",
+      "position": [
+        3.2249999999999996,
+        0.12,
+        -0.0
+      ],
+      "anchor": [
+        3.2249999999999996,
+        0.19,
+        0.78
+      ],
+      "ports": {
+        "left": [
+          2.3249999999999997,
+          0.175,
+          -0.0
+        ],
+        "right": [
+          4.125,
+          0.175,
+          -0.0
+        ]
+      }
+    }
+  ],
+  "links": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "width": 8.68,
+  "depth": 2.44,
+  "units": "m",
+  "scale": "Tabletop teaching miniatures; sizes are individually normalized.",
+  "pathLegend": "Conceptual single-line study paths; no conductor count, phase or installation wiring is implied."
+}

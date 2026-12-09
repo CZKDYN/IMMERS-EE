@@ -1,0 +1,115 @@
+{
+  "id": "grounding-and-bonding-concepts",
+  "title": "Grounding and bonding concepts",
+  "kind": "bond",
+  "slots": [
+    {
+      "id": "case-a",
+      "title": "Conductive case A",
+      "assets": [
+        "conductive-case"
+      ],
+      "metric": null,
+      "description": "The conductive case provides a surface for potential comparison.",
+      "position": [
+        -1.375,
+        0.12,
+        -0.12
+      ],
+      "anchor": [
+        -1.375,
+        0.19,
+        0.66
+      ],
+      "ports": {
+        "left": [
+          -2.275,
+          0.175,
+          -0.12
+        ],
+        "right": [
+          -0.475,
+          0.175,
+          -0.12
+        ]
+      }
+    },
+    {
+      "id": "case-b",
+      "title": "Conductive case B",
+      "assets": [
+        "conductive-case"
+      ],
+      "metric": null,
+      "description": "The bonding jumper joins both cases in the continuity study.",
+      "position": [
+        1.375,
+        0.12,
+        -0.925
+      ],
+      "anchor": [
+        1.375,
+        0.19,
+        -0.14500000000000002
+      ],
+      "ports": {
+        "left": [
+          0.475,
+          0.175,
+          -0.925
+        ],
+        "right": [
+          2.275,
+          0.175,
+          -0.925
+        ]
+      }
+    },
+    {
+      "id": "reference",
+      "title": "Earth reference",
+      "assets": [
+        "earth-reference"
+      ],
+      "metric": null,
+      "description": "The earth reference establishes the comparison level in the grounding study.",
+      "position": [
+        1.375,
+        0.12,
+        0.925
+      ],
+      "anchor": [
+        1.375,
+        0.19,
+        1.705
+      ],
+      "ports": {
+        "left": [
+          0.475,
+          0.175,
+          0.925
+        ],
+        "right": [
+          2.275,
+          0.175,
+          0.925
+        ]
+      }
+    }
+  ],
+  "links": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "width": 4.98,
+  "depth": 4.29,
+  "units": "m",
+  "scale": "Tabletop teaching miniatures; sizes are individually normalized.",
+  "pathLegend": "Jumper connecting the compared reference points."
+}
