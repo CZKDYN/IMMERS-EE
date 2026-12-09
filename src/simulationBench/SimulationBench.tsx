@@ -55,8 +55,15 @@ export default function SimulationBench({spec,values,time,metrics,revision: rese
   },[spec,lightweight,revision])
   useEffect(()=>{
     if(!expanded)return
-    const key=(e:KeyboardEvent)=>{if(e.key==='Escape' && !document.querySelector('[aria-modal="true"]')) expand(false)}
-    window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)
+    const onExit=()=>{if(!document.fullscreenElement) expand(false)}
+    const key=(e:KeyboardEvent)=>{
+      if(e.key!=='Escape' || document.querySelector('[aria-modal="true"]')) return
+      if(document.fullscreenElement) void document.exitFullscreen().catch(()=>{})
+      expand(false)
+    }
+    document.addEventListener('fullscreenchange',onExit)
+    window.addEventListener('keydown',key)
+    return ()=>{window.removeEventListener('keydown',key);document.removeEventListener('fullscreenchange',onExit)}
   },[expanded])
   useEffect(()=>{engine.current?.preset(false)},[resetNumber])
   const station=spec.slots[selected]
@@ -65,6 +72,14 @@ export default function SimulationBench({spec,values,time,metrics,revision: rese
   const tutor=useMemo(()=>station ? {kind:'equipment' as const,asset:'bench-'+spec.id,id:station.id,
     label:station.title,description:station.description,pose:'assembled' as const,reading}:undefined,[spec.id,station,reading])
   useTutorContext(tutor)
+  function toggleExpanded(){
+    if(expanded && document.fullscreenElement) void document.exitFullscreen().catch(()=>{})
+    else if(!expanded && document.fullscreenEnabled) {
+      const workspace=view.current?.closest<HTMLElement>('.bench-workspace')
+      void workspace?.requestFullscreen().catch(()=>{})
+    }
+    expand(!expanded)
+  }
   function toggleMode(){
     if(lightweight || status==='fallback') {setLightweight(false);setStatus('loading');retry(n=>n+1)}
     else {setLightweight(true);setStatus('fallback')}
@@ -73,11 +88,12 @@ export default function SimulationBench({spec,values,time,metrics,revision: rese
     <div className="bench-bar"><strong><Box aria-hidden="true" size={16}/> Equipment bench</strong><div>
       <button type="button" disabled={status!=='ready'} onClick={()=>engine.current?.preset(false)} aria-label="Reset bench camera" title="Isometric view"><RotateCcw aria-hidden="true" size={16}/></button>
       <button type="button" disabled={status!=='ready'} onClick={()=>engine.current?.preset(true)} aria-label="Top view" title="Top view"><Scan aria-hidden="true" size={16}/></button>
-      <button type="button" onClick={()=>expand(!expanded)} aria-pressed={expanded} aria-label={expanded?'Reduce bench':'Expand bench'}>{expanded?<Minimize2 aria-hidden="true" size={16}/>:<Maximize2 aria-hidden="true" size={16}/>}</button>
+      <button type="button" onClick={toggleExpanded} aria-pressed={expanded} aria-label={expanded?'Reduce bench':'Expand bench'}>{expanded?<Minimize2 aria-hidden="true" size={16}/>:<Maximize2 aria-hidden="true" size={16}/>}</button>
     </div></div>
     <div className="bench-view" ref={view} data-status={status}>
       {status==='fallback' && <img src={'/simulation-labs/'+spec.id+'.webp'} alt={'Default equipment arrangement for '+spec.title} />}
       {status==='loading' && <span className="bench-status" role="status">Loading equipment…</span>}
+      <svg aria-hidden="true" className="bench-leader"><line /></svg>
       {spec.slots.map((slot,i)=><span key={slot.id} className="bench-callout" hidden={status!=='ready'||selected!==i}>{slot.title}</span>)}
     </div>
     <div className="bench-details">

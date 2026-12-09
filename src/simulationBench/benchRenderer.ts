@@ -54,37 +54,54 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
   const bars: THREE.Mesh[]=[]
   const links: {node: THREE.Object3D; material: THREE.MeshStandardMaterial}[]=[]
   const paths=layout.paths.map(path=>new THREE.CatmullRomCurve3(path.points.map(p=>new THREE.Vector3(...p))))
+  const leader=host.querySelector<SVGLineElement>('.bench-leader line')
   const projection = layout.slots.map(s=>new THREE.Vector3(...s.anchor))
   function draw() {
     if (disposed || frame || !visible || document.hidden) return
     frame=requestAnimationFrame(()=>{
       frame=0
       renderer.render(scene,camera)
+      if (leader) leader.style.visibility='hidden'
       projection.forEach((anchor,i)=>{
         const label=labels[i]
-        if (!label) return
+        if (!label || label.hidden) return
         screenPoint.copy(anchor).project(camera)
         const x=(screenPoint.x*.5+.5)*host.clientWidth, y=(-screenPoint.y*.5+.5)*host.clientHeight
-        label.style.left=x+'px'; label.style.top=y+'px'
-        label.style.visibility=x<12 || x>host.clientWidth-12 || y<0 || y>host.clientHeight-20 ? 'hidden':'visible'
+        const half=label.offsetWidth/2+3
+        const left=Math.min(host.clientWidth-half,Math.max(half,x))
+        const below=y+22+label.offsetHeight<host.clientHeight
+        const top=below ? y+18 : Math.max(0,y-label.offsetHeight-22)
+        label.style.left=left+'px'
+        label.style.top=top+'px'
+        if(leader && x>=0 && x<=host.clientWidth && y>=0 && y<=host.clientHeight){
+          leader.setAttribute('x1',String(x));leader.setAttribute('y1',String(y))
+          leader.setAttribute('x2',String(left));leader.setAttribute('y2',String(below?top+4:top+label.offsetHeight+3))
+          leader.style.visibility='visible'
+        }
+        label.style.visibility=x<0 || x>host.clientWidth || y<0 || y>host.clientHeight ? 'hidden':'visible'
       })
     })
   }
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;draw()})
   observer.observe(host)
+  let planView=false
   function size() {
     const w=host.clientWidth,h=host.clientHeight
     if (!w || !h) return
-    const aspect=w/h, span=Math.max(2.85,layout.depth*.78+1.13,(layout.width+1.12)/aspect)
+    const aspect=w/h
+    const depthSpan=planView ? layout.depth / Math.max(.55,1-64/h) : layout.depth*.78+1.13
+    const span=Math.max(2.85,depthSpan,(layout.width+1.12)/aspect)
     camera.left=-span*aspect/2;camera.right=-camera.left;camera.top=span/2;camera.bottom=-camera.top
     camera.updateProjectionMatrix();renderer.setSize(w,h,false);draw()
   }
   const resize=new ResizeObserver(size);resize.observe(host)
   function preset(top: boolean) {
+    planView=top
+    size()
     controls.target.set(0,.49,0); camera.position.set(top ? 0 : 1.7, top ? 10 : 7.5, top ? .001 : 8.4)
     camera.zoom=1;camera.updateProjectionMatrix();controls.update();draw()
   }
-  size();preset(false); controls.addEventListener('change',draw)
+  preset(false); controls.addEventListener('change',draw)
   function update(values: number[], metrics: readonly Metric[], selected: number, time: number) {
     state={values,metrics,selected,time}
     if (!model) return
