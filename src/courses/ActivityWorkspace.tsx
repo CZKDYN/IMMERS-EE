@@ -3,6 +3,7 @@ import { Pause, Play, RotateCcw } from 'lucide-react'
 import type { Activity } from './types'
 import AskTutorLink from '../tutor/AskTutorLink'
 import { useTutorContext } from '../tutor/lessonContext'
+import { benches, BenchContext } from '../simulationBench/benchContext'
 import './courses.css'
 import './lessonPresentation.css'
 
@@ -14,6 +15,8 @@ export default function Lab({ activity }: { activity: Activity }) {
 }
 
 export function ActivityWorkspace({ activity, values, onValues, sampling }: WorkspaceProps) {
+  const [benchHost, setBenchHost] = useState<HTMLDivElement | null>(null)
+  const spec = benches.get(activity.id)
   const surface = useRef<HTMLElement>(null)
   const tutorActivity = useMemo(() => ({
     kind: 'activity' as const, mode: activity.mode, values,
@@ -67,6 +70,7 @@ export function ActivityWorkspace({ activity, values, onValues, sampling }: Work
   return <section ref={surface} className="learning-card lab" aria-label="Interactive laboratory" data-activity={activity.id}
     data-activity-mode={activity.mode}>
     <h2>Interactive {activity.mode === '3D' ? 'model' : 'simulation'}</h2>
+    {spec && <div ref={setBenchHost} />}
     <div className="lab-controls">{activity.controls.map((c,i) => (!c.visibleWhen || c.visibleWhen(values)) && <label key={c.label}>{c.label}
       {c.choices ? <select value={values[i]} onChange={e => change(i, +e.target.value)}>{c.choices.map((name,j) => <option key={name} value={j}>{name}</option>)}</select>
       : <><input type="range" aria-label={c.label} aria-valuetext={`${values[i]} ${c.unit}`.trim()} min={c.min} max={c.max}
@@ -88,7 +92,9 @@ export function ActivityWorkspace({ activity, values, onValues, sampling }: Work
       </button>
     </div>
     <Suspense fallback={<p className="simulation-loading" role="status">Loading visualization…</p>}>
-      <View key={revision} values={values} time={time} changeValue={change}/>
+      <BenchContext.Provider value={spec && benchHost ? {spec, host: benchHost, values, time} : null}>
+        <View key={revision} values={values} time={time} changeValue={change}/>
+      </BenchContext.Provider>
     </Suspense>
   </section>
 }

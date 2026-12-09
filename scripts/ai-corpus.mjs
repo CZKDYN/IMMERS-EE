@@ -111,6 +111,17 @@ try {
     add(id, id + ':theory', 'lab', 'Theory', lab.theory, [lab.lesson], { category: lab.category })
     add(id, id + ':objective', 'lab', 'Objective', lab.objective, [lab.lesson], { category: lab.category })
   }
+  const benches = JSON.parse(await readFile('src/simulationBench/inventory.json', 'utf8'))
+  for (const bench of benches) {
+    const context = contexts[bench.id]
+    assert.equal(context?.level, 'VIS lesson', bench.id)
+    const sourceId = 'asset:bench-' + bench.id
+    source(sourceId, bench.title + ' equipment bench', context.path + '#equipment-bench', { version: 'phase-7.4' })
+    for (const slot of bench.slots) {
+      context.componentIds.push(slot.id)
+      add(sourceId, sourceId + ':' + slot.id, 'component', slot.title, slot.description, [bench.id], { category: context.category, component: slot.id })
+    }
+  }
   for (const entry of glossary) {
     const id = 'term:' + entry.id
     const lessons = entry.lessons.filter(lesson => contexts[lesson])

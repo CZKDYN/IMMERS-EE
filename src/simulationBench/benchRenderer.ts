@@ -1,0 +1,191 @@
+import * as THREE from 'three'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { pathState, stationState, type Layout, type Metric } from './labState'
+
+function release(group: THREE.Object3D) {
+  const materials = new Set<THREE.Material>(), geometries = new Set<THREE.BufferGeometry>(), textures = new Set<THREE.Texture>()
+  group.traverse(node => {
+    if (!(node instanceof THREE.Mesh)) return
+    geometries.add(node.geometry)
+    for (const mat of [node.material].flat()) {
+      materials.add(mat)
+      for (const value of Object.values(mat)) if (value instanceof THREE.Texture) textures.add(value)
+    }
+  })
+  for (const texture of textures) texture.dispose()
+  for (const material of materials) material.dispose()
+  for (const geometry of geometries) geometry.dispose()
+}
+
+export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLElement[], select: (index: number) => void,
+  lost: () => void) {
+  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: false, powerPreference: 'low-power'})
+  const canvas = renderer.domElement
+  canvas.setAttribute('aria-label',layout.title+' equipment. Use the station selector for keyboard access.')
+  host.prepend(canvas)
+  renderer.setPixelRatio(Math.min(devicePixelRatio, host.clientWidth < 600 ? 1.35 : 1.65))
+  renderer.setClearColor(0x172434)
+  renderer.toneMapping = THREE.ACESFilmicToneMapping
+  const scene = new THREE.Scene()
+  scene.add(new THREE.HemisphereLight(0xe9f4ff, 0x959196, 2.1))
+  for (const [x,y,z,intensity] of [[-4,7,4,2.6],[4,3,-3,1.9]]) {
+    const lamp = new THREE.DirectionalLight(0xfff4e7,intensity)
+    lamp.position.set(x,y,z); scene.add(lamp)
+  }
+  const camera = new THREE.OrthographicCamera(-4,4,3,-3,.05,100)
+  const controls = new OrbitControls(camera,canvas)
+  controls.maxPolarAngle = Math.PI * .476
+  controls.minZoom=.55; controls.maxZoom=4; controls.enableDamping=false
+  let disposed=false, frame=0, visible=false, model: THREE.Group | undefined
+  let state: {values: number[]; metrics: readonly Metric[]; selected: number; time: number} | undefined
+  const screenPoint = new THREE.Vector3()
+  const pointer = new THREE.Vector2()
+  const ray = new THREE.Raycaster()
+  const pickables: THREE.Object3D[] = []
+  const displays: {canvas: HTMLCanvasElement; texture: THREE.CanvasTexture; previous: string}[]=[]
+  const markers: THREE.Mesh[]=[]
+  const rings: THREE.Mesh[]=[]
+  const bars: THREE.Mesh[]=[]
+  const links: {node: THREE.Object3D; material: THREE.MeshStandardMaterial}[]=[]
+  const projection = layout.slots.map(s=>new THREE.Vector3(...s.anchor))
+  function draw() {
+    if (disposed || frame || !visible || document.hidden) return
+    frame=requestAnimationFrame(()=>{
+      frame=0
+      renderer.render(scene,camera)
+      projection.forEach((anchor,i)=>{
+        const label=labels[i]
+        if (!label) return
+        screenPoint.copy(anchor).project(camera)
+        const x=(screenPoint.x*.5+.5)*host.clientWidth, y=(-screenPoint.y*.5+.5)*host.clientHeight
+        label.style.left=x+'px'; label.style.top=y+'px'
+        label.style.visibility=x<12 || x>host.clientWidth-12 || y<0 || y>host.clientHeight-20 ? 'hidden':'visible'
+      })
+    })
+  }
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;draw()})
+  observer.observe(host)
+  function size() {
+    const w=host.clientWidth,h=host.clientHeight
+    if (!w || !h) return
+    const aspect=w/h, span=Math.max(2.85,layout.depth*.9+1.6,(layout.width+1.12)/aspect)
+    camera.left=-span*aspect/2;camera.right=-camera.left;camera.top=span/2;camera.bottom=-camera.top
+    camera.updateProjectionMatrix();renderer.setSize(w,h,false);draw()
+  }
+  const resize=new ResizeObserver(size);resize.observe(host)
+  function preset(top: boolean) {
+    controls.target.set(0,.49,0); camera.position.set(top?0:1.1,top?10:6.4,top?.001:8.4)
+    camera.zoom=1;camera.updateProjectionMatrix();controls.update();draw()
+  }
+  size();preset(false); controls.addEventListener('change',draw)
+  function update(values: number[], metrics: readonly Metric[], selected: number, time: number) {
+    state={values,metrics,selected,time}
+    if (!model) return
+    layout.slots.forEach((slot,i)=>{
+      const s=stationState(layout,i,values,metrics)
+      slot.assets.forEach((_,k)=>{
+        const node=model?.getObjectByName('model_'+slot.id+'_'+k)
+        if(node) node.visible=k===s.variant
+      })
+      const display=displays[i]
+      const caption=s.reading || (s.active ? slot.title : 'Outside study path')
+      const displayKey=[caption,s.active,selected===i].join('|')
+      if(display.previous!==displayKey) {
+        display.previous=displayKey
+        const ctx=display.canvas.getContext('2d')!
+        ctx.fillStyle='#101e26';ctx.fillRect(0,0,640,128)
+        ctx.fillStyle=s.active?'#74dedb':'#abb7bf'
+        ctx.fillRect(14,17,6,90)
+        ctx.fillStyle='#b8c9d3';ctx.font='bold 32px Arial';ctx.fillText(slot.title.toUpperCase(),34,51,585)
+        ctx.fillStyle=s.active?'#a6fff0':'#bdc8d1';ctx.font='bold 39px Arial'
+        ctx.fillText(caption,34,101,585);display.texture.needsUpdate=true
+      }
+      rings[i].visible=selected===i
+      const bar=bars[i]
+      bar.visible=s.share!==undefined
+      if (bar.visible) {
+        const length=Math.max(0,Math.min(1,(s.share ?? 0)/100))*1.4
+        bar.scale.x=length;bar.position.x=slot.position[0]-.7+length/2
+      }
+    })
+    layout.links.forEach(([from,to],i)=>{
+      const path=links[i]
+      const s=pathState(layout.kind,i,values[0])
+      path.node.visible=s.visible
+      path.material.color.set(!s.active?0x455567:layout.kind==='thermal'||layout.kind==='bond'?0xdd9963:0x29bbcb)
+      const marker=markers[i]
+      marker.visible=s.active && s.visible && ['power','stages','thermal','branches','conversion'].includes(layout.kind)
+      if (marker.visible) {
+        const start=layout.slots[from].ports.right,end=layout.slots[to].ports.left,t=(time*.65)%1
+        marker.position.set(start[0]+(end[0]-start[0])*t,.20,end[2]*t+start[2]*(1-t))
+      }
+    })
+    draw()
+  }
+  async function load(signal: AbortSignal) {
+    const url='/simulation-labs/'+layout.id+'.glb'
+    const response=await fetch(url,{signal})
+    if (!response.ok) throw Error('Could not load laboratory geometry.')
+    const gltf=await new GLTFLoader().parseAsync(await response.arrayBuffer(),'/simulation-labs/')
+    if (disposed || signal.aborted) {release(gltf.scene);return}
+    model=gltf.scene;scene.add(model)
+    const ringMat=new THREE.MeshBasicMaterial({color:0x65e6ed})
+    const barMat=new THREE.MeshBasicMaterial({color:0x49c2cc})
+    const markerMat=new THREE.MeshBasicMaterial({color:0xffbe78})
+    for (const [i,slot] of layout.slots.entries()) {
+      const [x,,z]=slot.position
+      slot.assets.forEach((_,k)=>{
+        const node=model?.getObjectByName('model_'+slot.id+'_'+k)
+        if(node) {node.userData.stationIndex=i;pickables.push(node)}
+      })
+      const mount=model.getObjectByName('mount_'+slot.id)
+      if(mount) {mount.userData.stationIndex=i;pickables.push(mount)}
+      const face=document.createElement('canvas');face.width=640;face.height=128
+      const texture=new THREE.CanvasTexture(face);texture.colorSpace=THREE.SRGBColorSpace
+      const plate=new THREE.Mesh(new THREE.PlaneGeometry(1.72,.345),new THREE.MeshBasicMaterial({map:texture,toneMapped:false}))
+      plate.rotation.x=-1.08;plate.position.set(x,.25,z+.78);scene.add(plate)
+      plate.userData.stationIndex=i;pickables.push(plate)
+      displays.push({canvas:face,texture,previous:''})
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(.91,.017,6,64),ringMat)
+      ring.rotation.x=-Math.PI/2;ring.position.set(x,.155,z);scene.add(ring);rings.push(ring)
+      const bar=new THREE.Mesh(new THREE.BoxGeometry(1,.023,.045),barMat)
+      bar.position.set(x,.15,z+.60);scene.add(bar);bars.push(bar)
+    }
+    for(const [i] of layout.links.entries()){
+      const node=model.getObjectByName('path_'+i)
+      if(!node) throw Error('Missing teaching path.')
+      const material=new THREE.MeshStandardMaterial({metalness:.28,roughness:.4})
+      node.traverse(child=>{if(child instanceof THREE.Mesh) {const prior=child.material;child.material=material
+        // An exported cable material may be shared with another mesh.
+        scene.userData.replacedMaterials ??= new Set();for(const m of [prior].flat()) scene.userData.replacedMaterials.add(m)}})
+      links.push({node,material})
+      const marker=new THREE.Mesh(new THREE.SphereGeometry(.052,12,8),markerMat);scene.add(marker);markers.push(marker)
+    }
+    if(!layout.links.length) markerMat.dispose()
+    if(state) update(state.values,state.metrics,state.selected,state.time)
+    host.dataset.ready='true';draw()
+  }
+  let downX=0,downY=0
+  const down=(e: PointerEvent)=>{downX=e.clientX;downY=e.clientY}
+  function pick(e: PointerEvent) {
+    if(e.button!==0 || Math.hypot(e.clientX-downX,e.clientY-downY)>5) return
+    const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2)
+    ray.setFromCamera(pointer,camera)
+    for (const hit of ray.intersectObjects(pickables,true)) {
+      let p: THREE.Object3D|null=hit.object
+      while(p && p.userData.stationIndex===undefined) p=p.parent
+      if(p?.visible){select(p.userData.stationIndex);return}
+    }
+  }
+  const contextLost=(e: Event)=>{e.preventDefault();lost()}
+  canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointerup',pick)
+  canvas.addEventListener('webglcontextlost',contextLost);document.addEventListener('visibilitychange',draw)
+  return {load,update,preset,dispose(){
+    disposed=true;cancelAnimationFrame(frame);observer.disconnect();resize.disconnect();controls.dispose()
+    document.removeEventListener('visibilitychange',draw);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointerup',pick)
+    canvas.removeEventListener('webglcontextlost',contextLost)
+    release(scene);for(const m of scene.userData.replacedMaterials??[]) m.dispose()
+    renderer.dispose();renderer.forceContextLoss();canvas.remove();delete host.dataset.ready
+  }}
+}

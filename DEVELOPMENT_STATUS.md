@@ -1043,3 +1043,7 @@ The change is limited to the learning shell, Tutor presentation and related brow
 The desktop comparison measured a 22 px Tutor inset at 1440 px and a 75 px inset at 1920 px on the production baseline. Both are 0 px in the candidate. At 1920 px the lesson region grew from 1258 px to 1439 px while the Tutor remained 480 px wide. The embedded layout adds 2,960 uncompressed bytes across its lazy JavaScript and CSS. A keyboard resize changed the transformer drawing buffer from 884 px to 836 px, and the selected callout stayed within the frame. The viewer kept its canvas, one model load and selected component through the layout changes.
 
 Lint, both TypeScript checks, corpus validation, all 29 AI tests, the production build and Wrangler dry run passed. The Tutor browser regressions exercised all 40 lessons, ten labs, nine formula explorers and ten equipment routes with assembled, exploded and cutaway context. The equipment assessment, simulation, calculator and progress checks also ran. Browser mobile coverage used Chromium emulation. Physical devices and Safari remain unverified.
+
+## Phase 7.4 · Blender-powered scientific laboratories
+
+The equipment bench shares the existing controls, diagrams, readouts and timed state on VIS routes. The electrical transmission pilot passed Blender re-import and desktop Chromium interaction checks. See PHASE_7_4_CHECKPOINT.md for progress.

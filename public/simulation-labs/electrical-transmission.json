@@ -1,0 +1,115 @@
+{
+  "id": "electrical-transmission",
+  "title": "Electrical transmission",
+  "kind": "power",
+  "slots": [
+    {
+      "id": "sending",
+      "title": "Sending end",
+      "assets": [
+        "distribution-transformer"
+      ],
+      "metric": "Line current",
+      "description": "Input power is fixed while the sending voltage changes.",
+      "position": [
+        -2.15,
+        0.12,
+        -0.0
+      ],
+      "anchor": [
+        -2.15,
+        0.19,
+        0.78
+      ],
+      "ports": {
+        "left": [
+          -3.05,
+          0.175,
+          -0.0
+        ],
+        "right": [
+          -1.25,
+          0.175,
+          -0.0
+        ]
+      }
+    },
+    {
+      "id": "line",
+      "title": "Transmission line",
+      "assets": [
+        "transmission-tower"
+      ],
+      "metric": "Resistive loss",
+      "description": "The line dissipates power according to its resistance and the square of current.",
+      "position": [
+        0.0,
+        0.12,
+        -0.0
+      ],
+      "anchor": [
+        0.0,
+        0.19,
+        0.78
+      ],
+      "ports": {
+        "left": [
+          -0.9,
+          0.175,
+          -0.0
+        ],
+        "right": [
+          0.9,
+          0.175,
+          -0.0
+        ]
+      }
+    },
+    {
+      "id": "receiving",
+      "title": "Receiving end",
+      "assets": [
+        "load-bank"
+      ],
+      "metric": "Received power",
+      "description": "The receiving load obtains the input less the line loss.",
+      "position": [
+        2.15,
+        0.12,
+        -0.0
+      ],
+      "anchor": [
+        2.15,
+        0.19,
+        0.78
+      ],
+      "ports": {
+        "left": [
+          1.25,
+          0.175,
+          -0.0
+        ],
+        "right": [
+          3.05,
+          0.175,
+          -0.0
+        ]
+      }
+    }
+  ],
+  "links": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "width": 6.529999999999999,
+  "depth": 2.44,
+  "units": "m",
+  "scale": "Tabletop teaching miniatures; sizes are individually normalized.",
+  "pathLegend": "Conceptual single-line study paths; no conductor count, phase or installation wiring is implied."
+}
