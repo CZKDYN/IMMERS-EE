@@ -1,0 +1,115 @@
+{
+  "id": "geothermal-energy",
+  "title": "Geothermal energy",
+  "kind": "thermal",
+  "slots": [
+    {
+      "id": "source",
+      "title": "Heat source",
+      "assets": [
+        "thermal-reservoir"
+      ],
+      "metric": null,
+      "description": "Thermal energy is stored beneath the surface.",
+      "position": [
+        -2.15,
+        0.12,
+        -0.0
+      ],
+      "anchor": [
+        -2.15,
+        0.19,
+        0.78
+      ],
+      "ports": {
+        "left": [
+          -3.05,
+          0.175,
+          -0.0
+        ],
+        "right": [
+          -1.25,
+          0.175,
+          -0.0
+        ]
+      }
+    },
+    {
+      "id": "transfer",
+      "title": "Heat transfer",
+      "assets": [
+        "heat-exchanger"
+      ],
+      "metric": null,
+      "description": "A circulating fluid transfers heat to the surface.",
+      "position": [
+        0.0,
+        0.12,
+        -0.0
+      ],
+      "anchor": [
+        0.0,
+        0.19,
+        0.78
+      ],
+      "ports": {
+        "left": [
+          -0.9,
+          0.175,
+          -0.0
+        ],
+        "right": [
+          0.9,
+          0.175,
+          -0.0
+        ]
+      }
+    },
+    {
+      "id": "output",
+      "title": "Useful output",
+      "assets": [
+        "heat-engine"
+      ],
+      "metric": null,
+      "description": "Transferred heat can supply a thermal load or drive a heat engine.",
+      "position": [
+        2.15,
+        0.12,
+        -0.0
+      ],
+      "anchor": [
+        2.15,
+        0.19,
+        0.78
+      ],
+      "ports": {
+        "left": [
+          1.25,
+          0.175,
+          -0.0
+        ],
+        "right": [
+          3.05,
+          0.175,
+          -0.0
+        ]
+      }
+    }
+  ],
+  "links": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "width": 6.529999999999999,
+  "depth": 2.44,
+  "units": "m",
+  "scale": "Tabletop teaching miniatures; sizes are individually normalized.",
+  "pathLegend": "Thermal energy transfer."
+}

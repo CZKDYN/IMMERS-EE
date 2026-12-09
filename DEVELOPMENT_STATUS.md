@@ -1055,3 +1055,8 @@ Verified power-generation: saved BLEND and preview, re-imported GLB, desktop Chr
 Verified introduction-to-power-quality: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
 Verified grounding-and-bonding-concepts: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
 Verified overcurrent-and-fault-concepts: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified electrical-measurement-fundamentals: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified measurement-accuracy-and-uncertainty: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified geothermal-energy: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified renewable-energy-conversion: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified introduction-to-inverters: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
