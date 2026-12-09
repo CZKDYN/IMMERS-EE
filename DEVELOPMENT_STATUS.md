@@ -1047,3 +1047,6 @@ Lint, both TypeScript checks, corpus validation, all 29 AI tests, the production
 ## Phase 7.4 · Blender-powered scientific laboratories
 
 The equipment bench shares the existing controls, diagrams, readouts and timed state on VIS routes. The electrical transmission pilot passed Blender re-import and desktop Chromium interaction checks. See PHASE_7_4_CHECKPOINT.md for progress.
+Verified electrical-distribution: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified fundamentals-of-electrical-protection: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified protection-coordination-fundamentals: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.

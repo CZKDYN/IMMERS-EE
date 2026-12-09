@@ -26,3 +26,6 @@ Baseline passed build, lint, TypeScript, corpus (743 passages), and AI tests (28
 Foundation under development. Each station requires a source master, verified GLB, render, scene/terminal metadata, state synchronization and browser test. No simulation accepted yet.
 
 Foundation verified with electrical transmission. Its 1,385,712-byte export re-imported with all teaching nodes. Chromium exercised live WebGL selection, scenario changes, camera presets and fallback. Per-lesson asset and browser results are retained in the Phase 7.4 master directory.
+Verified electrical-distribution: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified fundamentals-of-electrical-protection: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.
+Verified protection-coordination-fundamentals: saved BLEND and preview, re-imported GLB, desktop Chromium selection, controls, camera and fallback passed.

@@ -1,0 +1,150 @@
+{
+  "id": "electrical-distribution",
+  "title": "Electrical distribution",
+  "kind": "branches",
+  "slots": [
+    {
+      "id": "supply",
+      "title": "Local supply",
+      "assets": [
+        "distribution-transformer"
+      ],
+      "metric": null,
+      "description": "The local supply serves three branches.",
+      "position": [
+        -1.375,
+        0.12,
+        -0.12
+      ],
+      "anchor": [
+        -1.375,
+        0.19,
+        0.66
+      ],
+      "ports": {
+        "left": [
+          -2.275,
+          0.175,
+          -0.12
+        ],
+        "right": [
+          -0.475,
+          0.175,
+          -0.12
+        ]
+      }
+    },
+    {
+      "id": "branch-1",
+      "title": "Homes",
+      "assets": [
+        "load-bank"
+      ],
+      "metric": "Homes",
+      "description": "This branch retains its assigned share while the study path changes.",
+      "position": [
+        1.375,
+        0.12,
+        -1.85
+      ],
+      "anchor": [
+        1.375,
+        0.19,
+        -1.07
+      ],
+      "ports": {
+        "left": [
+          0.475,
+          0.175,
+          -1.85
+        ],
+        "right": [
+          2.275,
+          0.175,
+          -1.85
+        ]
+      }
+    },
+    {
+      "id": "branch-2",
+      "title": "School",
+      "assets": [
+        "load-bank"
+      ],
+      "metric": "School",
+      "description": "This branch retains its assigned share while the study path changes.",
+      "position": [
+        1.375,
+        0.12,
+        -0.0
+      ],
+      "anchor": [
+        1.375,
+        0.19,
+        0.78
+      ],
+      "ports": {
+        "left": [
+          0.475,
+          0.175,
+          -0.0
+        ],
+        "right": [
+          2.275,
+          0.175,
+          -0.0
+        ]
+      }
+    },
+    {
+      "id": "branch-3",
+      "title": "Workshops",
+      "assets": [
+        "load-bank"
+      ],
+      "metric": "Workshops",
+      "description": "This branch retains its assigned share while the study path changes.",
+      "position": [
+        1.375,
+        0.12,
+        1.85
+      ],
+      "anchor": [
+        1.375,
+        0.19,
+        2.63
+      ],
+      "ports": {
+        "left": [
+          0.475,
+          0.175,
+          1.85
+        ],
+        "right": [
+          2.275,
+          0.175,
+          1.85
+        ]
+      }
+    }
+  ],
+  "links": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ]
+  ],
+  "width": 4.98,
+  "depth": 6.140000000000001,
+  "units": "m",
+  "scale": "Tabletop teaching miniatures; sizes are individually normalized.",
+  "pathLegend": "Conceptual single-line study paths; no conductor count, phase or installation wiring is implied."
+}

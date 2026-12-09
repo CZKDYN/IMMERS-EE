@@ -1,0 +1,115 @@
+{
+  "id": "fundamentals-of-electrical-protection",
+  "title": "Fundamentals of electrical protection",
+  "kind": "protection",
+  "slots": [
+    {
+      "id": "supply",
+      "title": "Shared supply",
+      "assets": [
+        "circuit-breaker"
+      ],
+      "metric": "Interrupted path",
+      "description": "A shared interruption removes supply from both branches.",
+      "position": [
+        -1.375,
+        0.12,
+        -0.12
+      ],
+      "anchor": [
+        -1.375,
+        0.19,
+        0.66
+      ],
+      "ports": {
+        "left": [
+          -2.275,
+          0.175,
+          -0.12
+        ],
+        "right": [
+          -0.475,
+          0.175,
+          -0.12
+        ]
+      }
+    },
+    {
+      "id": "first",
+      "title": "First branch",
+      "assets": [
+        "circuit-breaker"
+      ],
+      "metric": null,
+      "description": "This protective device isolates the first branch in the localized fault example.",
+      "position": [
+        1.375,
+        0.12,
+        -0.925
+      ],
+      "anchor": [
+        1.375,
+        0.19,
+        -0.14500000000000002
+      ],
+      "ports": {
+        "left": [
+          0.475,
+          0.175,
+          -0.925
+        ],
+        "right": [
+          2.275,
+          0.175,
+          -0.925
+        ]
+      }
+    },
+    {
+      "id": "second",
+      "title": "Second branch",
+      "assets": [
+        "circuit-breaker"
+      ],
+      "metric": null,
+      "description": "This protective device isolates the second branch in the overload example.",
+      "position": [
+        1.375,
+        0.12,
+        0.925
+      ],
+      "anchor": [
+        1.375,
+        0.19,
+        1.705
+      ],
+      "ports": {
+        "left": [
+          0.475,
+          0.175,
+          0.925
+        ],
+        "right": [
+          2.275,
+          0.175,
+          0.925
+        ]
+      }
+    }
+  ],
+  "links": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "width": 4.98,
+  "depth": 4.29,
+  "units": "m",
+  "scale": "Tabletop teaching miniatures; sizes are individually normalized.",
+  "pathLegend": "Conceptual single-line study paths; no conductor count, phase or installation wiring is implied."
+}
