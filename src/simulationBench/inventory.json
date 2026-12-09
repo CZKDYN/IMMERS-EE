@@ -1,0 +1,578 @@
+[
+  {
+    "id": "electrical-transmission",
+    "title": "Electrical transmission",
+    "slots": [
+      {
+        "id": "sending",
+        "title": "Sending end",
+        "assets": [
+          "distribution-transformer"
+        ],
+        "metric": "Line current",
+        "description": "Input power is fixed while the sending voltage changes."
+      },
+      {
+        "id": "line",
+        "title": "Transmission line",
+        "assets": [
+          "transmission-tower"
+        ],
+        "metric": "Resistive loss",
+        "description": "The line dissipates power according to its resistance and the square of current."
+      },
+      {
+        "id": "receiving",
+        "title": "Receiving end",
+        "assets": [
+          "load-bank"
+        ],
+        "metric": "Received power",
+        "description": "The receiving load obtains the input less the line loss."
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "kind": "power"
+  },
+  {
+    "id": "electrical-distribution",
+    "title": "Electrical distribution",
+    "slots": [
+      {
+        "id": "supply",
+        "title": "Local supply",
+        "assets": [
+          "distribution-transformer"
+        ],
+        "metric": null,
+        "description": "The local supply serves three branches."
+      },
+      {
+        "id": "branch-1",
+        "title": "Homes",
+        "assets": [
+          "load-bank"
+        ],
+        "metric": "Homes",
+        "description": "This branch retains its assigned share while the study path changes."
+      },
+      {
+        "id": "branch-2",
+        "title": "School",
+        "assets": [
+          "load-bank"
+        ],
+        "metric": "School",
+        "description": "This branch retains its assigned share while the study path changes."
+      },
+      {
+        "id": "branch-3",
+        "title": "Workshops",
+        "assets": [
+          "load-bank"
+        ],
+        "metric": "Workshops",
+        "description": "This branch retains its assigned share while the study path changes."
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "kind": "branches"
+  },
+  {
+    "id": "fundamentals-of-electrical-protection",
+    "title": "Fundamentals of electrical protection",
+    "slots": [
+      {
+        "id": "supply",
+        "title": "Shared supply",
+        "assets": [
+          "circuit-breaker"
+        ],
+        "metric": "Interrupted path",
+        "description": "A shared interruption removes supply from both branches."
+      },
+      {
+        "id": "first",
+        "title": "First branch",
+        "assets": [
+          "circuit-breaker"
+        ],
+        "metric": null,
+        "description": "This protective device isolates the first branch in the localized fault example."
+      },
+      {
+        "id": "second",
+        "title": "Second branch",
+        "assets": [
+          "circuit-breaker"
+        ],
+        "metric": null,
+        "description": "This protective device isolates the second branch in the overload example."
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "kind": "protection"
+  },
+  {
+    "id": "protection-coordination-fundamentals",
+    "title": "Protection coordination fundamentals",
+    "slots": [
+      {
+        "id": "shared",
+        "title": "Common protection",
+        "assets": [
+          "circuit-breaker"
+        ],
+        "metric": "Branches supplied",
+        "description": "Common-path operation interrupts both branches."
+      },
+      {
+        "id": "unaffected",
+        "title": "Unaffected branch",
+        "assets": [
+          "load-bank"
+        ],
+        "metric": "Unaffected branch",
+        "description": "Selective operation retains supply to the unaffected load."
+      },
+      {
+        "id": "affected",
+        "title": "Affected branch",
+        "assets": [
+          "circuit-breaker"
+        ],
+        "metric": "Affected branch",
+        "description": "The affected branch is interrupted in both examples."
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "kind": "coordination"
+  },
+  {
+    "id": "introduction-to-power-systems",
+    "title": "Introduction to electrical power systems",
+    "slots": [
+      {
+        "id": "generation",
+        "title": "Generation",
+        "assets": [
+          "electrical-generator"
+        ],
+        "metric": null,
+        "description": "A generator converts mechanical energy into electrical energy."
+      },
+      {
+        "id": "transmission",
+        "title": "Transmission",
+        "assets": [
+          "transmission-tower"
+        ],
+        "metric": null,
+        "description": "Transmission carries bulk energy between regions."
+      },
+      {
+        "id": "distribution",
+        "title": "Distribution",
+        "assets": [
+          "distribution-transformer"
+        ],
+        "metric": null,
+        "description": "Distribution networks deliver power to local consumers."
+      },
+      {
+        "id": "consumption",
+        "title": "Consumption",
+        "assets": [
+          "load-bank"
+        ],
+        "metric": null,
+        "description": "The load converts electrical energy to useful output."
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "kind": "stages"
+  },
+  {
+    "id": "power-generation",
+    "title": "Power generation",
+    "slots": [
+      {
+        "id": "converter",
+        "title": "Energy converter",
+        "assets": [
+          "wind-energy-systems",
+          "hydroelectric-energy",
+          "solar-photovoltaic-systems",
+          "heat-engine"
+        ],
+        "metric": "Input energy",
+        "description": "The selected converter supplies the assigned electrical share of the fictional input."
+      },
+      {
+        "id": "output",
+        "title": "Electrical output",
+        "assets": [
+          "load-bank"
+        ],
+        "metric": "Electrical output",
+        "description": "The load receives the electrical share. Other forms complete the energy balance."
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ]
+    ],
+    "kind": "conversion"
+  },
+  {
+    "id": "introduction-to-power-quality",
+    "title": "Introduction to power quality",
+    "slots": [
+      {
+        "id": "source",
+        "title": "Signal source",
+        "assets": [
+          "signal-source"
+        ],
+        "metric": "Example",
+        "description": "The signal source supplies the selected normalized waveform."
+      },
+      {
+        "id": "instrument",
+        "title": "Waveform monitor",
+        "assets": [
+          "oscilloscope"
+        ],
+        "metric": "Measured at cursor",
+        "description": "The measured waveform can be compared with the ideal reference at the same phase."
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ]
+    ],
+    "kind": "signal"
+  },
+  {
+    "id": "grounding-and-bonding-concepts",
+    "title": "Grounding and bonding concepts",
+    "slots": [
+      {
+        "id": "case-a",
+        "title": "Conductive case A",
+        "assets": [
+          "conductive-case"
+        ],
+        "metric": null,
+        "description": "The conductive case provides a surface for potential comparison."
+      },
+      {
+        "id": "case-b",
+        "title": "Conductive case B",
+        "assets": [
+          "conductive-case"
+        ],
+        "metric": null,
+        "description": "The bonding jumper joins both cases in the continuity study."
+      },
+      {
+        "id": "reference",
+        "title": "Earth reference",
+        "assets": [
+          "earth-reference"
+        ],
+        "metric": null,
+        "description": "The earth reference establishes the comparison level in the grounding study."
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "kind": "bond"
+  },
+  {
+    "id": "overcurrent-and-fault-concepts",
+    "title": "Overcurrent and fault concepts",
+    "slots": [
+      {
+        "id": "source",
+        "title": "Source",
+        "assets": [
+          "distribution-transformer"
+        ],
+        "metric": "Condition",
+        "description": "The source feeds the intended demand path in the normal and overload examples."
+      },
+      {
+        "id": "load",
+        "title": "Intended load",
+        "assets": [
+          "load-bank"
+        ],
+        "metric": "Pattern",
+        "description": "Increased demand follows the intended load path."
+      },
+      {
+        "id": "fault",
+        "title": "Unintended path",
+        "assets": [
+          "conductive-case"
+        ],
+        "metric": "Highlighted route",
+        "description": "The fault scenario introduces an unintended route. Its current has no assigned magnitude."
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "kind": "fault"
+  },
+  {
+    "id": "electrical-measurement-fundamentals",
+    "title": "Electrical measurement fundamentals",
+    "slots": [
+      {
+        "id": "sample",
+        "title": "Sample selector",
+        "assets": [
+          "signal-source"
+        ],
+        "metric": "Selected sample",
+        "description": "The source selects one of four synthetic samples for the chosen quantity."
+      },
+      {
+        "id": "meter",
+        "title": "Measurement instrument",
+        "assets": [
+          "voltmeter",
+          "ammeter",
+          "ohmmeter"
+        ],
+        "metric": "Reading",
+        "description": "Each selected instrument displays a synthetic sample in its own unit."
+      }
+    ],
+    "links": [],
+    "kind": "measurement"
+  },
+  {
+    "id": "measurement-accuracy-and-uncertainty",
+    "title": "Measurement accuracy and uncertainty",
+    "slots": [
+      {
+        "id": "standard",
+        "title": "Reference standard",
+        "assets": [
+          "signal-source"
+        ],
+        "metric": "Reference",
+        "description": "The known comparison level is ten model units."
+      },
+      {
+        "id": "recorder",
+        "title": "Sample recorder",
+        "assets": [
+          "digital-multimeter"
+        ],
+        "metric": "Sample mean",
+        "description": "Repeated synthetic observations determine mean, spread and uncertainty."
+      }
+    ],
+    "links": [],
+    "kind": "sampling"
+  },
+  {
+    "id": "geothermal-energy",
+    "title": "Geothermal energy",
+    "slots": [
+      {
+        "id": "source",
+        "title": "Heat source",
+        "assets": [
+          "thermal-reservoir"
+        ],
+        "metric": null,
+        "description": "Thermal energy is stored beneath the surface."
+      },
+      {
+        "id": "transfer",
+        "title": "Heat transfer",
+        "assets": [
+          "heat-exchanger"
+        ],
+        "metric": null,
+        "description": "A circulating fluid transfers heat to the surface."
+      },
+      {
+        "id": "output",
+        "title": "Useful output",
+        "assets": [
+          "heat-engine"
+        ],
+        "metric": null,
+        "description": "Transferred heat can supply a thermal load or drive a heat engine."
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "kind": "thermal"
+  },
+  {
+    "id": "renewable-energy-conversion",
+    "title": "Renewable energy conversion",
+    "slots": [
+      {
+        "id": "source",
+        "title": "Energy converter",
+        "assets": [
+          "solar-photovoltaic-systems",
+          "wind-energy-systems",
+          "heat-exchanger"
+        ],
+        "metric": "Input energy",
+        "description": "The selected source converts a specified fraction of the input."
+      },
+      {
+        "id": "output",
+        "title": "Useful output",
+        "assets": [
+          "load-bank",
+          "load-bank",
+          "heat-exchanger"
+        ],
+        "metric": "@output",
+        "description": "The useful share and other forms sum to the fictional input."
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ]
+    ],
+    "kind": "conversion"
+  },
+  {
+    "id": "introduction-to-inverters",
+    "title": "Introduction to inverters",
+    "slots": [
+      {
+        "id": "dc",
+        "title": "DC source",
+        "assets": [
+          "battery-energy-storage-concepts"
+        ],
+        "metric": "DC input",
+        "description": "The reference DC level remains constant."
+      },
+      {
+        "id": "inverter",
+        "title": "Inverter",
+        "assets": [
+          "inverter"
+        ],
+        "metric": "Displayed trace",
+        "description": "The converter illustrates the transformation from DC to an ideal alternating output."
+      },
+      {
+        "id": "monitor",
+        "title": "Waveform monitor",
+        "assets": [
+          "oscilloscope"
+        ],
+        "metric": "Voltage at cursor",
+        "description": "The oscilloscope compares the selected waveform at the cursor."
+      }
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "kind": "signal"
+  }
+]
