@@ -1,5 +1,13 @@
 # Phase 7 development status
 
+<!-- phase-741-start -->
+## Phase 7.4.1 advanced equipment
+
+43 of 43 asset revisions passed Blender re-import and their lesson-level browser check. The baseline is PR #19 at `7177c9d`. The 86 desktop and phone-width baseline captures are preserved. Release checkpoint — The 43 asset revisions are ready for review. The delivery report records release tests and the remaining physical-device and native-file checks.
+
+Sources, versioned masters, rendered poses and test evidence are in `08 - Phase 7.4.1 Advanced Equipment` beneath the local Blender asset directory. The native export retains published component identities, calibrated anchors and existing animation tracks. [Per-asset progress and working files](docs/phase-7-4-1/progress.json) · [Delivery report](docs/phase-7-4-1/DELIVERY.md)
+<!-- phase-741-end -->
+
 ## Phase 7.4 development branch
 
 Fourteen Blender benches now use the controls, readings and playback clock of their existing scientific lessons. Coverage remains 40 lessons across five active categories, with seven archived categories. The branch adds 14 bench GLBs alongside the 29 equipment GLBs. Versioned Blender masters and full-resolution evidence are in `08 - Interactive Simulation Enhancement`. The production baseline for this work is the Phase 7.3.1 merge. [Checkpoint](PHASE_7_4_CHECKPOINT.md) · [Delivery report](docs/phase-7-4/DELIVERY.md)

@@ -1,0 +1,1733 @@
+[
+  {
+    "id": "three-phase-induction-motor",
+    "lesson": "induction-motor",
+    "category": "Electrical Machines",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/three-phase-induction-motor/three-phase-induction-motor.glb",
+    "metadata": "public/models/three-phase-induction-motor/three-phase-induction-motor-components.json",
+    "master": "01 - Electrical Machines/three-phase-induction-motor/v001/three-phase-induction-motor.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Induction field and rotor"
+    ],
+    "beforeBytes": 2405044,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 2737028,
+    "triangles": 131439,
+    "beforeTriangles": 125327,
+    "sha256": "91f08f3b0320fbe6f8133d2ab31e8a72698b6371fadb361864d55c187356846d",
+    "surfaceDetails": {
+      "Cast Terminal Enclosure": "gland",
+      "Drive-End Bearing": "axial",
+      "Drive-End Bearing Shield": "axial",
+      "Keyed Output Shaft": "journal",
+      "Laminated Stator Core": "laminations",
+      "Terminal Enclosure Cover": "fasteners",
+      "Vented Rear Fan Guard": "axial"
+    },
+    "browserVerification": {
+      "id": "three-phase-induction-motor",
+      "bytes": 2737028,
+      "sha256": "91f08f3b0320fbe6f8133d2ab31e8a72698b6371fadb361864d55c187356846d",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "single-phase-induction-motor",
+    "lesson": "single-phase-induction-motor",
+    "category": "Electrical Machines",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/single-phase-induction-motor/single-phase-induction-motor.glb",
+    "metadata": "public/models/single-phase-induction-motor/single-phase-induction-motor-components.json",
+    "master": "01 - Electrical Machines/single-phase-induction-motor/v001/single-phase-induction-motor.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Single-phase field decomposition"
+    ],
+    "beforeBytes": 2492612,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 2824636,
+    "triangles": 128317,
+    "beforeTriangles": 122205,
+    "sha256": "8df50d152df723aa92a92c27c44d258291fa08c68c79ecc3cedb5aec98d9c4a4",
+    "surfaceDetails": {
+      "Single-phase | Cast Terminal Enclosure": "gland",
+      "Single-phase | Drive-End Bearing": "axial",
+      "Single-phase | Drive-End Bearing Shield": "axial",
+      "Single-phase | Keyed Output Shaft": "journal",
+      "Single-phase | Laminated Stator Core": "laminations",
+      "Single-phase | Terminal Enclosure Cover": "fasteners",
+      "Single-phase | Vented Rear Fan Guard": "axial"
+    },
+    "browserVerification": {
+      "id": "single-phase-induction-motor",
+      "bytes": 2824636,
+      "sha256": "8df50d152df723aa92a92c27c44d258291fa08c68c79ecc3cedb5aec98d9c4a4",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "dc-motor",
+    "lesson": "dc-motor",
+    "category": "Electrical Machines",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/dc-motor/dc-motor.glb",
+    "metadata": "public/models/dc-motor/dc-motor-components.json",
+    "master": "01 - Electrical Machines/dc-motor/v001/dc-motor.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Armature and commutator rotation"
+    ],
+    "beforeBytes": 1666952,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1905208,
+    "triangles": 84707,
+    "beforeTriangles": 80243,
+    "sha256": "b9810dff7c3867b32acd307b462af89b86e00bb64147c47e048525ca544a104a",
+    "surfaceDetails": {
+      "DC | Brush Access Cover": "fasteners",
+      "DC | Drive-end bearing": "axial",
+      "DC | Drive-end shield": "axial",
+      "DC | Enclosed Terminal Box": "fasteners",
+      "DC | Keyed armature shaft": "journal",
+      "DC | Rear Ventilated Shroud": "axial"
+    },
+    "browserVerification": {
+      "id": "dc-motor",
+      "bytes": 1905208,
+      "sha256": "b9810dff7c3867b32acd307b462af89b86e00bb64147c47e048525ca544a104a",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "synchronous-motor",
+    "lesson": "synchronous-motor",
+    "category": "Electrical Machines",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/synchronous-motor/synchronous-motor.glb",
+    "metadata": "public/models/synchronous-motor/synchronous-motor-components.json",
+    "master": "01 - Electrical Machines/synchronous-motor/v001/synchronous-motor.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Synchronous field and rotor"
+    ],
+    "beforeBytes": 2108188,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 2421684,
+    "triangles": 112180,
+    "beforeTriangles": 106372,
+    "sha256": "c69de3a9a3884b8cd3d040b68163a0466557216966b04a1947a14b1c4f0b36b8",
+    "surfaceDetails": {
+      "SY | Drive-end bearing": "axial",
+      "SY | Drive-end shield": "axial",
+      "SY | Enclosed Terminal Box": "fasteners",
+      "SY | Keyed coupling shaft": "journal",
+      "SY | Laminated Stator": "laminations",
+      "SY | Rear Ventilated Shroud": "axial"
+    },
+    "browserVerification": {
+      "id": "synchronous-motor",
+      "bytes": 2421684,
+      "sha256": "c69de3a9a3884b8cd3d040b68163a0466557216966b04a1947a14b1c4f0b36b8",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "electrical-generator",
+    "lesson": "electrical-generator",
+    "category": "Electrical Machines",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/electrical-generator/electrical-generator.glb",
+    "metadata": "public/models/electrical-generator/electrical-generator-components.json",
+    "master": "01 - Electrical Machines/electrical-generator/v001/electrical-generator.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Rotating loop and collector"
+    ],
+    "beforeBytes": 945068,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1118416,
+    "triangles": 41746,
+    "beforeTriangles": 38578,
+    "sha256": "0772280d0db46715bf6f9e7be9ef2d23491183586cb84a5aae7812d2c1587555",
+    "surfaceDetails": {
+      "GE | Drive bearing": "axial",
+      "GE | Drive-end casting": "axial",
+      "GE | Keyed drive shaft": "journal",
+      "GE | Output terminal enclosure": "fasteners"
+    },
+    "browserVerification": {
+      "id": "electrical-generator",
+      "bytes": 1118416,
+      "sha256": "0772280d0db46715bf6f9e7be9ef2d23491183586cb84a5aae7812d2c1587555",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "alternator",
+    "lesson": "alternator",
+    "category": "Electrical Machines",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/alternator/alternator.glb",
+    "metadata": "public/models/alternator/alternator-components.json",
+    "master": "01 - Electrical Machines/alternator/v001/alternator.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Revolving alternator field"
+    ],
+    "beforeBytes": 2234856,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 2531688,
+    "triangles": 118599,
+    "beforeTriangles": 113079,
+    "sha256": "2060a5043ce93727f90eed6ebcad1b4e223c3216967c1892795c3c29e0a8829b",
+    "surfaceDetails": {
+      "AL | Drive bearing": "axial",
+      "AL | Drive coupling flange": "axial",
+      "AL | Keyed drive shaft": "journal",
+      "AL | Laminated stator core": "laminations",
+      "AL | Three-phase output enclosure": "fasteners"
+    },
+    "browserVerification": {
+      "id": "alternator",
+      "bytes": 2531688,
+      "sha256": "2060a5043ce93727f90eed6ebcad1b4e223c3216967c1892795c3c29e0a8829b",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "single-phase-transformer",
+    "lesson": "single-phase-transformer",
+    "category": "Electrical Machines",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/single-phase-transformer/single-phase-transformer.glb",
+    "metadata": "public/models/single-phase-transformer/single-phase-transformer-components.json",
+    "master": "01 - Electrical Machines/single-phase-transformer/v001/single-phase-transformer.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Alternating shared core flux"
+    ],
+    "beforeBytes": 1068956,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1143088,
+    "triangles": 45249,
+    "beforeTriangles": 43953,
+    "sha256": "4f1ff0cc41869716b942653b3d00f8aca68f400b4872068146541fd7ea220f95",
+    "surfaceDetails": {
+      "ST | Removable louvered guard": "fasteners",
+      "ST | Sectioned enclosure": "louver",
+      "ST | Top steel cover": "fasteners"
+    },
+    "browserVerification": {
+      "id": "single-phase-transformer",
+      "bytes": 1143088,
+      "sha256": "4f1ff0cc41869716b942653b3d00f8aca68f400b4872068146541fd7ea220f95",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "immersee-transformer",
+    "lesson": "three-phase-transformer",
+    "category": "Electrical Machines",
+    "priorVersion": "PR19 published export",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/transformer/immersee-transformer.glb",
+    "metadata": "public/models/transformer/transformer-components.json",
+    "master": "01 - Electrical Machines/immersee-transformer/v001/immersee-transformer.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway"
+    ],
+    "beforeBytes": 2155312,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 2449512,
+    "triangles": 93167,
+    "beforeTriangles": 87551,
+    "sha256": "7f9fac27523a55134e66766e30389bd3ec31dfe352e71d3ce2243210a757aa06",
+    "surfaceDetails": {
+      "Cooling Radiators • Left Bank": "axial",
+      "Cooling Radiators • Right Bank": "axial",
+      "Core Clamps and Tie Rods": "fasteners",
+      "ImmersEE Identification Plate": "plate",
+      "Sectioned Tank Cover and Gasket": "fasteners",
+      "Tank Cover and Gasket": "fasteners"
+    },
+    "browserVerification": {
+      "id": "immersee-transformer",
+      "bytes": 2449512,
+      "sha256": "7f9fac27523a55134e66766e30389bd3ec31dfe352e71d3ce2243210a757aa06",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "introduction-to-power-systems",
+    "lesson": "introduction-to-power-systems",
+    "category": "Power Systems",
+    "priorVersion": "r02",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/simulation-labs/introduction-to-power-systems.glb",
+    "metadata": "public/simulation-labs/introduction-to-power-systems.json",
+    "master": "06 - Scientific Simulation Benches/introduction-to-power-systems/v001/introduction-to-power-systems.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Lesson scenario and shared playback clock"
+    ],
+    "beforeBytes": 1861472,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 2125556,
+    "triangles": 54167,
+    "beforeTriangles": 49351,
+    "sha256": "9ac7338555b205b1abac24d4a86c5481bf1eeb50662ed120ba4ef7bbb5ed1c89",
+    "surfaceDetails": {
+      "model_consumption_0": "louver",
+      "model_generation_0": "axial",
+      "mount_consumption": "connector",
+      "mount_distribution": "connector",
+      "mount_generation": "connector",
+      "mount_transmission": "connector",
+      "Worksurface": "extrusion"
+    },
+    "browserVerification": {
+      "id": "introduction-to-power-systems",
+      "bytes": 2125556,
+      "sha256": "9ac7338555b205b1abac24d4a86c5481bf1eeb50662ed120ba4ef7bbb5ed1c89",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "power-generation",
+    "lesson": "power-generation",
+    "category": "Power Systems",
+    "priorVersion": "r02",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/simulation-labs/power-generation.glb",
+    "metadata": "public/simulation-labs/power-generation.json",
+    "master": "06 - Scientific Simulation Benches/power-generation/v001/power-generation.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Lesson scenario and shared playback clock"
+    ],
+    "beforeBytes": 2040600,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 2271052,
+    "triangles": 59590,
+    "beforeTriangles": 55414,
+    "sha256": "2f394ed1961c718a824c8670f837d5a629b732c3eb5d1c3e43e760f4e6d40048",
+    "surfaceDetails": {
+      "model_converter_1": "flange",
+      "model_converter_2": "fasteners",
+      "model_converter_3": "flange",
+      "model_output_0": "louver",
+      "mount_converter": "connector",
+      "mount_output": "connector",
+      "Worksurface": "extrusion"
+    },
+    "browserVerification": {
+      "id": "power-generation",
+      "bytes": 2271052,
+      "sha256": "2f394ed1961c718a824c8670f837d5a629b732c3eb5d1c3e43e760f4e6d40048",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "electrical-transmission",
+    "lesson": "electrical-transmission",
+    "category": "Power Systems",
+    "priorVersion": "r02",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/simulation-labs/electrical-transmission.glb",
+    "metadata": "public/simulation-labs/electrical-transmission.json",
+    "master": "06 - Scientific Simulation Benches/electrical-transmission/v001/electrical-transmission.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Lesson scenario and shared playback clock"
+    ],
+    "beforeBytes": 1385732,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1537860,
+    "triangles": 37776,
+    "beforeTriangles": 35024,
+    "sha256": "31a8c3ad47492e0cbbab428731e1e03018d3e1395b471b5ecb25be7ac8bd3a7c",
+    "surfaceDetails": {
+      "model_receiving_0": "louver",
+      "mount_line": "connector",
+      "mount_receiving": "connector",
+      "mount_sending": "connector",
+      "Worksurface": "extrusion"
+    },
+    "browserVerification": {
+      "id": "electrical-transmission",
+      "bytes": 1537860,
+      "sha256": "31a8c3ad47492e0cbbab428731e1e03018d3e1395b471b5ecb25be7ac8bd3a7c",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "electrical-distribution",
+    "lesson": "electrical-distribution",
+    "category": "Power Systems",
+    "priorVersion": "r02",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/simulation-labs/electrical-distribution.glb",
+    "metadata": "public/simulation-labs/electrical-distribution.json",
+    "master": "06 - Scientific Simulation Benches/electrical-distribution/v001/electrical-distribution.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Lesson scenario and shared playback clock"
+    ],
+    "beforeBytes": 1377200,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1585216,
+    "triangles": 38344,
+    "beforeTriangles": 34400,
+    "sha256": "5f3960becb715b91afd8ff28d04144ea1dbd9344ca07a28b28472deac324ab49",
+    "surfaceDetails": {
+      "model_branch-1_0": "louver",
+      "model_branch-2_0": "louver",
+      "model_branch-3_0": "louver",
+      "mount_branch-1": "connector",
+      "mount_branch-2": "connector",
+      "mount_branch-3": "connector",
+      "mount_supply": "connector",
+      "Worksurface": "extrusion"
+    },
+    "browserVerification": {
+      "id": "electrical-distribution",
+      "bytes": 1585216,
+      "sha256": "5f3960becb715b91afd8ff28d04144ea1dbd9344ca07a28b28472deac324ab49",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "electrical-substation",
+    "lesson": "electrical-substations",
+    "category": "Power Systems",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/electrical-substation/electrical-substation.glb",
+    "metadata": "public/models/electrical-substation/electrical-substation-components.json",
+    "master": "02 - Power Systems/electrical-substation/v001/electrical-substation.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Conceptual transfer across the substation"
+    ],
+    "beforeBytes": 2010368,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 2060344,
+    "triangles": 76231,
+    "beforeTriangles": 75367,
+    "sha256": "eed98a7508e6e0eceef9b20d1af5f0d3c17e96098091bda24d3ede5779ba104e",
+    "surfaceDetails": {
+      "SS | Covered signal trench": "fasteners",
+      "SS | Isolation demonstration bay": "fasteners"
+    },
+    "browserVerification": {
+      "id": "electrical-substation",
+      "bytes": 2060344,
+      "sha256": "eed98a7508e6e0eceef9b20d1af5f0d3c17e96098091bda24d3ede5779ba104e",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "current-transformer",
+    "lesson": "electrical-substations",
+    "category": "Power Systems",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/current-transformer/current-transformer.glb",
+    "metadata": "public/models/current-transformer/current-transformer-components.json",
+    "master": "02 - Power Systems/current-transformer/v001/current-transformer.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Primary current and sensed signal"
+    ],
+    "beforeBytes": 916320,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 990552,
+    "triangles": 37784,
+    "beforeTriangles": 36472,
+    "sha256": "8f65eec4144294697f0427e63067722f49bb4e575d48fa2b1b9322c1d76f3e84",
+    "surfaceDetails": {
+      "CT | Cast mounting pedestal": "fasteners",
+      "CT | Secondary terminal enclosure": "gland"
+    },
+    "browserVerification": {
+      "id": "current-transformer",
+      "bytes": 990552,
+      "sha256": "8f65eec4144294697f0427e63067722f49bb4e575d48fa2b1b9322c1d76f3e84",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "voltage-transformer",
+    "lesson": "electrical-substations",
+    "category": "Power Systems",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/voltage-transformer/voltage-transformer.glb",
+    "metadata": "public/models/voltage-transformer/voltage-transformer-components.json",
+    "master": "02 - Power Systems/voltage-transformer/v001/voltage-transformer.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Voltage sensing stages"
+    ],
+    "beforeBytes": 915444,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1035300,
+    "triangles": 38439,
+    "beforeTriangles": 36263,
+    "sha256": "86a5c32bf29c9079d294dc4afd2572f26775aeeaf8cfd57884b933fabf31fe12",
+    "surfaceDetails": {
+      "VT | Bolted tank cover": "fasteners",
+      "VT | Core clamps and insulation blocks": "fasteners",
+      "VT | Secondary signal enclosure": "gland",
+      "VT | Sectioned tank cover": "fasteners"
+    },
+    "browserVerification": {
+      "id": "voltage-transformer",
+      "bytes": 1035300,
+      "sha256": "86a5c32bf29c9079d294dc4afd2572f26775aeeaf8cfd57884b933fabf31fe12",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "disconnect-switch",
+    "lesson": "electrical-substations",
+    "category": "Power Systems",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/disconnect-switch/disconnect-switch.glb",
+    "metadata": "public/models/disconnect-switch/disconnect-switch-components.json",
+    "master": "02 - Power Systems/disconnect-switch/v001/disconnect-switch.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Connection and visible isolation gap"
+    ],
+    "beforeBytes": 795604,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 975928,
+    "triangles": 31228,
+    "beforeTriangles": 27732,
+    "sha256": "06d0d2fd7e3e1c7829708b64dde36afca833fbdcc4f4619149f52ce6fad0e51e",
+    "surfaceDetails": {
+      "DS | Column drive shafts": "journal",
+      "DS | Drive case section": "louver",
+      "DS | Drive linkage cover": "louver",
+      "DS | Galvanized channel support frame": "fasteners",
+      "DS | Sectioned channel frame": "fasteners"
+    },
+    "browserVerification": {
+      "id": "disconnect-switch",
+      "bytes": 975928,
+      "sha256": "06d0d2fd7e3e1c7829708b64dde36afca833fbdcc4f4619149f52ce6fad0e51e",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "transmission-tower",
+    "lesson": "transmission-towers-and-insulators",
+    "category": "Power Systems",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/transmission-tower/transmission-tower.glb",
+    "metadata": "public/models/transmission-tower/transmission-tower-components.json",
+    "master": "02 - Power Systems/transmission-tower/v001/transmission-tower.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Qualitative field trace"
+    ],
+    "beforeBytes": 1786488,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1819916,
+    "triangles": 65196,
+    "beforeTriangles": 64620,
+    "sha256": "eb682ba41921e07bfbbad9b19504ba187bd2f5a1dfc7df169662b68de9b3a675",
+    "surfaceDetails": {
+      "TT | Concrete pedestal foundations": "anchors"
+    },
+    "browserVerification": {
+      "id": "transmission-tower",
+      "bytes": 1819916,
+      "sha256": "eb682ba41921e07bfbbad9b19504ba187bd2f5a1dfc7df169662b68de9b3a675",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "distribution-transformer",
+    "lesson": "distribution-transformers",
+    "category": "Power Systems",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/distribution-transformer/distribution-transformer.glb",
+    "metadata": "public/models/distribution-transformer/distribution-transformer-components.json",
+    "master": "02 - Power Systems/distribution-transformer/v001/distribution-transformer.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Conceptual energy transfer"
+    ],
+    "beforeBytes": 1411620,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1470824,
+    "triangles": 56869,
+    "beforeTriangles": 55845,
+    "sha256": "681ea41fbf613bd5b5a90127c210b3cff58d3fd227933fe4c8db67571cbc5206",
+    "surfaceDetails": {
+      "DT | Cover pressure relief": "flange",
+      "DT | Rear utility mounting brackets": "fasteners",
+      "DT | Sectioned tank cover": "fasteners"
+    },
+    "browserVerification": {
+      "id": "distribution-transformer",
+      "bytes": 1470824,
+      "sha256": "681ea41fbf613bd5b5a90127c210b3cff58d3fd227933fe4c8db67571cbc5206",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "introduction-to-power-quality",
+    "lesson": "introduction-to-power-quality",
+    "category": "Power Systems",
+    "priorVersion": "r03",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/simulation-labs/introduction-to-power-quality.glb",
+    "metadata": "public/simulation-labs/introduction-to-power-quality.json",
+    "master": "06 - Scientific Simulation Benches/introduction-to-power-quality/v001/introduction-to-power-quality.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Lesson scenario and shared playback clock"
+    ],
+    "beforeBytes": 784004,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 976936,
+    "triangles": 23742,
+    "beforeTriangles": 20154,
+    "sha256": "c4d2c6e98f9de421b3ada885ecaeadbc99f694e70b7c965c651426354289239b",
+    "surfaceDetails": {
+      "model_instrument_0": "louver",
+      "model_source_0": "louver",
+      "mount_instrument": "connector",
+      "mount_source": "connector",
+      "Worksurface": "extrusion"
+    },
+    "browserVerification": {
+      "id": "introduction-to-power-quality",
+      "bytes": 976936,
+      "sha256": "c4d2c6e98f9de421b3ada885ecaeadbc99f694e70b7c965c651426354289239b",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "fundamentals-of-electrical-protection",
+    "lesson": "fundamentals-of-electrical-protection",
+    "category": "Electrical Protection",
+    "priorVersion": "r02",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/simulation-labs/fundamentals-of-electrical-protection.glb",
+    "metadata": "public/simulation-labs/fundamentals-of-electrical-protection.json",
+    "master": "06 - Scientific Simulation Benches/fundamentals-of-electrical-protection/v001/fundamentals-of-electrical-protection.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Lesson scenario and shared playback clock"
+    ],
+    "beforeBytes": 1211064,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1405244,
+    "triangles": 46570,
+    "beforeTriangles": 42854,
+    "sha256": "46ad78b7e6540d8617aaaee9de32c9232b6fe6e28568915e9120c34b671edd24",
+    "surfaceDetails": {
+      "model_first_0": "fasteners",
+      "model_second_0": "fasteners",
+      "model_supply_0": "fasteners",
+      "mount_first": "connector",
+      "mount_second": "connector",
+      "mount_supply": "connector",
+      "Worksurface": "extrusion"
+    },
+    "browserVerification": {
+      "id": "fundamentals-of-electrical-protection",
+      "bytes": 1405244,
+      "sha256": "46ad78b7e6540d8617aaaee9de32c9232b6fe6e28568915e9120c34b671edd24",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "circuit-breaker",
+    "lesson": "circuit-breakers",
+    "category": "Electrical Protection",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/circuit-breaker/circuit-breaker.glb",
+    "metadata": "public/models/circuit-breaker/circuit-breaker-components.json",
+    "master": "03 - Electrical Protection/circuit-breaker/v001/circuit-breaker.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Contact separation and continuity"
+    ],
+    "beforeBytes": 654444,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 774624,
+    "triangles": 26924,
+    "beforeTriangles": 24678,
+    "sha256": "8a0d64373b8037ce42ba7a7da89ab5e5eb77fd895393ab702639128d9294dec2",
+    "surfaceDetails": {
+      "CB | Line-side terminals": "terminal",
+      "CB | Load-side terminals": "terminal",
+      "CB | Removable molded cover": "fasteners",
+      "CB | Status rocker and bezel": "grip"
+    },
+    "browserVerification": {
+      "id": "circuit-breaker",
+      "bytes": 774624,
+      "sha256": "8a0d64373b8037ce42ba7a7da89ab5e5eb77fd895393ab702639128d9294dec2",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "fuse",
+    "lesson": "fuses",
+    "category": "Electrical Protection",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/fuse/fuse.glb",
+    "metadata": "public/models/fuse/fuse-components.json",
+    "master": "03 - Electrical Protection/fuse/v001/fuse.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Element continuity"
+    ],
+    "beforeBytes": 484052,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 517412,
+    "triangles": 21819,
+    "beforeTriangles": 21243,
+    "sha256": "fff0cd3a1d7200d3a988bde3f2fce94f73d3500c6d92a7d1023675e280f7da3c",
+    "surfaceDetails": {
+      "FU | Educational display cradle": "fasteners"
+    },
+    "browserVerification": {
+      "id": "fuse",
+      "bytes": 517412,
+      "sha256": "fff0cd3a1d7200d3a988bde3f2fce94f73d3500c6d92a7d1023675e280f7da3c",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "protective-relay",
+    "lesson": "protective-relays",
+    "category": "Electrical Protection",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/protective-relay/protective-relay.glb",
+    "metadata": "public/models/protective-relay/protective-relay-components.json",
+    "master": "03 - Electrical Protection/protective-relay/v001/protective-relay.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Observer-to-response signal"
+    ],
+    "beforeBytes": 896476,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1014952,
+    "triangles": 35763,
+    "beforeTriangles": 33611,
+    "sha256": "ebc9ff9dd5f94fbdc8e6bcac251882c2beec0aec2e42c685a7fff5e9778cfb08",
+    "surfaceDetails": {
+      "PR | Folded metal enclosure": "louver",
+      "PR | Front fascia and identification": "plate",
+      "PR | Internal signal backplane": "fasteners",
+      "PR | Observation terminal bank": "terminal"
+    },
+    "browserVerification": {
+      "id": "protective-relay",
+      "bytes": 1014952,
+      "sha256": "ebc9ff9dd5f94fbdc8e6bcac251882c2beec0aec2e42c685a7fff5e9778cfb08",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "surge-protection-device",
+    "lesson": "surge-protection-devices",
+    "category": "Electrical Protection",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/surge-protection-device/surge-protection-device.glb",
+    "metadata": "public/models/surge-protection-device/surge-protection-device-components.json",
+    "master": "03 - Electrical Protection/surge-protection-device/v001/surge-protection-device.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Conceptual transient shunt path"
+    ],
+    "beforeBytes": 846444,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 918416,
+    "triangles": 34575,
+    "beforeTriangles": 33263,
+    "sha256": "d82f33ca26e93d634abb82932efe946132352217fcff814336ae5b218409da69",
+    "surfaceDetails": {
+      "SA | Base flange and reference lug": "anchors",
+      "SA | Identification plate": "plate",
+      "SA | Line terminal and retaining cap": "terminal"
+    },
+    "browserVerification": {
+      "id": "surge-protection-device",
+      "bytes": 918416,
+      "sha256": "d82f33ca26e93d634abb82932efe946132352217fcff814336ae5b218409da69",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "grounding-and-bonding-concepts",
+    "lesson": "grounding-and-bonding-concepts",
+    "category": "Electrical Protection",
+    "priorVersion": "r02",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/simulation-labs/grounding-and-bonding-concepts.glb",
+    "metadata": "public/simulation-labs/grounding-and-bonding-concepts.json",
+    "master": "06 - Scientific Simulation Benches/grounding-and-bonding-concepts/v001/grounding-and-bonding-concepts.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Lesson scenario and shared playback clock"
+    ],
+    "beforeBytes": 614632,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 840732,
+    "triangles": 17790,
+    "beforeTriangles": 13594,
+    "sha256": "8a27648e27ea47f82fc1b40ff22eb2e042d8c391852103ef997039e814e8903a",
+    "surfaceDetails": {
+      "model_case-a_0": "gland",
+      "model_case-b_0": "gland",
+      "model_reference_0": "terminal",
+      "mount_case-a": "connector",
+      "mount_case-b": "connector",
+      "mount_reference": "connector",
+      "Worksurface": "extrusion"
+    },
+    "browserVerification": {
+      "id": "grounding-and-bonding-concepts",
+      "bytes": 840732,
+      "sha256": "8a27648e27ea47f82fc1b40ff22eb2e042d8c391852103ef997039e814e8903a",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "overcurrent-and-fault-concepts",
+    "lesson": "overcurrent-and-fault-concepts",
+    "category": "Electrical Protection",
+    "priorVersion": "r02",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/simulation-labs/overcurrent-and-fault-concepts.glb",
+    "metadata": "public/simulation-labs/overcurrent-and-fault-concepts.json",
+    "master": "06 - Scientific Simulation Benches/overcurrent-and-fault-concepts/v001/overcurrent-and-fault-concepts.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Lesson scenario and shared playback clock"
+    ],
+    "beforeBytes": 1026180,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1209268,
+    "triangles": 28767,
+    "beforeTriangles": 25447,
+    "sha256": "8ae39f0cfcbd062506118f7a0af8a62be712253a17cb6c3b8433c7e107c1d601",
+    "surfaceDetails": {
+      "model_fault_0": "gland",
+      "model_load_0": "louver",
+      "mount_fault": "connector",
+      "mount_load": "connector",
+      "mount_source": "connector",
+      "Worksurface": "extrusion"
+    },
+    "browserVerification": {
+      "id": "overcurrent-and-fault-concepts",
+      "bytes": 1209268,
+      "sha256": "8ae39f0cfcbd062506118f7a0af8a62be712253a17cb6c3b8433c7e107c1d601",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "protection-coordination-fundamentals",
+    "lesson": "protection-coordination-fundamentals",
+    "category": "Electrical Protection",
+    "priorVersion": "r02",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/simulation-labs/protection-coordination-fundamentals.glb",
+    "metadata": "public/simulation-labs/protection-coordination-fundamentals.json",
+    "master": "06 - Scientific Simulation Benches/protection-coordination-fundamentals/v001/protection-coordination-fundamentals.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Lesson scenario and shared playback clock"
+    ],
+    "beforeBytes": 1169600,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1370136,
+    "triangles": 39312,
+    "beforeTriangles": 35576,
+    "sha256": "4f7b762bd4febeebe38ba07d6ced57f3877deb8e8468415ab09f5ba74b9b8c67",
+    "surfaceDetails": {
+      "model_affected_0": "fasteners",
+      "model_shared_0": "fasteners",
+      "model_unaffected_0": "louver",
+      "mount_affected": "connector",
+      "mount_shared": "connector",
+      "mount_unaffected": "connector",
+      "Worksurface": "extrusion"
+    },
+    "browserVerification": {
+      "id": "protection-coordination-fundamentals",
+      "bytes": 1370136,
+      "sha256": "4f7b762bd4febeebe38ba07d6ced57f3877deb8e8468415ab09f5ba74b9b8c67",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "electrical-measurement-fundamentals",
+    "lesson": "electrical-measurement-fundamentals",
+    "category": "Instrumentation and Measurement",
+    "priorVersion": "r03",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/simulation-labs/electrical-measurement-fundamentals.glb",
+    "metadata": "public/simulation-labs/electrical-measurement-fundamentals.json",
+    "master": "06 - Scientific Simulation Benches/electrical-measurement-fundamentals/v001/electrical-measurement-fundamentals.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Lesson scenario and shared playback clock"
+    ],
+    "beforeBytes": 1542516,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1754884,
+    "triangles": 49723,
+    "beforeTriangles": 45627,
+    "sha256": "f280c1d2fb81c2cef39e89ca5b5ed7381f1c8b4e2f2eeb209a9ed80dde9888a9",
+    "surfaceDetails": {
+      "model_meter_0": "plate",
+      "model_meter_1": "plate",
+      "model_meter_2": "plate",
+      "model_sample_0": "louver",
+      "Worksurface": "extrusion"
+    },
+    "browserVerification": {
+      "id": "electrical-measurement-fundamentals",
+      "bytes": 1754884,
+      "sha256": "f280c1d2fb81c2cef39e89ca5b5ed7381f1c8b4e2f2eeb209a9ed80dde9888a9",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "voltmeter",
+    "lesson": "voltmeter",
+    "category": "Instrumentation and Measurement",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/voltmeter/voltmeter.glb",
+    "metadata": "public/models/voltmeter/voltmeter-components.json",
+    "master": "04 - Instrumentation and Measurement/voltmeter/v001/voltmeter.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Synthetic potential-difference signal"
+    ],
+    "beforeBytes": 687284,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 862672,
+    "triangles": 28074,
+    "beforeTriangles": 24712,
+    "sha256": "445cb64f6f55a34c8ee3b85001a35bc360db4de00f22e720cdb2edd895248fbd",
+    "surfaceDetails": {
+      "VM | Beveled front bezel": "plate",
+      "VM | Painted panel-meter chassis": "louver",
+      "VM | Sectioned chassis": "louver",
+      "VM | Synthetic measurement board": "pcb",
+      "VM | Vented top cover": "fasteners"
+    },
+    "browserVerification": {
+      "id": "voltmeter",
+      "bytes": 862672,
+      "sha256": "445cb64f6f55a34c8ee3b85001a35bc360db4de00f22e720cdb2edd895248fbd",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "ammeter",
+    "lesson": "ammeter",
+    "category": "Instrumentation and Measurement",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/ammeter/ammeter.glb",
+    "metadata": "public/models/ammeter/ammeter-components.json",
+    "master": "04 - Instrumentation and Measurement/ammeter/v001/ammeter.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Synthetic current sensing path"
+    ],
+    "beforeBytes": 408012,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 526088,
+    "triangles": 16487,
+    "beforeTriangles": 14317,
+    "sha256": "0c363a50c56b6009f184ec557e9760878a42539059de47f7a1ea0c9490950319",
+    "surfaceDetails": {
+      "AM | Current-sample processing board": "pcb",
+      "AM | Graphite meter housing": "louver",
+      "AM | Round faceplate and scale trim": "plate",
+      "AM | Sectioned current meter housing": "louver",
+      "AM | Ventilated cap": "fasteners"
+    },
+    "browserVerification": {
+      "id": "ammeter",
+      "bytes": 526088,
+      "sha256": "0c363a50c56b6009f184ec557e9760878a42539059de47f7a1ea0c9490950319",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "ohmmeter",
+    "lesson": "ohmmeter",
+    "category": "Instrumentation and Measurement",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/ohmmeter/ohmmeter.glb",
+    "metadata": "public/models/ohmmeter/ohmmeter-components.json",
+    "master": "04 - Instrumentation and Measurement/ohmmeter/v001/ohmmeter.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Synthetic resistance comparison"
+    ],
+    "beforeBytes": 863280,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1061528,
+    "triangles": 35345,
+    "beforeTriangles": 31497,
+    "sha256": "356b4c9ba60e25299073ef7456bbda1af23873106bc8b77e634da971f5ac27a0",
+    "surfaceDetails": {
+      "OM | Deep violet bench housing": "louver",
+      "OM | Indexed control wheel": "grip",
+      "OM | Resistance measurement board": "pcb",
+      "OM | Sectioned resistance meter chassis": "louver",
+      "OM | Shaped faceplate": "plate",
+      "OM | Vented top shroud": "fasteners"
+    },
+    "browserVerification": {
+      "id": "ohmmeter",
+      "bytes": 1061528,
+      "sha256": "356b4c9ba60e25299073ef7456bbda1af23873106bc8b77e634da971f5ac27a0",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "digital-multimeter",
+    "lesson": "digital-multimeter",
+    "category": "Instrumentation and Measurement",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/digital-multimeter/digital-multimeter.glb",
+    "metadata": "public/models/digital-multimeter/digital-multimeter-components.json",
+    "master": "04 - Instrumentation and Measurement/digital-multimeter/v001/digital-multimeter.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Shared multimeter display path"
+    ],
+    "beforeBytes": 559072,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 658488,
+    "triangles": 21359,
+    "beforeTriangles": 19567,
+    "sha256": "537ebc792e9d19f69a49ed007dd5498bfaa98ddda8312689a4f5f67ddb1fa1ab",
+    "surfaceDetails": {
+      "DM | Control face and mode markings": "plate",
+      "DM | Molded rear enclosure": "fasteners",
+      "DM | Rotary mode selector": "grip",
+      "DM | Sectioned rear enclosure": "fasteners",
+      "DM | Shared measurement board": "pcb"
+    },
+    "browserVerification": {
+      "id": "digital-multimeter",
+      "bytes": 658488,
+      "sha256": "537ebc792e9d19f69a49ed007dd5498bfaa98ddda8312689a4f5f67ddb1fa1ab",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "oscilloscope",
+    "lesson": "oscilloscope",
+    "category": "Instrumentation and Measurement",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/oscilloscope/oscilloscope.glb",
+    "metadata": "public/models/oscilloscope/oscilloscope-components.json",
+    "master": "04 - Instrumentation and Measurement/oscilloscope/v001/oscilloscope.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Sample acquisition and timebase"
+    ],
+    "beforeBytes": 1298368,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1502884,
+    "triangles": 53238,
+    "beforeTriangles": 49300,
+    "sha256": "690943ff067e736ceec2198676285bea0538bd3bc012fe39e5a7663f3fe461fe",
+    "surfaceDetails": {
+      "OSCP | Cast bench enclosure": "louver",
+      "OSCP | Oscilloscope acquisition board": "pcb",
+      "OSCP | Rear ventilation grille": "fasteners",
+      "OSCP | Recessed instrument face": "plate",
+      "OSCP | Sectioned scope enclosure": "louver",
+      "OSCP | Twin-vent top panel": "fasteners"
+    },
+    "browserVerification": {
+      "id": "oscilloscope",
+      "bytes": 1502884,
+      "sha256": "690943ff067e736ceec2198676285bea0538bd3bc012fe39e5a7663f3fe461fe",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "wattmeter",
+    "lesson": "wattmeter",
+    "category": "Instrumentation and Measurement",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/wattmeter/wattmeter.glb",
+    "metadata": "public/models/wattmeter/wattmeter-components.json",
+    "master": "04 - Instrumentation and Measurement/wattmeter/v001/wattmeter.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Synthetic real-power stages"
+    ],
+    "beforeBytes": 688608,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 893056,
+    "triangles": 29192,
+    "beforeTriangles": 25254,
+    "sha256": "4867fa20b65dd5d587443ec5120db893a9f3559d286e9693875ebb50a72f1d20",
+    "surfaceDetails": {
+      "WMTR | Combined-signal backplane": "pcb",
+      "WMTR | Powder-coated wattmeter chassis": "louver",
+      "WMTR | Rear ventilation guard": "fasteners",
+      "WMTR | Reinforced instrument fascia": "plate",
+      "WMTR | Reinforced top cover": "fasteners",
+      "WMTR | Sectioned wattmeter chassis": "louver"
+    },
+    "browserVerification": {
+      "id": "wattmeter",
+      "bytes": 893056,
+      "sha256": "4867fa20b65dd5d587443ec5120db893a9f3559d286e9693875ebb50a72f1d20",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "measurement-accuracy-and-uncertainty",
+    "lesson": "measurement-accuracy-and-uncertainty",
+    "category": "Instrumentation and Measurement",
+    "priorVersion": "r03",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/simulation-labs/measurement-accuracy-and-uncertainty.glb",
+    "metadata": "public/simulation-labs/measurement-accuracy-and-uncertainty.json",
+    "master": "06 - Scientific Simulation Benches/measurement-accuracy-and-uncertainty/v001/measurement-accuracy-and-uncertainty.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Lesson scenario and shared playback clock"
+    ],
+    "beforeBytes": 742116,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 872784,
+    "triangles": 22200,
+    "beforeTriangles": 19832,
+    "sha256": "66c52bb5b190684f4a4692434a0019d69519355b479c4e75f93ef30c5bf9a3ff",
+    "surfaceDetails": {
+      "model_standard_0": "louver",
+      "Worksurface": "extrusion"
+    },
+    "browserVerification": {
+      "id": "measurement-accuracy-and-uncertainty",
+      "bytes": 872784,
+      "sha256": "66c52bb5b190684f4a4692434a0019d69519355b479c4e75f93ef30c5bf9a3ff",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "solar-photovoltaic-systems",
+    "lesson": "solar-photovoltaic-systems",
+    "category": "Renewable Energy",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/solar-photovoltaic-systems/solar-photovoltaic-systems.glb",
+    "metadata": "public/models/solar-photovoltaic-systems/solar-photovoltaic-systems-components.json",
+    "master": "05 - Renewable Energy/solar-photovoltaic-systems/v001/solar-photovoltaic-systems.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Incident light to the cell array"
+    ],
+    "beforeBytes": 917320,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 950824,
+    "triangles": 34976,
+    "beforeTriangles": 34400,
+    "sha256": "0099b3070f43567b883a6083eec255b88d54e9c59607a89d27a9cddf422cc7e8",
+    "surfaceDetails": {
+      "PV | Display support and crossrails": "fasteners"
+    },
+    "browserVerification": {
+      "id": "solar-photovoltaic-systems",
+      "bytes": 950824,
+      "sha256": "0099b3070f43567b883a6083eec255b88d54e9c59607a89d27a9cddf422cc7e8",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "solar-cell-operating-principles",
+    "lesson": "solar-cell-operating-principles",
+    "category": "Renewable Energy",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/solar-cell-operating-principles/solar-cell-operating-principles.glb",
+    "metadata": "public/models/solar-cell-operating-principles/solar-cell-operating-principles-components.json",
+    "master": "05 - Renewable Energy/solar-cell-operating-principles/v001/solar-cell-operating-principles.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Photon absorption and carrier separation"
+    ],
+    "beforeBytes": 302460,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 310728,
+    "triangles": 10723,
+    "beforeTriangles": 10569,
+    "sha256": "c0bf512cef375f77a1a945286297b7b3ed43f2f477029194addf3bddda0d5600",
+    "surfaceDetails": {
+      "SC | Rear metal contact": "bus"
+    },
+    "browserVerification": {
+      "id": "solar-cell-operating-principles",
+      "bytes": 310728,
+      "sha256": "c0bf512cef375f77a1a945286297b7b3ed43f2f477029194addf3bddda0d5600",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "wind-energy-systems",
+    "lesson": "wind-energy-systems",
+    "category": "Renewable Energy",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/wind-energy-systems/wind-energy-systems.glb",
+    "metadata": "public/models/wind-energy-systems/wind-energy-systems-components.json",
+    "master": "05 - Renewable Energy/wind-energy-systems/v001/wind-energy-systems.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Rotor rotation and electrical output"
+    ],
+    "beforeBytes": 628420,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 778992,
+    "triangles": 23910,
+    "beforeTriangles": 21134,
+    "sha256": "7e2fbf492fa06b08e4df9af1a521044b1409dd4468b1217a9ec87a2ea1c612db",
+    "surfaceDetails": {
+      "WT | Aerodynamic nacelle enclosure": "louver",
+      "WT | Gearbox casing and saddle": "fasteners",
+      "WT | Main low-speed shaft": "journal",
+      "WT | Sectioned nacelle enclosure": "louver",
+      "WT | Tower access panel and steps": "plate"
+    },
+    "browserVerification": {
+      "id": "wind-energy-systems",
+      "bytes": 778992,
+      "sha256": "7e2fbf492fa06b08e4df9af1a521044b1409dd4468b1217a9ec87a2ea1c612db",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "hydroelectric-energy",
+    "lesson": "hydroelectric-energy",
+    "category": "Renewable Energy",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/hydroelectric-energy/hydroelectric-energy.glb",
+    "metadata": "public/models/hydroelectric-energy/hydroelectric-energy-components.json",
+    "master": "05 - Renewable Energy/hydroelectric-energy/v001/hydroelectric-energy.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Water flow and turbine rotation"
+    ],
+    "beforeBytes": 895420,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1089316,
+    "triangles": 35381,
+    "beforeTriangles": 31853,
+    "sha256": "216c3f6ea4ec5b7bce9f9fa1498771c9ebdf9b9682875551933628a4efb71ac6",
+    "surfaceDetails": {
+      "HY | Coupled turbine-generator shaft": "journal",
+      "HY | Finned generator enclosure": "louver",
+      "HY | Sectioned generator enclosure": "louver",
+      "HY | Sectioned inlet conduit": "flange",
+      "HY | Shaft support bearings": "axial",
+      "HY | Teaching skid and support saddles": "fasteners",
+      "HY | Water inlet conduit": "flange"
+    },
+    "browserVerification": {
+      "id": "hydroelectric-energy",
+      "bytes": 1089316,
+      "sha256": "216c3f6ea4ec5b7bce9f9fa1498771c9ebdf9b9682875551933628a4efb71ac6",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "geothermal-energy",
+    "lesson": "geothermal-energy",
+    "category": "Renewable Energy",
+    "priorVersion": "r02",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/simulation-labs/geothermal-energy.glb",
+    "metadata": "public/simulation-labs/geothermal-energy.json",
+    "master": "06 - Scientific Simulation Benches/geothermal-energy/v001/geothermal-energy.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Lesson scenario and shared playback clock"
+    ],
+    "beforeBytes": 455932,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 649392,
+    "triangles": 13807,
+    "beforeTriangles": 10307,
+    "sha256": "77e450b7a7787964b19bc63f6c4722fcc7bd9be86f88ae0cefd671b2df4949e8",
+    "surfaceDetails": {
+      "model_output_0": "flange",
+      "model_source_0": "flange",
+      "model_transfer_0": "flange",
+      "mount_output": "connector",
+      "mount_source": "connector",
+      "mount_transfer": "connector",
+      "Worksurface": "extrusion"
+    },
+    "browserVerification": {
+      "id": "geothermal-energy",
+      "bytes": 649392,
+      "sha256": "77e450b7a7787964b19bc63f6c4722fcc7bd9be86f88ae0cefd671b2df4949e8",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "battery-energy-storage-concepts",
+    "lesson": "battery-energy-storage-concepts",
+    "category": "Renewable Energy",
+    "priorVersion": "1.0.0",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/models/battery-energy-storage-concepts/battery-energy-storage-concepts.glb",
+    "metadata": "public/models/battery-energy-storage-concepts/battery-energy-storage-concepts-components.json",
+    "master": "05 - Renewable Energy/battery-energy-storage-concepts/v001/battery-energy-storage-concepts.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Assembled to Exploded",
+      "Cutaway",
+      "Inward and outward energy accounting"
+    ],
+    "beforeBytes": 703524,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 853160,
+    "triangles": 27916,
+    "beforeTriangles": 25036,
+    "sha256": "964a9a619c562ab76b65dab08131347d1a6424f859686f2b6c8fb34be86c3de6",
+    "surfaceDetails": {
+      "BS | Bolted canopy cover": "fasteners",
+      "BS | Cabinet base and support feet": "fasteners",
+      "BS | Lower storage module": "fasteners",
+      "BS | Two front service doors": "plate",
+      "BS | Upper storage module": "fasteners"
+    },
+    "browserVerification": {
+      "id": "battery-energy-storage-concepts",
+      "bytes": 853160,
+      "sha256": "964a9a619c562ab76b65dab08131347d1a6424f859686f2b6c8fb34be86c3de6",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "renewable-energy-conversion",
+    "lesson": "renewable-energy-conversion",
+    "category": "Renewable Energy",
+    "priorVersion": "r03",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/simulation-labs/renewable-energy-conversion.glb",
+    "metadata": "public/simulation-labs/renewable-energy-conversion.json",
+    "master": "06 - Scientific Simulation Benches/renewable-energy-conversion/v001/renewable-energy-conversion.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Lesson scenario and shared playback clock"
+    ],
+    "beforeBytes": 1635376,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1818012,
+    "triangles": 48279,
+    "beforeTriangles": 44967,
+    "sha256": "9c0b7bf13ad9d51392ca4d5892cef7474da2c428dfa9ea85e163ee7830782b33",
+    "surfaceDetails": {
+      "model_output_0": "louver",
+      "model_output_2": "flange",
+      "model_source_0": "fasteners",
+      "model_source_2": "flange",
+      "mount_output": "connector",
+      "mount_source": "connector",
+      "Worksurface": "extrusion"
+    },
+    "browserVerification": {
+      "id": "renewable-energy-conversion",
+      "bytes": 1818012,
+      "sha256": "9c0b7bf13ad9d51392ca4d5892cef7474da2c428dfa9ea85e163ee7830782b33",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  },
+  {
+    "id": "introduction-to-inverters",
+    "lesson": "introduction-to-inverters",
+    "category": "Renewable Energy",
+    "priorVersion": "r03",
+    "version": "7.4.1-r1",
+    "state": "COMPLETED",
+    "glb": "public/simulation-labs/introduction-to-inverters.glb",
+    "metadata": "public/simulation-labs/introduction-to-inverters.json",
+    "master": "06 - Scientific Simulation Benches/introduction-to-inverters/v001/introduction-to-inverters.blend",
+    "next": "Review the Phase 7.4.1 pull request",
+    "animation": [
+      "Lesson scenario and shared playback clock"
+    ],
+    "beforeBytes": 1365248,
+    "verification": "Blender re-import, native archive integrity, published GLB hash, lesson controls and both viewport captures passed.",
+    "latestCheckpoint": "COMPLETED",
+    "issues": [],
+    "bytes": 1603524,
+    "triangles": 40173,
+    "beforeTriangles": 35821,
+    "sha256": "d338d3b34f7a7e61365a1e2b5ee3df9174f10b6c708d7d7a64452a462c31ca3c",
+    "surfaceDetails": {
+      "model_dc_0": "fasteners",
+      "model_inverter_0": "gland",
+      "model_monitor_0": "louver",
+      "mount_dc": "connector",
+      "mount_inverter": "connector",
+      "mount_monitor": "connector",
+      "Worksurface": "extrusion"
+    },
+    "browserVerification": {
+      "id": "introduction-to-inverters",
+      "bytes": 1603524,
+      "sha256": "d338d3b34f7a7e61365a1e2b5ee3df9174f10b6c708d7d7a64452a462c31ca3c",
+      "blenderReimport": true,
+      "componentsAndControls": "passed",
+      "viewport": 1280,
+      "pageErrors": []
+    }
+  }
+]
