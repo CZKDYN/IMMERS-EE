@@ -30,7 +30,7 @@ try {
       await bench.scrollIntoViewIfNeeded()
       await bench.locator('[data-status="ready"]').waitFor({timeout:45000})
       const readyMs=Date.now()-start
-      const assetBytes=await page.evaluate(()=>performance.getEntriesByType('resource').find(e=>new URL(e.name).pathname.endsWith('.glb'))?.decodedBodySize)
+      const assetBytes=await page.evaluate(()=>performance.getEntriesByType('resource').find(e=>new URL(e.name).pathname.endsWith('.glb'))?.encodedBodySize)
       assert.ok(assetBytes>10000)
       const canvas=bench.locator('canvas')
       assert.ok(await canvas.evaluate(el=>el.width>0 && el.height>0))
@@ -98,7 +98,7 @@ try {
       await poster.evaluate(el=>el.decode())
       assert.equal(await canvas.count(),0)
       assert.ok(await page.locator('.system-study-readout dd').count()>1)
-      results.push({id:lab.id,width,decodedGlbBytes:assetBytes,idleDrawsDuring180Ms:idleDraws,navigationToEquipmentMs:readyMs,twoFrameWaitMs:frameWaitMs})
+      results.push({id:lab.id,width,modelResponseBytes:assetBytes,idleDrawsDuring180Ms:idleDraws,navigationToEquipmentMs:readyMs,twoFrameWaitMs:frameWaitMs})
       console.log('Verified',width,lab.id)
       if(process.env.BENCH_RESULT)await writeFile(process.env.BENCH_RESULT,JSON.stringify(results,null,2))
     }

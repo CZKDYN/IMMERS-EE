@@ -3,6 +3,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { mountInstrumentScreen } from '../courses/instrumentScreen'
+import { fetchModel } from '../modelTransfer'
 import { qualityTrace, inverterTrace } from './readings'
 import { pathState, stationState, type Layout, type Metric } from './labState'
 
@@ -39,24 +40,21 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
     const lamp = new THREE.DirectionalLight(0xfff4e7,intensity)
     lamp.position.set(x,y,z); scene.add(lamp)
   }
-  // A small static environment map supplies broad reflections on curved metal.
-  const room = new RoomEnvironment()
-  const generator = new THREE.PMREMGenerator(renderer)
-  const reflection = generator.fromScene(room, 0.09, 0.1, 100, { size: host.clientWidth < 600 ? 32 : 64 })
-  scene.environment = reflection.texture
-  scene.environmentIntensity = 0.7
-  room.dispose()
-  generator.dispose()
+  let reflection: THREE.WebGLRenderTarget | undefined
   const camera = new THREE.OrthographicCamera(-4,4,3,-3,.05,100)
   const controls = new OrbitControls(camera,canvas)
   controls.maxPolarAngle = Math.PI * .476
   controls.minZoom=.55; controls.maxZoom=4; controls.enableDamping=false
   let disposed=false, frame=0, visible=false, model: THREE.Group | undefined
   let state: {values: number[]; metrics: readonly Metric[]; selected: number; time: number} | undefined
+  let pendingState = false
+  let labelsDirty = true
   const screenPoint = new THREE.Vector3()
   const pointer = new THREE.Vector2()
   const ray = new THREE.Raycaster()
   const pickables: THREE.Object3D[] = []
+  const variants: (THREE.Object3D | undefined)[][] = []
+  const rotors: (THREE.Object3D | undefined)[] = []
   const displays: {canvas: HTMLCanvasElement; texture: THREE.CanvasTexture; previous: string}[]=[]
   const instruments: {index: number; variant: number; scope: boolean; previous: string; update: ReturnType<typeof mountInstrumentScreen>}[]=[]
   const markers: THREE.Mesh[]=[]
@@ -69,11 +67,19 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
   const paths=layout.paths.map(path=>new THREE.CatmullRomCurve3(path.points.map(p=>new THREE.Vector3(...p))))
   const leader=host.querySelector<SVGLineElement>('.bench-leader line')
   const projection = layout.slots.map(s=>new THREE.Vector3(...s.anchor))
+  const traces = new Map<number, number[]>()
   function draw() {
-    if (disposed || frame || !visible || document.hidden) return
+    if (!model || disposed || frame || !visible || document.hidden) return
     frame=requestAnimationFrame(()=>{
       frame=0
+      if (!visible || document.hidden) return
+      if (pendingState && state) {
+        pendingState = false
+        applyState(state.values,state.metrics,state.selected,state.time)
+      }
       renderer.render(scene,camera)
+      if (!labelsDirty) return
+      labelsDirty = false
       if (leader) leader.style.visibility='hidden'
       projection.forEach((anchor,i)=>{
         const label=labels[i]
@@ -95,6 +101,10 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
       })
     })
   }
+  function redrawCamera() {
+    labelsDirty = true
+    draw()
+  }
   const themeObserver = new MutationObserver(() => {
     renderer.setClearColor(lightTheme() ? 0xe1e6e8 : 0x172434)
     draw()
@@ -110,23 +120,27 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
     const depthSpan=planView ? layout.depth / Math.max(.55,1-64/h) : layout.depth*.78+1.13
     const span=Math.max(2.85,depthSpan,(layout.width+1.12)/aspect)
     camera.left=-span*aspect/2;camera.right=-camera.left;camera.top=span/2;camera.bottom=-camera.top
-    camera.updateProjectionMatrix();renderer.setSize(w,h,false);draw()
+    camera.updateProjectionMatrix();renderer.setSize(w,h,false);redrawCamera()
   }
   const resize=new ResizeObserver(size);resize.observe(host)
   function preset(top: boolean) {
     planView=top
     size()
     controls.target.set(0,.49,0); camera.position.set(top ? 0 : 1.7, top ? 10 : 7.5, top ? .001 : 8.4)
-    camera.zoom=1;camera.updateProjectionMatrix();controls.update();draw()
+    camera.zoom=1;camera.updateProjectionMatrix();controls.update();redrawCamera()
   }
-  preset(false); controls.addEventListener('change',draw)
+  preset(false); controls.addEventListener('change',redrawCamera)
   function update(values: number[], metrics: readonly Metric[], selected: number, time: number) {
+    if (state && state.selected !== selected) labelsDirty = true
     state={values,metrics,selected,time}
-    if (!model) return
+    pendingState = true
+    draw()
+  }
+  function applyState(values: number[], metrics: readonly Metric[], selected: number, time: number) {
+    const stations = layout.slots.map((_, i) => stationState(layout, i, values, metrics))
     layout.slots.forEach((slot,i)=>{
-      const s=stationState(layout,i,values,metrics)
-      slot.assets.forEach((_,k)=>{
-        const node=model?.getObjectByName('model_'+slot.id+'_'+k)
+      const s=stations[i]
+      variants[i].forEach((node,k)=>{
         if(node) node.visible=k===s.variant
       })
       const display=displays[i]
@@ -152,7 +166,7 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
       }
     })
     for(const instrument of instruments) {
-      const station=stationState(layout,instrument.index,values,metrics)
+      const station=stations[instrument.index]
       if(station.variant!==instrument.variant) continue
       const cursor = instrument.scope
         ? (layout.id === 'introduction-to-power-quality' ? qualityTrace(values[0],time).cursor / 3 : inverterTrace(time).dot / 2)
@@ -163,14 +177,19 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
       let trace: number[] | undefined
       if(instrument.scope) {
         const quality=layout.id==='introduction-to-power-quality'
-        const wave=quality ? qualityTrace(values[0],time).measured : (values[0]===0 ? inverterTrace(time).dc : inverterTrace(time).ac)
-        trace=Array.from({length:101},(_,i)=>wave((quality?3:2)*i/100)/(quality?1.5:1))
+        const mode=values[0]
+        trace=traces.get(mode)
+        if (!trace) {
+          const wave=quality ? qualityTrace(mode,0).measured : (mode===0 ? inverterTrace(0).dc : inverterTrace(0).ac)
+          trace=Array.from({length:101},(_,i)=>wave((quality?3:2)*i/100)/(quality?1.5:1))
+          traces.set(mode,trace)
+        }
       }
       instrument.update({caption:station.quantity ?? layout.slots[instrument.index].title,value:station.reading,trace,
         cursor: cursor === undefined ? undefined : {fraction:cursor, normalizedValue:parseFloat(station.reading)/(layout.id === 'introduction-to-power-quality' ? 1.5 : 1)}})
     }
-    for(const movement of layout.motion){
-      const rotor=model.getObjectByName(movement.node)
+    for(const [i,movement] of layout.motion.entries()){
+      const rotor=rotors[i]
       if(rotor) rotor.rotation[movement.axis]=time*movement.radiansPerIllustrativeSecond
     }
     layout.links.forEach((_,i)=>{
@@ -189,15 +208,23 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
         marker.quaternion.setFromUnitVectors(forward, tangent)
       }
     })
-    draw()
   }
   async function load(signal: AbortSignal) {
     const url='/simulation-labs/'+layout.id+'.glb'
-    const response=await fetch(url,{signal})
-    if (!response.ok) throw Error('Could not load laboratory geometry.')
-    const gltf=await new GLTFLoader().parseAsync(await response.arrayBuffer(),'/simulation-labs/')
+    const gltf=await new GLTFLoader().parseAsync(await fetchModel(url,signal),'/simulation-labs/')
     if (disposed || signal.aborted) {release(gltf.scene);return}
     model=gltf.scene;scene.add(model)
+    const room = new RoomEnvironment()
+    const generator = new THREE.PMREMGenerator(renderer)
+    try {
+      reflection = generator.fromScene(room, 0.09, 0.1, 100, { size: host.clientWidth < 600 ? 32 : 64 })
+      scene.environment = reflection.texture
+      scene.environmentIntensity = 0.7
+    } finally {
+      room.dispose()
+      generator.dispose()
+    }
+    for (const motion of layout.motion) rotors.push(model.getObjectByName(motion.node))
     const shadowImage=document.createElement('canvas');shadowImage.width=128;shadowImage.height=128
     const ctx=shadowImage.getContext('2d')!
     const grad=ctx.createRadialGradient(64,64,8,64,64,64)
@@ -213,9 +240,10 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
     const markerMat=new THREE.MeshBasicMaterial({color:0xffbe78})
     for (const [i,slot] of layout.slots.entries()) {
       const [x,,z]=slot.position
-      slot.assets.forEach((_,k)=>{
+      variants[i]=slot.assets.map((_,k)=>{
         const node=model?.getObjectByName('model_'+slot.id+'_'+k)
         if(node) {node.userData.stationIndex=i;pickables.push(node)}
+        return node
       })
       const mount=model.getObjectByName('mount_'+slot.id)
       if(mount) {mount.userData.stationIndex=i;pickables.push(mount)}
@@ -276,7 +304,6 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
       }
     }
     if(!layout.links.length) markerMat.dispose()
-    if(state) update(state.values,state.metrics,state.selected,state.time)
     host.dataset.ready='true';draw()
   }
   let downX=0,downY=0
@@ -298,7 +325,7 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
     disposed=true;cancelAnimationFrame(frame);observer.disconnect();resize.disconnect();controls.dispose()
     document.removeEventListener('visibilitychange',draw);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointerup',pick)
     canvas.removeEventListener('webglcontextlost',contextLost)
-    themeObserver.disconnect();reflection.dispose()
+    themeObserver.disconnect();reflection?.dispose()
     release(scene);for(const m of scene.userData.replacedMaterials??[]) m.dispose()
     renderer.dispose();renderer.forceContextLoss();canvas.remove();delete host.dataset.ready
   }}

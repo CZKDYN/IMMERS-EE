@@ -28,15 +28,18 @@ export default function SimulationBench({spec,values,time,metrics,revision: rese
     let instance: ReturnType<typeof createBench> | undefined
     const fallback=()=>{
       if(abort.signal.aborted) return
+      abort.abort()
       instance?.dispose();instance=undefined;engine.current=undefined;setStatus('fallback')
     }
     const load=async()=>{
       try {
-        const response=await fetch('/simulation-labs/'+spec.id+'.json',{signal:abort.signal})
+        const [response,{createBench}]=await Promise.all([
+          fetch('/simulation-labs/'+spec.id+'.json',{signal:abort.signal}),
+          import('./benchRenderer'),
+        ])
         if(!response.ok) throw Error('Laboratory layout unavailable')
         const layout:Layout=await response.json()
         if(layout.id!==spec.id || layout.slots.length!==spec.slots.length || layout.paths?.length!==layout.links.length) throw Error('Incorrect laboratory layout')
-        const {createBench}=await import('./benchRenderer')
         if(abort.signal.aborted)return
         setLegend(layout.pathLegend + (['protection','coordination'].includes(layout.kind)
           ? ' Raised contacts indicate an interrupted branch in the selected scenario.'

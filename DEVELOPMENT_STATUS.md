@@ -1,5 +1,9 @@
 # Phase 7 development status
 
+## Phase 7.5 mobile 3D performance
+
+The production build adds byte-identical compressed transports for the 43 existing GLBs. Bench updates apply at render time and skip offscreen work. Lower-power equipment viewers refresh shadows less often during motion and render the full shadow when the view settles. [Performance and verification](docs/phase-7-5/PERFORMANCE.md)
+
 <!-- phase-741-start -->
 ## Phase 7.4.1 advanced equipment
 
