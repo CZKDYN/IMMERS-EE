@@ -173,7 +173,7 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .category-detail { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 25px; margin-top: 24px; padding: 24px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
 .category-detail img { width: 100%; height: auto; max-height: 360px; object-fit: cover; border-radius: 7px; }
 .category-detail .topic-line, .category-detail .category-module-meta { margin-top: 10px; color: var(--accent); font-size: 13px; }
-.route-loading { padding-block: 50px; color: var(--muted); }
+.route-loading { min-height: 100dvh; padding-block: 50px; color: var(--muted); }
 
 .search-dialog { position: fixed; top: min(16vh, 100px); margin: 0 auto; width: min(540px, 100% - 30px); max-height: 75vh; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); padding: 17px; }
 .search-dialog::backdrop { background: #020914bf; }

@@ -7,6 +7,7 @@ import NumericSetting from '../simulationBench/NumericSetting'
 import { benches, BenchContext } from '../simulationBench/benchContext'
 import './courses.css'
 import './lessonPresentation.css'
+import '../simulationBench/simulationBench.css'
 
 type WorkspaceProps = { activity: Activity; values: number[]; onValues: Dispatch<SetStateAction<number[]>>; sampling?: ReactNode }
 

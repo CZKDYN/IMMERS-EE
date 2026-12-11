@@ -26,6 +26,7 @@
 .bench-details .viewer-preferences summary{display:flex;align-items:center;min-height:36px;cursor:pointer}
 .lab:has(.bench-workspace){container-type:inline-size}
 .bench-workspace,.bench-host,.bench-control-panel{min-width:0}
+.bench-host:empty{min-height:clamp(426px,50vw,670px)}
 .bench-diagram>summary{font-weight:650;color:var(--text);cursor:pointer;padding:.8rem 0}
 @container(min-width: 960px){.bench-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(185px,23%);gap:14px;align-items:start}.bench-control-panel{padding:.25rem .7rem;border:1px solid var(--line);border-radius:9px}.bench-control-panel .lab-controls{display:grid}}
 

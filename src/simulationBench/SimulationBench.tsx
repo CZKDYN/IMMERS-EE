@@ -7,7 +7,6 @@ import type { createBench } from './benchRenderer'
 import ViewerQualityControl from '../ViewerQualityControl'
 import { useStoredState } from '../storage'
 import type { ViewerQuality } from '../viewerQuality'
-import './simulationBench.css'
 
 type Props={spec: LabSpec; values: number[]; revision: number; time: number; metrics: readonly Metric[]}
 export default function SimulationBench({spec,values,time,metrics,revision: resetNumber}: Props) {

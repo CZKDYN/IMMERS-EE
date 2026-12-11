@@ -17,7 +17,19 @@ try {
         }
       }
       observe('largest-contentful-paint', entry => { metrics.lcpMs = Math.round(entry.startTime) })
-      observe('layout-shift', entry => { if (!entry.hadRecentInput) metrics.cls += entry.value })
+      let sessionStart = 0
+      let previousShift = 0
+      let sessionScore = 0
+      observe('layout-shift', entry => {
+        if (entry.hadRecentInput) return
+        if (!previousShift || entry.startTime - previousShift > 1000 || entry.startTime - sessionStart > 5000) {
+          sessionStart = entry.startTime
+          sessionScore = 0
+        }
+        previousShift = entry.startTime
+        sessionScore += entry.value
+        metrics.cls = Math.max(metrics.cls, sessionScore)
+      })
       observe('event', entry => {
         if (entry.interactionId) metrics.slowestRecordedEventMs = Math.max(metrics.slowestRecordedEventMs ?? 0, entry.duration)
       })
@@ -72,6 +84,8 @@ try {
     }
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
     const gestureMs = Date.now() - gestureStart
+    await viewer.getByRole('button', { name: equipment ? 'Reset camera' : 'Reset bench camera', exact: true }).tap()
+    await page.waitForTimeout(100)
     const report = await page.evaluate(() => {
       const { lcpMs, cls, slowestRecordedEventMs, frameTimes, renderers, canvas } = window.labMetrics
       const { info } = renderers.find(r => r.domElement === canvas)
