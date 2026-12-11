@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "fuse",
   "lessonRoute": "/learn/fuses",
   "title": "Ceramic cartridge fuse",
@@ -466,9 +466,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 484052,
+    "bytes": 517412,
     "componentNodes": 10,
-    "triangles": 21243,
-    "materials": 12
+    "triangles": 21819,
+    "materials": 15
   }
 }
