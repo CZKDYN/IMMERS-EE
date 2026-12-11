@@ -117,6 +117,8 @@ export default function LearningTutor({ module, children }: { module: TutorModul
     const update = () => {
       panel.style.setProperty('--tutor-viewport', viewport.height + 'px')
       panel.style.setProperty('--tutor-keyboard-offset', Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) + 'px')
+      panel.style.setProperty('--tutor-viewport-width', viewport.width + 'px')
+      panel.style.setProperty('--tutor-right-offset', Math.max(0, window.innerWidth - viewport.width - viewport.offsetLeft) + 'px')
     }
     update()
     viewport.addEventListener('resize', update)
@@ -126,8 +128,14 @@ export default function LearningTutor({ module, children }: { module: TutorModul
       viewport.removeEventListener('scroll', update)
       panel.style.removeProperty('--tutor-viewport')
       panel.style.removeProperty('--tutor-keyboard-offset')
+      panel.style.removeProperty('--tutor-viewport-width')
+      panel.style.removeProperty('--tutor-right-offset')
     }
   }, [drawer, wide])
+
+  const trigger = !visible && <button ref={fallbackFocus} type="button" className="button primary embedded-trigger"
+    aria-expanded="false" aria-haspopup="dialog" aria-controls="embedded-tutor" onClick={() => open()}>
+    <MessageCircleQuestion size={19} aria-hidden="true" /> Ask ImmersEE</button>
 
   return <TutorLessonContext.Provider value={{ store, open }}>
     <div className="embedded-workspace" ref={workspace} data-tutor-module={module.lab ?? module.lesson}
@@ -136,6 +144,7 @@ export default function LearningTutor({ module, children }: { module: TutorModul
       style={width === null ? undefined : { '--tutor-width': width + 'px' } as CSSProperties}>
       <div className="embedded-learning" ref={lesson} tabIndex={docked ? 0 : undefined}
         role={docked ? 'region' : undefined} aria-label={docked ? 'Learning content' : undefined}>
+        {!wide && <div className="embedded-mobile-actions">{trigger}</div>}
         {children}
         {docked && <SiteFooter />}
       </div>
@@ -167,9 +176,7 @@ export default function LearningTutor({ module, children }: { module: TutorModul
           event.preventDefault()
           saveWidth(constrainWidth(values[event.key as keyof typeof values]))
         }} />}
-      {!visible && <button ref={fallbackFocus} type="button" className="button primary embedded-trigger"
-        aria-expanded="false" aria-haspopup="dialog" aria-controls="embedded-tutor" onClick={() => open()}>
-        <MessageCircleQuestion size={19} aria-hidden="true" /> Ask ImmersEE</button>}
+      {wide && trigger}
       <dialog ref={dialog} id="embedded-tutor" className="embedded-tutor" aria-labelledby="embedded-tutor-title"
         onCancel={event => {
           if (event.target !== event.currentTarget) return

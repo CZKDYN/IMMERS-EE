@@ -65,6 +65,7 @@ const searchable = [
 
 function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const searchInput = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
@@ -79,7 +80,7 @@ function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
 
   useEffect(() => {
     function handleShortcut(event: KeyboardEvent) {
-      if (event.key !== '/' || event.ctrlKey || event.altKey || event.metaKey || dialog.current?.open ||
+      if (event.key !== '/' || event.ctrlKey || event.altKey || event.metaKey || document.querySelector('dialog:modal') ||
           (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable="true"]'))) return
       event.preventDefault()
       showSearch()
@@ -89,7 +90,12 @@ function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
   }, [])
 
   return (
-    <header className="site-header">
+    <header className="site-header" onKeyDown={event => {
+      if (event.key !== 'Escape' || event.defaultPrevented || !menuOpen || dialog.current?.open) return
+      event.preventDefault()
+      setMenuOpen(false)
+      menuButton.current?.focus({ preventScroll: true })
+    }}>
       <div className="container nav-shell">
         <Logo />
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -103,7 +109,7 @@ function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
             {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
           </button>
           <NavLink className="my-learning" to="/my-learning"><BookOpen size={16} /><span>My Learning</span></NavLink>
-          <button className="icon-button menu-button" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="mobile-nav" onClick={() => setMenuOpen(!menuOpen)}>
+          <button ref={menuButton} className="icon-button menu-button" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls={menuOpen ? 'mobile-nav' : undefined} onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
         </div>

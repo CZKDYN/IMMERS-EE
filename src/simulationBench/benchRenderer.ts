@@ -4,6 +4,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { mountInstrumentScreen } from '../courses/instrumentScreen'
 import { fetchModel } from '../modelTransfer'
+import { createViewerQuality, type ViewerQuality } from '../viewerQuality'
+import { installViewerTap, setViewerPageScroll } from '../viewerInput'
 import { qualityTrace, inverterTrace } from './readings'
 import { pathState, stationState, type Layout, type Metric } from './labState'
 
@@ -30,7 +32,9 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
   const renderer = new THREE.WebGLRenderer({canvas,context})
   canvas.setAttribute('aria-label',layout.title+' equipment. Use the station selector for keyboard access.')
   host.prepend(canvas)
-  renderer.setPixelRatio(Math.min(devicePixelRatio, host.clientWidth < 600 ? 1.35 : 1.65))
+  const quality = createViewerQuality(host.clientWidth)
+  let pixelRatio = 0
+  canvas.tabIndex = 0
   const lightTheme = () => document.documentElement.dataset.theme === 'light'
   renderer.setClearColor(lightTheme() ? 0xe1e6e8 : 0x172434)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -77,7 +81,9 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
         pendingState = false
         applyState(state.values,state.metrics,state.selected,state.time)
       }
+      const started = performance.now()
       renderer.render(scene,camera)
+      if (quality.record(performance.now() - started)) size()
       if (!labelsDirty) return
       labelsDirty = false
       if (leader) leader.style.visibility='hidden'
@@ -120,7 +126,13 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
     const depthSpan=planView ? layout.depth / Math.max(.55,1-64/h) : layout.depth*.78+1.13
     const span=Math.max(2.85,depthSpan,(layout.width+1.12)/aspect)
     camera.left=-span*aspect/2;camera.right=-camera.left;camera.top=span/2;camera.bottom=-camera.top
-    camera.updateProjectionMatrix();renderer.setSize(w,h,false);redrawCamera()
+    const density = Math.min(devicePixelRatio, quality.profile().density)
+    if (density !== pixelRatio || renderer.domElement.width !== Math.floor(w * density) ||
+      renderer.domElement.height !== Math.floor(h * density)) {
+      pixelRatio = density
+      renderer.setDrawingBufferSize(w, h, density)
+    }
+    camera.updateProjectionMatrix();redrawCamera()
   }
   const resize=new ResizeObserver(size);resize.observe(host)
   function preset(top: boolean) {
@@ -306,10 +318,7 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
     if(!layout.links.length) markerMat.dispose()
     host.dataset.ready='true';draw()
   }
-  let downX=0,downY=0
-  const down=(e: PointerEvent)=>{downX=e.clientX;downY=e.clientY}
   function pick(e: PointerEvent) {
-    if(e.button!==0 || Math.hypot(e.clientX-downX,e.clientY-downY)>5) return
     const r=canvas.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2)
     ray.setFromCamera(pointer,camera)
     for (const hit of ray.intersectObjects(pickables,true)) {
@@ -318,12 +327,39 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
       if(p?.visible){select(p.userData.stationIndex);return}
     }
   }
+  function moveCamera(action: 'orbit' | 'pan' | 'zoom-in' | 'zoom-out') {
+    if (action === 'orbit') {
+      camera.position.sub(controls.target).applyAxisAngle(forward, .23).add(controls.target)
+    } else if (action === 'pan') {
+      screenPoint.setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar((camera.right - camera.left) * .12 / camera.zoom)
+      camera.position.add(screenPoint)
+      controls.target.add(screenPoint)
+    } else {
+      camera.zoom = THREE.MathUtils.clamp(camera.zoom * (action === 'zoom-in' ? 1.22 : 1 / 1.22), controls.minZoom, controls.maxZoom)
+      camera.updateProjectionMatrix()
+    }
+    controls.update()
+    redrawCamera()
+  }
+  function keyboard(event: KeyboardEvent) {
+    if (event.key === 'Home') preset(false)
+    else if (event.key === 'ArrowRight') moveCamera('orbit')
+    else if (event.key === 'ArrowLeft') moveCamera('pan')
+    else if (event.key === '+' || event.key === '=') moveCamera('zoom-in')
+    else if (event.key === '-') moveCamera('zoom-out')
+    else return
+    event.preventDefault()
+  }
   const contextLost=(e: Event)=>{e.preventDefault();lost()}
-  canvas.addEventListener('pointerdown',down);canvas.addEventListener('pointerup',pick)
+  const removeTap = installViewerTap(canvas,pick,()=>preset(false))
+  canvas.addEventListener('keydown',keyboard)
   canvas.addEventListener('webglcontextlost',contextLost);document.addEventListener('visibilitychange',draw)
-  return {load,update,preset,dispose(){
+  return {load,update,preset,moveCamera,
+    setQuality(value: ViewerQuality) { quality.set(value); size() },
+    setPageScroll(scroll: boolean) { setViewerPageScroll(canvas, controls, scroll) },
+    dispose(){
     disposed=true;cancelAnimationFrame(frame);observer.disconnect();resize.disconnect();controls.dispose()
-    document.removeEventListener('visibilitychange',draw);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointerup',pick)
+    document.removeEventListener('visibilitychange',draw);removeTap();canvas.removeEventListener('keydown',keyboard)
     canvas.removeEventListener('webglcontextlost',contextLost)
     themeObserver.disconnect();reflection?.dispose()
     release(scene);for(const m of scene.userData.replacedMaterials??[]) m.dispose()

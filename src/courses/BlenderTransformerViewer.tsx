@@ -12,6 +12,9 @@ import './transformer.css'
 import type { InstrumentScreenMount, InstrumentScreenReading } from './instrumentScreen'
 import AskTutorLink from '../tutor/AskTutorLink'
 import { useTutorContext } from '../tutor/lessonContext'
+import { useStoredState } from '../storage'
+import ViewerQualityControl from '../ViewerQualityControl'
+import type { ViewerQuality } from '../viewerQuality'
 
 const poses = [{ id: 'assembled', label: 'Assembled', Icon: PanelTop }, { id: 'exploded', label: 'Exploded', Icon: Blend },
   { id: 'cutaway', label: 'Cutaway', Icon: PanelTop }] as const
@@ -55,6 +58,11 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
   const [manifest, setManifest] = useState<TransformerManifest>()
   const [loadState, setLoadState] = useState<LoadState>('waiting')
   const [progress, setProgress] = useState(0)
+  const [graphics, setGraphics] = useStoredState<ViewerQuality>('immersee.graphics-quality', 'auto')
+  const [pageScroll, setPageScroll] = useState(false)
+  const [previewOnly, setPreviewOnly] = useState(false)
+  const [attempt, retry] = useState(0)
+  const [manifestAttempt, retryManifest] = useState(0)
   const [inspection, setInspection] = useState<Inspection>('normal')
   const [pose, setPose] = useState<TransformerPose>(requestedPose ?? asset?.initialPose ?? 'assembled')
   const [selected, select] = useState(assessment ? '' : initialPart ?? asset?.defaultParts[pose] ?? 'main_tank')
@@ -98,10 +106,10 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
       if (!abort.signal.aborted) setLoadState('error')
     })
     return () => abort.abort()
-  }, [near, base, manifestName])
+  }, [near, base, manifestName, manifestAttempt])
 
   useEffect(() => {
-    if (!manifest || !host.current || !labels.current) return
+    if (!manifest || !host.current || !labels.current || previewOnly) return
     const abort = new AbortController()
     createTransformerScene({ host: host.current, labels: labels.current, manifest, signal: abort.signal,
       progress: setProgress, select: id => {
@@ -122,9 +130,11 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
       renderer.current?.dispose()
       renderer.current = null
     }
-  }, [asset, base, equipmentName, manifest])
+  }, [asset, base, equipmentName, manifest, previewOnly, attempt])
 
   useEffect(() => { if (ready) renderer.current?.setPose(pose, animatePose.current) }, [pose, ready])
+  useEffect(() => { if (ready) renderer.current?.setQuality(graphics) }, [graphics, ready])
+  useEffect(() => { if (ready) renderer.current?.setPageScroll(pageScroll) }, [pageScroll, ready])
   const highlight = assessment ? assessment.reveal ?? assessment.choice ?? '' : shownSelection
   useEffect(() => { if (ready) renderer.current?.setSelected(highlight) }, [highlight, ready])
   useEffect(() => { renderer.current?.setInspection(activeInspection) }, [activeInspection, ready])
@@ -171,7 +181,9 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
 
   useEffect(() => {
     function syncFullscreen() { setNativeFullscreen(document.fullscreenElement === inspector.current) }
-    function escape(event: KeyboardEvent) { if (event.key === 'Escape') setExpanded(false) }
+    function escape(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !event.defaultPrevented && !document.querySelector('dialog:modal')) setExpanded(false)
+    }
     document.addEventListener('fullscreenchange', syncFullscreen)
     document.addEventListener('keydown', escape)
     return () => {
@@ -269,7 +281,19 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
     group.push(component)
     groups.set(component.groupLabel, group)
   }
-  const showPreview = loadState === 'fallback' || loadState === 'error'
+  const showPreview = previewOnly || loadState === 'fallback' || loadState === 'error'
+  function changeRenderMode() {
+    if (showPreview) {
+      setPreviewOnly(false)
+      setLoadState('waiting')
+      setProgress(0)
+      if (manifest) retry(value => value + 1)
+      else retryManifest(value => value + 1)
+    } else {
+      setPreviewOnly(true)
+      setLoadState('waiting')
+    }
+  }
 
   return <>
     <section ref={inspector} className={`transformer-inspector${expanded ? ' transformer-expanded' : ''}`}
@@ -298,14 +322,14 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
       <div className="machine-stage transformer-stage">
         <div ref={host} className="transformer-canvas" />
         <div ref={labels} className="transformer-callouts" role="group" aria-label="Component callouts" />
-        {loadState === 'waiting' && <div className="transformer-loading" role="status">
+        {loadState === 'waiting' && !showPreview && <div className="transformer-loading" role="status">
           <span>{near ? `Loading ${equipmentName} model` : `${equipmentName} model`}</span>
           {near && <><progress aria-label="Model loading progress" max="100" value={progress} /><span>{progress}%</span></>}
         </div>}
         {showPreview && <div className="transformer-preview">
           <img src={base + (manifest?.states[pose].preview ?? asset?.preview ?? 'transformer-assembled.webp')}
             alt={`${pose[0].toUpperCase() + pose.slice(1)} view of the ${equipmentName}`} />
-          <span role="status">{loadState === 'fallback' ? '3D unavailable. Showing a studio preview.' : 'The 3D model could not load. Showing a studio preview.'}</span>
+          <span role="status">{previewOnly ? 'Showing a studio preview.' : loadState === 'fallback' ? '3D unavailable. Showing a studio preview.' : 'The 3D model could not load. Showing a studio preview.'}</span>
         </div>}
       </div>
       {!showPreview && <div className="transformer-camera-tools machine-tools" role="group" aria-label="Camera and animation">
@@ -321,6 +345,13 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
             <><Play size={14} aria-hidden="true" />Play operating animation</>}</button>}
         {!assessment && asset && <button className="button secondary" type="button" disabled={!ready} onClick={resetEquipment} aria-label="Reset model controls and camera">
           <RotateCcw size={14} aria-hidden="true" />Reset viewer</button>}
+      </div>}
+      {!assessment && <div className="viewer-preferences">
+        {!showPreview && <ViewerQualityControl value={graphics} change={setGraphics} />}
+        {!showPreview && <button type="button" className="button secondary viewer-touch-scroll" disabled={!ready}
+          aria-pressed={pageScroll} onClick={() => setPageScroll(value => !value)}>Scroll over model</button>}
+        <button type="button" className="button secondary" onClick={changeRenderMode}
+          disabled={!showPreview && !near}>{showPreview ? 'Load interactive 3D' : 'Use studio preview'}</button>
       </div>}
       {!showPreview && !assessment && <div className="transformer-inspection-modes" role="group" aria-label="Component inspection">
         <button type="button" className="button secondary" disabled={!ready || !part} aria-pressed={activeInspection === 'isolated'}
