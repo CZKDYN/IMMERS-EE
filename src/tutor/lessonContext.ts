@@ -1,8 +1,8 @@
 import { createContext, useContext, useLayoutEffect } from 'react'
-import type { TutorPose, TutorRequest } from './contracts'
+import type { TutorInspection, TutorPose, TutorRequest } from './contracts'
 
 type WorkspaceValue =
-  | { kind: 'equipment'; asset: string; id: string; label: string; description: string; pose: TutorPose; reading?: string }
+  | { kind: 'equipment'; asset: string; id: string; label: string; description: string; pose: TutorPose; inspection?: TutorInspection; reading?: string }
   | { kind: 'activity'; values: number[]; mode: '3D' | 'VIS'; cursorTime?: number; controls: string[] }
   | { kind: 'formula'; calculation: NonNullable<TutorRequest['calculation']>; label: string; reading: string }
   | { kind: 'lab'; step: number; label: string; reading: string; values: number[] }

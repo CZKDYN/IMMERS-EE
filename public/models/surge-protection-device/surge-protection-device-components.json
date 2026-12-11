@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "surge-protection-device",
   "lessonRoute": "/learn/surge-protection-devices",
   "title": "Surge protection device",
@@ -389,8 +389,8 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0,
-        -2.3096799850463867e-7,
-        1.4901161193847656e-8
+        -2.3096799850463867e-07,
+        1.4901161193847656e-08
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -459,17 +459,17 @@
       "visibleWhenOperating": false,
       "translations": {
         "assembled": [
-          0.00008541290872593477,
+          8.541290872593477e-05,
           2.425000101327896,
           -0.13992141802226016
         ],
         "exploded": [
-          0.00008541290872593477,
+          8.541290872593477e-05,
           2.5650001013278962,
           -1.1799214180222601
         ],
         "cutaway": [
-          0.00008541290872593477,
+          8.541290872593477e-05,
           2.425000101327896,
           -0.13992141802226016
         ]
@@ -541,9 +541,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 846444,
+    "bytes": 918416,
     "componentNodes": 12,
-    "triangles": 33263,
-    "materials": 10
+    "triangles": 34575,
+    "materials": 14
   }
 }

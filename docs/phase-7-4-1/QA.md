@@ -1,0 +1,73 @@
+# Phase 7.4.1 regression results
+
+The table records process exit codes from the local release-candidate checks. The full command logs and browser evidence are under `10 - Testing and Verification` in the Phase 7.4.1 asset directory.
+
+| Check | Exit code |
+| --- | ---: |
+| ai-corpus-check | 0 |
+| archives | 0 |
+| build-parity | 0 |
+| capture-after | 0 |
+| comparisons | 0 |
+| final-build | 0 |
+| full-ai | 0 |
+| integration-build | 0 |
+| lint | 0 |
+| qa-ai-browser | 0 |
+| qa-calculator | 0 |
+| qa-component-assessment | 0 |
+| qa-cross-browser | 0 |
+| qa-curriculum | 0 |
+| qa-embedded-tutor | 0 |
+| qa-equipment-alternator | 0 |
+| qa-equipment-ammeter | 0 |
+| qa-equipment-battery-energy-storage-concepts | 0 |
+| qa-equipment-circuit-breaker | 0 |
+| qa-equipment-current-transformer | 0 |
+| qa-equipment-dc-motor | 0 |
+| qa-equipment-digital-multimeter | 0 |
+| qa-equipment-disconnect-switch | 0 |
+| qa-equipment-distribution-transformer | 0 |
+| qa-equipment-electrical-generator | 0 |
+| qa-equipment-electrical-substation | 0 |
+| qa-equipment-fuse | 0 |
+| qa-equipment-hydroelectric-energy | 0 |
+| qa-equipment-inspection | 0 |
+| qa-equipment-ohmmeter | 0 |
+| qa-equipment-oscilloscope | 0 |
+| qa-equipment-protective-relay | 0 |
+| qa-equipment-single-phase-induction-motor | 0 |
+| qa-equipment-single-phase-transformer | 0 |
+| qa-equipment-solar-cell-operating-principles | 0 |
+| qa-equipment-solar-photovoltaic-systems | 0 |
+| qa-equipment-surge-protection-device | 0 |
+| qa-equipment-synchronous-motor | 0 |
+| qa-equipment-transmission-tower | 0 |
+| qa-equipment-voltage-transformer | 0 |
+| qa-equipment-voltmeter | 0 |
+| qa-equipment-wattmeter | 0 |
+| qa-equipment-wind-energy-systems | 0 |
+| qa-formula-explorer | 0 |
+| qa-generator-dashboard | 0 |
+| qa-glossary-reference | 0 |
+| qa-guided-lab | 0 |
+| qa-hybrid-fallback | 0 |
+| qa-hybrid-laboratory | 0 |
+| qa-hybrid-touch | 0 |
+| qa-induction-asset | 0 |
+| qa-laboratory-report | 0 |
+| qa-lesson-layout | 0 |
+| qa-lesson-playback | 0 |
+| qa-pathway-dashboard | 0 |
+| qa-phase03-simulation | 0 |
+| qa-progress | 0 |
+| qa-scope-probe | 0 |
+| qa-system-simulation | 0 |
+| qa-transformer | 0 |
+| qa-tutor-context | 0 |
+| qa-tutor-workspace | 0 |
+| renderer-measurement | 0 |
+| typecheck | 0 |
+| wrangler-dry-run | 0 |
+
+The AI tests ran with Poppler available. All 31 tests passed. The Student report test wrote a transformer observation CSV and a print-to-PDF file. Chromium, Firefox and WebKit exercised the responsive UI. The 14 scientific bench routes were tested at three widths with WebGL and were also checked with WebGL disabled. The local reference Worker served the Tutor tests. Browser viewports and touch emulation do not measure a physical phone.

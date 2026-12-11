@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "voltage-transformer",
   "lessonRoute": "/learn/electrical-substations",
   "title": "Voltage transformer",
@@ -592,8 +592,8 @@
       "groupLabel": "Conceptual signal",
       "variantOf": null,
       "labelAnchorLocal": [
-        -7.450580596923828e-9,
-        -2.2351741790771484e-8,
+        -7.450580596923828e-09,
+        -2.2351741790771484e-08,
         0
       ],
       "visibleWhenOperating": true,
@@ -681,9 +681,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 915444,
+    "bytes": 1035300,
     "componentNodes": 16,
-    "triangles": 36263,
-    "materials": 16
+    "triangles": 38439,
+    "materials": 19
   }
 }

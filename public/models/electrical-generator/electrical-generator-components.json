@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "electrical-generator",
   "title": "Electrical generator",
   "modelFile": "electrical-generator.glb",
@@ -409,8 +409,8 @@
       "groupLabel": "Operating principle",
       "variantOf": null,
       "labelAnchorLocal": [
-        2.2351741790771484e-8,
-        -1.4901161193847656e-8,
+        2.2351741790771484e-08,
+        -1.4901161193847656e-08,
         -0.5349999889731407
       ],
       "visibleWhenOperating": true,
@@ -505,8 +505,8 @@
       "groupLabel": "Operating principle",
       "variantOf": null,
       "labelAnchorLocal": [
-        -5.21540641784668e-8,
-        -1.4901161193847656e-8,
+        -5.21540641784668e-08,
+        -1.4901161193847656e-08,
         -0.4099999889731407
       ],
       "visibleWhenOperating": true,
@@ -570,8 +570,8 @@
       "variantOf": null,
       "labelAnchorLocal": [
         -0.32999997213482857,
-        -3.725290298461914e-8,
-        7.450580596923828e-9
+        -3.725290298461914e-08,
+        7.450580596923828e-09
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -602,8 +602,8 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0.32999998703598976,
-        -3.725290298461914e-8,
-        7.450580596923828e-9
+        -3.725290298461914e-08,
+        7.450580596923828e-09
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -850,9 +850,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 945068,
+    "bytes": 1118416,
     "componentNodes": 21,
-    "triangles": 38578,
-    "materials": 14
+    "triangles": 41746,
+    "materials": 18
   }
 }

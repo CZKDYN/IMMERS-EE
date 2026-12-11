@@ -38,7 +38,10 @@ export default function SimulationBench({spec,values,time,metrics,revision: rese
         if(layout.id!==spec.id || layout.slots.length!==spec.slots.length || layout.paths?.length!==layout.links.length) throw Error('Incorrect laboratory layout')
         const {createBench}=await import('./benchRenderer')
         if(abort.signal.aborted)return
-        setLegend(layout.pathLegend)
+        setLegend(layout.pathLegend + (['protection','coordination'].includes(layout.kind)
+          ? ' Raised contacts indicate an interrupted branch in the selected scenario.'
+          : ['power','stages','thermal','branches','conversion'].includes(layout.kind)
+            ? ' Arrows indicate transfer direction. Their speed is illustrative.' : ''))
         instance=createBench(host,layout,Array.from(host.querySelectorAll<HTMLElement>('.bench-callout')),select,fallback)
         engine.current=instance
         const state=current.current

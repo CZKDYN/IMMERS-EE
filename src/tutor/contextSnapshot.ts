@@ -12,6 +12,7 @@ export function captureContext(lesson: string | undefined, lab: string | undefin
     asset: equipment?.asset ?? linked?.asset,
     component: equipment?.id ?? linked?.component,
     pose: equipment?.pose ?? linked?.pose,
+    ...(equipment?.inspection ? { inspection: equipment.inspection } : {}),
     state: state?.slice(),
     ...(activity?.cursorTime !== undefined ? {cursorTime: activity.cursorTime} : {}),
     laboratory: lab && step ? { id: lab, step: step.step } : undefined,

@@ -14,6 +14,19 @@ export type TransformerPart = {
   labelAnchorLocal: Vector3Tuple
   translations: Record<TransformerPose, Vector3Tuple>
 }
+export type Inspection = 'normal' | 'xray' | 'isolated'
+
+// These IDs identify exterior components in the approved equipment manifests.
+const enclosureIds = new Set([
+  'housing', 'main_tank', 'tank', 'cover', 'tank_cover', 'side_panels', 'doors',
+  'fan_guard', 'guard', 'terminal_cover', 'head', 'bushing', 'nacelle',
+  'section_guard', 'front_film', 'glass',
+])
+
+export function xrayParts(manifest: TransformerManifest) {
+  return manifest.states.assembled.visibleComponentIds.filter(id => enclosureIds.has(id))
+}
+
 export type CameraHint = { position: Vector3Tuple; target: Vector3Tuple; verticalSpan: number }
 export type TransformerManifest = {
   schemaVersion: number

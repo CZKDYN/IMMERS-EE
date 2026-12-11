@@ -219,7 +219,10 @@ export function sourceContext(inputContext: TutorContext | undefined, evidence: 
       component: selected?.section,
       description: selected?.text,
       controls: normalized.controls, laboratory: normalized.laboratory, reading: normalized.reading,
-      visualization: normalized.lesson.level === '3D lesson' ? inputContext?.pose : undefined,
+      visualization: normalized.lesson.level === '3D lesson' && inputContext?.pose
+        ? [inputContext.pose, selected && (inputContext.inspection === 'isolated' ? 'component isolated' :
+          inputContext.inspection === 'xray' && inputContext.pose === 'assembled' ? 'X-ray enclosure' : undefined)].filter(Boolean).join(' · ')
+        : undefined,
     } : undefined,
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "solar-cell-operating-principles",
   "lessonRoute": "/learn/solar-cell-operating-principles",
   "title": "Solar cell",
@@ -253,7 +253,7 @@
       "groupLabel": "Illustrative particles",
       "variantOf": null,
       "labelAnchorLocal": [
-        3.725290298461914e-9,
+        3.725290298461914e-09,
         0.0004999712109565735,
         0
       ],
@@ -349,9 +349,9 @@
       "groupLabel": "Illustrative particles",
       "variantOf": null,
       "labelAnchorLocal": [
-        3.725290298461914e-9,
+        3.725290298461914e-09,
         0.0005000531673431396,
-        -2.9802322387695312e-8
+        -2.9802322387695312e-08
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -413,9 +413,9 @@
       "groupLabel": "Illustrative particles",
       "variantOf": null,
       "labelAnchorLocal": [
-        3.725290298461914e-9,
+        3.725290298461914e-09,
         -0.13499987840652494,
-        1.4901161193847656e-8
+        1.4901161193847656e-08
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -566,9 +566,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 302460,
+    "bytes": 310728,
     "componentNodes": 13,
-    "triangles": 10569,
-    "materials": 15
+    "triangles": 10723,
+    "materials": 16
   }
 }

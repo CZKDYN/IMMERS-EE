@@ -1,0 +1,3781 @@
+{
+  "baseline": "7177c9d",
+  "summary": {
+    "before": {
+      "bytes": 50957688,
+      "triangles": 1882409,
+      "primitives": 2062,
+      "materials": 918,
+      "1440": {
+        "medianRouteToReadyMs": 2511,
+        "maxIdleDraws": 0,
+        "nonzeroIdleSamples": 0
+      },
+      "390": {
+        "medianRouteToReadyMs": 1813,
+        "maxIdleDraws": 0,
+        "nonzeroIdleSamples": 0
+      }
+    },
+    "after": {
+      "bytes": 58217860,
+      "triangles": 2017073,
+      "primitives": 2678,
+      "materials": 927,
+      "1440": {
+        "medianRouteToReadyMs": 4200,
+        "maxIdleDraws": 0,
+        "nonzeroIdleSamples": 0
+      },
+      "390": {
+        "medianRouteToReadyMs": 3001,
+        "maxIdleDraws": 0,
+        "nonzeroIdleSamples": 0
+      }
+    }
+  },
+  "rendererSamples": [
+    {
+      "phase": "before",
+      "lesson": "dc-motor",
+      "routeToReadyMs": 2573,
+      "allocatedTextureCount": 5,
+      "sceneTextureEstimateBytes": 1660245,
+      "geometries": 59,
+      "drawCalls": 54,
+      "triangles": 73199,
+      "pausedFrameDelta": 0,
+      "playback": {
+        "ms": 1210,
+        "renderedFrames": 4
+      }
+    },
+    {
+      "phase": "after",
+      "lesson": "dc-motor",
+      "routeToReadyMs": 924,
+      "allocatedTextureCount": 5,
+      "sceneTextureEstimateBytes": 1660245,
+      "geometries": 75,
+      "drawCalls": 70,
+      "triangles": 77663,
+      "pausedFrameDelta": 0,
+      "playback": {
+        "ms": 1202,
+        "renderedFrames": 5
+      }
+    },
+    {
+      "phase": "before",
+      "lesson": "electrical-transmission",
+      "routeToReadyMs": 1206,
+      "allocatedTextureCount": 5,
+      "sceneTextureEstimateBytes": 1398101,
+      "geometries": 53,
+      "drawCalls": 53,
+      "triangles": 35396,
+      "pausedFrameDelta": 0,
+      "playback": {
+        "ms": 1212,
+        "renderedFrames": 14
+      }
+    },
+    {
+      "phase": "after",
+      "lesson": "electrical-transmission",
+      "routeToReadyMs": 1695,
+      "allocatedTextureCount": 6,
+      "sceneTextureEstimateBytes": 1742165,
+      "geometries": 68,
+      "drawCalls": 68,
+      "triangles": 37854,
+      "pausedFrameDelta": 0,
+      "playback": {
+        "ms": 1211,
+        "renderedFrames": 10
+      }
+    },
+    {
+      "phase": "before",
+      "lesson": "circuit-breakers",
+      "routeToReadyMs": 2143,
+      "allocatedTextureCount": 5,
+      "sceneTextureEstimateBytes": 1660245,
+      "geometries": 51,
+      "drawCalls": 48,
+      "triangles": 23970,
+      "pausedFrameDelta": 0,
+      "playback": {
+        "ms": 1209,
+        "renderedFrames": 9
+      }
+    },
+    {
+      "phase": "after",
+      "lesson": "circuit-breakers",
+      "routeToReadyMs": 2157,
+      "allocatedTextureCount": 5,
+      "sceneTextureEstimateBytes": 1660245,
+      "geometries": 63,
+      "drawCalls": 60,
+      "triangles": 26216,
+      "pausedFrameDelta": 0,
+      "playback": {
+        "ms": 1215,
+        "renderedFrames": 8
+      }
+    },
+    {
+      "phase": "before",
+      "lesson": "oscilloscope",
+      "routeToReadyMs": 2223,
+      "allocatedTextureCount": 6,
+      "sceneTextureEstimateBytes": 2326528,
+      "geometries": 44,
+      "drawCalls": 44,
+      "triangles": 48450,
+      "pausedFrameDelta": 0,
+      "playback": {
+        "ms": 1210,
+        "renderedFrames": 7
+      }
+    },
+    {
+      "phase": "after",
+      "lesson": "oscilloscope",
+      "routeToReadyMs": 2244,
+      "allocatedTextureCount": 6,
+      "sceneTextureEstimateBytes": 2326528,
+      "geometries": 61,
+      "drawCalls": 61,
+      "triangles": 51504,
+      "pausedFrameDelta": 0,
+      "playback": {
+        "ms": 1285,
+        "renderedFrames": 6
+      }
+    },
+    {
+      "phase": "before",
+      "lesson": "renewable-energy-conversion",
+      "routeToReadyMs": 1928,
+      "allocatedTextureCount": 4,
+      "sceneTextureEstimateBytes": 961195,
+      "geometries": 37,
+      "drawCalls": 39,
+      "triangles": 21653,
+      "pausedFrameDelta": 0,
+      "playback": {
+        "ms": 1203,
+        "renderedFrames": 10
+      }
+    },
+    {
+      "phase": "after",
+      "lesson": "renewable-energy-conversion",
+      "routeToReadyMs": 3678,
+      "allocatedTextureCount": 5,
+      "sceneTextureEstimateBytes": 1305259,
+      "geometries": 53,
+      "drawCalls": 55,
+      "triangles": 24499,
+      "pausedFrameDelta": 0,
+      "playback": {
+        "ms": 1288,
+        "renderedFrames": 3
+      }
+    }
+  ],
+  "benchSamples": [
+    {
+      "id": "electrical-transmission",
+      "width": 1440,
+      "decodedGlbBytes": 1537860,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 2837,
+      "twoFrameWaitMs": 12.800000000745058
+    },
+    {
+      "id": "electrical-distribution",
+      "width": 1440,
+      "decodedGlbBytes": 1585216,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1332,
+      "twoFrameWaitMs": 5.6000000005587935
+    },
+    {
+      "id": "fundamentals-of-electrical-protection",
+      "width": 1440,
+      "decodedGlbBytes": 1405244,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1297,
+      "twoFrameWaitMs": 18.59999999962747
+    },
+    {
+      "id": "protection-coordination-fundamentals",
+      "width": 1440,
+      "decodedGlbBytes": 1370136,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 974,
+      "twoFrameWaitMs": 5.2999999998137355
+    },
+    {
+      "id": "introduction-to-power-systems",
+      "width": 1440,
+      "decodedGlbBytes": 2125556,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1126,
+      "twoFrameWaitMs": 19.5
+    },
+    {
+      "id": "power-generation",
+      "width": 1440,
+      "decodedGlbBytes": 2271052,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1366,
+      "twoFrameWaitMs": 14.200000000186265
+    },
+    {
+      "id": "introduction-to-power-quality",
+      "width": 1440,
+      "decodedGlbBytes": 976936,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1492,
+      "twoFrameWaitMs": 8.300000000745058
+    },
+    {
+      "id": "grounding-and-bonding-concepts",
+      "width": 1440,
+      "decodedGlbBytes": 840732,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1061,
+      "twoFrameWaitMs": 0.6999999992549419
+    },
+    {
+      "id": "overcurrent-and-fault-concepts",
+      "width": 1440,
+      "decodedGlbBytes": 1209268,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1071,
+      "twoFrameWaitMs": 7.2999999998137355
+    },
+    {
+      "id": "electrical-measurement-fundamentals",
+      "width": 1440,
+      "decodedGlbBytes": 1754884,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1180,
+      "twoFrameWaitMs": 7.3999999994412065
+    },
+    {
+      "id": "measurement-accuracy-and-uncertainty",
+      "width": 1440,
+      "decodedGlbBytes": 872784,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1360,
+      "twoFrameWaitMs": 14.899999999441206
+    },
+    {
+      "id": "geothermal-energy",
+      "width": 1440,
+      "decodedGlbBytes": 649392,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1112,
+      "twoFrameWaitMs": 5.2000000001862645
+    },
+    {
+      "id": "renewable-energy-conversion",
+      "width": 1440,
+      "decodedGlbBytes": 1818012,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1693,
+      "twoFrameWaitMs": 15.599999999627471
+    },
+    {
+      "id": "introduction-to-inverters",
+      "width": 1440,
+      "decodedGlbBytes": 1603524,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1381,
+      "twoFrameWaitMs": 14.199999999254942
+    },
+    {
+      "id": "electrical-transmission",
+      "width": 768,
+      "decodedGlbBytes": 1537860,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1047,
+      "twoFrameWaitMs": 18.100000000558794
+    },
+    {
+      "id": "electrical-distribution",
+      "width": 768,
+      "decodedGlbBytes": 1585216,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 970,
+      "twoFrameWaitMs": 7.699999999254942
+    },
+    {
+      "id": "fundamentals-of-electrical-protection",
+      "width": 768,
+      "decodedGlbBytes": 1405244,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 932,
+      "twoFrameWaitMs": 13.100000000558794
+    },
+    {
+      "id": "protection-coordination-fundamentals",
+      "width": 768,
+      "decodedGlbBytes": 1370136,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 933,
+      "twoFrameWaitMs": 10
+    },
+    {
+      "id": "introduction-to-power-systems",
+      "width": 768,
+      "decodedGlbBytes": 2125556,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 975,
+      "twoFrameWaitMs": 2.5
+    },
+    {
+      "id": "power-generation",
+      "width": 768,
+      "decodedGlbBytes": 2271052,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 961,
+      "twoFrameWaitMs": 7.900000000372529
+    },
+    {
+      "id": "introduction-to-power-quality",
+      "width": 768,
+      "decodedGlbBytes": 976936,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 902,
+      "twoFrameWaitMs": 5.1000000005587935
+    },
+    {
+      "id": "grounding-and-bonding-concepts",
+      "width": 768,
+      "decodedGlbBytes": 840732,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 911,
+      "twoFrameWaitMs": 15
+    },
+    {
+      "id": "overcurrent-and-fault-concepts",
+      "width": 768,
+      "decodedGlbBytes": 1209268,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 889,
+      "twoFrameWaitMs": 5.699999999254942
+    },
+    {
+      "id": "electrical-measurement-fundamentals",
+      "width": 768,
+      "decodedGlbBytes": 1754884,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 909,
+      "twoFrameWaitMs": 6.2999999998137355
+    },
+    {
+      "id": "measurement-accuracy-and-uncertainty",
+      "width": 768,
+      "decodedGlbBytes": 872784,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 900,
+      "twoFrameWaitMs": 10.900000000372529
+    },
+    {
+      "id": "geothermal-energy",
+      "width": 768,
+      "decodedGlbBytes": 649392,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 898,
+      "twoFrameWaitMs": 9.299999999813735
+    },
+    {
+      "id": "renewable-energy-conversion",
+      "width": 768,
+      "decodedGlbBytes": 1818012,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 892,
+      "twoFrameWaitMs": 15.599999999627471
+    },
+    {
+      "id": "introduction-to-inverters",
+      "width": 768,
+      "decodedGlbBytes": 1603524,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 889,
+      "twoFrameWaitMs": 13.5
+    },
+    {
+      "id": "electrical-transmission",
+      "width": 390,
+      "decodedGlbBytes": 1537860,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1658,
+      "twoFrameWaitMs": 10.600000000558794
+    },
+    {
+      "id": "electrical-distribution",
+      "width": 390,
+      "decodedGlbBytes": 1585216,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1017,
+      "twoFrameWaitMs": 18.59999999962747
+    },
+    {
+      "id": "fundamentals-of-electrical-protection",
+      "width": 390,
+      "decodedGlbBytes": 1405244,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1007,
+      "twoFrameWaitMs": 17.799999999813735
+    },
+    {
+      "id": "protection-coordination-fundamentals",
+      "width": 390,
+      "decodedGlbBytes": 1370136,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 889,
+      "twoFrameWaitMs": 9.5
+    },
+    {
+      "id": "introduction-to-power-systems",
+      "width": 390,
+      "decodedGlbBytes": 2125556,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 890,
+      "twoFrameWaitMs": 16
+    },
+    {
+      "id": "power-generation",
+      "width": 390,
+      "decodedGlbBytes": 2271052,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 999,
+      "twoFrameWaitMs": 15.299999999813735
+    },
+    {
+      "id": "introduction-to-power-quality",
+      "width": 390,
+      "decodedGlbBytes": 976936,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1039,
+      "twoFrameWaitMs": 14.400000000372529
+    },
+    {
+      "id": "grounding-and-bonding-concepts",
+      "width": 390,
+      "decodedGlbBytes": 840732,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 898,
+      "twoFrameWaitMs": 14.099999999627471
+    },
+    {
+      "id": "overcurrent-and-fault-concepts",
+      "width": 390,
+      "decodedGlbBytes": 1209268,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 900,
+      "twoFrameWaitMs": 18.09999999962747
+    },
+    {
+      "id": "electrical-measurement-fundamentals",
+      "width": 390,
+      "decodedGlbBytes": 1754884,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 998,
+      "twoFrameWaitMs": 10.700000000186265
+    },
+    {
+      "id": "measurement-accuracy-and-uncertainty",
+      "width": 390,
+      "decodedGlbBytes": 872784,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 990,
+      "twoFrameWaitMs": 12.800000000745058
+    },
+    {
+      "id": "geothermal-energy",
+      "width": 390,
+      "decodedGlbBytes": 649392,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 919,
+      "twoFrameWaitMs": 11.400000000372529
+    },
+    {
+      "id": "renewable-energy-conversion",
+      "width": 390,
+      "decodedGlbBytes": 1818012,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1251,
+      "twoFrameWaitMs": 10.099999999627471
+    },
+    {
+      "id": "introduction-to-inverters",
+      "width": 390,
+      "decodedGlbBytes": 1603524,
+      "idleDrawsDuring180Ms": 0,
+      "navigationToEquipmentMs": 1036,
+      "twoFrameWaitMs": 11.800000000745058
+    }
+  ],
+  "assets": [
+    {
+      "id": "three-phase-induction-motor",
+      "lesson": "induction-motor",
+      "kind": "equipment",
+      "before": {
+        "bytes": 2405044,
+        "sha256": "9e5b8b5958e1378b7d6f6d873ffe2c9f4d46629bfe26c62a58bba5ba6e7728e9",
+        "triangles": 125327,
+        "primitives": 59,
+        "materials": 15,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Induction field and rotor"
+        ]
+      },
+      "after": {
+        "triangles": 131439,
+        "primitives": 76,
+        "materials": 19,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Induction field and rotor"
+        ],
+        "bytes": 2737028,
+        "sha256": "91f08f3b0320fbe6f8133d2ab31e8a72698b6371fadb361864d55c187356846d",
+        "features": {
+          "Cast Terminal Enclosure": "gland",
+          "Drive-End Bearing": "axial",
+          "Drive-End Bearing Shield": "axial",
+          "Keyed Output Shaft": "journal",
+          "Laminated Stator Core": "laminations",
+          "Terminal Enclosure Cover": "fasteners",
+          "Vented Rear Fan Guard": "axial"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "three-phase-induction-motor",
+            "width": 1440,
+            "readyMs": 4415,
+            "idleDraws": 0,
+            "interactionDraws": 51,
+            "errors": []
+          },
+          "390": {
+            "id": "three-phase-induction-motor",
+            "width": 390,
+            "readyMs": 3097,
+            "idleDraws": 0,
+            "interactionDraws": 51,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "three-phase-induction-motor",
+            "width": 1440,
+            "readyMs": 5714,
+            "idleDraws": 0,
+            "interactionDraws": 68,
+            "errors": []
+          },
+          "390": {
+            "id": "three-phase-induction-motor",
+            "width": 390,
+            "readyMs": 3574,
+            "idleDraws": 0,
+            "interactionDraws": 68,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "single-phase-induction-motor",
+      "lesson": "single-phase-induction-motor",
+      "kind": "equipment",
+      "before": {
+        "bytes": 2492612,
+        "sha256": "9d0b5875326d2a0aa4f09e63352dadaeb236da6acfaafc6895e1a6364cbacf4d",
+        "triangles": 122205,
+        "primitives": 63,
+        "materials": 14,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Single-phase field decomposition"
+        ]
+      },
+      "after": {
+        "triangles": 128317,
+        "primitives": 80,
+        "materials": 18,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Single-phase field decomposition"
+        ],
+        "bytes": 2824636,
+        "sha256": "8df50d152df723aa92a92c27c44d258291fa08c68c79ecc3cedb5aec98d9c4a4",
+        "features": {
+          "Single-phase | Cast Terminal Enclosure": "gland",
+          "Single-phase | Drive-End Bearing": "axial",
+          "Single-phase | Drive-End Bearing Shield": "axial",
+          "Single-phase | Keyed Output Shaft": "journal",
+          "Single-phase | Laminated Stator Core": "laminations",
+          "Single-phase | Terminal Enclosure Cover": "fasteners",
+          "Single-phase | Vented Rear Fan Guard": "axial"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "single-phase-induction-motor",
+            "width": 1440,
+            "readyMs": 4885,
+            "idleDraws": 0,
+            "interactionDraws": 54,
+            "errors": []
+          },
+          "390": {
+            "id": "single-phase-induction-motor",
+            "width": 390,
+            "readyMs": 2806,
+            "idleDraws": 0,
+            "interactionDraws": 54,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "single-phase-induction-motor",
+            "width": 1440,
+            "readyMs": 6311,
+            "idleDraws": 0,
+            "interactionDraws": 71,
+            "errors": []
+          },
+          "390": {
+            "id": "single-phase-induction-motor",
+            "width": 390,
+            "readyMs": 3536,
+            "idleDraws": 0,
+            "interactionDraws": 71,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "dc-motor",
+      "lesson": "dc-motor",
+      "kind": "equipment",
+      "before": {
+        "bytes": 1666952,
+        "sha256": "b8a392a275acd9894a285da7c4452503f401dd65e6d956424437d80b955c6276",
+        "triangles": 80243,
+        "primitives": 58,
+        "materials": 14,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Armature and commutator rotation"
+        ]
+      },
+      "after": {
+        "triangles": 84707,
+        "primitives": 74,
+        "materials": 18,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Armature and commutator rotation"
+        ],
+        "bytes": 1905208,
+        "sha256": "b9810dff7c3867b32acd307b462af89b86e00bb64147c47e048525ca544a104a",
+        "features": {
+          "DC | Brush Access Cover": "fasteners",
+          "DC | Drive-end bearing": "axial",
+          "DC | Drive-end shield": "axial",
+          "DC | Enclosed Terminal Box": "fasteners",
+          "DC | Keyed armature shaft": "journal",
+          "DC | Rear Ventilated Shroud": "axial"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "dc-motor",
+            "width": 1440,
+            "readyMs": 4384,
+            "idleDraws": 0,
+            "interactionDraws": 54,
+            "errors": []
+          },
+          "390": {
+            "id": "dc-motor",
+            "width": 390,
+            "readyMs": 2507,
+            "idleDraws": 0,
+            "interactionDraws": 54,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "dc-motor",
+            "width": 1440,
+            "readyMs": 4880,
+            "idleDraws": 0,
+            "interactionDraws": 70,
+            "errors": []
+          },
+          "390": {
+            "id": "dc-motor",
+            "width": 390,
+            "readyMs": 3418,
+            "idleDraws": 0,
+            "interactionDraws": 70,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "synchronous-motor",
+      "lesson": "synchronous-motor",
+      "kind": "equipment",
+      "before": {
+        "bytes": 2108188,
+        "sha256": "b460f46dd03d7e95f977c719ce897c80bda69a2e5e02fa140c137d80e08bc144",
+        "triangles": 106372,
+        "primitives": 57,
+        "materials": 13,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Synchronous field and rotor"
+        ]
+      },
+      "after": {
+        "triangles": 112180,
+        "primitives": 71,
+        "materials": 17,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Synchronous field and rotor"
+        ],
+        "bytes": 2421684,
+        "sha256": "c69de3a9a3884b8cd3d040b68163a0466557216966b04a1947a14b1c4f0b36b8",
+        "features": {
+          "SY | Drive-end bearing": "axial",
+          "SY | Drive-end shield": "axial",
+          "SY | Enclosed Terminal Box": "fasteners",
+          "SY | Keyed coupling shaft": "journal",
+          "SY | Laminated Stator": "laminations",
+          "SY | Rear Ventilated Shroud": "axial"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "synchronous-motor",
+            "width": 1440,
+            "readyMs": 4504,
+            "idleDraws": 0,
+            "interactionDraws": 48,
+            "errors": []
+          },
+          "390": {
+            "id": "synchronous-motor",
+            "width": 390,
+            "readyMs": 3003,
+            "idleDraws": 0,
+            "interactionDraws": 48,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "synchronous-motor",
+            "width": 1440,
+            "readyMs": 5429,
+            "idleDraws": 0,
+            "interactionDraws": 62,
+            "errors": []
+          },
+          "390": {
+            "id": "synchronous-motor",
+            "width": 390,
+            "readyMs": 4270,
+            "idleDraws": 0,
+            "interactionDraws": 62,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "electrical-generator",
+      "lesson": "electrical-generator",
+      "kind": "equipment",
+      "before": {
+        "bytes": 945068,
+        "sha256": "57ad14cf4042ff0d2af271339966c35cfe9fffbaacefe44e1c8554330d2407e0",
+        "triangles": 38578,
+        "primitives": 73,
+        "materials": 14,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Rotating loop and collector"
+        ]
+      },
+      "after": {
+        "triangles": 41746,
+        "primitives": 83,
+        "materials": 18,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Rotating loop and collector"
+        ],
+        "bytes": 1118416,
+        "sha256": "0772280d0db46715bf6f9e7be9ef2d23491183586cb84a5aae7812d2c1587555",
+        "features": {
+          "GE | Drive bearing": "axial",
+          "GE | Drive-end casting": "axial",
+          "GE | Keyed drive shaft": "journal",
+          "GE | Output terminal enclosure": "fasteners"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "electrical-generator",
+            "width": 1440,
+            "readyMs": 3208,
+            "idleDraws": 0,
+            "interactionDraws": 66,
+            "errors": []
+          },
+          "390": {
+            "id": "electrical-generator",
+            "width": 390,
+            "readyMs": 2096,
+            "idleDraws": 0,
+            "interactionDraws": 66,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "electrical-generator",
+            "width": 1440,
+            "readyMs": 4254,
+            "idleDraws": 0,
+            "interactionDraws": 76,
+            "errors": []
+          },
+          "390": {
+            "id": "electrical-generator",
+            "width": 390,
+            "readyMs": 2576,
+            "idleDraws": 0,
+            "interactionDraws": 76,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "alternator",
+      "lesson": "alternator",
+      "kind": "equipment",
+      "before": {
+        "bytes": 2234856,
+        "sha256": "1f03015725634b6281e9fb9c2c6cbedce1033a1b172e04fea6e17031cb33ed23",
+        "triangles": 113079,
+        "primitives": 51,
+        "materials": 14,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Revolving alternator field"
+        ]
+      },
+      "after": {
+        "triangles": 118599,
+        "primitives": 62,
+        "materials": 18,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Revolving alternator field"
+        ],
+        "bytes": 2531688,
+        "sha256": "2060a5043ce93727f90eed6ebcad1b4e223c3216967c1892795c3c29e0a8829b",
+        "features": {
+          "AL | Drive bearing": "axial",
+          "AL | Drive coupling flange": "axial",
+          "AL | Keyed drive shaft": "journal",
+          "AL | Laminated stator core": "laminations",
+          "AL | Three-phase output enclosure": "fasteners"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "alternator",
+            "width": 1440,
+            "readyMs": 4368,
+            "idleDraws": 0,
+            "interactionDraws": 43,
+            "errors": []
+          },
+          "390": {
+            "id": "alternator",
+            "width": 390,
+            "readyMs": 2907,
+            "idleDraws": 0,
+            "interactionDraws": 43,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "alternator",
+            "width": 1440,
+            "readyMs": 5724,
+            "idleDraws": 0,
+            "interactionDraws": 54,
+            "errors": []
+          },
+          "390": {
+            "id": "alternator",
+            "width": 390,
+            "readyMs": 3299,
+            "idleDraws": 0,
+            "interactionDraws": 54,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "single-phase-transformer",
+      "lesson": "single-phase-transformer",
+      "kind": "equipment",
+      "before": {
+        "bytes": 1068956,
+        "sha256": "0320b8c0dc24d8add0b1e6bd60c2e298fd73ec796648fbfb30c21c96154d26fb",
+        "triangles": 43953,
+        "primitives": 40,
+        "materials": 15,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Alternating shared core flux"
+        ]
+      },
+      "after": {
+        "triangles": 45249,
+        "primitives": 49,
+        "materials": 18,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Alternating shared core flux"
+        ],
+        "bytes": 1143088,
+        "sha256": "4f1ff0cc41869716b942653b3d00f8aca68f400b4872068146541fd7ea220f95",
+        "features": {
+          "ST | Removable louvered guard": "fasteners",
+          "ST | Sectioned enclosure": "louver",
+          "ST | Top steel cover": "fasteners"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "single-phase-transformer",
+            "width": 1440,
+            "readyMs": 4147,
+            "idleDraws": 0,
+            "interactionDraws": 36,
+            "errors": []
+          },
+          "390": {
+            "id": "single-phase-transformer",
+            "width": 390,
+            "readyMs": 2573,
+            "idleDraws": 0,
+            "interactionDraws": 36,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "single-phase-transformer",
+            "width": 1440,
+            "readyMs": 6004,
+            "idleDraws": 0,
+            "interactionDraws": 42,
+            "errors": []
+          },
+          "390": {
+            "id": "single-phase-transformer",
+            "width": 390,
+            "readyMs": 3679,
+            "idleDraws": 0,
+            "interactionDraws": 42,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "immersee-transformer",
+      "lesson": "three-phase-transformer",
+      "kind": "equipment",
+      "before": {
+        "bytes": 2155312,
+        "sha256": "83f9b6ec968bb4233c3b1e5b9970a396d3b4696baeb586f88da4ef9dcc59df70",
+        "triangles": 87551,
+        "primitives": 82,
+        "materials": 16,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway"
+        ]
+      },
+      "after": {
+        "triangles": 93167,
+        "primitives": 100,
+        "materials": 19,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway"
+        ],
+        "bytes": 2449512,
+        "sha256": "7f9fac27523a55134e66766e30389bd3ec31dfe352e71d3ce2243210a757aa06",
+        "features": {
+          "Cooling Radiators • Left Bank": "axial",
+          "Cooling Radiators • Right Bank": "axial",
+          "Core Clamps and Tie Rods": "fasteners",
+          "ImmersEE Identification Plate": "plate",
+          "Sectioned Tank Cover and Gasket": "fasteners",
+          "Tank Cover and Gasket": "fasteners"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "immersee-transformer",
+            "width": 1440,
+            "readyMs": 4081,
+            "idleDraws": 0,
+            "interactionDraws": 98,
+            "errors": []
+          },
+          "390": {
+            "id": "immersee-transformer",
+            "width": 390,
+            "readyMs": 2664,
+            "idleDraws": 0,
+            "interactionDraws": 98,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "immersee-transformer",
+            "width": 1440,
+            "readyMs": 6344,
+            "idleDraws": 0,
+            "interactionDraws": 113,
+            "errors": []
+          },
+          "390": {
+            "id": "immersee-transformer",
+            "width": 390,
+            "readyMs": 5310,
+            "idleDraws": 0,
+            "interactionDraws": 113,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "introduction-to-power-systems",
+      "lesson": "introduction-to-power-systems",
+      "kind": "bench",
+      "before": {
+        "bytes": 1861472,
+        "sha256": "eab3eb571daa443659a4fc6e8992e345325f2e020a0ab35893e92e853bb26051",
+        "triangles": 49351,
+        "primitives": 61,
+        "materials": 44,
+        "clips": []
+      },
+      "after": {
+        "triangles": 54167,
+        "primitives": 80,
+        "materials": 44,
+        "clips": [],
+        "bytes": 2125556,
+        "sha256": "9ac7338555b205b1abac24d4a86c5481bf1eeb50662ed120ba4ef7bbb5ed1c89",
+        "features": {
+          "model_consumption_0": "louver",
+          "model_generation_0": "axial",
+          "mount_consumption": "connector",
+          "mount_distribution": "connector",
+          "mount_generation": "connector",
+          "mount_transmission": "connector",
+          "Worksurface": "extrusion"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "introduction-to-power-systems",
+            "width": 1440,
+            "readyMs": 1320,
+            "idleDraws": 0,
+            "interactionDraws": 70,
+            "errors": []
+          },
+          "390": {
+            "id": "introduction-to-power-systems",
+            "width": 390,
+            "readyMs": 1072,
+            "idleDraws": 0,
+            "interactionDraws": 70,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "introduction-to-power-systems",
+            "width": 1440,
+            "readyMs": 4200,
+            "idleDraws": 0,
+            "interactionDraws": 90,
+            "errors": []
+          },
+          "390": {
+            "id": "introduction-to-power-systems",
+            "width": 390,
+            "readyMs": 2505,
+            "idleDraws": 0,
+            "interactionDraws": 90,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled"
+      ]
+    },
+    {
+      "id": "power-generation",
+      "lesson": "power-generation",
+      "kind": "bench",
+      "before": {
+        "bytes": 2040600,
+        "sha256": "37b2986c780f086d3b96e197a6c2f64e3e2d0715fe7244e85c22a82b21f0fbde",
+        "triangles": 55414,
+        "primitives": 61,
+        "materials": 51,
+        "clips": []
+      },
+      "after": {
+        "triangles": 59590,
+        "primitives": 82,
+        "materials": 47,
+        "clips": [],
+        "bytes": 2271052,
+        "sha256": "2f394ed1961c718a824c8670f837d5a629b732c3eb5d1c3e43e760f4e6d40048",
+        "features": {
+          "model_converter_1": "flange",
+          "model_converter_2": "fasteners",
+          "model_converter_3": "flange",
+          "model_output_0": "louver",
+          "mount_converter": "connector",
+          "mount_output": "connector",
+          "Worksurface": "extrusion"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "power-generation",
+            "width": 1440,
+            "readyMs": 1310,
+            "idleDraws": 0,
+            "interactionDraws": 36,
+            "errors": []
+          },
+          "390": {
+            "id": "power-generation",
+            "width": 390,
+            "readyMs": 1046,
+            "idleDraws": 0,
+            "interactionDraws": 36,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "power-generation",
+            "width": 1440,
+            "readyMs": 2687,
+            "idleDraws": 0,
+            "interactionDraws": 49,
+            "errors": []
+          },
+          "390": {
+            "id": "power-generation",
+            "width": 390,
+            "readyMs": 2222,
+            "idleDraws": 0,
+            "interactionDraws": 49,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled"
+      ]
+    },
+    {
+      "id": "electrical-transmission",
+      "lesson": "electrical-transmission",
+      "kind": "bench",
+      "before": {
+        "bytes": 1385732,
+        "sha256": "be676e4ce5f3565b144f249bb47662a1b22870e91b5abb1a218bed230a56c679",
+        "triangles": 35024,
+        "primitives": 43,
+        "materials": 31,
+        "clips": []
+      },
+      "after": {
+        "triangles": 37776,
+        "primitives": 57,
+        "materials": 31,
+        "clips": [],
+        "bytes": 1537860,
+        "sha256": "31a8c3ad47492e0cbbab428731e1e03018d3e1395b471b5ecb25be7ac8bd3a7c",
+        "features": {
+          "model_receiving_0": "louver",
+          "mount_line": "connector",
+          "mount_receiving": "connector",
+          "mount_sending": "connector",
+          "Worksurface": "extrusion"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "electrical-transmission",
+            "width": 1440,
+            "readyMs": 1291,
+            "idleDraws": 0,
+            "interactionDraws": 53,
+            "errors": []
+          },
+          "390": {
+            "id": "electrical-transmission",
+            "width": 390,
+            "readyMs": 1037,
+            "idleDraws": 0,
+            "interactionDraws": 53,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "electrical-transmission",
+            "width": 1440,
+            "readyMs": 2658,
+            "idleDraws": 0,
+            "interactionDraws": 68,
+            "errors": []
+          },
+          "390": {
+            "id": "electrical-transmission",
+            "width": 390,
+            "readyMs": 2288,
+            "idleDraws": 0,
+            "interactionDraws": 68,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled"
+      ]
+    },
+    {
+      "id": "electrical-distribution",
+      "lesson": "electrical-distribution",
+      "kind": "bench",
+      "before": {
+        "bytes": 1377200,
+        "sha256": "cec25fdf86b39b35778222b4ce21a29b469a1162193aca195120e135d93448e3",
+        "triangles": 34400,
+        "primitives": 51,
+        "materials": 34,
+        "clips": []
+      },
+      "after": {
+        "triangles": 38344,
+        "primitives": 75,
+        "materials": 24,
+        "clips": [],
+        "bytes": 1585216,
+        "sha256": "5f3960becb715b91afd8ff28d04144ea1dbd9344ca07a28b28472deac324ab49",
+        "features": {
+          "model_branch-1_0": "louver",
+          "model_branch-2_0": "louver",
+          "model_branch-3_0": "louver",
+          "mount_branch-1": "connector",
+          "mount_branch-2": "connector",
+          "mount_branch-3": "connector",
+          "mount_supply": "connector",
+          "Worksurface": "extrusion"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "electrical-distribution",
+            "width": 1440,
+            "readyMs": 1239,
+            "idleDraws": 0,
+            "interactionDraws": 63,
+            "errors": []
+          },
+          "390": {
+            "id": "electrical-distribution",
+            "width": 390,
+            "readyMs": 1056,
+            "idleDraws": 0,
+            "interactionDraws": 63,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "electrical-distribution",
+            "width": 1440,
+            "readyMs": 2696,
+            "idleDraws": 0,
+            "interactionDraws": 88,
+            "errors": []
+          },
+          "390": {
+            "id": "electrical-distribution",
+            "width": 390,
+            "readyMs": 2321,
+            "idleDraws": 0,
+            "interactionDraws": 88,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled"
+      ]
+    },
+    {
+      "id": "electrical-substation",
+      "lesson": "electrical-substations",
+      "kind": "equipment",
+      "before": {
+        "bytes": 2010368,
+        "sha256": "2fde5607bd0c0478ad670dcbb9e9d71eedf065891084a6da613d9bccdcd7f5c6",
+        "triangles": 75367,
+        "primitives": 64,
+        "materials": 22,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Conceptual transfer across the substation"
+        ]
+      },
+      "after": {
+        "triangles": 76231,
+        "primitives": 70,
+        "materials": 25,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Conceptual transfer across the substation"
+        ],
+        "bytes": 2060344,
+        "sha256": "eed98a7508e6e0eceef9b20d1af5f0d3c17e96098091bda24d3ede5779ba104e",
+        "features": {
+          "SS | Covered signal trench": "fasteners",
+          "SS | Isolation demonstration bay": "fasteners"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "electrical-substation",
+            "width": 1440,
+            "readyMs": 2770,
+            "idleDraws": 0,
+            "interactionDraws": 59,
+            "errors": []
+          },
+          "390": {
+            "id": "electrical-substation",
+            "width": 390,
+            "readyMs": 1898,
+            "idleDraws": 0,
+            "interactionDraws": 59,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "electrical-substation",
+            "width": 1440,
+            "readyMs": 3512,
+            "idleDraws": 0,
+            "interactionDraws": 65,
+            "errors": []
+          },
+          "390": {
+            "id": "electrical-substation",
+            "width": 390,
+            "readyMs": 3162,
+            "idleDraws": 0,
+            "interactionDraws": 65,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "current-transformer",
+      "lesson": "electrical-substations",
+      "kind": "equipment",
+      "before": {
+        "bytes": 916320,
+        "sha256": "7bab4ea7b324ab7369acf1a9a32b8fefb4414954352f903f78610c8c83a6d9cc",
+        "triangles": 36472,
+        "primitives": 40,
+        "materials": 12,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Primary current and sensed signal"
+        ]
+      },
+      "after": {
+        "triangles": 37784,
+        "primitives": 46,
+        "materials": 15,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Primary current and sensed signal"
+        ],
+        "bytes": 990552,
+        "sha256": "8f65eec4144294697f0427e63067722f49bb4e575d48fa2b1b9322c1d76f3e84",
+        "features": {
+          "CT | Cast mounting pedestal": "fasteners",
+          "CT | Secondary terminal enclosure": "gland"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "current-transformer",
+            "width": 1440,
+            "readyMs": 3299,
+            "idleDraws": 0,
+            "interactionDraws": 33,
+            "errors": []
+          },
+          "390": {
+            "id": "current-transformer",
+            "width": 390,
+            "readyMs": 1907,
+            "idleDraws": 0,
+            "interactionDraws": 33,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "current-transformer",
+            "width": 1440,
+            "readyMs": 3543,
+            "idleDraws": 0,
+            "interactionDraws": 39,
+            "errors": []
+          },
+          "390": {
+            "id": "current-transformer",
+            "width": 390,
+            "readyMs": 3232,
+            "idleDraws": 0,
+            "interactionDraws": 39,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "voltage-transformer",
+      "lesson": "electrical-substations",
+      "kind": "equipment",
+      "before": {
+        "bytes": 915444,
+        "sha256": "1aada70fa1be99aa0b716944f4b999c1da288712dc49ee2894c5558af0a0d79a",
+        "triangles": 36263,
+        "primitives": 49,
+        "materials": 16,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Voltage sensing stages"
+        ]
+      },
+      "after": {
+        "triangles": 38439,
+        "primitives": 61,
+        "materials": 19,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Voltage sensing stages"
+        ],
+        "bytes": 1035300,
+        "sha256": "86a5c32bf29c9079d294dc4afd2572f26775aeeaf8cfd57884b933fabf31fe12",
+        "features": {
+          "VT | Bolted tank cover": "fasteners",
+          "VT | Core clamps and insulation blocks": "fasteners",
+          "VT | Secondary signal enclosure": "gland",
+          "VT | Sectioned tank cover": "fasteners"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "voltage-transformer",
+            "width": 1440,
+            "readyMs": 2610,
+            "idleDraws": 0,
+            "interactionDraws": 39,
+            "errors": []
+          },
+          "390": {
+            "id": "voltage-transformer",
+            "width": 390,
+            "readyMs": 2093,
+            "idleDraws": 0,
+            "interactionDraws": 39,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "voltage-transformer",
+            "width": 1440,
+            "readyMs": 3578,
+            "idleDraws": 0,
+            "interactionDraws": 48,
+            "errors": []
+          },
+          "390": {
+            "id": "voltage-transformer",
+            "width": 390,
+            "readyMs": 3177,
+            "idleDraws": 0,
+            "interactionDraws": 48,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "disconnect-switch",
+      "lesson": "electrical-substations",
+      "kind": "equipment",
+      "before": {
+        "bytes": 795604,
+        "sha256": "5372cc45ab282a2f9b65a4bebb9685841aad69677ed174cfcbe2e8aeb88aaa97",
+        "triangles": 27732,
+        "primitives": 43,
+        "materials": 14,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Connection and visible isolation gap"
+        ]
+      },
+      "after": {
+        "triangles": 31228,
+        "primitives": 60,
+        "materials": 18,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Connection and visible isolation gap"
+        ],
+        "bytes": 975928,
+        "sha256": "06d0d2fd7e3e1c7829708b64dde36afca833fbdcc4f4619149f52ce6fad0e51e",
+        "features": {
+          "DS | Column drive shafts": "journal",
+          "DS | Drive case section": "louver",
+          "DS | Drive linkage cover": "louver",
+          "DS | Galvanized channel support frame": "fasteners",
+          "DS | Sectioned channel frame": "fasteners"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "disconnect-switch",
+            "width": 1440,
+            "readyMs": 2182,
+            "idleDraws": 0,
+            "interactionDraws": 40,
+            "errors": []
+          },
+          "390": {
+            "id": "disconnect-switch",
+            "width": 390,
+            "readyMs": 2217,
+            "idleDraws": 0,
+            "interactionDraws": 40,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "disconnect-switch",
+            "width": 1440,
+            "readyMs": 2859,
+            "idleDraws": 0,
+            "interactionDraws": 50,
+            "errors": []
+          },
+          "390": {
+            "id": "disconnect-switch",
+            "width": 390,
+            "readyMs": 5884,
+            "idleDraws": 0,
+            "interactionDraws": 50,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "transmission-tower",
+      "lesson": "transmission-towers-and-insulators",
+      "kind": "equipment",
+      "before": {
+        "bytes": 1786488,
+        "sha256": "0e5a6a29b0458519247da3b1a7c8b3912b21b80ac0774e235fe77ca41d42fbbd",
+        "triangles": 64620,
+        "primitives": 40,
+        "materials": 9,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Qualitative field trace"
+        ]
+      },
+      "after": {
+        "triangles": 65196,
+        "primitives": 43,
+        "materials": 12,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Qualitative field trace"
+        ],
+        "bytes": 1819916,
+        "sha256": "eb682ba41921e07bfbbad9b19504ba187bd2f5a1dfc7df169662b68de9b3a675",
+        "features": {
+          "TT | Concrete pedestal foundations": "anchors"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "transmission-tower",
+            "width": 1440,
+            "readyMs": 2025,
+            "idleDraws": 0,
+            "interactionDraws": 37,
+            "errors": []
+          },
+          "390": {
+            "id": "transmission-tower",
+            "width": 390,
+            "readyMs": 1833,
+            "idleDraws": 0,
+            "interactionDraws": 37,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "transmission-tower",
+            "width": 1440,
+            "readyMs": 3994,
+            "idleDraws": 0,
+            "interactionDraws": 40,
+            "errors": []
+          },
+          "390": {
+            "id": "transmission-tower",
+            "width": 390,
+            "readyMs": 2972,
+            "idleDraws": 0,
+            "interactionDraws": 40,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "distribution-transformer",
+      "lesson": "distribution-transformers",
+      "kind": "equipment",
+      "before": {
+        "bytes": 1411620,
+        "sha256": "07b69f2d7aebe6f0c7d5145116b1ce7083228c3d28a87f883f01ed23e5ee07c7",
+        "triangles": 55845,
+        "primitives": 48,
+        "materials": 15,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Conceptual energy transfer"
+        ]
+      },
+      "after": {
+        "triangles": 56869,
+        "primitives": 56,
+        "materials": 18,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Conceptual energy transfer"
+        ],
+        "bytes": 1470824,
+        "sha256": "681ea41fbf613bd5b5a90127c210b3cff58d3fd227933fe4c8db67571cbc5206",
+        "features": {
+          "DT | Cover pressure relief": "flange",
+          "DT | Rear utility mounting brackets": "fasteners",
+          "DT | Sectioned tank cover": "fasteners"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "distribution-transformer",
+            "width": 1440,
+            "readyMs": 2923,
+            "idleDraws": 0,
+            "interactionDraws": 39,
+            "errors": []
+          },
+          "390": {
+            "id": "distribution-transformer",
+            "width": 390,
+            "readyMs": 2119,
+            "idleDraws": 0,
+            "interactionDraws": 39,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "distribution-transformer",
+            "width": 1440,
+            "readyMs": 3907,
+            "idleDraws": 0,
+            "interactionDraws": 44,
+            "errors": []
+          },
+          "390": {
+            "id": "distribution-transformer",
+            "width": 390,
+            "readyMs": 3327,
+            "idleDraws": 0,
+            "interactionDraws": 44,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "introduction-to-power-quality",
+      "lesson": "introduction-to-power-quality",
+      "kind": "bench",
+      "before": {
+        "bytes": 784004,
+        "sha256": "f7ce1b8e84b8c2192f67c5fc589aa40579c50197a2e688b36bb3943f8bdbf8bb",
+        "triangles": 20154,
+        "primitives": 36,
+        "materials": 27,
+        "clips": []
+      },
+      "after": {
+        "triangles": 23742,
+        "primitives": 52,
+        "materials": 26,
+        "clips": [],
+        "bytes": 976936,
+        "sha256": "c4d2c6e98f9de421b3ada885ecaeadbc99f694e70b7c965c651426354289239b",
+        "features": {
+          "model_instrument_0": "louver",
+          "model_source_0": "louver",
+          "mount_instrument": "connector",
+          "mount_source": "connector",
+          "Worksurface": "extrusion"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "introduction-to-power-quality",
+            "width": 1440,
+            "readyMs": 1312,
+            "idleDraws": 0,
+            "interactionDraws": 40,
+            "errors": []
+          },
+          "390": {
+            "id": "introduction-to-power-quality",
+            "width": 390,
+            "readyMs": 1037,
+            "idleDraws": 0,
+            "interactionDraws": 40,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "introduction-to-power-quality",
+            "width": 1440,
+            "readyMs": 4222,
+            "idleDraws": 0,
+            "interactionDraws": 57,
+            "errors": []
+          },
+          "390": {
+            "id": "introduction-to-power-quality",
+            "width": 390,
+            "readyMs": 4344,
+            "idleDraws": 0,
+            "interactionDraws": 57,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled"
+      ]
+    },
+    {
+      "id": "fundamentals-of-electrical-protection",
+      "lesson": "fundamentals-of-electrical-protection",
+      "kind": "bench",
+      "before": {
+        "bytes": 1211064,
+        "sha256": "8fc4674b28b3b3fa9ca31aec8185843cc9605db1edf2b88352931c401919011d",
+        "triangles": 42854,
+        "primitives": 60,
+        "materials": 48,
+        "clips": []
+      },
+      "after": {
+        "triangles": 46570,
+        "primitives": 79,
+        "materials": 24,
+        "clips": [],
+        "bytes": 1405244,
+        "sha256": "46ad78b7e6540d8617aaaee9de32c9232b6fe6e28568915e9120c34b671edd24",
+        "features": {
+          "model_first_0": "fasteners",
+          "model_second_0": "fasteners",
+          "model_supply_0": "fasteners",
+          "mount_first": "connector",
+          "mount_second": "connector",
+          "mount_supply": "connector",
+          "Worksurface": "extrusion"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "fundamentals-of-electrical-protection",
+            "width": 1440,
+            "readyMs": 1278,
+            "idleDraws": 0,
+            "interactionDraws": 66,
+            "errors": []
+          },
+          "390": {
+            "id": "fundamentals-of-electrical-protection",
+            "width": 390,
+            "readyMs": 1072,
+            "idleDraws": 0,
+            "interactionDraws": 66,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "fundamentals-of-electrical-protection",
+            "width": 1440,
+            "readyMs": 4211,
+            "idleDraws": 0,
+            "interactionDraws": 92,
+            "errors": []
+          },
+          "390": {
+            "id": "fundamentals-of-electrical-protection",
+            "width": 390,
+            "readyMs": 2792,
+            "idleDraws": 0,
+            "interactionDraws": 92,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled"
+      ]
+    },
+    {
+      "id": "circuit-breaker",
+      "lesson": "circuit-breakers",
+      "kind": "equipment",
+      "before": {
+        "bytes": 654444,
+        "sha256": "568346e6edf91785ec9b7bd086ab98a1741daa152615973a66f463b5df2cb709",
+        "triangles": 24678,
+        "primitives": 49,
+        "materials": 15,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Contact separation and continuity"
+        ]
+      },
+      "after": {
+        "triangles": 26924,
+        "primitives": 61,
+        "materials": 19,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Contact separation and continuity"
+        ],
+        "bytes": 774624,
+        "sha256": "8a0d64373b8037ce42ba7a7da89ab5e5eb77fd895393ab702639128d9294dec2",
+        "features": {
+          "CB | Line-side terminals": "terminal",
+          "CB | Load-side terminals": "terminal",
+          "CB | Removable molded cover": "fasteners",
+          "CB | Status rocker and bezel": "grip"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "circuit-breaker",
+            "width": 1440,
+            "readyMs": 2766,
+            "idleDraws": 0,
+            "interactionDraws": 48,
+            "errors": []
+          },
+          "390": {
+            "id": "circuit-breaker",
+            "width": 390,
+            "readyMs": 1847,
+            "idleDraws": 0,
+            "interactionDraws": 48,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "circuit-breaker",
+            "width": 1440,
+            "readyMs": 6113,
+            "idleDraws": 0,
+            "interactionDraws": 60,
+            "errors": []
+          },
+          "390": {
+            "id": "circuit-breaker",
+            "width": 390,
+            "readyMs": 2972,
+            "idleDraws": 0,
+            "interactionDraws": 60,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "fuse",
+      "lesson": "fuses",
+      "kind": "equipment",
+      "before": {
+        "bytes": 484052,
+        "sha256": "ac348e7edd1b9f099a57975b7af9c5084b688e055ff689bdc8badd489d766fac",
+        "triangles": 21243,
+        "primitives": 25,
+        "materials": 12,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Element continuity"
+        ]
+      },
+      "after": {
+        "triangles": 21819,
+        "primitives": 28,
+        "materials": 15,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Element continuity"
+        ],
+        "bytes": 517412,
+        "sha256": "fff0cd3a1d7200d3a988bde3f2fce94f73d3500c6d92a7d1023675e280f7da3c",
+        "features": {
+          "FU | Educational display cradle": "fasteners"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "fuse",
+            "width": 1440,
+            "readyMs": 2419,
+            "idleDraws": 0,
+            "interactionDraws": 18,
+            "errors": []
+          },
+          "390": {
+            "id": "fuse",
+            "width": 390,
+            "readyMs": 1700,
+            "idleDraws": 0,
+            "interactionDraws": 18,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "fuse",
+            "width": 1440,
+            "readyMs": 5113,
+            "idleDraws": 0,
+            "interactionDraws": 21,
+            "errors": []
+          },
+          "390": {
+            "id": "fuse",
+            "width": 390,
+            "readyMs": 4850,
+            "idleDraws": 0,
+            "interactionDraws": 21,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "protective-relay",
+      "lesson": "protective-relays",
+      "kind": "equipment",
+      "before": {
+        "bytes": 896476,
+        "sha256": "7df4cd1d78d47efe6115e9883bd7c103f9ffb6c1673cbf330d7e9e1854ba4183",
+        "triangles": 33611,
+        "primitives": 58,
+        "materials": 15,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Observer-to-response signal"
+        ]
+      },
+      "after": {
+        "triangles": 35763,
+        "primitives": 72,
+        "materials": 20,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Observer-to-response signal"
+        ],
+        "bytes": 1014952,
+        "sha256": "ebc9ff9dd5f94fbdc8e6bcac251882c2beec0aec2e42c685a7fff5e9778cfb08",
+        "features": {
+          "PR | Folded metal enclosure": "louver",
+          "PR | Front fascia and identification": "plate",
+          "PR | Internal signal backplane": "fasteners",
+          "PR | Observation terminal bank": "terminal"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "protective-relay",
+            "width": 1440,
+            "readyMs": 2622,
+            "idleDraws": 0,
+            "interactionDraws": 55,
+            "errors": []
+          },
+          "390": {
+            "id": "protective-relay",
+            "width": 390,
+            "readyMs": 1764,
+            "idleDraws": 0,
+            "interactionDraws": 55,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "protective-relay",
+            "width": 1440,
+            "readyMs": 3423,
+            "idleDraws": 0,
+            "interactionDraws": 69,
+            "errors": []
+          },
+          "390": {
+            "id": "protective-relay",
+            "width": 390,
+            "readyMs": 2507,
+            "idleDraws": 0,
+            "interactionDraws": 69,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "surge-protection-device",
+      "lesson": "surge-protection-devices",
+      "kind": "equipment",
+      "before": {
+        "bytes": 846444,
+        "sha256": "93ab43b45a39460b130ab0274de53489f430d59ec9cf6cd8523eba20f3502965",
+        "triangles": 33263,
+        "primitives": 24,
+        "materials": 10,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Conceptual transient shunt path"
+        ]
+      },
+      "after": {
+        "triangles": 34575,
+        "primitives": 32,
+        "materials": 14,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Conceptual transient shunt path"
+        ],
+        "bytes": 918416,
+        "sha256": "d82f33ca26e93d634abb82932efe946132352217fcff814336ae5b218409da69",
+        "features": {
+          "SA | Base flange and reference lug": "anchors",
+          "SA | Identification plate": "plate",
+          "SA | Line terminal and retaining cap": "terminal"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "surge-protection-device",
+            "width": 1440,
+            "readyMs": 2290,
+            "idleDraws": 0,
+            "interactionDraws": 22,
+            "errors": []
+          },
+          "390": {
+            "id": "surge-protection-device",
+            "width": 390,
+            "readyMs": 1685,
+            "idleDraws": 0,
+            "interactionDraws": 22,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "surge-protection-device",
+            "width": 1440,
+            "readyMs": 3412,
+            "idleDraws": 0,
+            "interactionDraws": 30,
+            "errors": []
+          },
+          "390": {
+            "id": "surge-protection-device",
+            "width": 390,
+            "readyMs": 3549,
+            "idleDraws": 0,
+            "interactionDraws": 30,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "grounding-and-bonding-concepts",
+      "lesson": "grounding-and-bonding-concepts",
+      "kind": "bench",
+      "before": {
+        "bytes": 614632,
+        "sha256": "b0bf879ea83fd1ab2407c6c686d0a9edd8f59ee9bcf1adc48a8bfd94bcd3db29",
+        "triangles": 13594,
+        "primitives": 31,
+        "materials": 16,
+        "clips": []
+      },
+      "after": {
+        "triangles": 17790,
+        "primitives": 51,
+        "materials": 11,
+        "clips": [],
+        "bytes": 840732,
+        "sha256": "8a27648e27ea47f82fc1b40ff22eb2e042d8c391852103ef997039e814e8903a",
+        "features": {
+          "model_case-a_0": "gland",
+          "model_case-b_0": "gland",
+          "model_reference_0": "terminal",
+          "mount_case-a": "connector",
+          "mount_case-b": "connector",
+          "mount_reference": "connector",
+          "Worksurface": "extrusion"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "grounding-and-bonding-concepts",
+            "width": 1440,
+            "readyMs": 1167,
+            "idleDraws": 0,
+            "interactionDraws": 36,
+            "errors": []
+          },
+          "390": {
+            "id": "grounding-and-bonding-concepts",
+            "width": 390,
+            "readyMs": 1000,
+            "idleDraws": 0,
+            "interactionDraws": 36,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "grounding-and-bonding-concepts",
+            "width": 1440,
+            "readyMs": 3674,
+            "idleDraws": 0,
+            "interactionDraws": 57,
+            "errors": []
+          },
+          "390": {
+            "id": "grounding-and-bonding-concepts",
+            "width": 390,
+            "readyMs": 2290,
+            "idleDraws": 0,
+            "interactionDraws": 57,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled"
+      ]
+    },
+    {
+      "id": "overcurrent-and-fault-concepts",
+      "lesson": "overcurrent-and-fault-concepts",
+      "kind": "bench",
+      "before": {
+        "bytes": 1026180,
+        "sha256": "9ee2e2068fb4f657389aa3813d7b0292c9d7337943963698866c15776a6df213",
+        "triangles": 25447,
+        "primitives": 39,
+        "materials": 27,
+        "clips": []
+      },
+      "after": {
+        "triangles": 28767,
+        "primitives": 56,
+        "materials": 24,
+        "clips": [],
+        "bytes": 1209268,
+        "sha256": "8ae39f0cfcbd062506118f7a0af8a62be712253a17cb6c3b8433c7e107c1d601",
+        "features": {
+          "model_fault_0": "gland",
+          "model_load_0": "louver",
+          "mount_fault": "connector",
+          "mount_load": "connector",
+          "mount_source": "connector",
+          "Worksurface": "extrusion"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "overcurrent-and-fault-concepts",
+            "width": 1440,
+            "readyMs": 1218,
+            "idleDraws": 0,
+            "interactionDraws": 44,
+            "errors": []
+          },
+          "390": {
+            "id": "overcurrent-and-fault-concepts",
+            "width": 390,
+            "readyMs": 1042,
+            "idleDraws": 0,
+            "interactionDraws": 44,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "overcurrent-and-fault-concepts",
+            "width": 1440,
+            "readyMs": 2430,
+            "idleDraws": 0,
+            "interactionDraws": 62,
+            "errors": []
+          },
+          "390": {
+            "id": "overcurrent-and-fault-concepts",
+            "width": 390,
+            "readyMs": 2530,
+            "idleDraws": 0,
+            "interactionDraws": 62,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled"
+      ]
+    },
+    {
+      "id": "protection-coordination-fundamentals",
+      "lesson": "protection-coordination-fundamentals",
+      "kind": "bench",
+      "before": {
+        "bytes": 1169600,
+        "sha256": "78a2b57c6862d1d3a600db71768caee46adf6ae5181f14ab841055721f6ad6c8",
+        "triangles": 35576,
+        "primitives": 51,
+        "materials": 39,
+        "clips": []
+      },
+      "after": {
+        "triangles": 39312,
+        "primitives": 71,
+        "materials": 25,
+        "clips": [],
+        "bytes": 1370136,
+        "sha256": "4f7b762bd4febeebe38ba07d6ced57f3877deb8e8468415ab09f5ba74b9b8c67",
+        "features": {
+          "model_affected_0": "fasteners",
+          "model_shared_0": "fasteners",
+          "model_unaffected_0": "louver",
+          "mount_affected": "connector",
+          "mount_shared": "connector",
+          "mount_unaffected": "connector",
+          "Worksurface": "extrusion"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "protection-coordination-fundamentals",
+            "width": 1440,
+            "readyMs": 1210,
+            "idleDraws": 0,
+            "interactionDraws": 57,
+            "errors": []
+          },
+          "390": {
+            "id": "protection-coordination-fundamentals",
+            "width": 390,
+            "readyMs": 1055,
+            "idleDraws": 0,
+            "interactionDraws": 57,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "protection-coordination-fundamentals",
+            "width": 1440,
+            "readyMs": 2140,
+            "idleDraws": 0,
+            "interactionDraws": 84,
+            "errors": []
+          },
+          "390": {
+            "id": "protection-coordination-fundamentals",
+            "width": 390,
+            "readyMs": 2193,
+            "idleDraws": 0,
+            "interactionDraws": 84,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled"
+      ]
+    },
+    {
+      "id": "electrical-measurement-fundamentals",
+      "lesson": "electrical-measurement-fundamentals",
+      "kind": "bench",
+      "before": {
+        "bytes": 1542516,
+        "sha256": "96b6f33548a2a9a05f9c2001546e5dd5703ddeceabbf4e61999f6254b4a35401",
+        "triangles": 45627,
+        "primitives": 64,
+        "materials": 51,
+        "clips": []
+      },
+      "after": {
+        "triangles": 49723,
+        "primitives": 81,
+        "materials": 27,
+        "clips": [],
+        "bytes": 1754884,
+        "sha256": "f280c1d2fb81c2cef39e89ca5b5ed7381f1c8b4e2f2eeb209a9ed80dde9888a9",
+        "features": {
+          "model_meter_0": "plate",
+          "model_meter_1": "plate",
+          "model_meter_2": "plate",
+          "model_sample_0": "louver",
+          "Worksurface": "extrusion"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "electrical-measurement-fundamentals",
+            "width": 1440,
+            "readyMs": 1217,
+            "idleDraws": 0,
+            "interactionDraws": 37,
+            "errors": []
+          },
+          "390": {
+            "id": "electrical-measurement-fundamentals",
+            "width": 390,
+            "readyMs": 993,
+            "idleDraws": 0,
+            "interactionDraws": 37,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "electrical-measurement-fundamentals",
+            "width": 1440,
+            "readyMs": 3378,
+            "idleDraws": 0,
+            "interactionDraws": 49,
+            "errors": []
+          },
+          "390": {
+            "id": "electrical-measurement-fundamentals",
+            "width": 390,
+            "readyMs": 2808,
+            "idleDraws": 0,
+            "interactionDraws": 49,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled"
+      ]
+    },
+    {
+      "id": "voltmeter",
+      "lesson": "voltmeter",
+      "kind": "equipment",
+      "before": {
+        "bytes": 687284,
+        "sha256": "ed4f43ae72f1526dd084d2c921b66f86d8286e755926ec3d0840e901e21ac173",
+        "triangles": 24712,
+        "primitives": 42,
+        "materials": 15,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Synthetic potential-difference signal"
+        ]
+      },
+      "after": {
+        "triangles": 28074,
+        "primitives": 60,
+        "materials": 20,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Synthetic potential-difference signal"
+        ],
+        "bytes": 862672,
+        "sha256": "445cb64f6f55a34c8ee3b85001a35bc360db4de00f22e720cdb2edd895248fbd",
+        "features": {
+          "VM | Beveled front bezel": "plate",
+          "VM | Painted panel-meter chassis": "louver",
+          "VM | Sectioned chassis": "louver",
+          "VM | Synthetic measurement board": "pcb",
+          "VM | Vented top cover": "fasteners"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "voltmeter",
+            "width": 1440,
+            "readyMs": 2873,
+            "idleDraws": 0,
+            "interactionDraws": 39,
+            "errors": []
+          },
+          "390": {
+            "id": "voltmeter",
+            "width": 390,
+            "readyMs": 1838,
+            "idleDraws": 0,
+            "interactionDraws": 39,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "voltmeter",
+            "width": 1440,
+            "readyMs": 6978,
+            "idleDraws": 0,
+            "interactionDraws": 53,
+            "errors": []
+          },
+          "390": {
+            "id": "voltmeter",
+            "width": 390,
+            "readyMs": 3001,
+            "idleDraws": 0,
+            "interactionDraws": 53,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "ammeter",
+      "lesson": "ammeter",
+      "kind": "equipment",
+      "before": {
+        "bytes": 408012,
+        "sha256": "68acdfb98174bc0536dbb5434935ce5cf435cf2e2ec2b51086b3b765b0910cb4",
+        "triangles": 14317,
+        "primitives": 37,
+        "materials": 15,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Synthetic current sensing path"
+        ]
+      },
+      "after": {
+        "triangles": 16487,
+        "primitives": 53,
+        "materials": 19,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Synthetic current sensing path"
+        ],
+        "bytes": 526088,
+        "sha256": "0c363a50c56b6009f184ec557e9760878a42539059de47f7a1ea0c9490950319",
+        "features": {
+          "AM | Current-sample processing board": "pcb",
+          "AM | Graphite meter housing": "louver",
+          "AM | Round faceplate and scale trim": "plate",
+          "AM | Sectioned current meter housing": "louver",
+          "AM | Ventilated cap": "fasteners"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "ammeter",
+            "width": 1440,
+            "readyMs": 2442,
+            "idleDraws": 0,
+            "interactionDraws": 36,
+            "errors": []
+          },
+          "390": {
+            "id": "ammeter",
+            "width": 390,
+            "readyMs": 1789,
+            "idleDraws": 0,
+            "interactionDraws": 36,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "ammeter",
+            "width": 1440,
+            "readyMs": 3894,
+            "idleDraws": 0,
+            "interactionDraws": 49,
+            "errors": []
+          },
+          "390": {
+            "id": "ammeter",
+            "width": 390,
+            "readyMs": 2679,
+            "idleDraws": 0,
+            "interactionDraws": 49,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "ohmmeter",
+      "lesson": "ohmmeter",
+      "kind": "equipment",
+      "before": {
+        "bytes": 863280,
+        "sha256": "745d3f4d6ebc552b0c84b18350160fc0cd48cda8fb733042603512a3c7d53929",
+        "triangles": 31497,
+        "primitives": 39,
+        "materials": 16,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Synthetic resistance comparison"
+        ]
+      },
+      "after": {
+        "triangles": 35345,
+        "primitives": 58,
+        "materials": 21,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Synthetic resistance comparison"
+        ],
+        "bytes": 1061528,
+        "sha256": "356b4c9ba60e25299073ef7456bbda1af23873106bc8b77e634da971f5ac27a0",
+        "features": {
+          "OM | Deep violet bench housing": "louver",
+          "OM | Indexed control wheel": "grip",
+          "OM | Resistance measurement board": "pcb",
+          "OM | Sectioned resistance meter chassis": "louver",
+          "OM | Shaped faceplate": "plate",
+          "OM | Vented top shroud": "fasteners"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "ohmmeter",
+            "width": 1440,
+            "readyMs": 2819,
+            "idleDraws": 0,
+            "interactionDraws": 39,
+            "errors": []
+          },
+          "390": {
+            "id": "ohmmeter",
+            "width": 390,
+            "readyMs": 1853,
+            "idleDraws": 0,
+            "interactionDraws": 39,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "ohmmeter",
+            "width": 1440,
+            "readyMs": 4545,
+            "idleDraws": 0,
+            "interactionDraws": 54,
+            "errors": []
+          },
+          "390": {
+            "id": "ohmmeter",
+            "width": 390,
+            "readyMs": 3712,
+            "idleDraws": 0,
+            "interactionDraws": 54,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "digital-multimeter",
+      "lesson": "digital-multimeter",
+      "kind": "equipment",
+      "before": {
+        "bytes": 559072,
+        "sha256": "265f915c01a898a092d4795b3bcc2000083db9bfc77a6d4b0bce7aea07f9a69b",
+        "triangles": 19567,
+        "primitives": 42,
+        "materials": 17,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Shared multimeter display path"
+        ]
+      },
+      "after": {
+        "triangles": 21359,
+        "primitives": 56,
+        "materials": 21,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Shared multimeter display path"
+        ],
+        "bytes": 658488,
+        "sha256": "537ebc792e9d19f69a49ed007dd5498bfaa98ddda8312689a4f5f67ddb1fa1ab",
+        "features": {
+          "DM | Control face and mode markings": "plate",
+          "DM | Molded rear enclosure": "fasteners",
+          "DM | Rotary mode selector": "grip",
+          "DM | Sectioned rear enclosure": "fasteners",
+          "DM | Shared measurement board": "pcb"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "digital-multimeter",
+            "width": 1440,
+            "readyMs": 2426,
+            "idleDraws": 0,
+            "interactionDraws": 40,
+            "errors": []
+          },
+          "390": {
+            "id": "digital-multimeter",
+            "width": 390,
+            "readyMs": 1838,
+            "idleDraws": 0,
+            "interactionDraws": 40,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "digital-multimeter",
+            "width": 1440,
+            "readyMs": 6781,
+            "idleDraws": 0,
+            "interactionDraws": 51,
+            "errors": []
+          },
+          "390": {
+            "id": "digital-multimeter",
+            "width": 390,
+            "readyMs": 3790,
+            "idleDraws": 0,
+            "interactionDraws": 51,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "oscilloscope",
+      "lesson": "oscilloscope",
+      "kind": "equipment",
+      "before": {
+        "bytes": 1298368,
+        "sha256": "e26d1986803bc78de423a98f3b4703db559a4392351e787041fc5b0e0d727130",
+        "triangles": 49300,
+        "primitives": 44,
+        "materials": 17,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Sample acquisition and timebase"
+        ]
+      },
+      "after": {
+        "triangles": 53238,
+        "primitives": 65,
+        "materials": 22,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Sample acquisition and timebase"
+        ],
+        "bytes": 1502884,
+        "sha256": "690943ff067e736ceec2198676285bea0538bd3bc012fe39e5a7663f3fe461fe",
+        "features": {
+          "OSCP | Cast bench enclosure": "louver",
+          "OSCP | Oscilloscope acquisition board": "pcb",
+          "OSCP | Rear ventilation grille": "fasteners",
+          "OSCP | Recessed instrument face": "plate",
+          "OSCP | Sectioned scope enclosure": "louver",
+          "OSCP | Twin-vent top panel": "fasteners"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "oscilloscope",
+            "width": 1440,
+            "readyMs": 3080,
+            "idleDraws": 0,
+            "interactionDraws": 44,
+            "errors": []
+          },
+          "390": {
+            "id": "oscilloscope",
+            "width": 390,
+            "readyMs": 1937,
+            "idleDraws": 0,
+            "interactionDraws": 44,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "oscilloscope",
+            "width": 1440,
+            "readyMs": 4867,
+            "idleDraws": 0,
+            "interactionDraws": 61,
+            "errors": []
+          },
+          "390": {
+            "id": "oscilloscope",
+            "width": 390,
+            "readyMs": 3261,
+            "idleDraws": 0,
+            "interactionDraws": 61,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "wattmeter",
+      "lesson": "wattmeter",
+      "kind": "equipment",
+      "before": {
+        "bytes": 688608,
+        "sha256": "99b28be1db5a9647c6748b006b6efd72dd0727e0ad54e1343cd5b1939e812460",
+        "triangles": 25254,
+        "primitives": 43,
+        "materials": 16,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Synthetic real-power stages"
+        ]
+      },
+      "after": {
+        "triangles": 29192,
+        "primitives": 64,
+        "materials": 21,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Synthetic real-power stages"
+        ],
+        "bytes": 893056,
+        "sha256": "4867fa20b65dd5d587443ec5120db893a9f3559d286e9693875ebb50a72f1d20",
+        "features": {
+          "WMTR | Combined-signal backplane": "pcb",
+          "WMTR | Powder-coated wattmeter chassis": "louver",
+          "WMTR | Rear ventilation guard": "fasteners",
+          "WMTR | Reinforced instrument fascia": "plate",
+          "WMTR | Reinforced top cover": "fasteners",
+          "WMTR | Sectioned wattmeter chassis": "louver"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "wattmeter",
+            "width": 1440,
+            "readyMs": 2792,
+            "idleDraws": 0,
+            "interactionDraws": 43,
+            "errors": []
+          },
+          "390": {
+            "id": "wattmeter",
+            "width": 390,
+            "readyMs": 1813,
+            "idleDraws": 0,
+            "interactionDraws": 43,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "wattmeter",
+            "width": 1440,
+            "readyMs": 5353,
+            "idleDraws": 0,
+            "interactionDraws": 60,
+            "errors": []
+          },
+          "390": {
+            "id": "wattmeter",
+            "width": 390,
+            "readyMs": 4085,
+            "idleDraws": 0,
+            "interactionDraws": 60,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "measurement-accuracy-and-uncertainty",
+      "lesson": "measurement-accuracy-and-uncertainty",
+      "kind": "bench",
+      "before": {
+        "bytes": 742116,
+        "sha256": "98abb16c65ab91db4685bc2aec13d50c37927992d34a429864b22787ecfa9f87",
+        "triangles": 19832,
+        "primitives": 35,
+        "materials": 26,
+        "clips": []
+      },
+      "after": {
+        "triangles": 22200,
+        "primitives": 43,
+        "materials": 25,
+        "clips": [],
+        "bytes": 872784,
+        "sha256": "66c52bb5b190684f4a4692434a0019d69519355b479c4e75f93ef30c5bf9a3ff",
+        "features": {
+          "model_standard_0": "louver",
+          "Worksurface": "extrusion"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "measurement-accuracy-and-uncertainty",
+            "width": 1440,
+            "readyMs": 1190,
+            "idleDraws": 0,
+            "interactionDraws": 39,
+            "errors": []
+          },
+          "390": {
+            "id": "measurement-accuracy-and-uncertainty",
+            "width": 390,
+            "readyMs": 989,
+            "idleDraws": 0,
+            "interactionDraws": 39,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "measurement-accuracy-and-uncertainty",
+            "width": 1440,
+            "readyMs": 3089,
+            "idleDraws": 0,
+            "interactionDraws": 48,
+            "errors": []
+          },
+          "390": {
+            "id": "measurement-accuracy-and-uncertainty",
+            "width": 390,
+            "readyMs": 2138,
+            "idleDraws": 0,
+            "interactionDraws": 48,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled"
+      ]
+    },
+    {
+      "id": "solar-photovoltaic-systems",
+      "lesson": "solar-photovoltaic-systems",
+      "kind": "equipment",
+      "before": {
+        "bytes": 917320,
+        "sha256": "e790a027c67480c98f520e47afd443e97962a81c6b8653bf7de1ea190cee5eea",
+        "triangles": 34400,
+        "primitives": 32,
+        "materials": 14,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Incident light to the cell array"
+        ]
+      },
+      "after": {
+        "triangles": 34976,
+        "primitives": 35,
+        "materials": 17,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Incident light to the cell array"
+        ],
+        "bytes": 950824,
+        "sha256": "0099b3070f43567b883a6083eec255b88d54e9c59607a89d27a9cddf422cc7e8",
+        "features": {
+          "PV | Display support and crossrails": "fasteners"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "solar-photovoltaic-systems",
+            "width": 1440,
+            "readyMs": 3468,
+            "idleDraws": 0,
+            "interactionDraws": 27,
+            "errors": []
+          },
+          "390": {
+            "id": "solar-photovoltaic-systems",
+            "width": 390,
+            "readyMs": 2012,
+            "idleDraws": 0,
+            "interactionDraws": 27,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "solar-photovoltaic-systems",
+            "width": 1440,
+            "readyMs": 6157,
+            "idleDraws": 0,
+            "interactionDraws": 30,
+            "errors": []
+          },
+          "390": {
+            "id": "solar-photovoltaic-systems",
+            "width": 390,
+            "readyMs": 4697,
+            "idleDraws": 0,
+            "interactionDraws": 30,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "solar-cell-operating-principles",
+      "lesson": "solar-cell-operating-principles",
+      "kind": "equipment",
+      "before": {
+        "bytes": 302460,
+        "sha256": "607e51920f6029d1a6ca8551fbe3aa5566070030a05496c0da15e58efe840b61",
+        "triangles": 10569,
+        "primitives": 30,
+        "materials": 15,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Photon absorption and carrier separation"
+        ]
+      },
+      "after": {
+        "triangles": 10723,
+        "primitives": 31,
+        "materials": 16,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Photon absorption and carrier separation"
+        ],
+        "bytes": 310728,
+        "sha256": "c0bf512cef375f77a1a945286297b7b3ed43f2f477029194addf3bddda0d5600",
+        "features": {
+          "SC | Rear metal contact": "bus"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "solar-cell-operating-principles",
+            "width": 1440,
+            "readyMs": 2511,
+            "idleDraws": 0,
+            "interactionDraws": 23,
+            "errors": []
+          },
+          "390": {
+            "id": "solar-cell-operating-principles",
+            "width": 390,
+            "readyMs": 1617,
+            "idleDraws": 0,
+            "interactionDraws": 23,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "solar-cell-operating-principles",
+            "width": 1440,
+            "readyMs": 4322,
+            "idleDraws": 0,
+            "interactionDraws": 24,
+            "errors": []
+          },
+          "390": {
+            "id": "solar-cell-operating-principles",
+            "width": 390,
+            "readyMs": 2921,
+            "idleDraws": 0,
+            "interactionDraws": 24,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "wind-energy-systems",
+      "lesson": "wind-energy-systems",
+      "kind": "equipment",
+      "before": {
+        "bytes": 628420,
+        "sha256": "6bce0a2afda92a73033235dd0ba3606ed26fc42e74f297a4ed4742d937067b3a",
+        "triangles": 21134,
+        "primitives": 41,
+        "materials": 11,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Rotor rotation and electrical output"
+        ]
+      },
+      "after": {
+        "triangles": 23910,
+        "primitives": 56,
+        "materials": 15,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Rotor rotation and electrical output"
+        ],
+        "bytes": 778992,
+        "sha256": "7e2fbf492fa06b08e4df9af1a521044b1409dd4468b1217a9ec87a2ea1c612db",
+        "features": {
+          "WT | Aerodynamic nacelle enclosure": "louver",
+          "WT | Gearbox casing and saddle": "fasteners",
+          "WT | Main low-speed shaft": "journal",
+          "WT | Sectioned nacelle enclosure": "louver",
+          "WT | Tower access panel and steps": "plate"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "wind-energy-systems",
+            "width": 1440,
+            "readyMs": 1860,
+            "idleDraws": 0,
+            "interactionDraws": 40,
+            "errors": []
+          },
+          "390": {
+            "id": "wind-energy-systems",
+            "width": 390,
+            "readyMs": 1560,
+            "idleDraws": 0,
+            "interactionDraws": 40,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "wind-energy-systems",
+            "width": 1440,
+            "readyMs": 2956,
+            "idleDraws": 0,
+            "interactionDraws": 51,
+            "errors": []
+          },
+          "390": {
+            "id": "wind-energy-systems",
+            "width": 390,
+            "readyMs": 2620,
+            "idleDraws": 0,
+            "interactionDraws": 51,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "hydroelectric-energy",
+      "lesson": "hydroelectric-energy",
+      "kind": "equipment",
+      "before": {
+        "bytes": 895420,
+        "sha256": "94008cffeb89e6c74fd7d5f81c3665782ba98276ea6a2697fb52fdb6f66ec23c",
+        "triangles": 31853,
+        "primitives": 44,
+        "materials": 15,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Water flow and turbine rotation"
+        ]
+      },
+      "after": {
+        "triangles": 35381,
+        "primitives": 64,
+        "materials": 19,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Water flow and turbine rotation"
+        ],
+        "bytes": 1089316,
+        "sha256": "216c3f6ea4ec5b7bce9f9fa1498771c9ebdf9b9682875551933628a4efb71ac6",
+        "features": {
+          "HY | Coupled turbine-generator shaft": "journal",
+          "HY | Finned generator enclosure": "louver",
+          "HY | Sectioned generator enclosure": "louver",
+          "HY | Sectioned inlet conduit": "flange",
+          "HY | Shaft support bearings": "axial",
+          "HY | Teaching skid and support saddles": "fasteners",
+          "HY | Water inlet conduit": "flange"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "hydroelectric-energy",
+            "width": 1440,
+            "readyMs": 2559,
+            "idleDraws": 0,
+            "interactionDraws": 38,
+            "errors": []
+          },
+          "390": {
+            "id": "hydroelectric-energy",
+            "width": 390,
+            "readyMs": 1729,
+            "idleDraws": 0,
+            "interactionDraws": 38,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "hydroelectric-energy",
+            "width": 1440,
+            "readyMs": 4209,
+            "idleDraws": 0,
+            "interactionDraws": 51,
+            "errors": []
+          },
+          "390": {
+            "id": "hydroelectric-energy",
+            "width": 390,
+            "readyMs": 4019,
+            "idleDraws": 0,
+            "interactionDraws": 51,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "geothermal-energy",
+      "lesson": "geothermal-energy",
+      "kind": "bench",
+      "before": {
+        "bytes": 455932,
+        "sha256": "0fe9182291768e8292ff883a2f16d52c7683ddcfb79fe5f6a7b9be45242d6e5e",
+        "triangles": 10307,
+        "primitives": 38,
+        "materials": 26,
+        "clips": []
+      },
+      "after": {
+        "triangles": 13807,
+        "primitives": 56,
+        "materials": 18,
+        "clips": [],
+        "bytes": 649392,
+        "sha256": "77e450b7a7787964b19bc63f6c4722fcc7bd9be86f88ae0cefd671b2df4949e8",
+        "features": {
+          "model_output_0": "flange",
+          "model_source_0": "flange",
+          "model_transfer_0": "flange",
+          "mount_output": "connector",
+          "mount_source": "connector",
+          "mount_transfer": "connector",
+          "Worksurface": "extrusion"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "geothermal-energy",
+            "width": 1440,
+            "readyMs": 1185,
+            "idleDraws": 0,
+            "interactionDraws": 45,
+            "errors": []
+          },
+          "390": {
+            "id": "geothermal-energy",
+            "width": 390,
+            "readyMs": 1001,
+            "idleDraws": 0,
+            "interactionDraws": 45,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "geothermal-energy",
+            "width": 1440,
+            "readyMs": 3282,
+            "idleDraws": 0,
+            "interactionDraws": 64,
+            "errors": []
+          },
+          "390": {
+            "id": "geothermal-energy",
+            "width": 390,
+            "readyMs": 2395,
+            "idleDraws": 0,
+            "interactionDraws": 64,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled"
+      ]
+    },
+    {
+      "id": "battery-energy-storage-concepts",
+      "lesson": "battery-energy-storage-concepts",
+      "kind": "equipment",
+      "before": {
+        "bytes": 703524,
+        "sha256": "158ee2bffddb61da67d060465b768649690c24643378ac69c0fc2da37d87cc40",
+        "triangles": 25036,
+        "primitives": 75,
+        "materials": 16,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Inward and outward energy accounting"
+        ]
+      },
+      "after": {
+        "triangles": 27916,
+        "primitives": 90,
+        "materials": 19,
+        "clips": [
+          "Assembled to Exploded",
+          "Cutaway",
+          "Inward and outward energy accounting"
+        ],
+        "bytes": 853160,
+        "sha256": "964a9a619c562ab76b65dab08131347d1a6424f859686f2b6c8fb34be86c3de6",
+        "features": {
+          "BS | Bolted canopy cover": "fasteners",
+          "BS | Cabinet base and support feet": "fasteners",
+          "BS | Lower storage module": "fasteners",
+          "BS | Two front service doors": "plate",
+          "BS | Upper storage module": "fasteners"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "battery-energy-storage-concepts",
+            "width": 1440,
+            "readyMs": 2613,
+            "idleDraws": 0,
+            "interactionDraws": 67,
+            "errors": []
+          },
+          "390": {
+            "id": "battery-energy-storage-concepts",
+            "width": 390,
+            "readyMs": 1844,
+            "idleDraws": 0,
+            "interactionDraws": 66,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "battery-energy-storage-concepts",
+            "width": 1440,
+            "readyMs": 4603,
+            "idleDraws": 0,
+            "interactionDraws": 82,
+            "errors": []
+          },
+          "390": {
+            "id": "battery-energy-storage-concepts",
+            "width": 390,
+            "readyMs": 2945,
+            "idleDraws": 0,
+            "interactionDraws": 81,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled",
+        "exploded",
+        "cutaway"
+      ]
+    },
+    {
+      "id": "renewable-energy-conversion",
+      "lesson": "renewable-energy-conversion",
+      "kind": "bench",
+      "before": {
+        "bytes": 1635376,
+        "sha256": "9b81f7b3b865b7e8cafcf22ce8a09c1d4727c3d0e3b6efa9114d52070480a0f3",
+        "triangles": 44967,
+        "primitives": 49,
+        "materials": 39,
+        "clips": []
+      },
+      "after": {
+        "triangles": 48279,
+        "primitives": 68,
+        "materials": 33,
+        "clips": [],
+        "bytes": 1818012,
+        "sha256": "9c0b7bf13ad9d51392ca4d5892cef7474da2c428dfa9ea85e163ee7830782b33",
+        "features": {
+          "model_output_0": "louver",
+          "model_output_2": "flange",
+          "model_source_0": "fasteners",
+          "model_source_2": "flange",
+          "mount_output": "connector",
+          "mount_source": "connector",
+          "Worksurface": "extrusion"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "renewable-energy-conversion",
+            "width": 1440,
+            "readyMs": 1332,
+            "idleDraws": 0,
+            "interactionDraws": 39,
+            "errors": []
+          },
+          "390": {
+            "id": "renewable-energy-conversion",
+            "width": 390,
+            "readyMs": 1122,
+            "idleDraws": 0,
+            "interactionDraws": 39,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "renewable-energy-conversion",
+            "width": 1440,
+            "readyMs": 2458,
+            "idleDraws": 0,
+            "interactionDraws": 55,
+            "errors": []
+          },
+          "390": {
+            "id": "renewable-energy-conversion",
+            "width": 390,
+            "readyMs": 2459,
+            "idleDraws": 0,
+            "interactionDraws": 55,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled"
+      ]
+    },
+    {
+      "id": "introduction-to-inverters",
+      "lesson": "introduction-to-inverters",
+      "kind": "bench",
+      "before": {
+        "bytes": 1365248,
+        "sha256": "4071c95b470f3e3da6cdcdde60621b984a4ff9824b36adbcef117043ea741459",
+        "triangles": 35821,
+        "primitives": 51,
+        "materials": 37,
+        "clips": []
+      },
+      "after": {
+        "triangles": 40173,
+        "primitives": 71,
+        "materials": 38,
+        "clips": [],
+        "bytes": 1603524,
+        "sha256": "d338d3b34f7a7e61365a1e2b5ee3df9174f10b6c708d7d7a64452a462c31ca3c",
+        "features": {
+          "model_dc_0": "fasteners",
+          "model_inverter_0": "gland",
+          "model_monitor_0": "louver",
+          "mount_dc": "connector",
+          "mount_inverter": "connector",
+          "mount_monitor": "connector",
+          "Worksurface": "extrusion"
+        }
+      },
+      "viewportSamples": {
+        "before": {
+          "1440": {
+            "id": "introduction-to-inverters",
+            "width": 1440,
+            "readyMs": 1293,
+            "idleDraws": 0,
+            "interactionDraws": 57,
+            "errors": []
+          },
+          "390": {
+            "id": "introduction-to-inverters",
+            "width": 390,
+            "readyMs": 1050,
+            "idleDraws": 0,
+            "interactionDraws": 57,
+            "errors": []
+          }
+        },
+        "after": {
+          "1440": {
+            "id": "introduction-to-inverters",
+            "width": 1440,
+            "readyMs": 2422,
+            "idleDraws": 0,
+            "interactionDraws": 78,
+            "errors": []
+          },
+          "390": {
+            "id": "introduction-to-inverters",
+            "width": 390,
+            "readyMs": 1957,
+            "idleDraws": 0,
+            "interactionDraws": 78,
+            "errors": []
+          }
+        }
+      },
+      "poses": [
+        "assembled"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "digital-multimeter",
   "lessonRoute": "/learn/digital-multimeter",
   "title": "Digital multimeter",
@@ -260,7 +260,7 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0,
-        2.9802322387695312e-8,
+        2.9802322387695312e-08,
         0.1205000004172323
       ],
       "visibleWhenOperating": false,
@@ -516,8 +516,8 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0.006000004708766937,
-        -2.2351741790771484e-8,
-        -7.450580596923828e-9
+        -2.2351741790771484e-08,
+        -7.450580596923828e-09
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -572,9 +572,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 559072,
+    "bytes": 658488,
     "componentNodes": 13,
-    "triangles": 19567,
-    "materials": 17
+    "triangles": 21359,
+    "materials": 21
   }
 }

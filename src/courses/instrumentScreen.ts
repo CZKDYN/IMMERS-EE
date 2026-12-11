@@ -14,6 +14,7 @@ export type InstrumentScreenReading = {
   caption: string
   value: string
   trace?: readonly number[]
+  cursor?: { fraction: number; normalizedValue: number }
   selectorAngle?: number
 }
 
@@ -66,6 +67,20 @@ export function mountInstrumentScreen(parent: THREE.Object3D, mount: InstrumentS
         else ctx.lineTo(x, y)
       })
       ctx.stroke()
+      if (reading.cursor) {
+        const x = left + THREE.MathUtils.clamp(reading.cursor.fraction, 0, 1) * (right - left)
+        const y = top + (1 - THREE.MathUtils.clamp(reading.cursor.normalizedValue, -1, 1)) * (bottom - top) / 2
+        ctx.strokeStyle = '#e9b86c'
+        ctx.lineWidth = 2
+        ctx.beginPath()
+        ctx.moveTo(x, top)
+        ctx.lineTo(x, bottom)
+        ctx.stroke()
+        ctx.fillStyle = '#fff0cb'
+        ctx.beginPath()
+        ctx.arc(x, y, 4, 0, 2 * Math.PI)
+        ctx.fill()
+      }
       ctx.fillText(reading.value, left, rows * .94, right - left)
     } else {
       ctx.font = `600 ${Math.min(rows * .57, 112)}px monospace`

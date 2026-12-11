@@ -21,8 +21,9 @@ export default function ScopeAssetViewer({ values: [amplitude, frequency], time 
   const reading = useMemo(() => ({
     caption: 'SYNTHETIC WAVEFORM',
     value: `${fmt(amplitude)} pu   •   ${fmt(frequency)} cycles / unit`,
+    cursor: { fraction: probe / 2, normalizedValue: scopeTrace(amplitude, frequency, probe, displayedTime) },
     trace: Array.from({ length: 101 }, (_, i) => scopeTrace(amplitude, frequency, 2 * i / 100, displayedTime)),
-  }), [amplitude, displayedTime, frequency])
+  }), [amplitude, displayedTime, frequency, probe])
   const period = periodForFrequency(frequency)
   const trace = (position: number) => scopeTrace(amplitude, frequency, position, displayedTime)
   const summary = `Peak ${fmt(amplitude)} pu. Frequency ${fmt(frequency)} cycles per relative time unit. The shaded interval marks one period of ${fmt(period)} time units in the fixed two-unit window.`

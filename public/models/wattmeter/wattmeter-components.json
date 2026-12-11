@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "wattmeter",
   "lessonRoute": "/learn/wattmeter",
   "title": "Wattmeter",
@@ -522,8 +522,8 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0.005999960005283356,
-        2.2351741790771484e-8,
-        -7.450580596923828e-9
+        2.2351741790771484e-08,
+        -7.450580596923828e-09
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -610,9 +610,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 688608,
+    "bytes": 893056,
     "componentNodes": 14,
-    "triangles": 25254,
-    "materials": 16
+    "triangles": 29192,
+    "materials": 21
   }
 }

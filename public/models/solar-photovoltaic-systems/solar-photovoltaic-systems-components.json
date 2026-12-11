@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "solar-photovoltaic-systems",
   "lessonRoute": "/learn/solar-photovoltaic-systems",
   "title": "Solar photovoltaic module",
@@ -708,9 +708,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 917320,
+    "bytes": 950824,
     "componentNodes": 17,
-    "triangles": 34400,
-    "materials": 14
+    "triangles": 34976,
+    "materials": 17
   }
 }

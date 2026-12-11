@@ -3,7 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { disposeMaterials, surfaceTexture } from '../modelDetails'
 import { configureStudioRenderer, lightStudio } from '../studio'
-import { operationInPose, readTransformerModel, transformerAssetPath, type TransformerManifest, type TransformerPose } from './transformerAsset'
+import { operationInPose, readTransformerModel, xrayParts, type Inspection, transformerAssetPath, type TransformerManifest, type TransformerPose } from './transformerAsset'
 import { createTransformerCallouts } from './transformerCallouts'
 import { projectedEquipment } from './viewerFraming'
 import { mountInstrumentScreen, type InstrumentScreenMount, type InstrumentScreenReading } from './instrumentScreen'
@@ -162,6 +162,8 @@ export async function createTransformerScene(options: Options) {
 
   let pose: TransformerPose = 'assembled'
   let selected = 'main_tank'
+  let inspection: Inspection = 'normal'
+  const enclosure = new Set(xrayParts(manifest))
   let labelVisibility: 'all' | 'selected' | 'off' = 'all'
   let playable = false
   let operating = false
@@ -285,7 +287,7 @@ export async function createTransformerScene(options: Options) {
       framingDirty = false
     }
     renderer.render(scene, camera)
-    overlay.draw(camera, pose, selected, labelVisibility)
+    overlay.draw(camera, pose, selected, inspection === 'isolated' && labelVisibility !== 'off' ? 'selected' : labelVisibility)
     if (playable || operating) invalidate()
   }
 
@@ -298,9 +300,9 @@ export async function createTransformerScene(options: Options) {
     visibleMeshes = []
     for (const part of manifest.components) {
       const node = nodes.get(part.componentId)!
-      node.visible = visible.has(part.componentId)
+      node.visible = visible.has(part.componentId) && (inspection !== 'isolated' || part.componentId === selected)
       node.scale.setScalar(1)
-      if (node.visible) visibleMeshes.push(...meshes.get(part.componentId)!)
+      if (node.visible && !(inspection === 'xray' && enclosure.has(part.componentId))) visibleMeshes.push(...meshes.get(part.componentId)!)
       if (next === 'cutaway') node.position.fromArray(part.translations.cutaway)
     }
     shadowDirty = true
@@ -367,12 +369,15 @@ export async function createTransformerScene(options: Options) {
 
   const originalMaterials = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>()
   const highlightMaterials = new Map<THREE.Material, THREE.Material>()
+  const transparentMaterials = new Map<THREE.Material, THREE.Material>()
   function clearHighlight() {
     for (const [mesh, material] of originalMaterials) mesh.material = material
     originalMaterials.clear()
     // Highlight clones reference the original textures.
     for (const material of highlightMaterials.values()) material.dispose()
     highlightMaterials.clear()
+    for (const material of transparentMaterials.values()) material.dispose()
+    transparentMaterials.clear()
   }
   function highlight(material: THREE.Material) {
     const cached = highlightMaterials.get(material)
@@ -386,15 +391,45 @@ export async function createTransformerScene(options: Options) {
     highlightMaterials.set(material, copy)
     return copy
   }
+  function translucent(material: THREE.Material) {
+    const existing = transparentMaterials.get(material)
+    if (existing) return existing
+    const copy = material.clone()
+    copy.transparent = true
+    copy.opacity = 0.17
+    copy.depthWrite = false
+    transparentMaterials.set(material, copy)
+    return copy
+  }
+
+  function applyInspection() {
+    clearHighlight()
+    for (const [id, group] of meshes) {
+      const ghost = inspection === 'xray' && enclosure.has(id)
+      if (id !== selected && !ghost) continue
+      const appearance = (material: THREE.Material) => {
+        const base = ghost ? translucent(material) : material
+        return id === selected ? highlight(base) : base
+      }
+      for (const mesh of group) {
+        originalMaterials.set(mesh, mesh.material)
+        mesh.material = Array.isArray(mesh.material) ? mesh.material.map(appearance) : appearance(mesh.material)
+      }
+    }
+    applyVisibility(pose)
+    invalidate()
+  }
+
   function setSelected(next: string) {
     if (selected === next && originalMaterials.size) return
-    clearHighlight()
     selected = next
-    for (const mesh of meshes.get(next) ?? []) {
-      originalMaterials.set(mesh, mesh.material)
-      mesh.material = Array.isArray(mesh.material) ? mesh.material.map(highlight) : highlight(mesh.material)
-    }
-    invalidate()
+    applyInspection()
+  }
+
+  function setInspection(next: Inspection) {
+    if (inspection === next) return
+    inspection = next
+    applyInspection()
   }
 
   const leaveHome = () => { atHome = false }
@@ -507,7 +542,7 @@ export async function createTransformerScene(options: Options) {
   }
 
   return {
-    dispose, moveCamera, setPose, setSelected, setOperating, sampleOperation,
+    dispose, moveCamera, setPose, setSelected, setInspection, setOperating, sampleOperation,
     setScreen(reading: InstrumentScreenReading) {
       if (selector && reading.selectorAngle !== undefined && selector.rotation.z !== reading.selectorAngle) {
         selector.rotation.z = reading.selectorAngle

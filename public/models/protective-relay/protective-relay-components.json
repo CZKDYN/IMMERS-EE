@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "protective-relay",
   "lessonRoute": "/learn/protective-relays",
   "title": "Protective relay",
@@ -558,9 +558,9 @@
       "groupLabel": "Operating principle",
       "variantOf": null,
       "labelAnchorLocal": [
-        7.450580596923828e-9,
+        7.450580596923828e-09,
         0.0005000308156013489,
-        7.450580596923828e-9
+        7.450580596923828e-09
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -615,9 +615,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 896476,
+    "bytes": 1014952,
     "componentNodes": 14,
-    "triangles": 33611,
-    "materials": 15
+    "triangles": 35763,
+    "materials": 20
   }
 }

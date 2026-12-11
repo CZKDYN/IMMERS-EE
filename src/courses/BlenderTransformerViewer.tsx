@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Blend, Crosshair, Eye, EyeOff, Maximize, Minimize, Moon, PanelTop, Pause, Play, RotateCcw, Sun } from 'lucide-react'
 import {
-  componentInPose, defaultTransformerPart, loadTransformerManifest, operationInPose, resolveTransformerSelection, transformerAssetPath,
+  componentInPose, xrayParts, type Inspection, defaultTransformerPart, loadTransformerManifest, operationInPose, resolveTransformerSelection, transformerAssetPath,
   type TransformerManifest, type TransformerPart, type TransformerPose,
 } from './transformerAsset'
 import {
@@ -55,6 +55,7 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
   const [manifest, setManifest] = useState<TransformerManifest>()
   const [loadState, setLoadState] = useState<LoadState>('waiting')
   const [progress, setProgress] = useState(0)
+  const [inspection, setInspection] = useState<Inspection>('normal')
   const [pose, setPose] = useState<TransformerPose>(requestedPose ?? asset?.initialPose ?? 'assembled')
   const [selected, select] = useState(assessment ? '' : initialPart ?? asset?.defaultParts[pose] ?? 'main_tank')
   const [theme, setTheme] = useState<ViewerLighting>('studio')
@@ -70,6 +71,8 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
   const manifestName = asset?.manifest ?? 'transformer-components.json'
   const equipmentName = asset?.equipmentName ?? 'transformer'
   const selectedPart = manifest?.components.find(component => component.componentId === selected)
+  const canXray = !!manifest && pose === 'assembled' && xrayParts(manifest).length > 0
+  const activeInspection = !ready || assessment || (inspection === 'xray' && !canXray) ? 'normal' : inspection
   const operation = manifest?.operation
   const canOperate = operationInPose(operation, pose)
   const shownSelection = selectedPart?.visibleWhenOperating && operationSample &&
@@ -124,6 +127,7 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
   useEffect(() => { if (ready) renderer.current?.setPose(pose, animatePose.current) }, [pose, ready])
   const highlight = assessment ? assessment.reveal ?? assessment.choice ?? '' : shownSelection
   useEffect(() => { if (ready) renderer.current?.setSelected(highlight) }, [highlight, ready])
+  useEffect(() => { renderer.current?.setInspection(activeInspection) }, [activeInspection, ready])
   const labelsVisible = labelsShown && !assessment
   useEffect(() => {
     if (ready) renderer.current?.setLabels(labelsVisible ? selectedLabelOnly ? 'selected' : 'all' : 'off')
@@ -190,6 +194,7 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
   function choosePose(next: TransformerPose, explicitPlayback = false) {
     animatePose.current = explicitPlayback || !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     setPose(next)
+    setInspection('normal')
     onPoseChange?.(next)
     if (!operationInPose(operation, next)) setOperating('off')
     select(manifest && componentInPose(manifest, shownSelection, next) || asset?.defaultParts[next] || defaultTransformerPart(next))
@@ -205,6 +210,10 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
     }
     if (operationInPose(operation, pose) && (operationSample?.visible ??
       (operating === 'off' ? [] : operation.visibility)).includes(id)) {
+      select(id)
+      return
+    }
+    if (activeInspection === 'xray' && manifest.states.assembled.visibleComponentIds.includes(id)) {
       select(id)
       return
     }
@@ -244,8 +253,8 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
   const assetId = base.split('/').filter(Boolean).at(-1) ?? 'transformer'
   const tutorPart = useMemo(() => part && !assessment ? {
     kind: 'equipment' as const, asset: assetId, id: part.componentId, label: part.educationalLabel,
-    description: part.description, pose, reading: screenText,
-  } : undefined, [part, assessment, pose, screenText, assetId])
+    description: part.description, pose, reading: screenText, inspection: activeInspection === 'normal' ? undefined : activeInspection,
+  } : undefined, [part, assessment, pose, screenText, assetId, activeInspection])
   useTutorContext(tutorPart)
   const visibleParts = new Set(manifest?.states[pose].visibleComponentIds)
   const replaced = new Set(manifest?.components.filter(component => visibleParts.has(component.componentId))
@@ -312,6 +321,12 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
             <><Play size={14} aria-hidden="true" />Play operating animation</>}</button>}
         {!assessment && asset && <button className="button secondary" type="button" disabled={!ready} onClick={resetEquipment} aria-label="Reset model controls and camera">
           <RotateCcw size={14} aria-hidden="true" />Reset viewer</button>}
+      </div>}
+      {!showPreview && !assessment && <div className="transformer-inspection-modes" role="group" aria-label="Component inspection">
+        <button type="button" className="button secondary" disabled={!ready || !part} aria-pressed={activeInspection === 'isolated'}
+          onClick={() => setInspection(activeInspection === 'isolated' ? 'normal' : 'isolated')}>Isolate component</button>
+        {canXray && <button type="button" className="button secondary" disabled={!ready} aria-pressed={activeInspection === 'xray'}
+          onClick={() => setInspection(activeInspection === 'xray' ? 'normal' : 'xray')}>X-ray enclosure</button>}
       </div>}
       {manifest && <div className="transformer-info">
         <label className="machine-part">Component <select aria-label="Component" value={assessment ? assessment.choice ?? '' : shownSelection} disabled={assessment?.locked} onChange={event => choosePart(event.target.value)}>

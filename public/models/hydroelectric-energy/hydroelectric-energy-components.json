@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "hydroelectric-energy",
   "lessonRoute": "/learn/hydroelectric-energy",
   "title": "Hydroelectric teaching unit",
@@ -243,9 +243,9 @@
       "groupLabel": "Conceptual water flow",
       "variantOf": null,
       "labelAnchorLocal": [
-        -3.725290298461914e-9,
+        -3.725290298461914e-09,
         0.002000078558921814,
-        7.450580596923828e-9
+        7.450580596923828e-09
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -659,9 +659,9 @@
       "groupLabel": "Conceptual water flow",
       "variantOf": null,
       "labelAnchorLocal": [
-        -4.470348358154297e-8,
+        -4.470348358154297e-08,
         0.0020000021904706955,
-        -7.450580596923828e-9
+        -7.450580596923828e-09
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -684,9 +684,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 895420,
+    "bytes": 1089316,
     "componentNodes": 16,
-    "triangles": 31853,
-    "materials": 15
+    "triangles": 35381,
+    "materials": 19
   }
 }

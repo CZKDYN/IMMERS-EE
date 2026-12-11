@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "circuit-breaker",
   "lessonRoute": "/learn/circuit-breakers",
   "title": "Circuit breaker",
@@ -432,7 +432,7 @@
       "labelAnchorLocal": [
         0,
         0.0014999527484178543,
-        1.4901161193847656e-8
+        1.4901161193847656e-08
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -615,9 +615,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 654444,
+    "bytes": 774624,
     "componentNodes": 14,
-    "triangles": 24678,
-    "materials": 15
+    "triangles": 26924,
+    "materials": 19
   }
 }

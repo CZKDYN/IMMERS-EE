@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "wind-energy-systems",
   "lessonRoute": "/learn/wind-energy-systems",
   "title": "Wind turbine",
@@ -468,9 +468,9 @@
       "groupLabel": "Conceptual output",
       "variantOf": null,
       "labelAnchorLocal": [
-        2.2351741790771484e-8,
+        2.2351741790771484e-08,
         0.0020002052187919617,
-        -1.4901161193847656e-8
+        -1.4901161193847656e-08
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -621,9 +621,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 628420,
+    "bytes": 778992,
     "componentNodes": 14,
-    "triangles": 21134,
-    "materials": 11
+    "triangles": 23910,
+    "materials": 15
   }
 }

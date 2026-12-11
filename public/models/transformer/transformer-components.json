@@ -295,7 +295,7 @@
       "phase": "A",
       "variantOf": null,
       "labelAnchorLocal": [
-        2.9802322387695312e-8,
+        2.9802322387695312e-08,
         0.7290002012159675,
         0
       ],
@@ -359,7 +359,7 @@
       "phase": "C",
       "variantOf": null,
       "labelAnchorLocal": [
-        -2.9802322387695312e-8,
+        -2.9802322387695312e-08,
         0.7290002012159675,
         0
       ],
@@ -423,9 +423,9 @@
       "phase": "A",
       "variantOf": null,
       "labelAnchorLocal": [
-        4.470348358154297e-8,
+        4.470348358154297e-08,
         0.49600016116164625,
-        7.450580596923828e-9
+        7.450580596923828e-09
       ],
       "translations": {
         "assembled": [
@@ -457,7 +457,7 @@
       "labelAnchorLocal": [
         0,
         0.49600016116164625,
-        7.450580596923828e-9
+        7.450580596923828e-09
       ],
       "translations": {
         "assembled": [
@@ -487,9 +487,9 @@
       "phase": "C",
       "variantOf": null,
       "labelAnchorLocal": [
-        -4.470348358154297e-8,
+        -4.470348358154297e-08,
         0.49600016116164625,
-        7.450580596923828e-9
+        7.450580596923828e-09
       ],
       "translations": {
         "assembled": [
@@ -585,7 +585,7 @@
       "labelAnchorLocal": [
         0.0387500524520874,
         -0.01950007677078247,
-        1.4901161193847656e-8
+        1.4901161193847656e-08
       ],
       "translations": {
         "assembled": [
@@ -647,7 +647,7 @@
       "phase": "A",
       "variantOf": null,
       "labelAnchorLocal": [
-        5.960464477539063e-8,
+        5.960464477539063e-08,
         0.061499983072280884,
         0
       ],
@@ -711,7 +711,7 @@
       "phase": "C",
       "variantOf": null,
       "labelAnchorLocal": [
-        -5.960464477539063e-8,
+        -5.960464477539063e-08,
         0.061499983072280884,
         0
       ],
@@ -807,7 +807,7 @@
       "phase": "A",
       "variantOf": null,
       "labelAnchorLocal": [
-        2.9802322387695312e-8,
+        2.9802322387695312e-08,
         0.06599998474121094,
         0.026249989867210388
       ],
@@ -871,7 +871,7 @@
       "phase": "C",
       "variantOf": null,
       "labelAnchorLocal": [
-        -2.9802322387695312e-8,
+        -2.9802322387695312e-08,
         0.06599998474121094,
         0.026249989867210388
       ],
@@ -1121,13 +1121,14 @@
   "exportStats": {
     "selectableMeshNodes": 29,
     "uniqueMeshes": 21,
-    "uniqueTriangles": 87551,
-    "materials": 16,
-    "bytes": 2155312,
+    "uniqueTriangles": 93167,
+    "materials": 19,
+    "bytes": 2449512,
     "visibleTriangles": {
-      "assembled": 126147,
-      "exploded": 126147,
-      "cutaway": 95432
+      "assembled": 131331,
+      "exploded": 131331,
+      "cutaway": 99896
     }
-  }
+  },
+  "assetVersion": "7.4.1-r1"
 }

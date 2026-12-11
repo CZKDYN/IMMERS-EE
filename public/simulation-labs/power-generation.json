@@ -284,5 +284,6 @@
       "radiansPerIllustrativeSecond": 1.35,
       "meaning": "Playback illustrates rotation; no shaft speed is measured."
     }
-  ]
+  ],
+  "assetVersion": "7.4.1-r1"
 }

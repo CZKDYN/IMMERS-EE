@@ -286,5 +286,6 @@
       "meaning": "Playback illustrates rotation; no shaft speed is measured."
     }
   ],
-  "screens": []
+  "screens": [],
+  "assetVersion": "7.4.1-r1"
 }
