@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "battery-energy-storage-concepts",
   "lessonRoute": "/learn/battery-energy-storage-concepts",
   "title": "Battery storage cabinet",
@@ -415,7 +415,7 @@
       "labelAnchorLocal": [
         0.0005000196397304535,
         0.0003629326820373535,
-        -2.9802322387695312e-8
+        -2.9802322387695312e-08
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -863,7 +863,7 @@
       "labelAnchorLocal": [
         0.0005000084638595581,
         0.0003629252314567566,
-        -5.21540641784668e-8
+        -5.21540641784668e-08
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -982,9 +982,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 703524,
+    "bytes": 853160,
     "componentNodes": 25,
-    "triangles": 25036,
-    "materials": 16
+    "triangles": 27916,
+    "materials": 19
   }
 }
