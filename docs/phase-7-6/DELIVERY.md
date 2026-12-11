@@ -25,3 +25,11 @@ The layout sweep exercised all 40 lesson routes at 320, 390 and 1440 px. It also
 All 29 equipment models loaded with their three poses, component isolation and camera reset at 390 px. All 14 scientific benches passed at 390, 768 and 1440 px with zero settled draws. Release catalog integrity verified all 43 compressed copies against the original GLBs.
 
 The browser regression suites covered Chromium, Firefox and WebKit. They verified scientific readouts, keyboard and touch interactions, WebGL-disabled learning, 26 component assessments, 10 guided labs, 24 calculators, formula explorers, locally saved progress, pathways, Tutor citations and CSV/PDF export. Lint, TypeScript, corpus validation, all 31 AI Tutor tests, the production build, and the Wrangler dry run passed. The local release Worker served Reference Mode with generation disabled.
+
+| Browser engine | Version | Tested widths |
+| --- | --- | --- |
+| Chromium | 159.0.8154.34 | 390, 768 and 1440 px |
+| Firefox | 159.0 | 390, 768 and 1440 px |
+| WebKit | 27.2 | 390, 768 and 1440 px |
+
+The desktop WebKit run exercised the electrical generator without the resize warning found during the earlier run. The tested browser engines ran on a Windows workstation. The WebKit build and touch emulation are laboratory evidence. See the physical-device checklist for iOS and Android sessions.

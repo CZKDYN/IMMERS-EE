@@ -34,13 +34,16 @@ try {
   const quality = model.getByLabel('Graphics quality')
   await model.getByRole('button', { name: 'Orbit', exact: true }).and(model.locator('button:enabled')).waitFor()
   await quality.selectOption('low')
+  await page.waitForFunction(() => localStorage.getItem('immersee.graphics-quality') === '"low"')
   await canvas.evaluate(el => el.scrollIntoView({ block: 'center' }))
   await page.waitForFunction(() => {
     const canvas = document.querySelector('.transformer-inspector canvas')
     return canvas && Math.abs(canvas.width / canvas.clientWidth - 1) < .03
   })
   await quality.selectOption('high')
+  await page.waitForFunction(() => localStorage.getItem('immersee.graphics-quality') === '"high"')
   await canvas.evaluate(el => el.scrollIntoView({ block: 'center' }))
+  await canvas.press('ArrowRight')
   await page.waitForFunction(() => {
     const canvas = document.querySelector('.transformer-inspector canvas')
     return canvas && Math.abs(canvas.width / canvas.clientWidth - 1.8) < .03
@@ -51,12 +54,19 @@ try {
   await page.waitForFunction(() => document.querySelector('.transformer-inspector canvas')?.style.touchAction.includes('pan-y'))
   assert.equal(await scroll.getAttribute('aria-pressed'), 'true')
   await scroll.tap()
+  await page.waitForFunction(() => document.querySelector('.transformer-inspector canvas')?.style.touchAction === 'none')
   await model.getByRole('button', { name: 'Zoom in', exact: true }).click()
   await canvas.evaluate(el => el.scrollIntoView({ block: 'center' }))
   await page.waitForFunction(() => Number(document.querySelector('.transformer-inspector canvas')?.dataset.testZoom) > 1)
   const view = await canvas.boundingBox()
-  await page.touchscreen.tap(view.x + 8, view.y + 8)
-  await page.touchscreen.tap(view.x + 8, view.y + 8)
+  const cdp = await page.context().newCDPSession(page)
+  const start = Date.now() / 1000
+  const point = { x: view.x + 10, y: view.y + 10 }
+  for (const offset of [0, .14]) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point], timestamp: start + offset })
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [], timestamp: start + offset + .04 })
+  }
+  await cdp.detach()
   await page.waitForFunction(() => Number(document.querySelector('.transformer-inspector canvas')?.dataset.testZoom) === 1)
   await canvas.evaluate(el => el.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext())
   await model.getByText('3D unavailable. Showing a studio preview.').waitFor()

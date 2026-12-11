@@ -17,10 +17,10 @@ export function installViewerTap(canvas: HTMLCanvasElement, pick: (event: Pointe
     if (press?.id !== event.pointerId) return
     press = undefined
     if (event.pointerType === 'touch') {
-      const now = performance.now()
+      const now = event.timeStamp
       const x = event.clientX
       const y = event.clientY
-      if (lastTap && now - lastTap.time < 300 && Math.hypot(x - lastTap.x, y - lastTap.y) < 28) {
+      if (lastTap && now >= lastTap.time && now - lastTap.time < 350 && Math.hypot(x - lastTap.x, y - lastTap.y) < 28) {
         lastTap = undefined
         reset()
         return
