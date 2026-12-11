@@ -186,11 +186,15 @@ export async function createTransformerScene(options: Options) {
   let framingDirty = true
   let visibleMeshes: THREE.Mesh[] = []
   const reducedQuality = window.matchMedia('(pointer: coarse)').matches || navigator.hardwareConcurrency <= 4
+  // Contact lighting stays in place between shadow updates. Refresh the full
+  // shadow when the viewer settles, even if the last moving frame was recent.
+  const shadowInterval = reducedQuality ? 460 : 230
   const cameraPosition = new THREE.Vector3()
   const cameraTarget = new THREE.Vector3()
   const nextPosition = new THREE.Vector3()
   const nextTarget = new THREE.Vector3()
   const worldUp = new THREE.Vector3(0, 1, 0)
+  const shaftAxis = new THREE.Vector3(1, 0, 0)
 
   function fitProjection(correction = 1) {
     const aspect = width / height || 1
@@ -241,13 +245,15 @@ export async function createTransformerScene(options: Options) {
     if (!w || !h) return false
     const density = Math.min(window.devicePixelRatio, playable || operating ? 0.9 : reducedQuality ? 1.25 : 1.65)
     if (w !== width || h !== height || density !== pixelRatio) {
+      const resized = w !== width || h !== height
       width = w
       height = h
       pixelRatio = density
-      renderer.setPixelRatio(density)
-      renderer.setSize(w, h, false)
-      fitProjection()
-      framingDirty = true
+      renderer.setDrawingBufferSize(w, h, density)
+      if (resized) {
+        fitProjection()
+        framingDirty = true
+      }
     }
     return true
   }
@@ -271,7 +277,7 @@ export async function createTransformerScene(options: Options) {
       operator.time = operatingTime
       mixer.update(0)
     }
-    if (shadowDirty || ((playable || operating) && now - lastShadow > 230)) {
+    if (shadowDirty || ((playable || operating) && now - lastShadow > shadowInterval)) {
       renderer.shadowMap.needsUpdate = true
       lastShadow = now
       shadowDirty = false
@@ -359,7 +365,6 @@ export async function createTransformerScene(options: Options) {
     operator.time = THREE.MathUtils.euclideanModulo(seconds, sourceOperation.duration)
     mixer.update(0)
     if (rotationsX) {
-      const shaftAxis = new THREE.Vector3(1, 0, 0)
       for (const [id, radians] of Object.entries(rotationsX)) {
         nodes.get(id)?.quaternion.setFromAxisAngle(shaftAxis, radians)
       }

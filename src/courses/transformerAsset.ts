@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { fetchModel } from '../modelTransfer'
 
 export type TransformerPose = 'assembled' | 'exploded' | 'cutaway'
 export type Vector3Tuple = [number, number, number]
@@ -64,22 +65,7 @@ export async function loadTransformerManifest(signal: AbortSignal, base = transf
 
 export async function readTransformerModel(manifest: TransformerManifest, signal: AbortSignal,
   progress: (percent: number) => void, base = transformerAssetPath) {
-  const response = await fetch(base + manifest.modelFile, { signal })
-  if (!response.ok) throw new Error(`Transformer model returned HTTP ${response.status}`)
-  const total = manifest.exportStats.bytes
-  const reader = response.body?.getReader()
-  if (!reader) return response.arrayBuffer()
-  const bytes = new Uint8Array(total)
-  let loaded = 0
-  for (;;) {
-    const { done, value } = await reader.read()
-    if (done) break
-    bytes.set(value, loaded)
-    loaded += value.length
-    progress(Math.min(99, Math.round(loaded / total * 100)))
-  }
-  if (loaded !== total) throw new Error('Incomplete transformer model')
-  return bytes.buffer
+  return fetchModel(base + manifest.modelFile, signal, { total: manifest.exportStats.bytes, progress })
 }
 
 export function componentInPose(manifest: TransformerManifest, id: string, pose: TransformerPose) {

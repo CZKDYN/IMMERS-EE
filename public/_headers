@@ -1,0 +1,7 @@
+/models/:equipment/packed/*
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: application/octet-stream
+
+/simulation-labs/packed/*
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: application/octet-stream
