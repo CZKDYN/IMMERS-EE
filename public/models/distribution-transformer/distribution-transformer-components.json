@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "distribution-transformer",
   "title": "Distribution Transformer",
   "modelFile": "distribution-transformer.glb",
@@ -407,9 +407,9 @@
       "groupLabel": "Operating principle",
       "variantOf": null,
       "labelAnchorLocal": [
-        7.450580596923828e-9,
-        -3.725290298461914e-8,
-        -2.2351741790771484e-8
+        7.450580596923828e-09,
+        -3.725290298461914e-08,
+        -2.2351741790771484e-08
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -574,17 +574,17 @@
       "visibleWhenOperating": false,
       "translations": {
         "assembled": [
-          -0.00006201576825526356,
+          -6.201576825526356e-05,
           1.3715,
           -0.6110438347422521
         ],
         "exploded": [
-          -0.00006201576825526356,
+          -6.201576825526356e-05,
           1.3715,
           -0.6110438347422521
         ],
         "cutaway": [
-          -0.00006201576825526356,
+          -6.201576825526356e-05,
           1.3715,
           -0.6110438347422521
         ]
@@ -766,17 +766,17 @@
       "visibleWhenOperating": false,
       "translations": {
         "assembled": [
-          -0.00006969391099176381,
+          -6.969391099176381e-05,
           2.974,
           -0.6866968809484357
         ],
         "exploded": [
-          -0.00006969391099176381,
+          -6.969391099176381e-05,
           2.974,
           -0.6866968809484357
         ],
         "cutaway": [
-          -0.00006969391099176381,
+          -6.969391099176381e-05,
           2.974,
           -0.6866968809484357
         ]
@@ -798,17 +798,17 @@
       "visibleWhenOperating": false,
       "translations": {
         "assembled": [
-          -0.00008772285129088342,
+          -8.772285129088342e-05,
           1.522,
           -0.6643558107192753
         ],
         "exploded": [
-          -0.00008772285129088342,
+          -8.772285129088342e-05,
           1.522,
           -0.6643558107192753
         ],
         "cutaway": [
-          -0.00008772285129088342,
+          -8.772285129088342e-05,
           1.522,
           -0.6643558107192753
         ]
@@ -816,9 +816,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 1411620,
+    "bytes": 1470824,
     "componentNodes": 20,
-    "triangles": 55845,
-    "materials": 15
+    "triangles": 56869,
+    "materials": 18
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "disconnect-switch",
   "lessonRoute": "/learn/electrical-substations",
   "title": "Disconnect switch",
@@ -168,8 +168,8 @@
       "groupLabel": "Conceptual continuity",
       "variantOf": null,
       "labelAnchorLocal": [
-        -3.725290298461914e-8,
-        1.043081283569336e-7,
+        -3.725290298461914e-08,
+        1.043081283569336e-07,
         0
       ],
       "visibleWhenOperating": true,
@@ -545,9 +545,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 795604,
+    "bytes": 975928,
     "componentNodes": 12,
-    "triangles": 27732,
-    "materials": 14
+    "triangles": 31228,
+    "materials": 18
   }
 }

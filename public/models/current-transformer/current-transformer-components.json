@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "current-transformer",
   "lessonRoute": "/learn/electrical-substations",
   "title": "Current transformer",
@@ -499,17 +499,17 @@
       "visibleWhenOperating": false,
       "translations": {
         "assembled": [
-          -0.00009445161833582238,
+          -9.445161833582238e-05,
           1.7334999740123749,
           -0.07288639193630952
         ],
         "exploded": [
-          -0.00009445161833582238,
+          -9.445161833582238e-05,
           1.7334999740123749,
           -0.07288639193630952
         ],
         "cutaway": [
-          -0.00009445161833582238,
+          -9.445161833582238e-05,
           1.7334999740123749,
           -0.07288639193630952
         ]
@@ -531,17 +531,17 @@
       "visibleWhenOperating": false,
       "translations": {
         "assembled": [
-          -0.00006437571394474206,
+          -6.437571394474206e-05,
           3.6399999999999997,
           -0.40112924074620115
         ],
         "exploded": [
-          -0.00006437571394474206,
+          -6.437571394474206e-05,
           3.6399999999999997,
           -0.40112924074620115
         ],
         "cutaway": [
-          -0.00006437571394474206,
+          -6.437571394474206e-05,
           3.6399999999999997,
           -0.40112924074620115
         ]
@@ -556,9 +556,9 @@
       "groupLabel": "Conceptual signal",
       "variantOf": null,
       "labelAnchorLocal": [
-        -2.2351741790771484e-8,
-        -8.940696716308594e-8,
-        -3.725290298461914e-9
+        -2.2351741790771484e-08,
+        -8.940696716308594e-08,
+        -3.725290298461914e-09
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -613,9 +613,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 916320,
+    "bytes": 990552,
     "componentNodes": 14,
-    "triangles": 36472,
-    "materials": 12
+    "triangles": 37784,
+    "materials": 15
   }
 }

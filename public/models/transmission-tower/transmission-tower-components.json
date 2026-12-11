@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "transmission-tower",
   "lessonRoute": "/learn/transmission-towers-and-insulators",
   "title": "Transmission tower",
@@ -266,8 +266,8 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0,
-        -1.5273690223693848e-7,
-        3.725290298461914e-9
+        -1.5273690223693848e-07,
+        3.725290298461914e-09
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -610,9 +610,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 1786488,
+    "bytes": 1819916,
     "componentNodes": 14,
-    "triangles": 64620,
-    "materials": 9
+    "triangles": 65196,
+    "materials": 12
   }
 }

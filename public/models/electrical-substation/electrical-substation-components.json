@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "electrical-substation",
   "lessonRoute": "/learn/electrical-substations",
   "title": "Electrical substation",
@@ -346,8 +346,8 @@
       "groupLabel": "Energy-path marker",
       "variantOf": null,
       "labelAnchorLocal": [
-        2.2351741790771484e-8,
-        2.086162567138672e-7,
+        2.2351741790771484e-08,
+        2.086162567138672e-07,
         0
       ],
       "visibleWhenOperating": true,
@@ -723,9 +723,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 2010368,
+    "bytes": 2060344,
     "componentNodes": 17,
-    "triangles": 75367,
-    "materials": 22
+    "triangles": 76231,
+    "materials": 25
   }
 }
