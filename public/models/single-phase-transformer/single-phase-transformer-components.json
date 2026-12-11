@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "single-phase-transformer",
   "title": "Single-Phase Transformer",
   "modelFile": "single-phase-transformer.glb",
@@ -271,7 +271,7 @@
       "labelAnchorLocal": [
         0,
         -0.5280000381171703,
-        -7.450580596923828e-9
+        -7.450580596923828e-09
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -303,7 +303,7 @@
       "labelAnchorLocal": [
         0,
         0.5279999859631062,
-        -7.450580596923828e-9
+        -7.450580596923828e-09
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -646,9 +646,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 1068956,
+    "bytes": 1143088,
     "componentNodes": 15,
-    "triangles": 43953,
-    "materials": 15
+    "triangles": 45249,
+    "materials": 18
   }
 }

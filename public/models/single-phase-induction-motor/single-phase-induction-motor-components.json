@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "single-phase-induction-motor",
   "title": "Single-phase induction motor",
   "modelFile": "single-phase-induction-motor.glb",
@@ -451,7 +451,7 @@
       "groupLabel": "Operating principle",
       "variantOf": null,
       "labelAnchorLocal": [
-        3.725290298461914e-9,
+        3.725290298461914e-09,
         0.5801700502634048,
         0
       ],
@@ -483,7 +483,7 @@
       "groupLabel": "Operating principle",
       "variantOf": null,
       "labelAnchorLocal": [
-        2.60770320892334e-8,
+        2.60770320892334e-08,
         0.5801700502634048,
         0
       ],
@@ -515,7 +515,7 @@
       "groupLabel": "Operating principle",
       "variantOf": null,
       "labelAnchorLocal": [
-        3.3527612686157227e-8,
+        3.3527612686157227e-08,
         0.5801700502634048,
         0
       ],
@@ -964,7 +964,7 @@
       "variantOf": null,
       "labelAnchorLocal": [
         -0.012090027332305908,
-        -2.9802322387695312e-8,
+        -2.9802322387695312e-08,
         0
       ],
       "visibleWhenOperating": false,
@@ -996,7 +996,7 @@
       "variantOf": null,
       "labelAnchorLocal": [
         -0.012090027332305908,
-        5.960464477539063e-8,
+        5.960464477539063e-08,
         0
       ],
       "visibleWhenOperating": false,
@@ -1020,9 +1020,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 2492612,
+    "bytes": 2824636,
     "componentNodes": 26,
-    "triangles": 122205,
-    "materials": 14
+    "triangles": 128317,
+    "materials": 18
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "alternator",
   "title": "Alternator",
   "modelFile": "alternator.glb",
@@ -324,7 +324,7 @@
       "groupLabel": "Operating principle",
       "variantOf": null,
       "labelAnchorLocal": [
-        7.450580596923828e-8,
+        7.450580596923828e-08,
         0.11537662334740162,
         -0.7023824751377106
       ],
@@ -485,7 +485,7 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0,
-        5.960464477539063e-8,
+        5.960464477539063e-08,
         0
       ],
       "visibleWhenOperating": false,
@@ -517,7 +517,7 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0,
-        5.960464477539063e-8,
+        5.960464477539063e-08,
         0
       ],
       "visibleWhenOperating": false,
@@ -677,7 +677,7 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0,
-        -2.9802322387695312e-8,
+        -2.9802322387695312e-08,
         0
       ],
       "visibleWhenOperating": false,
@@ -957,9 +957,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 2234856,
+    "bytes": 2531688,
     "componentNodes": 24,
-    "triangles": 113079,
-    "materials": 14
+    "triangles": 118599,
+    "materials": 18
   }
 }

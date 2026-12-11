@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "dc-motor",
   "title": "Brushed DC motor",
   "modelFile": "dc-motor.glb",
@@ -196,7 +196,7 @@
       "variantOf": null,
       "labelAnchorLocal": [
         -0.004027009010314941,
-        2.9802322387695312e-8,
+        2.9802322387695312e-08,
         0
       ],
       "visibleWhenOperating": false,
@@ -260,7 +260,7 @@
       "variantOf": null,
       "labelAnchorLocal": [
         -0.03700000420212746,
-        -0.000049740076065063477,
+        -4.9740076065063477e-05,
         -0.0001499950885772705
       ],
       "visibleWhenOperating": false,
@@ -892,9 +892,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 1666952,
+    "bytes": 1905208,
     "componentNodes": 22,
-    "triangles": 80243,
-    "materials": 14
+    "triangles": 84707,
+    "materials": 18
   }
 }

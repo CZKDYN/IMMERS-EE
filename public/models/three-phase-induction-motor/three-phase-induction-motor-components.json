@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "three-phase-induction-motor",
   "title": "Three-phase induction motor",
   "modelFile": "three-phase-induction-motor.glb",
@@ -453,7 +453,7 @@
       "labelAnchorLocal": [
         -1.6100000143051147,
         0.0035206973552703857,
-        -0.000010967254638671875
+        -1.0967254638671875e-05
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -988,9 +988,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 2405044,
+    "bytes": 2737028,
     "componentNodes": 25,
-    "triangles": 125327,
-    "materials": 15
+    "triangles": 131439,
+    "materials": 19
   }
 }

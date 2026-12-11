@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "synchronous-motor",
   "title": "Synchronous motor",
   "modelFile": "synchronous-motor.glb",
@@ -354,7 +354,7 @@
       "groupLabel": "Operating principle",
       "variantOf": null,
       "labelAnchorLocal": [
-        -3.725290298461914e-8,
+        -3.725290298461914e-08,
         0.14706671051681042,
         -0.48019903898239136
       ],
@@ -386,7 +386,7 @@
       "groupLabel": "Operating principle",
       "variantOf": null,
       "labelAnchorLocal": [
-        -8.940696716308594e-8,
+        -8.940696716308594e-08,
         0.19892668537795544,
         -0.6420957446098328
       ],
@@ -515,7 +515,7 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0,
-        5.960464477539063e-8,
+        5.960464477539063e-08,
         0
       ],
       "visibleWhenOperating": false,
@@ -547,7 +547,7 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0,
-        2.9802322387695312e-8,
+        2.9802322387695312e-08,
         0
       ],
       "visibleWhenOperating": false,
@@ -579,7 +579,7 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0,
-        2.9802322387695312e-8,
+        2.9802322387695312e-08,
         0
       ],
       "visibleWhenOperating": false,
@@ -987,9 +987,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 2108188,
+    "bytes": 2421684,
     "componentNodes": 25,
-    "triangles": 106372,
-    "materials": 13
+    "triangles": 112180,
+    "materials": 17
   }
 }
