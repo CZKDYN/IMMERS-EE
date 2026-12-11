@@ -322,10 +322,10 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
         {!assessment && asset && <button className="button secondary" type="button" disabled={!ready} onClick={resetEquipment} aria-label="Reset model controls and camera">
           <RotateCcw size={14} aria-hidden="true" />Reset viewer</button>}
       </div>}
-      {ready && !assessment && <div className="transformer-inspection-modes" role="group" aria-label="Component inspection">
-        <button type="button" className="button secondary" disabled={!part} aria-pressed={activeInspection === 'isolated'}
+      {!showPreview && !assessment && <div className="transformer-inspection-modes" role="group" aria-label="Component inspection">
+        <button type="button" className="button secondary" disabled={!ready || !part} aria-pressed={activeInspection === 'isolated'}
           onClick={() => setInspection(activeInspection === 'isolated' ? 'normal' : 'isolated')}>Isolate component</button>
-        {canXray && <button type="button" className="button secondary" aria-pressed={activeInspection === 'xray'}
+        {canXray && <button type="button" className="button secondary" disabled={!ready} aria-pressed={activeInspection === 'xray'}
           onClick={() => setInspection(activeInspection === 'xray' ? 'normal' : 'xray')}>X-ray enclosure</button>}
       </div>}
       {manifest && <div className="transformer-info">
