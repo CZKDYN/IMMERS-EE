@@ -34,11 +34,13 @@ try {
   const quality = model.getByLabel('Graphics quality')
   await model.getByRole('button', { name: 'Orbit', exact: true }).and(model.locator('button:enabled')).waitFor()
   await quality.selectOption('low')
+  await canvas.evaluate(el => el.scrollIntoView({ block: 'center' }))
   await page.waitForFunction(() => {
     const canvas = document.querySelector('.transformer-inspector canvas')
     return canvas && Math.abs(canvas.width / canvas.clientWidth - 1) < .03
   })
   await quality.selectOption('high')
+  await canvas.evaluate(el => el.scrollIntoView({ block: 'center' }))
   await page.waitForFunction(() => {
     const canvas = document.querySelector('.transformer-inspector canvas')
     return canvas && Math.abs(canvas.width / canvas.clientWidth - 1.8) < .03
@@ -106,8 +108,12 @@ try {
     window.visualViewport.dispatchEvent(new Event('resize'))
   })
   const send = tutor.getByRole('button', { name: 'Send', exact: true })
-  const box = await send.boundingBox()
-  assert.ok(box.y >= 0 && box.y + box.height <= 301)
+  await page.waitForFunction(() => {
+    const composer = document.querySelector('#embedded-tutor .tutor-send button')
+    if (!composer) return false
+    const rect = composer.getBoundingClientRect()
+    return rect.top >= 0 && rect.bottom <= 301
+  })
   await send.click()
   await tutor.getByRole('button', { name: 'Show source 1' }).first().waitFor()
   await tutor.getByRole('button', { name: 'Show source 1' }).first().press('Enter')

@@ -90,13 +90,23 @@ export default function LearningTutor({ module, children }: { module: TutorModul
     const panel = dialog.current
     const handle = divider.current
     if (!panel || !handle) return
+    let frame = 0
     const update = () => {
-      if (panel.offsetWidth) handle.setAttribute('aria-valuenow', String(panel.offsetWidth))
+      const width = panel.offsetWidth
+      if (width && handle.getAttribute('aria-valuenow') !== String(width)) {
+        handle.setAttribute('aria-valuenow', String(width))
+      }
     }
-    const observer = new ResizeObserver(update)
+    const observer = new ResizeObserver(() => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        update()
+      })
+    })
     update()
     observer.observe(panel)
-    return () => observer.disconnect()
+    return () => { observer.disconnect(); cancelAnimationFrame(frame) }
   }, [docked, readingMode])
   useEffect(() => () => {
     if (drag.current?.frame !== undefined) cancelAnimationFrame(drag.current.frame)

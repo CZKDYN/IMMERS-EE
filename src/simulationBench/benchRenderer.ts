@@ -134,7 +134,15 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
     }
     camera.updateProjectionMatrix();redrawCamera()
   }
-  const resize=new ResizeObserver(size);resize.observe(host)
+  let resizeFrame = 0
+  const resize = new ResizeObserver(() => {
+    if (resizeFrame || disposed) return
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0
+      size()
+    })
+  })
+  resize.observe(host)
   function preset(top: boolean) {
     planView=top
     size()
@@ -358,7 +366,7 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
     setQuality(value: ViewerQuality) { quality.set(value); size() },
     setPageScroll(scroll: boolean) { setViewerPageScroll(canvas, controls, scroll) },
     dispose(){
-    disposed=true;cancelAnimationFrame(frame);observer.disconnect();resize.disconnect();controls.dispose()
+    disposed=true;cancelAnimationFrame(frame);cancelAnimationFrame(resizeFrame);observer.disconnect();resize.disconnect();controls.dispose()
     document.removeEventListener('visibilitychange',draw);removeTap();canvas.removeEventListener('keydown',keyboard)
     canvas.removeEventListener('webglcontextlost',contextLost)
     themeObserver.disconnect();reflection?.dispose()
