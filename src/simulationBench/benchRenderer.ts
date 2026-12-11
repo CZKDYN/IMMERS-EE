@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { mountInstrumentScreen } from '../courses/instrumentScreen'
@@ -29,7 +30,8 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
   canvas.setAttribute('aria-label',layout.title+' equipment. Use the station selector for keyboard access.')
   host.prepend(canvas)
   renderer.setPixelRatio(Math.min(devicePixelRatio, host.clientWidth < 600 ? 1.35 : 1.65))
-  renderer.setClearColor(0x172434)
+  const lightTheme = () => document.documentElement.dataset.theme === 'light'
+  renderer.setClearColor(lightTheme() ? 0xe1e6e8 : 0x172434)
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   const scene = new THREE.Scene()
   scene.add(new THREE.HemisphereLight(0xe9f4ff, 0x959196, 2.1))
@@ -37,6 +39,14 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
     const lamp = new THREE.DirectionalLight(0xfff4e7,intensity)
     lamp.position.set(x,y,z); scene.add(lamp)
   }
+  // A small static environment map supplies broad reflections on curved metal.
+  const room = new RoomEnvironment()
+  const generator = new THREE.PMREMGenerator(renderer)
+  const reflection = generator.fromScene(room, 0.09, 0.1, 100, { size: host.clientWidth < 600 ? 32 : 64 })
+  scene.environment = reflection.texture
+  scene.environmentIntensity = 0.7
+  room.dispose()
+  generator.dispose()
   const camera = new THREE.OrthographicCamera(-4,4,3,-3,.05,100)
   const controls = new OrbitControls(camera,canvas)
   controls.maxPolarAngle = Math.PI * .476
@@ -52,6 +62,9 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
   const markers: THREE.Mesh[]=[]
   const rings: THREE.Mesh[]=[]
   const bars: THREE.Mesh[]=[]
+  const contactArms: (THREE.Object3D | undefined)[] = []
+  const forward = new THREE.Vector3(0, 1, 0)
+  const tangent = new THREE.Vector3()
   const links: {node: THREE.Object3D; material: THREE.MeshStandardMaterial}[]=[]
   const paths=layout.paths.map(path=>new THREE.CatmullRomCurve3(path.points.map(p=>new THREE.Vector3(...p))))
   const leader=host.querySelector<SVGLineElement>('.bench-leader line')
@@ -82,6 +95,11 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
       })
     })
   }
+  const themeObserver = new MutationObserver(() => {
+    renderer.setClearColor(lightTheme() ? 0xe1e6e8 : 0x172434)
+    draw()
+  })
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;draw()})
   observer.observe(host)
   let planView=false
@@ -136,7 +154,10 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
     for(const instrument of instruments) {
       const station=stationState(layout,instrument.index,values,metrics)
       if(station.variant!==instrument.variant) continue
-      const key=station.reading+'|'+values.join(',')
+      const cursor = instrument.scope
+        ? (layout.id === 'introduction-to-power-quality' ? qualityTrace(values[0],time).cursor / 3 : inverterTrace(time).dot / 2)
+        : undefined
+      const key = [station.reading, ...values, cursor].join('|')
       if(instrument.previous===key) continue
       instrument.previous=key
       let trace: number[] | undefined
@@ -145,7 +166,8 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
         const wave=quality ? qualityTrace(values[0],time).measured : (values[0]===0 ? inverterTrace(time).dc : inverterTrace(time).ac)
         trace=Array.from({length:101},(_,i)=>wave((quality?3:2)*i/100)/(quality?1.5:1))
       }
-      instrument.update({caption:station.quantity ?? layout.slots[instrument.index].title,value:station.reading,trace})
+      instrument.update({caption:station.quantity ?? layout.slots[instrument.index].title,value:station.reading,trace,
+        cursor: cursor === undefined ? undefined : {fraction:cursor, normalizedValue:parseFloat(station.reading)/(layout.id === 'introduction-to-power-quality' ? 1.5 : 1)}})
     }
     for(const movement of layout.motion){
       const rotor=model.getObjectByName(movement.node)
@@ -156,10 +178,15 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
       const s=pathState(layout.kind,i,values[0])
       path.node.visible=s.visible
       path.material.color.set(!s.active?0x455567:layout.kind==='thermal'||layout.kind==='bond'?0xdd9963:0x29bbcb)
+      const arm = contactArms[i]
+      if (arm) arm.rotation.z = s.active ? 0 : Math.PI / 3
       const marker=markers[i]
       marker.visible=s.active && s.visible && ['power','stages','thermal','branches','conversion'].includes(layout.kind)
       if (marker.visible) {
-        paths[i].getPointAt((time*.65)%1,marker.position)
+        const fraction = (time * .65) % 1
+        paths[i].getPointAt(fraction, marker.position)
+        paths[i].getTangentAt(fraction, tangent)
+        marker.quaternion.setFromUnitVectors(forward, tangent)
       }
     })
     draw()
@@ -177,6 +204,10 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
     grad.addColorStop(0,'rgba(0,0,0,.65)');grad.addColorStop(.55,'rgba(0,0,0,.34)');grad.addColorStop(1,'rgba(0,0,0,0)')
     ctx.fillStyle=grad;ctx.fillRect(0,0,128,128)
     const contact=new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shadowImage),transparent:true,depthWrite:false})
+    const shadowPad = new THREE.Mesh(new THREE.PlaneGeometry(layout.width * 1.3, layout.depth * 1.4), contact)
+    shadowPad.rotation.x = -Math.PI / 2
+    shadowPad.position.y = -.13
+    scene.add(shadowPad)
     const ringMat=new THREE.MeshBasicMaterial({color:0x65e6ed})
     const barMat=new THREE.MeshBasicMaterial({color:0x49c2cc})
     const markerMat=new THREE.MeshBasicMaterial({color:0xffbe78})
@@ -217,7 +248,32 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
         // An exported cable material may be shared with another mesh.
         scene.userData.replacedMaterials ??= new Set();for(const m of [prior].flat()) scene.userData.replacedMaterials.add(m)}})
       links.push({node,material})
-      const marker=new THREE.Mesh(new THREE.SphereGeometry(.052,12,8),markerMat);scene.add(marker);markers.push(marker)
+      const marker = new THREE.Mesh(new THREE.ConeGeometry(.055, .17, 10), markerMat)
+      scene.add(marker)
+      markers.push(marker)
+      if (layout.kind === 'protection' || layout.kind === 'coordination') {
+        // The blade summarizes the lesson's binary branch state at this sample.
+        const symbol = new THREE.Group()
+        paths[i].getPointAt(.52, symbol.position)
+        paths[i].getTangentAt(.52, tangent)
+        symbol.rotation.y = Math.atan2(-tangent.z, tangent.x)
+        symbol.position.y += .075
+        const metal = new THREE.MeshStandardMaterial({color:0xb8a57d, metalness:.65, roughness:.3})
+        const bearing = new THREE.CylinderGeometry(.048,.048,.08,12)
+        for (const side of [-1, 1]) {
+          const terminal = new THREE.Mesh(bearing, metal)
+          terminal.position.x = .14 * side
+          symbol.add(terminal)
+        }
+        const pivot = new THREE.Group()
+        pivot.position.set(-.14,.04,0)
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(.28,.037,.07), metal)
+        blade.position.x = .14
+        pivot.add(blade)
+        symbol.add(pivot)
+        scene.add(symbol)
+        contactArms[i] = pivot
+      }
     }
     if(!layout.links.length) markerMat.dispose()
     if(state) update(state.values,state.metrics,state.selected,state.time)
@@ -242,6 +298,7 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
     disposed=true;cancelAnimationFrame(frame);observer.disconnect();resize.disconnect();controls.dispose()
     document.removeEventListener('visibilitychange',draw);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('pointerup',pick)
     canvas.removeEventListener('webglcontextlost',contextLost)
+    themeObserver.disconnect();reflection.dispose()
     release(scene);for(const m of scene.userData.replacedMaterials??[]) m.dispose()
     renderer.dispose();renderer.forceContextLoss();canvas.remove();delete host.dataset.ready
   }}

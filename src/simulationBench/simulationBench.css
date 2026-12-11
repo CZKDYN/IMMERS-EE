@@ -7,7 +7,7 @@
 .bench-bar>div{gap:.25rem}
 .bench-bar button{display:grid;place-items:center;width:36px;height:36px;border:1px solid #486072;background:#213545;color:#dfebf3;border-radius:6px;cursor:pointer}
 .bench-bar button:disabled{opacity:.45}
-.bench-view{height:clamp(250px,34vw,420px);position:relative;isolation:isolate;background:#172434;overflow:hidden}
+.bench-view{height:clamp(290px,40vw,530px);position:relative;isolation:isolate;background:#172434;overflow:hidden}
 .bench-view canvas,.bench-view img{width:100%;height:100%;display:block;object-fit:contain}
 .bench-callout,.bench-status{position:absolute;padding:.28rem .5rem;color:#eafcff;background:#11242deb;border:1px solid #56bcc9;border-radius:5px;font-size:.78rem;pointer-events:none}
 .bench-callout{transform:translate(-50%,.2rem);white-space:nowrap}.bench-status{top:44%;left:50%;transform:translateX(-50%)}
@@ -17,7 +17,7 @@
 .bench-details .text-link{color:#78dce3}.bench-details p{width:100%;margin:0;color:#ccd7df;font-size:.86rem}
 .bench-details output{margin-left:.3rem;color:#82e3df;font-weight:650}
 .bench-expanded .bench-view{height:clamp(370px,68dvh,850px)}
-@media(max-width:520px){.bench-bar button{width:40px;height:40px}.bench-details{align-items:flex-start;gap:.55rem}.bench-view{height:265px}}
+@media(max-width:520px){.bench-bar button{width:40px;height:40px}.bench-details{align-items:flex-start;gap:.55rem}.bench-view{height:clamp(285px,76vw,355px)}}
 .bench-details button.text-link{background:transparent;border:0;cursor:pointer}
 .lab:has(.bench-workspace){container-type:inline-size}
 .bench-workspace,.bench-host,.bench-control-panel{min-width:0}

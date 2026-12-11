@@ -115,6 +115,10 @@ function parse(body: unknown): TutorRequest | undefined {
       if (typeof context.cursorTime !== 'number' || !Number.isFinite(context.cursorTime) || context.cursorTime < 0 || context.cursorTime > 1e8) return undefined
       input.context.cursorTime = context.cursorTime
     }
+    if (context.inspection !== undefined) {
+      if (context.inspection !== 'isolated' && context.inspection !== 'xray') return undefined
+      input.context.inspection = context.inspection
+    }
     if (context.pose !== undefined) {
       if (context.pose !== 'assembled' && context.pose !== 'cutaway' && context.pose !== 'exploded') return undefined
       input.context.pose = context.pose

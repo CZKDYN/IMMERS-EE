@@ -418,7 +418,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
       <section className={embedded ? 'tutor-workspace embedded-conversation' : 'tutor-workspace'} aria-label="Ask ImmersEE conversation"
         aria-busy={pending}>
         {embedded && <div className="embedded-context">
-          <p>{current?.equipment ? <><strong>Selected component</strong> · {current.equipment.label} · {current.equipment.pose}</>
+          <p>{current?.equipment ? <><strong>Selected component</strong> · {current.equipment.label} · {current.equipment.pose}{current.equipment.inspection && (current.equipment.inspection === 'isolated' ? ' · component isolated' : ' · X-ray enclosure')}</>
             : current?.lab ? <><strong>Laboratory step</strong> · {current.lab.label}</>
               : current?.formula?.label ?? (current?.activity?.mode === 'VIS' ? 'Simulation' : 'Lesson context')}</p>
           {(current?.equipment || current?.activity || current?.formula || current?.lab) && <details>
