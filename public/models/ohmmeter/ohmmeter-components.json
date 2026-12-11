@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "ohmmeter",
   "lessonRoute": "/learn/ohmmeter",
   "title": "Ohmmeter",
@@ -293,7 +293,7 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0,
-        2.9802322387695312e-8,
+        2.9802322387695312e-08,
         0.11049997657537425
       ],
       "visibleWhenOperating": false,
@@ -549,8 +549,8 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0.005999952554702759,
-        2.9802322387695312e-8,
-        1.4901161193847656e-8
+        2.9802322387695312e-08,
+        1.4901161193847656e-08
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -573,9 +573,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 863280,
+    "bytes": 1061528,
     "componentNodes": 13,
-    "triangles": 31497,
-    "materials": 16
+    "triangles": 35345,
+    "materials": 21
   }
 }

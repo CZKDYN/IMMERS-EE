@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "voltmeter",
   "lessonRoute": "/learn/voltmeter",
   "title": "Voltmeter",
@@ -515,8 +515,8 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0.0059999749064445496,
-        2.9802322387695312e-8,
-        -7.450580596923828e-9
+        2.9802322387695312e-08,
+        -7.450580596923828e-09
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -539,9 +539,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 687284,
+    "bytes": 862672,
     "componentNodes": 12,
-    "triangles": 24712,
-    "materials": 15
+    "triangles": 28074,
+    "materials": 20
   }
 }

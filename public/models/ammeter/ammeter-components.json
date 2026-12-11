@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "ammeter",
   "lessonRoute": "/learn/ammeter",
   "title": "Ammeter",
@@ -480,8 +480,8 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0.006000027060508728,
-        7.450580596923828e-9,
-        7.450580596923828e-9
+        7.450580596923828e-09,
+        7.450580596923828e-09
       ],
       "visibleWhenOperating": true,
       "translations": {
@@ -504,9 +504,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 408012,
+    "bytes": 526088,
     "componentNodes": 11,
-    "triangles": 14317,
-    "materials": 15
+    "triangles": 16487,
+    "materials": 19
   }
 }

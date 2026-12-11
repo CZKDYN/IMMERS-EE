@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "assetVersion": "1.0.0",
+  "assetVersion": "7.4.1-r1",
   "assetId": "oscilloscope",
   "lessonRoute": "/learn/oscilloscope",
   "title": "Oscilloscope",
@@ -519,7 +519,7 @@
       "variantOf": null,
       "labelAnchorLocal": [
         0.006000034511089325,
-        -2.2351741790771484e-8,
+        -2.2351741790771484e-08,
         0
       ],
       "visibleWhenOperating": true,
@@ -607,9 +607,9 @@
     }
   ],
   "exportStats": {
-    "bytes": 1298368,
+    "bytes": 1502884,
     "componentNodes": 14,
-    "triangles": 49300,
-    "materials": 17
+    "triangles": 53238,
+    "materials": 22
   }
 }
