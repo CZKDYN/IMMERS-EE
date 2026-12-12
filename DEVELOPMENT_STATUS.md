@@ -1,5 +1,9 @@
 # ImmersEE development status
 
+## Phase 10.8 · Validate responsive layouts and defer directory code
+
+Completed 267 reflow checks, the 29-model mobile sweep, all 14 scientific benches, keyboard and browser tests, 63 AI tests and the Wrangler dry run. See [the Phase 10 review record](docs/phase-10/VALIDATION.md) and [interface guide](docs/phase-10/DESIGN_SYSTEM.md) for scope, screen comparisons, performance and remaining device checks. Review branch only. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.8.
+
 ## Phase 10.7 · Improve My Learning and searchable calculators
 
 Add local-data progress bars and a resume card, shorten the mobile tool list, and make calculator input units, formulas and worked examples easier to scan. Browser data and export formats are unchanged. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.7.

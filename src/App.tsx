@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { BookOpen, ChevronDown, ChevronRight, Compass, Library, Menu, Moon, Route as RouteIcon, Search, Sparkles, Sun, X, Info } from 'lucide-react'
-import { Explore, MissingPage } from './Home'
+import type { Progress } from './courses/types'
 import Home from './HomeLanding'
 import { categoryUrl, circuitUrl, lessonUrl, orderedCategories } from './catalog'
 import { isCategoryAvailable } from './categoryAvailability'
@@ -9,6 +9,8 @@ import { useStoredState } from './storage'
 import { courses, pathFor } from './courses/registry'
 import { useProgress } from './progress'
 import { Logo, SiteFooter } from './SiteChrome'
+const Explore = lazy(() => import('./Home').then(module => ({ default: module.Explore })))
+const MissingPage = lazy(() => import('./Home').then(module => ({ default: module.MissingPage })))
 const CoursePage = lazy(() => import('./courses/CoursePage'))
 const Laboratory = lazy(() => import('./labs/Laboratory'))
 const LabReport = lazy(() => import('./labs/LabReport'))
@@ -190,7 +192,7 @@ function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
   )
 }
 
-function CategoryPage({ progress }: { progress: import('./courses/types').Progress }) {
+function CategoryPage({ progress }: { progress: Progress }) {
   const { category } = useParams()
   return <Explore progress={progress} category={category} />
 }

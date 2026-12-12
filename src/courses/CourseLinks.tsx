@@ -18,11 +18,15 @@ export function CourseLinks({ topics, progress }: { topics: typeof library; prog
   const [level, setLevel] = useState('')
   const [status, setStatus] = useState('')
   const groups = categories.filter(group => topics.some(topic => topic.category === group.id))
+  const search = query.trim().toLowerCase()
   const results = topics.filter(topic => {
+    if (category && topic.category !== category) return false
+    if (level && topic.level !== level) return false
     const record = progress[topic.id]
-    return (!category || topic.category === category) && (!level || topic.level === level)
-      && (!status || (status === 'saved' ? record?.bookmarked : status === 'new' ? !record?.visited && !record?.result : record?.result))
-      && [topic.title, goals.get(topic.id)].join(' ').toLowerCase().includes(query.trim().toLowerCase())
+    if (status === 'saved' && !record?.bookmarked) return false
+    if (status === 'new' && (record?.visited || record?.result)) return false
+    if (status === 'quiz' && !record?.result) return false
+    return [topic.title, goals.get(topic.id)].join(' ').toLowerCase().includes(search)
   })
   return <div className="directory">
     <div className="directory-filters">

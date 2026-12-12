@@ -34,7 +34,7 @@ export default function HomeLanding() {
           <p>Look inside 3D equipment and test electrical theory in guided virtual experiments.</p>
           <div className="home-opening-actions">
             <Link className="button primary" to="/modules">Start Learning <ArrowRight size={18} aria-hidden="true" /></Link>
-            <Link className="button secondary" to="/laboratory" aria-label="Explore Virtual Laboratory"><FlaskConical size={18} aria-hidden="true" /> Explore Virtual Lab</Link>
+            <Link className="button secondary" to="/laboratory"><FlaskConical size={18} aria-hidden="true" /> Explore Virtual Laboratory</Link>
           </div>
           <div className="home-intro-links">
             <button className="home-jump" type="button" onClick={() => tour.current?.showModal()}><CirclePlay size={19} aria-hidden="true" />Take a quick tour</button>

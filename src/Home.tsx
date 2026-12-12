@@ -24,7 +24,7 @@ function CategoryGrid({ items }: { items: readonly (typeof categories)[number][]
               <h3><Link to={categoryUrl(category.id)}>{category.title}</Link></h3>
               <p>{category.description}</p>
               {available && <div className="category-card-module">{categoryTopics(category.id).length} available</div>}
-              <Link className="text-link" to={categoryUrl(category.id)} aria-label={(available ? 'Explore ' : 'About ') + category.title}>
+              <Link className="text-link" to={categoryUrl(category.id)} aria-label={(available ? 'Explore ' : 'About this category · ') + category.title}>
                 {available ? 'Explore' : 'About this category'} <ArrowRight size={16} />
               </Link>
             </div>
