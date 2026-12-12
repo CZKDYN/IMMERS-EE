@@ -1,5 +1,16 @@
 # ImmersEE preliminary evaluation
 
+## Phase 10 evaluation addendum
+
+Use the [release evidence](docs/phase-10-3/REPORT.md) to separate automated coverage from participant observations. With consent, assign a short subset of these tasks.
+
+1. Find a motor lesson, select a component, enter and exit focus, then verify that the selection persists. Repeat in lightweight view on a device without WebGL.
+2. Change the transmission simulation voltage and check the matching diagram. Ask a follow-up using the Tutor and compare the explanation with one expanded citation. Avoid personal information. Record whether the response was reference-based or AI-assisted.
+3. Record synthetic readings in a guided lab. Leave and return through My Learning, complete the task and inspect the CSV and print preview.
+4. Find a calculator by topic, change an example, verify units and locate a related definition in the glossary. Reopen a bookmark after reload.
+
+Record completion, assistance requested, unexpected resets, clipped controls and the tester’s own comments. Include physical Android and iOS devices, touch and keyboard-only navigation, screen readers, device rotation, low bandwidth and graphics fallback. A qualified reviewer should independently evaluate formulas, model abstractions, readings, question explanations and English, Filipino and Taglish citations. Automated checks do not establish educational validity, accessibility conformance or learning gains.
+
 Plan a voluntary session with approximately 25 students. Invite five institutions to consider a demonstration or follow-up review under their own approval process. Obtain any required consent and institutional approvals before recruitment. Explain the tasks, the data collected, who will see it, and how long it will be kept. Participants may skip questions or leave the session. The activity concerns the usability of a virtual learning tool.
 
 Assign a short participant code on the evaluator’s worksheet. Record broad device and browser details and relevant usability observations. Keep contact and consent records separate if the institution requires them. Use a fresh browser profile for the exercise and leave the optional report name blank. Share only participant-approved notes or anonymized exports.

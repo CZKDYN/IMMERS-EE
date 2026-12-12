@@ -1,5 +1,9 @@
 # Active curriculum and interactive simulation inventory
 
+## Phase 10 route audit
+
+The [machine-readable route inventory](docs/phase-10-2/inventory.json) maps all 40 active lessons to activities and assets. The 26 equipment lessons use 29 equipment GLBs. Each of the 14 simulations has its own bench asset, making 43 model transfers across both sets. Eleven lesson entries link to nine distinct formula explorers. All 40 support embedded Tutor context. Coverage also includes 10 guided experiments, 26 distinct component assessment routes, five pathways, 30 glossary entries and 24 calculators. No archived categories were activated.
+
 The curriculum registry exposes **40 lessons** across **5 active categories**. 26 are registered as 3D equipment activities and 14 as scientific simulations or diagrams. Question totals come from the lesson definitions and the legacy induction motor assessment.
 
 | Active category | Lessons | 3D | Simulations | Equipment lessons using Blender |

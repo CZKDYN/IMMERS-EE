@@ -1,5 +1,13 @@
 # ImmersEE interface guide
 
+## Learning and study tools · Phases 10.2 and 10.3
+
+- Keep a single mounted lesson activity across focus changes. Use native links for sections and open the applicable formula disclosure before navigating. Keep the current lab step visible at every width and show the next step where space allows.
+- Use the shared viewer camera fit and bounded callout candidates. Retain the component selector and lightweight alternative when the canvas cannot load. Put scientific controls beside the bench when the available container is at least 815 px wide. Keep units and textual readings with the visualization.
+- Preserve the distinction between Tutor context, questions, explanations and source disclosures. Keep access to reference-only settings and the compact drawer. Do not use an error treatment for a normal reference answer.
+- Use existing spacing, surface, accent, border and touch-target tokens. Study plan anchors link to real sections. Counts come from the local snapshot. Highlight the next pathway lesson with text and step semantics. Keep calculator search and topic filtering independent of the working calculation.
+- Glossary entries include their category and linked lessons. Give the entry its own typography, spacing and border so direct loads work before lesson CSS arrives. Use the [comparison gallery](../phase-10-3/REPORT.md) and the browser tests when changing shared styles.
+
 Updated for the visual identity revision following PR #28. [See the 10.1 review](../phase-10-1/REVIEW.md) for screen comparisons and checks.
 
 Phase 10 preserves the lesson URLs and uses the existing React, CSS and Lucide components. The theme lives on the document element. Start with [the theme tokens](../../src/styles.css) and [shared interaction states](../../src/system.css). Keep exceptions such as chart colors and the simulator's independent lighting theme in their component styles.

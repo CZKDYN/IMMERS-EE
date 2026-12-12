@@ -1,17 +1,23 @@
 # ImmersEE
 
+## Phase 10 · Learning interface
+
+[Explore the library](https://immers-ee.erenreese1067.workers.dev/modules) or [open My Learning](https://immers-ee.erenreese1067.workers.dev/my-learning). Core lessons are free without registration. Lessons have a focus view, direct links to notes and assessments, and contextual Tutor help. The dashboard links to your saved work. Calculators filter by topic while retaining current inputs. Progress and saved feedback stay in the current browser unless you export them.
+
+The production Tutor supports automatic hybrid assistance with a reference-only preference and cited fallback. Review the underlying sources with an instructor. Older phase notes describe their respective releases. See the [modernization report](docs/phase-10-3/REPORT.md), [design guide](docs/phase-10/DESIGN_SYSTEM.md), [lesson inventory](docs/phase-10-2/inventory.json) and [evaluation guide](PRELIMINARY_EVALUATION_GUIDE.md).
+
 **Experience Electrical Engineering.**
 
 ImmersEE Version 1.0 is the completed free learning MVP for electrical engineering students. Its five active categories cover Electrical Machines, Power Systems, Electrical Protection, Electrical Instrumentation and Renewable Energy. Explore the current lesson counts, models, simulations and assessments in the [curriculum inventory](CURRICULUM_INVENTORY.md).
 
 
-## Phase 7.4 review build
+## Simulation benches
 
 The 14 scientific activities pair their existing live measurements and diagrams with selectable Blender equipment. Open **Electrical transmission**, change the sending voltage and inspect the transmission line to see how the line loss changes. The station selector also works with a keyboard. Choose **Use lightweight view** to study the same measurements without interactive 3D. [Simulation inventory](docs/phase-7-4/INVENTORY.md) · [Verification and comparison images](docs/phase-7-4/DELIVERY.md)
 
 ## Version 1.0 feature freeze
 
-The Phase 7.1 release completed the Version 1.0 MVP. The freeze covers the active curriculum, embedded Tutor, guided laboratories, reports and browser-local learning data. Work during the freeze focuses on correcting verified defects, maintaining security and preserving compatibility. The owner subsequently authorized the Phase 9 Tutor work. [Version 1.0 release notes](RELEASE_NOTES.md#immersee-version-10)
+The Phase 7.1 release completed the Version 1.0 MVP. The freeze covers the active curriculum, embedded Tutor, guided laboratories, reports and browser-local learning data. Work during the freeze focuses on correcting verified defects, maintaining security and preserving compatibility. The owner subsequently authorized the Phase 9 Tutor and Phase 10 interface releases. [Version 1.0 release notes](RELEASE_NOTES.md#immersee-version-10)
 
 ## What’s inside
 
