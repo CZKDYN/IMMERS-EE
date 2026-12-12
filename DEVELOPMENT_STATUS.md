@@ -1,5 +1,9 @@
 # ImmersEE development status
 
+## Phase 10.6 · Polish Tutor conversations and mobile access
+
+Refine suggestions, citation targets, equations, wait and error states, mobile composer access and drawer spacing. No change to automatic hybrid assistance, privacy preferences, sources or limits. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.6.
+
 ## Phase 10.5 · Clarify guided laboratory progress and observations
 
 Show the current experiment step, resume point and equipment preview. Refine prediction inputs, chart contrast, numeric tables and report print breaks while retaining saved drafts and export logic. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.5.

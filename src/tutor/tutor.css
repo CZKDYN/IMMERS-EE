@@ -102,3 +102,42 @@
 .tutor-solution { padding-inline-start: 1.25rem; line-height: 1.55; overflow-wrap: anywhere; }
 .tutor-solution li + li { margin-block-start: .35rem; }
 .tutor-response code, .tutor-equation { white-space: pre-wrap; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+.tutor-page.container { padding-top: clamp(22px,3.4vw,48px); }
+.tutor-header h1 { letter-spacing: -.04em; }
+.tutor-header .tutor-title-icon { background: var(--tint); color: var(--accent); }
+.tutor-layout .tutor-workspace { box-shadow: var(--shadow); border-radius: var(--card); }
+.tutor-layout .tutor-disclosure { background: var(--panel); }
+.tutor-prompt-label { display: inline-flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 650; color: var(--teal); }
+.tutor-page .tutor-empty h2 { font-size: var(--subtitle); letter-spacing: -.035em; }
+.tutor-page .tutor-suggestions { gap: 12px; margin-top: 6px; }
+.tutor-page .tutor-suggestion { padding: 14px 16px; min-height: 76px; font-size: .9625rem; line-height: 1.5; }
+.tutor-workspace .tutor-suggestion { background: var(--surface); border-radius: var(--radius); }
+.tutor-workspace .tutor-suggestion svg { color: var(--accent); flex-shrink: 0; }
+.tutor-workspace .tutor-suggestion:hover { background: var(--tint); }
+.tutor-workspace .tutor-question { background: var(--tint); border-radius: 14px 14px 3px 14px; line-height: 1.55; }
+.tutor-response > p { max-width: 68ch; line-height: 1.7; }
+.tutor-response .tutor-inline-citation { min-width: 27px; min-height: 27px; background: var(--tint); border-radius: 6px; text-decoration: underline; text-underline-offset: 2px; }
+.tutor-workspace .tutor-equation { background: var(--surface); padding: 12px; font: 650 1.15rem/1.5 var(--display); border-inline-start: 3px solid var(--teal); border-radius: 0 var(--radius) var(--radius) 0; }
+.tutor-solution { font-variant-numeric: tabular-nums; line-height: 1.65; }
+.tutor-solution li::marker { color: var(--accent); font-weight: 700; }
+.tutor-workspace .tutor-source-card { border-radius: var(--radius); line-height: 1.6; }
+.tutor-source-card[open], .workspace-sources .tutor-source-card[data-selected=true] { background: var(--tint); border-left: 3px solid var(--teal); }
+.tutor-workspace :is(.tutor-request,.tutor-empty)[role=alert] { border-inline-start: 3px solid #ec8541; background: var(--surface); }
+.tutor-request[role=status]::before { content: ""; width: 15px; height: 15px; border: 2px solid var(--line); border-top-color: var(--teal); border-radius: 50%; }
+@media(prefers-reduced-motion:no-preference) {
+  .tutor-request[role=status]::before { animation: tutor-wait .85s linear infinite; }
+}
+@keyframes tutor-wait { to { transform: rotate(1turn); } }
+.tutor-composer textarea { font-size: 1rem; line-height: 1.55; border-radius: var(--radius); }
+.tutor-composer:focus-within { border-top-color: var(--accent); }
+@media(max-width: 640px) {
+  .tutor-page .tutor-suggestion { min-height: var(--target); font-size: .9rem; padding: 10px; }
+  .tutor-page .tutor-suggestions { gap: 8px; }
+  .tutor-page .tutor-header { margin-bottom: 14px; }
+}
+.tutor-page .tutor-jump { display: none; }
+@media(max-width: 760px) {
+  .tutor-page .tutor-header { flex-wrap: wrap; gap: 8px; }
+  .tutor-page .tutor-jump { display: inline-flex; grid-column: 2; justify-self: start; }
+}
