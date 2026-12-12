@@ -190,9 +190,9 @@ function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
   )
 }
 
-function CategoryPage() {
+function CategoryPage({ progress }: { progress: import('./courses/types').Progress }) {
   const { category } = useParams()
-  return <Explore category={category} />
+  return <Explore progress={progress} category={category} />
 }
 
 function App() {
@@ -228,9 +228,9 @@ function App() {
           <Suspense fallback={<div className="container route-loading" role="status">Loading…</div>}>
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/explore" element={<Explore />} />
-              <Route path="/explore/:category" element={<CategoryPage />} />
-              <Route path="/modules" element={<Modules />} />
+              <Route path="/explore" element={<Explore progress={progress} />} />
+              <Route path="/explore/:category" element={<CategoryPage progress={progress} />} />
+              <Route path="/modules" element={<Modules progress={progress} />} />
               <Route path="/laboratory" element={<Laboratory records={snapshot.labs} saveLab={saveLab} />} />
               <Route path="/laboratory/:id" element={<Laboratory records={snapshot.labs} saveLab={saveLab} />} />
               <Route path="/laboratory/:id/report" element={<LabReport records={snapshot.labs} markReport={markLabReport} />} />

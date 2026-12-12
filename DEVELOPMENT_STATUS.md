@@ -1,5 +1,9 @@
 # ImmersEE development status
 
+## Phase 10.3 · Organize categories and searchable lesson previews
+
+Filter by category, format, saved progress or objective. Chrome decoded all 40 lesson thumbnails from the existing assets. Upcoming categories remain separate. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.3.
+
 ## Phase 10.2 · Make equipment and learning routes easier to discover
 
 Reused the 3D motor illustration with component leaders and an on-demand GLB preview. Simplified desktop navigation, added a keyboard-accessible Explore menu and linked the facts strip to the active registry. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.2.

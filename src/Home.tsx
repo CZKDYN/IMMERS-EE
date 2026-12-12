@@ -1,3 +1,4 @@
+import type { Progress } from './courses/types'
 import {categoryTopics} from './courses/registry'
 import {CourseLinks} from './courses/CourseLinks'
 import { useState } from 'react'
@@ -34,7 +35,7 @@ function CategoryGrid({ items }: { items: readonly (typeof categories)[number][]
   )
 }
 
-export function Explore({ category }: { category?: string }) {
+export function Explore({ category, progress }: { category?: string; progress: Progress }) {
   const [filter, setFilter] = useState<'all' | 'available' | 'upcoming'>('all')
   const [query, setQuery] = useState('')
   const active = categories.find((item) => item.id === category)
@@ -51,11 +52,12 @@ export function Explore({ category }: { category?: string }) {
             <h1>{active.title}</h1>
             <p>{active.description}</p>
             <p className="topic-line">{active.topics}</p>
-            {available ? <CourseLinks topics={categoryTopics(active.id)}/> :
+            {!available &&
               <Link className="button secondary" to="/modules">Browse available lessons <ArrowRight size={17} /></Link>}
           </div>
           <img src={'/images/' + active.id + '.webp'} width="504" height="336" alt={'Illustration for ' + active.title} />
         </div>
+        {available && <CourseLinks key={active.id} topics={categoryTopics(active.id)} progress={progress} />}
       </section>
     )
   }
@@ -82,7 +84,14 @@ export function Explore({ category }: { category?: string }) {
           <Search size={16} /><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search categories" aria-label="Search categories" />
         </label>
       </div>
-      {items.length ? <CategoryGrid items={items} /> : <p className="library-empty" role="status">No categories match your search and filter.</p>}
+      {[true, false].map(available => {
+        const group = items.filter(item => isCategoryAvailable(item.id) === available)
+        return group.length > 0 && <section className="category-group" key={String(available)}>
+          <h2>{available ? 'Active categories' : 'Upcoming categories'} <span>{group.length}</span></h2>
+          <CategoryGrid items={group} />
+        </section>
+      })}
+      {!items.length && <p className="library-empty" role="status">No categories match your search and filter.</p>}
     </section>
   )
 }

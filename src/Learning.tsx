@@ -1,7 +1,7 @@
 import { availableCurriculum, availableLibrary, pathFor } from './courses/registry'
 import { isCategoryAvailable } from './categoryAvailability'
 import { CourseLinks } from './courses/CourseLinks'
-import type {Course} from './courses/types'
+import type {Course, Progress} from './courses/types'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -13,11 +13,11 @@ import './learning.css'
 const motorTitle = 'Three-Phase Induction Motor'
 const motorPath = '/learn/induction-motor'
 
-export function Modules() {
+export function Modules({ progress }: { progress: Progress }) {
   const motorAvailable = isCategoryAvailable('machines')
   const circuitAvailable = isCategoryAvailable('circuits')
   return (
-    <div className="learning-shell">
+    <div className="learning-shell module-index">
       <header className="learning-heading">
         <p className="learning-eyebrow"><BookOpen size={16} /> Guided learning</p>
         <h1>Learning Modules</h1>
@@ -37,7 +37,7 @@ export function Modules() {
         </div>
         <img src="/images/motor-hero.webp" alt="Cutaway of an electric motor showing its copper windings" />
       </article>}
-      <section className="learning-section"><h2>Learning library · {availableCurriculum.length} lessons</h2><CourseLinks topics={availableLibrary}/></section>
+      <section className="learning-section"><h2>Learning library · {availableCurriculum.length} lessons</h2><CourseLinks progress={progress} topics={availableLibrary}/></section>
       {(circuitAvailable || motorAvailable) && <section className="learning-section" aria-labelledby="practiceActivities">
         <h2 id="practiceActivities">Practice activities</h2>
         <div className="learning-activity-list">

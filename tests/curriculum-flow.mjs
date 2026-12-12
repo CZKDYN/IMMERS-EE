@@ -15,7 +15,7 @@ const page = await browser.newPage({ viewport: { width: 390, height: 844 }, redu
 const errors = []
 page.on('pageerror', error => errors.push(error.message))
 const links = scope => scope.locator('.course-list a[href^="/learn/"]').evaluateAll(items =>
-  items.map(link => ({ path: link.getAttribute('href'), mode: link.querySelector('small').textContent })))
+  items.map(link => ({ path: link.getAttribute('href'), mode: link.querySelector('small').dataset.level })))
 
 try {
   await page.goto(base + '/modules')
