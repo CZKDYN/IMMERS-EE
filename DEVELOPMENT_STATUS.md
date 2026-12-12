@@ -1,5 +1,9 @@
 # ImmersEE development status
 
+## Phase 10.5 · Clarify guided laboratory progress and observations
+
+Show the current experiment step, resume point and equipment preview. Refine prediction inputs, chart contrast, numeric tables and report print breaks while retaining saved drafts and export logic. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.5.
+
 ## Phase 10.4 · Refine interactive lesson workspace and model controls
 
 Compact lesson navigation and parameter readouts, enlarge tall desktop stages and add native disclosure panels. Existing camera, lighting, fullscreen and component mapping stay intact. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.4.
