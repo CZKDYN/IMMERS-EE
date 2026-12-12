@@ -15,7 +15,7 @@ try {
   assert.equal(await page.getByRole('slider', { name: 'Normalized sending voltage' }).inputValue(), '4')
   await page.getByRole('button', {name:'Reset activity',exact:true}).tap()
   assert.equal(await numeric.inputValue(), '2')
-  await bench.getByRole('combobox').selectOption('2')
+  await bench.getByRole('combobox', { name: 'Inspect station' }).selectOption('2')
   const canvas = bench.locator('canvas')
   await canvas.evaluate(el => el.scrollIntoView({block:'center'}))
   const rect = await canvas.boundingBox()

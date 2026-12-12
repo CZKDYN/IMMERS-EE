@@ -13,7 +13,13 @@ export default function NumericSetting({control, value, change}: {control: Contr
     }
     setDraft(null)
   }
-  return <input type="number" aria-label={control.label+' numeric value'} value={draft ?? value}
+  return <input type="number" inputMode="decimal" aria-label={control.label+' numeric value'} value={draft ?? value}
     min={control.min} max={control.max} step={control.step} onChange={event=>setDraft(event.target.value)}
-    onBlur={commit} onKeyDown={event=>{if(event.key==='Enter')event.currentTarget.blur()}} />
+    onBlur={commit} onKeyDown={event=>{
+      if (event.key === 'Enter') event.currentTarget.blur()
+      if (event.key === 'Escape' && draft !== null) {
+        event.stopPropagation()
+        setDraft(null)
+      }
+    }} />
 }

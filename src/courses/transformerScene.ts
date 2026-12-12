@@ -3,6 +3,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { disposeMaterials, surfaceTexture } from '../modelDetails'
 import { configureStudioRenderer, lightStudio } from '../studio'
+import { createViewerQuality, type ViewerQuality } from '../viewerQuality'
+import { installViewerTap, setViewerPageScroll } from '../viewerInput'
 import { operationInPose, readTransformerModel, xrayParts, type Inspection, transformerAssetPath, type TransformerManifest, type TransformerPose } from './transformerAsset'
 import { createTransformerCallouts } from './transformerCallouts'
 import { projectedEquipment } from './viewerFraming'
@@ -185,10 +187,7 @@ export async function createTransformerScene(options: Options) {
   let viewSpan = manifest.states.assembled.cameraHint.verticalSpan
   let framingDirty = true
   let visibleMeshes: THREE.Mesh[] = []
-  const reducedQuality = window.matchMedia('(pointer: coarse)').matches || navigator.hardwareConcurrency <= 4
-  // Contact lighting stays in place between shadow updates. Refresh the full
-  // shadow when the viewer settles, even if the last moving frame was recent.
-  const shadowInterval = reducedQuality ? 460 : 230
+  const quality = createViewerQuality(host.clientWidth)
   const cameraPosition = new THREE.Vector3()
   const cameraTarget = new THREE.Vector3()
   const nextPosition = new THREE.Vector3()
@@ -243,7 +242,8 @@ export async function createTransformerScene(options: Options) {
     const w = host.clientWidth
     const h = host.clientHeight
     if (!w || !h) return false
-    const density = Math.min(window.devicePixelRatio, playable || operating ? 0.9 : reducedQuality ? 1.25 : 1.65)
+    const profile = quality.profile()
+    const density = Math.min(window.devicePixelRatio, playable || operating ? profile.movingDensity : profile.density)
     if (w !== width || h !== height || density !== pixelRatio) {
       const resized = w !== width || h !== height
       width = w
@@ -277,7 +277,14 @@ export async function createTransformerScene(options: Options) {
       operator.time = operatingTime
       mixer.update(0)
     }
-    if (shadowDirty || ((playable || operating) && now - lastShadow > shadowInterval)) {
+    const profile = quality.profile()
+    if (lighting.key.shadow.mapSize.x !== profile.shadowSize) {
+      lighting.key.shadow.mapSize.setScalar(profile.shadowSize)
+      lighting.key.shadow.map?.dispose()
+      lighting.key.shadow.map = null
+      shadowDirty = true
+    }
+    if (shadowDirty || ((playable || operating) && now - lastShadow > profile.shadowInterval)) {
       renderer.shadowMap.needsUpdate = true
       lastShadow = now
       shadowDirty = false
@@ -292,7 +299,9 @@ export async function createTransformerScene(options: Options) {
       }
       framingDirty = false
     }
+    const started = performance.now()
     renderer.render(scene, camera)
+    if (quality.record(performance.now() - started)) invalidate()
     overlay.draw(camera, pose, selected, inspection === 'isolated' && labelVisibility !== 'off' ? 'selected' : labelVisibility)
     if (playable || operating) invalidate()
   }
@@ -464,15 +473,7 @@ export async function createTransformerScene(options: Options) {
 
   const ray = new THREE.Raycaster()
   const pointer = new THREE.Vector2()
-  let press: { id: number; x: number; y: number } | undefined
-  const down = (event: PointerEvent) => {
-    press = event.isPrimary && event.button === 0 ? { id: event.pointerId, x: event.clientX, y: event.clientY } : undefined
-  }
-  const cancelPick = () => { press = undefined }
   function pick(event: PointerEvent) {
-    const start = press
-    cancelPick()
-    if (!start || event.pointerId !== start.id || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6) return
     const rect = canvas.getBoundingClientRect()
     pointer.set(2 * (event.clientX - rect.left) / rect.width - 1, 1 - 2 * (event.clientY - rect.top) / rect.height)
     ray.setFromCamera(pointer, camera)
@@ -491,8 +492,9 @@ export async function createTransformerScene(options: Options) {
   }
   const resize = new ResizeObserver(invalidate)
   resize.observe(host)
-  const intersection = new IntersectionObserver(([entry]) => {
-    onscreen = entry.isIntersecting
+  const intersection = new IntersectionObserver(entries => {
+    // Rapid scrolling can queue both exit and re-entry for this single host.
+    onscreen = entries[entries.length - 1].isIntersecting
     previousFrame = 0
     if (!onscreen) { cancelAnimationFrame(frame); frame = 0 }
     else invalidate()
@@ -510,9 +512,7 @@ export async function createTransformerScene(options: Options) {
     contextLost()
   }
   document.addEventListener('visibilitychange', visibility)
-  canvas.addEventListener('pointerdown', down)
-  canvas.addEventListener('pointerup', pick)
-  canvas.addEventListener('pointercancel', cancelPick)
+  const removeTap = installViewerTap(canvas, pick, () => moveCamera('Reset camera'))
   canvas.addEventListener('keydown', keyboardOrbit)
   canvas.addEventListener('webglcontextlost', lost)
   applyVisibility(pose)
@@ -526,9 +526,7 @@ export async function createTransformerScene(options: Options) {
     resize.disconnect()
     intersection.disconnect()
     document.removeEventListener('visibilitychange', visibility)
-    canvas.removeEventListener('pointerdown', down)
-    canvas.removeEventListener('pointerup', pick)
-    canvas.removeEventListener('pointercancel', cancelPick)
+    removeTap()
     canvas.removeEventListener('keydown', keyboardOrbit)
     canvas.removeEventListener('webglcontextlost', lost)
     controls.dispose()
@@ -548,6 +546,12 @@ export async function createTransformerScene(options: Options) {
 
   return {
     dispose, moveCamera, setPose, setSelected, setInspection, setOperating, sampleOperation,
+    setQuality(value: ViewerQuality) {
+      if (disposed || !quality.set(value)) return
+      sizeRenderer()
+      invalidate()
+    },
+    setPageScroll(scroll: boolean) { setViewerPageScroll(canvas, controls, scroll) },
     setScreen(reading: InstrumentScreenReading) {
       if (selector && reading.selectorAngle !== undefined && selector.rotation.z !== reading.selectorAngle) {
         selector.rotation.z = reading.selectorAngle

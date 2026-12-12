@@ -893,6 +893,7 @@ button.learning-marker:not(:disabled) {
 
 .learning-import {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.45rem;
   margin-block: 1rem;
   max-width: 100%;
@@ -900,6 +901,8 @@ button.learning-marker:not(:disabled) {
 
 .learning-import input {
   font: inherit;
+  min-width: 0;
+  width: 100%;
   max-width: 100%;
 }
 

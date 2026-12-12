@@ -1,5 +1,9 @@
 # Phase 7 development status
 
+## Phase 7.6 mobile compatibility and accessibility
+
+The mobile review branch starts at the deployed Phase 7.5 commit `5146efc`. This phase covers responsive reflow, touch navigation, 3D graphics controls and recovery, scientific inputs, and the compact Tutor drawer. [Delivery and test evidence](docs/phase-7-6/DELIVERY.md) · [Development checkpoints](docs/phase-7-6/PROGRESS.md)
+
 ## Phase 7.5 mobile 3D performance
 
 The production build adds byte-identical compressed transports for the 43 existing GLBs. Bench updates apply at render time and skip offscreen work. Lower-power equipment viewers refresh shadows less often during motion and render the full shadow when the view settles. [Performance and verification](docs/phase-7-5/PERFORMANCE.md)
