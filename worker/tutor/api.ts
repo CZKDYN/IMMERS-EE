@@ -1,6 +1,6 @@
 import { labSteps } from '../../src/labs/labSteps.ts'
 import { questionLimit, tutorStyles, type TutorAnswer, type TutorMode, type TutorRequest } from '../../src/tutor/contracts.ts'
-import { evaluateFormula } from './formulas.ts'
+import { calculationFromText, evaluateFormula } from './formulas.ts'
 import { planReferenceAnswer, presentReferenceAnswer } from './directAnswer.ts'
 import { hybridSearch, interpret } from './intent.ts'
 import { assemble, verifySynthesis } from './synthesis.ts'
@@ -232,14 +232,21 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   if (!input) return failure('Enter a valid question and options.', 400)
   if (restricted([...(input.history ?? []), input.question].join(' ')) ||
       (input.context?.laboratory?.step === 6 && /\b(answer|pick|choose|option|correct|solve)\b/iu.test(input.question))) return json({ ...empty, kind: 'safety', message: guidance } satisfies TutorAnswer)
-  if (input.calculation) {
-    const calculation = evaluateFormula(input.calculation.id, input.calculation.values)
+  const tool = input.calculation ?? calculationFromText(input.question)
+  const missing = () => json({ ...empty, kind: 'insufficient',
+    message: 'I need a supported formula and complete inputs with units. Use the formula controls to check the ranges, or ask “Calculate period at 2 Hz”.' } satisfies TutorAnswer)
+  if (tool === null) return missing()
+  if (tool) {
+    const calculation = evaluateFormula(tool.id, tool.values)
+    if (!calculation && !input.calculation) return missing()
     if (!calculation) return failure('Check the units and use values within the selected formula’s educational range.', 400)
-    const formulaEvidence = formulaPassages(input.calculation.id)
+    const formulaEvidence = formulaPassages(tool.id)
+    if (formulaEvidence.length !== 1) return missing()
     const printed = new Intl.NumberFormat('en', { maximumFractionDigits: 4 }).format(calculation.result)
     const quantity = calculation.output
     return json({ ...sourceContext(input.context, formulaEvidence), kind: 'calculation', answerLabel: quantity,
-      message: 'With these inputs, the model gives ' + printed + ' ' + calculation.unit + '. [1]',
+      message: (input.language === 'fil' ? 'Sa modelong ito, ang resulta ay ' :
+        input.language === 'taglish' ? 'Ang result sa model na ito ay ' : 'With these inputs, the model gives ') + printed + ' ' + calculation.unit + '. [1]',
       calculation, citations: citations(formulaEvidence) } satisfies TutorAnswer)
   }
   const query = interpret(input)

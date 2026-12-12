@@ -21,3 +21,7 @@ On the 50 existing no-context questions, the lexical baseline returned the expec
 ## Batch 4
 
 Implemented restricted, sentence-level generation with evidence locks, an independently checked claim grammar and source bindings. The provider receives the resolved intent, language, style and approved context. Added a paired evaluator and a credential-free provider fixture. The first 113-case trial exposed two unsupported conversational calculations, to be addressed in batch 5.
+
+## Batches 5 and 6
+
+All nine formula tools now accept complete dimensioned conversational examples and reject ambiguous inputs. Eight targeted suites passed, including controlled contradictions, incorrect evidence and quantities, provider outage and timeout, role gates and equivalent source checks for five topics in English, Filipino and Taglish. Translation and teaching quality still need independent review.
