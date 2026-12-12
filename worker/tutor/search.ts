@@ -17,6 +17,24 @@ type Context = {
 const { documents, contexts, labControls, passages } = indexedCorpus as {
   documents: Record<string, Source>; contexts: Record<string, Context>; labControls: Record<string, Context['controls']>; passages: Passage[]
 }
+// Keep a small set of unambiguous equipment names. Never guess which motor or transformer.
+const lessonAliases = new Map([
+  ['circuit breaker', 'circuit-breakers'], ['fuse', 'fuses'], ['piyus', 'fuses'],
+  ['protective relay', 'protective-relays'], ['surge protection device', 'surge-protection-devices'],
+  ['distribution transformer', 'distribution-transformers'], ['substation', 'electrical-substations'],
+  ['inverter', 'introduction-to-inverters'], ['solar cell', 'solar-cell-operating-principles'],
+  ['wind turbine', 'wind-energy-systems'], ['battery', 'battery-energy-storage-concepts'],
+  ['3 phase induction motor', 'induction-motor'], ['3 phase transformer', 'three-phase-transformer'],
+])
+const titleKey = (title: string) => title.toLowerCase().replace(/[-‐‑–]/gu, ' ')
+export function lessonByTitle(title: string) {
+  const key = titleKey(title)
+  const alias = lessonAliases.get(key)
+  if (alias && Object.hasOwn(contexts, alias)) return alias
+  const matches = Object.values(contexts).filter(lesson => titleKey(lesson.title) === key)
+  return matches.length === 1 ? matches[0].id : undefined
+}
+
 const components = passages.filter(item => item.kind === 'component')
 const byComponent = new Map<string, Passage[]>()
 const byId = new Map(passages.map(passage => [passage.id, passage]))

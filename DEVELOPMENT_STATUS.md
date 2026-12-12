@@ -1,5 +1,9 @@
 # ImmersEE development status
 
+## Phase 9.3 · Hybrid Tutor
+
+[Phase 9.3 hybrid Tutor](docs/phase-9-3/HYBRID.md) covers the 40-lesson multilingual matrix, five-category live sample, safeguards and rollback. Production offers optional Workers AI selection with deterministic reference answers by default. Previews and loopback remain in Reference Mode. The final five live selections passed with a median round trip of 1,385 ms. Automated tests cover source integrity and context routing. Broader language and instructor review remains open.
+
 ## Phase 9.2 · Multilingual repair and expanded trial
 
 Local implementation 0693357 resolves the previously incomplete Filipino and Taglish slip definition in the lab and with the cutaway stator selected. All four prior misses passed live. The expanded trial made 20 restricted calls across five categories. The evidence gate accepted 17 generated answers. Three localized reference fallbacks gave the correct definitions. All 37 inline citation markers matched the reviewed sources. The trial used 236.6816 Neurons. Production stayed in Reference Mode.

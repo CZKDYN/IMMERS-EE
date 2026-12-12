@@ -7,7 +7,7 @@ export const tutorStyles = {
 } as const
 export type TutorStyle = keyof typeof tutorStyles
 export type TutorLanguage = 'en' | 'fil' | 'taglish'
-export type TutorMode = 'disabled' | 'reference' | 'local' | 'beta' | 'public' | 'experimental' | 'generative'
+export type TutorMode = 'disabled' | 'reference' | 'local' | 'beta' | 'public' | 'experimental' | 'generative' | 'hybrid'
 export type Resource = { title: string; url: string; kind: string }
 export type Source = {
   id: string; title: string; url: string; author: string; year?: number; edition?: string; chapter?: string

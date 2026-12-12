@@ -189,7 +189,8 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     else { selectSpecialStyle(undefined); rememberStyle(value) }
   }
   const [consent, giveConsent] = useState(false)
-  const synthesis = settings?.mode === 'experimental' || settings?.mode === 'generative'
+  const hybrid = settings?.mode === 'hybrid'
+  const synthesis = hybrid || settings?.mode === 'experimental' || settings?.mode === 'generative'
   const [beta, setBeta] = useState('')
   const [mode, chooseMode] = useState<StudyMode>('Explain')
   const [baseline, pin] = useState<TutorContext>()
@@ -249,7 +250,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     current?.equipment?.description.includes('eddy-current') && 'Why is this component laminated?',
   ].find(candidate => candidate && !threads.some(item => item.question === candidate && sameContext(item.snapshot, context))) : undefined
   const modeLabel = settingsError || settings?.mode === 'disabled' ? 'Service unavailable'
-    : settings?.generation ? (inviteMode(settings.mode) ? 'Restricted AI' : 'AI-assisted answers')
+    : settings?.generation ? hybrid ? 'Hybrid · AI optional' : (inviteMode(settings.mode) ? 'Restricted AI' : 'AI-assisted answers')
     : settings ? (embedded ? 'Reference mode' : 'Lesson-based answers') : undefined
 
   useEffect(() => {
@@ -258,7 +259,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     void fetch('/api/ai/settings', { signal }).then(async response => {
       if (!response.ok) throw new Error()
       const data = await response.json() as TutorSettings
-      if (!['disabled', 'reference', 'local', 'beta', 'public', 'experimental', 'generative'].includes(data.mode)) throw new Error()
+      if (!['disabled', 'reference', 'local', 'beta', 'public', 'experimental', 'generative', 'hybrid'].includes(data.mode)) throw new Error()
       setSettings(data)
       setSettingsError(false)
     }).catch(() => { if (!controller.signal.aborted) setSettingsError(true) })
@@ -416,7 +417,8 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
             Include up to two recent questions as context</label>
           {settings?.generation && <>
             <label className="tutor-check"><input type="checkbox" checked={consent} onChange={event => giveConsent(event.target.checked)} />
-              {synthesis ? 'Allow Workers AI to compose an explanation using the topic, style, language and lesson evidence' :
+              {hybrid ? 'Allow Workers AI to select cited explanations using lesson evidence, topic, style and language' :
+                synthesis ? 'Allow Workers AI to compose an explanation using the topic, style, language and lesson evidence' :
                 'Allow Cloudflare Workers AI to process my question and included context'}</label>
             {inviteMode(settings.mode) && <label>Restricted beta code<input type="password" autoComplete="off" maxLength={256}
               value={beta} onChange={event => setBeta(event.target.value)} /></label>}

@@ -4,8 +4,8 @@ import { validSample } from '../../src/tutor/studySchema.ts'
 import { studyModes, questionLimit, tutorStyles, type TutorAnswer, type TutorMode, type TutorRequest } from '../../src/tutor/contracts.ts'
 import { calculationFromText, evaluateFormula, exampleInputs } from './formulas.ts'
 import { planReferenceAnswer, presentReferenceAnswer } from './directAnswer.ts'
-import { hybridSearch, interpret } from './intent.ts'
-import { assemble, verifySynthesis } from './synthesis.ts'
+import { hybridSearch, interpret, partRole, principle } from './intent.ts'
+import { assemble, selectionPlan, verifySynthesis } from './synthesis.ts'
 import { messages, model, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
 import { asksForExample } from './explanationEvidence.ts'
 import { citations, findEvidence, formulaPassages, normalizeContext, sourceContext } from './search.ts'
@@ -47,12 +47,15 @@ const bound = (value: string | undefined, fallback: number, max: number, min = 1
 
 function flags(env: Env, hostname: string) {
   const local = /^(localhost|127\.0\.0\.1|\[::1\])$/u.test(hostname)
-  const configured = env.AI_TUTOR_MODE as TutorMode
+  // A preview or local dev session must never inherit production inference.
+  const configured = env.AI_TUTOR_MODE === 'hybrid' && hostname !== 'immers-ee.erenreese1067.workers.dev'
+    ? 'reference' : env.AI_TUTOR_MODE as TutorMode
   const mode: TutorMode = configured === 'reference' || configured === 'beta' || configured === 'public' ||
-    configured === 'experimental' || configured === 'generative' || (configured === 'local' && local)
+    configured === 'hybrid' || configured === 'experimental' || configured === 'generative' || (configured === 'local' && local)
     ? configured : 'disabled'
-  const synthesis = mode === 'experimental' || mode === 'generative'
-  const restrictedAccess = synthesis || mode === 'beta'
+  const hybrid = mode === 'hybrid'
+  const restrictedAccess = mode === 'experimental' || mode === 'generative' || mode === 'beta'
+  const synthesis = hybrid || mode === 'experimental' || mode === 'generative'
   const invites = restrictedAccess ? activeInvites(env.AI_TUTOR_BETA_INVITES) : new Set<string>()
   const localBeta = local && (env.AI_TUTOR_BETA_TOKEN?.length ?? 0) >= 32
   const separated = env.AI_TUTOR_ADMIN_TOKEN && env.AI_TUTOR_ADMIN_TOKEN !== env.AI_TUTOR_BETA_TOKEN &&
@@ -62,10 +65,12 @@ function flags(env: Env, hostname: string) {
   const generation = !!(budgets.every(value => value === undefined || /^[1-9]\d{0,7}$/u.test(value)) &&
     Number(env.AI_TUTOR_MAX_TOKENS ?? 384) >= 100 && Number(env.AI_TUTOR_TIMEOUT_MS ?? 12000) >= 250 &&
     env.AI && env.AI_TUTOR_QUOTA && (env.AI_TUTOR_IDENTITY_KEY?.length ?? 0) >= 32 &&
+    (hybrid ? env.AI_TUTOR_ACTIVATION === 'owner-approved-hybrid' && !env.AI_TUTOR_BETA_TOKEN &&
+      (!env.AI_TUTOR_ADMIN_TOKEN || (separated && env.AI_TUTOR_ADMIN_TOKEN.length >= 32)) :
     separated && (env.AI_TUTOR_ADMIN_TOKEN?.length ?? 0) >= 32 &&
     ((mode === 'local') || (restrictedAccess && (invites.size > 0 || localBeta) &&
       (mode !== 'generative' || env.AI_TUTOR_ACTIVATION === 'owner-approved-restricted-generation')) ||
-      (mode === 'public' && env.AI_TUTOR_ACTIVATION === 'owner-approved-public-inference')))
+      (mode === 'public' && env.AI_TUTOR_ACTIVATION === 'owner-approved-public-inference'))))
   return { mode, local, generation, invites, localBeta, restrictedAccess, synthesis }
 }
 
@@ -291,18 +296,36 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
         input.language === 'taglish' ? 'Ang result sa model na ito ay ' : 'With these inputs, the model gives ') + printed + ' ' + calculation.unit + '. [1]',
       calculation, citations: citations(formulaEvidence) } satisfies TutorAnswer)
   }
-  const study = studyAnswer(input)
-  if (study) return json(study)
   const query = interpret(input)
   const interpreted = query.input
+  // Explicit requests about the lesson, selection or reading take priority over a workspace preset.
+  const direct = [principle, partRole, 'What does this simulation show?'].includes(interpreted.question) ||
+    interpreted.question.endsWith(' at the current settings?')
+  const study = direct ? undefined : studyAnswer(input)
+  if (study) return json(study)
   const limit = bound(env.AI_TUTOR_MAX_PASSAGES, 4, 5)
   const { passages: retrieved, strong } = configuration.synthesis
     ? hybridSearch(query, limit)
     : findEvidence(interpreted.question, interpreted.context, limit, input.history?.at(-1))
   const plan = planReferenceAnswer(interpreted, retrieved, strong)
   const evidence = plan.evidence
-  const details = sourceContext(input.context, [...evidence, ...(plan.supplement ?? [])])
-  const fallback = (reason: TutorAnswer['reason']) => presentReferenceAnswer(interpreted, plan, details, reason)
+  const details = sourceContext(interpreted.context, [...evidence, ...(plan.supplement ?? [])])
+  const hybrid = configuration.mode === 'hybrid'
+  const eligible = strong && !plan.weak && !plan.limitation && !plan.reading && !plan.settings?.length &&
+    !plan.clarification && !plan.comparison && query.intent !== 'practice' && evidence.length > 0
+  const prepared = eligible && (hybrid || input.language !== 'en')
+    ? await assemble(query, evidence[0], limit) : undefined
+  const selection = prepared ? selectionPlan(prepared) : undefined
+  const fallback = (reason: TutorAnswer['reason']): TutorAnswer => {
+    const copy = selection?.reference
+    if (copy && typeof copy !== 'string' && input.language !== 'en' && (hybrid ||
+        interpreted.question === principle)) {
+      return { ...sourceContext(interpreted.context, copy.used), kind: 'reference', reason,
+        message: copy.message, citations: copy.citations, answerLabel: plan.label,
+        translationCoverage: copy.used.length }
+    }
+    return presentReferenceAnswer(interpreted, plan, details, reason)
+  }
   if (plan.clarification || !evidence.length) return json(fallback(undefined))
   if (query.intent === 'practice' && !plan.weak) {
     const [first] = evidence
@@ -313,6 +336,8 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   }
   if (configuration.mode === 'reference') return json(fallback('reference-only'))
   if (plan.reading || plan.settings?.length || (!configuration.synthesis && plan.supplement?.length)) return json(fallback(undefined))
+  // Calculations, exact readings and single-wording answers need no provider.
+  if (hybrid && !selection?.hasChoice) return json(fallback(undefined))
   if (!configuration.generation) return json(fallback('unavailable'))
   if (!input.consent) return json(fallback('consent'))
   if (configuration.restrictedAccess) {
@@ -328,10 +353,10 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   const ip = request.headers.get('CF-Connecting-IP') ?? (configuration.local ? 'local' : undefined)
   if (!ip || !env.AI || !env.AI_TUTOR_IDENTITY_KEY) return json(fallback('unavailable'))
   try {
-    const program = configuration.synthesis && !plan.weak && !plan.limitation
-      ? await assemble(query, answerEvidence[0], limit) : undefined
+    const program = hybrid ? prepared : configuration.synthesis && !plan.weak && !plan.limitation
+      ? prepared ?? await assemble(query, answerEvidence[0], limit) : undefined
     if (configuration.synthesis && !program) return json(fallback('insufficient-evidence'))
-    const prompt = program?.messages ?? messages(input, answerEvidence, details.context)
+    const prompt = hybrid && selection ? selection.messages : program?.messages ?? messages(input, answerEvidence, details.context)
     const bytes = encoder.encode(JSON.stringify(prompt)).byteLength
     if (bytes > maximumInputBytes) return json(fallback('evidence'))
     const maxTokens = bound(env.AI_TUTOR_MAX_TOKENS, 384, 640, 100)
@@ -360,10 +385,10 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
       const generated = await Promise.race([inference, timeout])
       if (generated.usage) execution.waitUntil(quota(env, 'record', { ...generated.usage, day: reserved.day, month: reserved.month }).catch(() => {}))
       if (program) {
-        const checked = verifySynthesis(generated.value, program)
+        const checked = hybrid && selection ? selection.verify(generated.value) : verifySynthesis(generated.value, program)
         if (checked === 'insufficient') return json(fallback('insufficient-evidence'))
         if (!checked || restricted(checked.message)) return json(fallback('evidence'))
-        return json({ ...sourceContext(input.context, checked.used), message: checked.message, citations: checked.citations, kind: 'generated',
+        return json({ ...sourceContext(interpreted.context, checked.used), message: checked.message, citations: checked.citations, kind: 'generated',
           synthesis: true, answerLabel: plan.label } satisfies TutorAnswer)
       }
       const checked = validateAnswer(generated.value, answerEvidence, evidence.slice(0, plan.comparison ? 2 : 1))

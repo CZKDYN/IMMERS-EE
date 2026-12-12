@@ -223,10 +223,13 @@ export function presentReferenceAnswer(input: TutorRequest, plan: Plan, details:
     return content + ' [' + (index + 1) + ']'
   })
   const message = sections.join('\n\n')
+  const readingLead = input.language === 'fil' ? 'Sa napiling mga halaga, ang resulta ng modelo ay '
+    : input.language === 'taglish' ? 'Sa current settings, ang model reading ay '
+    : 'At the selected settings, the idealized model gives '
   return {
     ...details, context: plan.reading && details.context ? { ...details.context, reading: plan.reading } : details.context,
     kind: 'reference', reason, answerLabel: plan.label,
-    message: plan.reading ? 'At the selected settings, the idealized model gives ' + plan.reading + '. [1]\n\n' + message
+    message: plan.reading ? readingLead + plan.reading + '. [1]\n\n' + message
       : plan.settings?.length ? message + '\n\nCurrent settings · ' + plan.settings.join(' · ') : message,
     citations: citations(chosen),
     translationCoverage: input.language === 'en' ? undefined : inLanguage.filter(Boolean).length,

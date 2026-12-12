@@ -1,6 +1,6 @@
 # Tutor production readiness
 
-The checked-in production and preview configurations use Reference Mode. The Worker serves lesson explanations, citations, deterministic calculations and formative practice without an AI binding or inference charges. Ordinary Workers request and execution allowance still applies to hosted traffic. Local reference testing needs no Cloudflare account or AI credentials.
+[Phase 9.3 hybrid Tutor](docs/phase-9-3/HYBRID.md) enables opt-in, bounded AI selection on the production hostname. Previews and local sessions default to reference answers. Check the operating limits and rollback procedure before release.
 
 ## Answer verification
 
@@ -31,7 +31,7 @@ The desktop dock and phone drawer keep the original lesson and model mounted. Op
 - Run lint, frontend and Worker type-checking, the production build, corpus validation and the AI test suite with Poppler available.
 - Start a loopback Worker with the root Wrangler configuration and a second loopback Worker in disabled mode. Run `tests/ai-browser-flow.mjs`, `tests/embedded-tutor-flow.mjs` and `tests/tutor-context-flow.mjs` against the built files. Set `BASE_URL`, `DISABLED_URL` and `CHROMIUM_PATH` for the chosen endpoints and browser.
 - Verify representative equipment interactions, guided labs, learning progress, A4 report output and observation CSV export.
-- Run the production dependency audit and Wrangler deploy dry run. Confirm the production bindings are only static assets and `AI_TUTOR_MODE=reference`. Verify `generation:false`, a 401 for usage administration and 404 for private reference routes.
+- Run the production dependency audit and Wrangler deploy dry run. Verify the AI and SQLite quota bindings and the identity secret. Check hybrid mode with generation enabled in production, reference mode with generation off in previews, a 401 for usage administration and a 404 for private reference routes.
 
 An owner-authorized deployment should repeat the same-origin checks and representative lesson, lab and Tutor deep links on the hosted URL. The previous production commit remains the rollback target. Conversations, assessment progress and lab drafts stay in browser-local storage by origin.
 

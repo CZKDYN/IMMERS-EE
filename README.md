@@ -11,7 +11,7 @@ The 14 scientific activities pair their existing live measurements and diagrams 
 
 ## Version 1.0 feature freeze
 
-The Phase 7.1 release completed the Version 1.0 MVP. The freeze covers the active curriculum, embedded Tutor, guided laboratories, reports and browser-local learning data. Work during the freeze focuses on correcting verified defects, maintaining security and preserving compatibility. Phases 8–10 are deferred indefinitely pending explicit owner approval. [Version 1.0 release notes](RELEASE_NOTES.md#immersee-version-10)
+The Phase 7.1 release completed the Version 1.0 MVP. The freeze covers the active curriculum, embedded Tutor, guided laboratories, reports and browser-local learning data. Work during the freeze focuses on correcting verified defects, maintaining security and preserving compatibility. The owner subsequently authorized the Phase 9 Tutor work. [Version 1.0 release notes](RELEASE_NOTES.md#immersee-version-10)
 
 ## What’s inside
 
@@ -19,7 +19,7 @@ Phase 6 gives each guided experiment seven learning steps and a saved completion
 
 [Lab and assessment routes](LABORATORY_INVENTORY.md) · [Formula and reference inventory](EDUCATIONAL_REFERENCE_INVENTORY.md) · [Instructor review](INSTRUCTOR_REVIEW.md)
 
-Phase 7 adds the ImmersEE reference tutor with approved reference search, lesson and component context, formula examples and formative practice. The production configuration serves reference search with inference off. [Tutor architecture](AI_TUTOR_ARCHITECTURE.md) · [Local setup and evaluator access](AI_SETUP_GUIDE.md) · [Production readiness](PRODUCTION_READINESS.md) · [Evaluation](AI_EVALUATION_REPORT.md)
+Phase 7 adds the ImmersEE reference tutor with approved reference search, lesson and component context, formula examples and formative practice. [Phase 9.3 hybrid Tutor](docs/phase-9-3/HYBRID.md) offers opt-in Workers AI selection among verified explanations. Reference answers work without opt-in. [Tutor architecture](AI_TUTOR_ARCHITECTURE.md) · [Local setup and evaluator access](AI_SETUP_GUIDE.md) · [Production readiness](PRODUCTION_READINESS.md) · [Evaluation](AI_EVALUATION_REPORT.md)
 
 | Page | What you can do |
 | --- | --- |
@@ -150,7 +150,7 @@ In the Cloudflare dashboard, connect the existing **immers-ee** Worker to the `C
 | Build command | `npm run build` |
 | Deploy command | `npx wrangler@4 deploy` |
 
-The root `wrangler.jsonc` sets the Worker name to `immers-ee` and serves the Vite output from `./dist/`. Workers serves `index.html` for unmatched browser navigations, so React Router can render direct visits and refreshes on routes such as `/learn/induction-motor` and `/calculators`. The app requires no runtime secrets. [Cloudflare Workers SPA routing](https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/)
+The root `wrangler.jsonc` sets the Worker name to `immers-ee` and serves the Vite output from `./dist/`. Workers serves `index.html` for unmatched browser navigations, so React Router can render direct visits and refreshes on routes such as `/learn/induction-motor` and `/calculators`. Production hybrid selection requires the private AI_TUTOR_IDENTITY_KEY Worker secret. Local reference answers require no secrets. [Cloudflare Workers SPA routing](https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/)
 
 To test the production build with the Workers runtime locally, run these commands from the repository root.
 

@@ -1,6 +1,6 @@
 import type { TutorRequest } from '../../src/tutor/contracts.ts'
 import { followUpRequest } from './explanationEvidence.ts'
-import { normalizeContext, findEvidence, corpusPassage } from './search.ts'
+import { lessonByTitle, normalizeContext, findEvidence, corpusPassage } from './search.ts'
 
 const intents = [
   ['practice', /\b(?:practice|quiz me|review question|pagsasanay)\b/iu],
@@ -19,6 +19,34 @@ const repeat = /^(?:why|why is that|how does that happen|can you explain (?:furt
 const simplify = /^(?:simplify (?:it|that)|explain (?:it |that )?in simpler terms|paki-?simple|simplify mo|mas simple|can you explain that more simply)[?.!]*$/iu
 const previousFormula = /^(?:explain (?:the |that )?previous formula|explain that formula|paliwanag ng nakaraang formula|what formula applies here|what formula is related to this)[?.!]*$/iu
 
+export const principle = 'Explain the operating principle for this lesson.'
+export const partRole = 'What does this component do?'
+const overview = /^(?:explain (?:the )?operating principle for this lesson|what is the operating principle of this lesson|how does this work|explain this lesson|what is this lesson about|ano (?:po )?ang (?:prinsipyo|operating principle) (?:ng|sa) (?:araling|lesson na) ito|ipaliwanag (?:ang )?(?:araling|lesson na) ito|explain (?:mo )?(?:ang |yung )?lesson na ito|paano (?:po )?gumagana (?:ito|ang modelong ito)|how does this model work)[?.!]*$/iu
+const deictic = /^(?:paano (?:po )?ito gumagana|how does it work)[?.!]*$/iu
+const part = /^(?:ano (?:po )?(?:ang |yung )?(?:gamit|tungkulin|ginagawa|role|function) (?:nito|ng (?:bahaging|component na|part na) ito)|para saan (?:ang )?(?:bahaging|component na|part na) ito|what does this (?:part|component) do|what is the (?:role|function) of this (?:part|component))[?.!]*$/iu
+const named = /^(?:how (?:do|does) (?:an? |the )?(.+?) work|paano (?:po )?gumagana (?:ang |yung )?(.+?)|explain (?:the )?(.+?)|ipaliwanag (?:ang )?(.+?))[?.!]*$/iu
+
+function resolveContext(input: TutorRequest, selected: boolean) {
+  const q = input.question
+  const current = normalizeContext(input.context)
+  if (part.test(q) || (selected && (deictic.test(q) || /^paano (?:po )?gumagana ito[?.!]*$/iu.test(q)))) {
+    return { ...input, question: partRole }
+  }
+  if (current && (overview.test(q) || deictic.test(q))) return { ...input, question: principle }
+  const title = named.exec(q)?.slice(1).find(Boolean)
+  const lesson = title && lessonByTitle(title)
+  if (lesson) return { ...input, question: principle, context: current?.lesson.id === lesson ? input.context : { lesson } }
+  const question = q
+    .replace(/^(?:ilan|magkano|gaano kalaki|ano) (?:po )?ang (rotor speed|line loss|power loss|current|voltage|period|power|frequency) (?:sa|ng) (?:current |kasalukuyang )?(?:simulation|settings)[?.!]*$/iu, 'What is the $1 at the current settings?')
+    .replace(/^ano (?:po )?ang (?:ipinapakita|reading|resulta) (?:ng|sa) (?:kasalukuyang |current )?simulation[?.!]*$/iu, 'What does this simulation show?')
+    .replace(/^ano (?:po )?ang (?:pormula|formula) (?:dito|nito|sa (?:araling|lesson na) ito)[?.!]*$/iu, 'What formula is related to this?')
+    .replace(/^ano (?:po )?ang (?:mangyayari sa )?period (?:kapag|kung) (?:dinoble|doble|dumoble) ang (?:frequency|dalas)[?.!]*$/iu, 'What happens to the period when frequency doubles?')
+    .replace(/^paano (?:maaapektuhan|naaapektuhan) (?:ng (?:mas mataas|pagtaas) (?:na|ng) (?:boltahe|line voltage)) ang (?:line loss|resistive loss|losses)[?.!]*$/iu, 'How does increasing line voltage affect resistive loss?')
+    .replace(/^bakit (?:kailangan|importante) ang slip(?: sa (?:three.phase )?induction motor)?[?.!]*$/iu, 'Why is slip needed in an induction motor?')
+    .replace(/^ano (?:ang )?(?:gamit|role|function|ginagawa) ng commutator(?: sa dc motor)?[?.!]*$/iu, 'What does the commutator do in a DC motor?')
+  return { ...input, question }
+}
+
 export function interpret(raw: TutorRequest) {
   const question = raw.question.replace(/\s+/gu, ' ').trim()
     .replace(/^(?:(?:could|can|would) you (?:please )?(?:tell me |help me understand )|please )/iu, '')
@@ -31,13 +59,16 @@ export function interpret(raw: TutorRequest) {
   const previous = raw.history?.slice().reverse().find(q => !repeat.test(q) && !simplify.test(q) && !previousFormula.test(q))
   const followUp = !!previous && (repeat.test(question) || simplify.test(question) || previousFormula.test(question))
   let input = followUpRequest({ ...raw, question })
+  const selected = !!normalizeContext(raw.context)?.component
+  if (selected && deictic.test(question)) input = { ...raw, question }
   if (previous && followUp && !previousFormula.test(question) &&
-      !(normalizeContext(raw.context)?.component && /^(?:how does it work|paano ito gumagana)/iu.test(question))) {
+      !(selected && deictic.test(question))) {
     input = { ...input, question: previous, style: simplify.test(question) ? 'beginner' : 'engineering' }
   }
   if (previousFormula.test(question)) {
     input = { ...input, question: input.context ? 'What formula is related to this?' : 'Explain the formula for ' + (previous ?? ''), style: 'formula' }
   }
+  input = resolveContext(input, selected)
   const intent = input.style === 'practice' ? 'practice' : input.style === 'formula' ? 'formula'
     : intents.find(([, pattern]) => pattern.test(input.question))?.[0] ?? 'concept'
   return { input, intent, followUp }
@@ -75,8 +106,11 @@ const topics: [RegExp, RegExp, string, ...string[]][] = [
 
 export function hybridSearch(query: Interpretation, limit: number) {
   const { question, context, history } = query.input
-  const base = findEvidence(question, context, limit, history?.at(-1))
   const current = normalizeContext(context)
+  const exact = current && question === principle ? corpusPassage('lesson:' + current.lesson.id + ':0')
+    : question === partRole ? current?.componentPassage : undefined
+  if (exact) return { passages: [exact], strong: true }
+  const base = findEvidence(question, context, limit, history?.at(-1))
   if (query.intent === 'simulation' || current?.labId || current?.component ||
       /\b(?:selected|this (?:lesson|activity|component|part)|these settings)\b/iu.test(question)) return base
   const match = topics.find(([topic, relation]) => topic.test(question) && relation.test(question))

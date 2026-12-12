@@ -7,7 +7,7 @@ Use Node 24 and the existing dependencies. Run:
 ```sh
 npm ci
 npm run build
-npx wrangler dev --local --var AI_TUTOR_MODE:local
+npx wrangler dev --local --var AI_TUTOR_MODE:reference
 ```
 
 Open `http://127.0.0.1:8787/ai-tutor`. The tutor works with the built-in reference corpus, formative practice and deterministic formulas. To test the disabled configuration separately, override the mode:
@@ -22,14 +22,15 @@ Vite serves the React application. Use Wrangler for tutor API calls. `npm run ai
 
 | Mode | Behavior |
 | --- | --- |
-| `reference` | Production. Uses approved reference passages, lesson context, citations, formative practice and deterministic formulas. Model inference and the administrator usage route are off. |
+| hybrid | Production. Optional selection among approved explanations. See [Phase 9.3 hybrid Tutor](docs/phase-9-3/HYBRID.md). |
+| reference | Preview and local use. Uses approved reference passages, lesson context, citations, formative practice and deterministic formulas. Model inference and the administrator usage route are off. |
 | `disabled` | Tutor landing page explains availability and links to existing learning resources. Question requests return 503. |
 | `local` | Enables local reference search on loopback by default. |
 | `beta` | Enables reference search and can admit consented inference when an active evaluator invite, provider binding, privacy key, administrator secret and quota store are configured. |
 
 ## Workers AI activation requirements
 
-Reference mode is the default and needs **none** of the items below: no Cloudflare account credentials, no AI binding, no provider key and no paid subscription. The checked-in `wrangler.jsonc` therefore serves the reviewed lesson text, citations and deterministic formulas with zero inference calls.
+Reference answers need no AI credentials. The production hybrid configuration requires a private identity secret for quota enforcement.
 
 `GET /api/ai/settings` reports whether the Worker configuration can support inference. A `generation:true` response does not authorize any individual question. The Worker still checks consent, evaluator access, evidence and quota on each request.
 
@@ -51,11 +52,11 @@ Verify activation without spending inference:
 
 ```sh
 curl -s https://<worker-origin>/api/ai/settings
-# {"mode":"reference","generation":false}              production reference mode
+# {"mode":"reference","generation":false}              preview or local reference mode
 # {"mode":"beta","generation":true,"model":"@cf/openai/gpt-oss-20b"}
 ```
 
-Provisioning steps, dry runs and evaluator invitations are in the sections below. Keep the production Worker (`immers-ee`) in `reference` mode and run inference only on a separate evaluator Worker.
+Provisioning steps, dry runs and evaluator invitations are in the sections below. Use a separate evaluator Worker for invitation-based experiments.
 
 ## Runtime fallback to reference mode
 
@@ -78,7 +79,7 @@ Reference mode serves deterministic readings and formulas, formative practice an
 
 The branch submission and offline tests require no Cloudflare account credentials. Use `wrangler whoami` to confirm the intended account before live tests. The restricted live evaluation succeeded in authenticating and calling the selected model on December 7, 2026. A connected Cloudflare Git build alone does not establish the account’s usage allowance or the provider’s runtime behavior. [Live evaluation](AI_EVALUATION_REPORT.md#restricted-live-beta-results)
 
-After explicit authorization, an authenticated owner verifies the Workers plan, model availability, and account-level free usage in the Cloudflare dashboard. Keep production in `reference` mode. Restricted hosted inference uses a separate evaluator Worker with the `AI` and SQLite `AI_TUTOR_QUOTA` bindings. Loopback QA can use the existing local test token in the git-ignored `.dev.vars`.
+After explicit authorization, an authenticated owner verifies the Workers plan, model availability, and account-level free usage in the Cloudflare dashboard. Restricted hosted inference uses a separate evaluator Worker with the `AI` and SQLite `AI_TUTOR_QUOTA` bindings. Loopback QA can use the existing local test token in the git-ignored `.dev.vars`.
 
 Verify a real response, quota reconciliation, origin rejection, evaluator authorization, source fidelity, and safe refusals before distributing invites. Record owner approval and rights review. Switching the evaluator Worker to `reference` or removing the invite secret stops hosted inference. Preview checks and Wrangler dry runs can verify packaging before activation.
 
@@ -149,11 +150,11 @@ The offline failure test uses `--local`, `--var AI_TUTOR_TEST_OFFLINE:yes`, and 
 
    Distribute the raw `$code` privately to that evaluator for entry in the password field on `/ai-tutor`. Keep it out of URLs, Git, and shared reports. Set independently generated `AI_TUTOR_ADMIN_TOKEN` and `AI_TUTOR_IDENTITY_KEY` with `npx wrangler secret put <name> --config wrangler.evaluators.local.jsonc`. A loopback-only shared test token cannot authorize hosted inference.
 4. Verify `/api/ai/settings` on the evaluator URL reports beta mode, generation enabled, and the expected model. Verify an omitted code, expired code or revoked code returns reference search and consumes no quota. Use a valid code and explicit consent to check one recognized question and reconcile the authorized `/api/ai/usage` counters. Use a temporary ceiling of one admission to check fallback at the limit before opening a larger evaluator window.
-5. Remove an evaluator’s hash from the roster and upload the replacement secret to revoke access. To close the whole beta, switch the evaluator Worker to `reference` mode and verify the settings report generation off. Keep the production Worker in `reference` mode throughout.
+5. Remove an evaluator’s hash from the roster and upload the replacement secret to revoke access. To close the whole beta, switch the evaluator Worker to `reference` mode and verify the settings report generation off.
 
 ## Verify the production configuration
 
-The approved Cloudflare configuration for `immers-ee` is root `wrangler.jsonc` with `AI_TUTOR_MODE=reference`, the static assets binding, and no inference or quota binding. Set the same reference mode explicitly in `previews.vars` because previews have separate runtime settings. Check the actual deployment in Cloudflare **Workers & Pages → immers-ee → Deployments** against the approved GitHub merge. On the production URL, `GET /api/ai/settings` should return reference mode with `generation:false`, `GET /api/ai/usage` should return 401, and `GET /api/ai/documents` should return 404. Open `/ai-tutor` and exercise a lesson launch, its source cards, and a formula calculation. Verify evaluator secrets and test codes exist only on the separate evaluator Worker. [Cloudflare Preview configuration](https://developers.cloudflare.com/workers/previews/configuration/)
+Follow the [Phase 9.3 hybrid Tutor](docs/phase-9-3/HYBRID.md) checklist. Confirm hybrid mode and generation enabled on production, reference mode on previews, HTTP 401 for usage and HTTP 404 for private documents. Keep evaluator secrets off production.
 
 ### Reference grounding retest
 
