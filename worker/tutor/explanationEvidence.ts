@@ -23,6 +23,12 @@ const companions: Record<string, readonly string[]> = {
   'formula:wind-conversion': ['lab:wind-conversion:theory'],
 }
 
+// Only a complete definition question can override a general lab or viewer prompt.
+// Keep the same evidence boundary for reference answers and restricted synthesis.
+export const slipDefinition = /^(?:define|what is|explain|ano (?:po )?ang) (?:motor )?slip(?: (?:in|sa|for) (?:an? )?(?:three[ -]phase )?induction motor)?[.?!]*$/iu
+
+export const accuracyComparison = /^(?:what is the difference between|compare) (?:precision and accuracy|accuracy and precision)(?: in synthetic measurements)?[.?]?$/iu
+
 const explanatory = /^(?:how|why|explain|what happens|what does .* do)\b/iu
 const more = /^(?:why|how does that happen|can you explain (?:further|more)|explain (?:further|more)|how does this affect the equipment)[?.!]?$/iu
 const simpler = /^(?:explain (?:it |that )?in simpler terms|simplify (?:it|that)|can you explain that more simply)[?.!]?$/iu

@@ -3,7 +3,7 @@ import { labReadings } from '../../src/labs/labReadings.ts'
 import type { TutorAnswer, TutorRequest } from '../../src/tutor/contracts.ts'
 import { citations, corpusPassage, namedComponents, normalizeContext, siblingComponents, type Passage } from './search.ts'
 import { translation } from './localization.ts'
-import { asksForExample, asksForFormula, supplementalPassages } from './explanationEvidence.ts'
+import { accuracyComparison, asksForExample, asksForFormula, slipDefinition, supplementalPassages } from './explanationEvidence.ts'
 
 type Plan = { evidence: Passage[]; supplement?: Passage[]; label?: string; reading?: string; settings?: string[]; comparison?: boolean; limitation?: string; clarification?: boolean; weak?: boolean; lead?: { start: number; count: number } }
 type Details = Pick<TutorAnswer, 'context' | 'resources' | 'references'>
@@ -146,6 +146,14 @@ function chooseAnswer(input: TutorRequest, retrieved: Passage[], strong: boolean
     if (operating) return { evidence: [operating] }
   }
 
+  // The approved comparison needs both definitions, even when lexical ranking
+  // finds only one. This does not change the confidence gate for generation.
+  if (current?.lesson.id === 'measurement-accuracy-and-uncertainty' && accuracyComparison.test(input.question)) {
+    const accuracy = corpusPassage('term:accuracy')
+    const precision = corpusPassage('term:precision')
+    if (accuracy && precision) return { evidence: [accuracy, precision], comparison: true }
+  }
+
   const substantive = retrieved.filter(item => !relatedOnly.has(item.section))
   if (!substantive.length) return {
     evidence: [], limitation: 'This module does not cover that directly, and I will not guess. Ask about the equipment, quantity or concept in this lesson, or open a module that covers the topic.',
@@ -157,7 +165,7 @@ function chooseAnswer(input: TutorRequest, retrieved: Passage[], strong: boolean
       return { evidence: [principle], lead: { start: 1, count: 2 } }
     }
   }
-  if (strong && induction && /^what is (?:motor )?slip(?:\s+(?:in|for)\b|[.?]?$)/iu.test(input.question)) {
+  if (strong && induction && slipDefinition.test(input.question)) {
     const definition = corpusPassage('term:slip')
     if (definition) return { evidence: [definition, ...substantive.filter(passage => passage.id !== definition.id)].slice(0, substantive.length) }
   }

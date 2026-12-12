@@ -1,3 +1,4 @@
+import { accuracyComparison, slipDefinition } from './explanationEvidence.ts'
 import { concepts, translations, type Rule } from './knowledge.ts'
 import type { Interpretation } from './intent.ts'
 import type { Message } from './provider.ts'
@@ -35,7 +36,7 @@ function relevant(id: string, text: string) {
   if (id.startsWith('asset:') && /^(?:what does (?:this (?:part|component)|it) do|what is its function|what is the role of this component)[.?]?$/iu.test(text)) return true
   // Restrict synthesis to the specific relationship supported by the outline.
   const matches: Record<string, RegExp> = {
-    'term:slip': /^(?:define|what is|explain|ano ang) (?:motor )?slip(?: (?:in|sa|for) (?:an? )?(?:three.phase )?induction motor)?[.?]?$/iu,
+    'term:slip': slipDefinition,
     'lesson:induction-motor:0': /^(?:why is slip (?:necessary|needed|required|important)|bakit mahalaga ang slip)(?: (?:in|sa|for) (?:an? )?(?:three.phase )?induction motor)?[.?]?$/iu,
     'asset:dc-motor:commutator': /^(?:what does (?:the |a )?commutator do(?: in a dc motor)?|how does (?:a |the )?commutator work|what is (?:the )?function of (?:the |a )?commutator)[.?]?$/iu,
     'lesson:single-phase-induction-motor:0': /^(?:how does a single.phase induction motor start|why is (?:the )?starting torque zero)[.?]?$/iu,
@@ -49,7 +50,7 @@ function relevant(id: string, text: string) {
     'term:protective-relay': /^(?:what does a protective relay do|how does a protective relay make a decision from a sensed signal)[.?]?$/iu,
     'term:period': /^(?:what is|define|ano ang|explain) (?:the )?(?:waveform )?period[.?]?$/iu,
     'formula:waveform-period': /^what happens to the period(?: of an oscilloscope waveform)? when (?:the )?frequency doubles[.?]?$/iu,
-    'term:accuracy': /^(?:what is the difference between|compare) (?:precision and accuracy|accuracy and precision)(?: in synthetic measurements)?[.?]?$/iu,
+    'term:accuracy': accuracyComparison,
     'formula:wind-conversion': /^(?:how does wind speed affect (?:wind turbine )?power|bakit nagbabago ang power kapag nagbago ang wind speed|paano naaapektuhan ng bilis ng hangin ang power)[.?]?$/iu,
     'lesson:solar-cell-operating-principles:0': /^how does a solar cell (?:p.n )?junction separate charge carriers[.?]?$/iu,
     'lesson:introduction-to-inverters:0': /^(?:what does an inverter do|how does (?:the |an )?inverter (?:synthesize alternating output from a dc source|convert dc to ac))[.?]?$/iu,
