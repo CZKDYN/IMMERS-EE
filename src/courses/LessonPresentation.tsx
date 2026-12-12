@@ -21,10 +21,10 @@ type Props = {
 }
 
 export function LearningObjectives({ objectives }: { objectives: readonly string[] }) {
-  return <section className="lesson-panel lesson-objectives" aria-label="Learning objectives">
-    <h2><Target size={18} aria-hidden="true" /> Learning objectives</h2>
+  return <details className="lesson-panel lesson-objectives" open>
+    <summary><h2><Target size={18} aria-hidden="true" /> Learning objectives</h2></summary>
     <ul>{objectives.map(objective => <li key={objective}>{objective}</li>)}</ul>
-  </section>
+  </details>
 }
 
 export function LessonPresentation({ id, title, category, summary, quizPath, bookmarked, onBookmark, result, children }: Props) {
@@ -40,7 +40,6 @@ export function LessonPresentation({ id, title, category, summary, quizPath, boo
     </nav>
     <header className="lesson-intro">
       <div>
-        <p className="lesson-category">{categoryName}</p>
         <h1>{title}</h1>
         <p className="lesson-summary">{summary}</p>
       </div>
@@ -50,7 +49,7 @@ export function LessonPresentation({ id, title, category, summary, quizPath, boo
       </button>
     </header>
     <div className="lesson-status">
-      <span>Lesson {position + 1} of {lessons.length} in this category</span>
+      <span>Lesson {position + 1} of {lessons.length}</span>
       <AskTutorLink />
       <a href="#lesson-assessment">{result ? `Latest quiz score · ${result.score}/${result.total}` : 'Jump to assessment'}</a>
     </div>

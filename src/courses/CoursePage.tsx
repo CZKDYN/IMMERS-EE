@@ -28,7 +28,7 @@ function LessonView({course, progress, update, quiz}: Props & {course: Course}) 
       <Lab activity={course.activity} />
       <aside className="lesson-context" aria-label="Lesson guidance">
         <LearningObjectives objectives={course.objectives} />
-        <section className="lesson-panel"><h2>Investigate</h2><p>{course.investigation}</p></section>
+        <details className="lesson-panel" open><summary><h2>Investigate</h2></summary><p>{course.investigation}</p></details>
         {componentCheck && <section className="lesson-panel"><h2>Equipment check</h2>
           <Link className="text-link" to={componentCheck}>Try the component assessment</Link></section>}
         <LessonTerms lesson={course.id} />
@@ -36,9 +36,9 @@ function LessonView({course, progress, update, quiz}: Props & {course: Course}) 
     </div>
     <FormulaPanel lesson={course.id} />
     <div className="lesson-reading">
-      <section className="lesson-panel"><h2>Worked example</h2><p>{course.example}</p></section>
-      <section className="lesson-panel"><h2>Engineering application</h2><p>{course.application}</p></section>
-      {principle.length > 0 && <section className="lesson-panel"><h2>Operating principle</h2><p>{principle.join(' ')}</p></section>}
+      <details className="lesson-panel" open><summary><h2>Worked example</h2></summary><p>{course.example}</p></details>
+      <details className="lesson-panel" open><summary><h2>Engineering application</h2></summary><p>{course.application}</p></details>
+      {principle.length > 0 && <details className="lesson-panel" open><summary><h2>Operating principle</h2></summary><p>{principle.join(' ')}</p></details>}
       <LessonReferences lesson={course.id} fallback={course.reference} />
     </div>
   </LessonPresentation>

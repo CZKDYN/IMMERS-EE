@@ -1,5 +1,9 @@
 # ImmersEE development status
 
+## Phase 10.4 · Refine interactive lesson workspace and model controls
+
+Compact lesson navigation and parameter readouts, enlarge tall desktop stages and add native disclosure panels. Existing camera, lighting, fullscreen and component mapping stay intact. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.4.
+
 ## Phase 10.3 · Organize categories and searchable lesson previews
 
 Filter by category, format, saved progress or objective. Chrome decoded all 40 lesson thumbnails from the existing assets. Upcoming categories remain separate. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.3.

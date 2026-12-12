@@ -196,3 +196,13 @@
 @media (orientation: landscape) and (max-height: 500px) {
   .transformer-inspector:not(:fullscreen):not(.transformer-expanded) .transformer-stage { height: clamp(175px, 58dvh, 290px) }
 }
+
+.transformer-inspector .transformer-info { background: var(--tint); border-block-start: 1px solid var(--line); padding: 14px; }
+.transformer-info .transformer-description p { font-size: .925rem; line-height: 1.6; }
+.transformer-toolbar button[aria-pressed='true'] { color: var(--accent); background: var(--panel); }
+.transformer-inspector .transformer-toolbar button, .transformer-info select { min-height: var(--target); border-radius: var(--radius); }
+.transformer-inspector .transformer-view-controls button { width: var(--target); }
+.transformer-leader[data-selected='true'] { height: 2px; }
+@media(min-width: 960px) and (min-height: 760px) {
+  .transformer-inspector:not(:fullscreen):not(.transformer-expanded) .transformer-stage { height: clamp(554px, 63dvh, 675px); }
+}
