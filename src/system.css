@@ -45,3 +45,45 @@
   :focus-visible { outline: 3px solid Highlight; }
   button, input, select, textarea { border: 1px solid ButtonText; }
 }
+
+.site-header { background: var(--bg); }
+.site-header .nav-shell { gap: var(--space-3); }
+.brand .brand-mark { color: white; background: var(--blue); border: 0; border-radius: var(--radius); }
+.brand { font-size: 1.6rem; }
+.brand > span:last-child > span { color: var(--accent); }
+.desktop-nav { gap: clamp(18px, 2.1vw, 32px); }
+.desktop-nav a, .nav-browse > button {
+  display: flex; align-items: center; gap: 6px; background: none; border: 0;
+  padding: 0; color: var(--muted); font-size: .9rem; font-weight: 550;
+}
+.desktop-nav > a svg { color: var(--teal); }
+.desktop-nav a.active::after { height: 3px; background: #4485ff; border-radius: 4px 4px 0 0; }
+.nav-browse { position: relative; }
+.nav-browse > button { min-height: var(--target); }
+.nav-browse > button:is(:hover,.active,[aria-expanded=true]) { color: var(--text); }
+.nav-browse > button[aria-expanded=true] svg { transform: rotate(180deg); }
+.nav-directory {
+  position: absolute; top: calc(100% + 8px); left: -18px; width: 232px; padding: var(--space-2);
+  border: 1px solid var(--line); background: var(--panel); border-radius: var(--card); box-shadow: var(--shadow);
+}
+.nav-directory a { gap: var(--space-3); min-height: var(--target); padding: var(--space-3); border-radius: var(--radius); }
+.nav-directory a:is(.active,:hover) { background: var(--tint); }
+.nav-directory a::after { display: none; }
+.nav-directory svg, .my-learning svg { color: var(--accent); }
+.nav-actions kbd { display: none; }
+.site-header .my-learning { min-height: var(--target); font-size: .875rem; }
+@media(min-width:1180px) {
+  .nav-actions button:first-child { width: auto; display: flex; gap: 10px; justify-content:center; }
+  .nav-actions kbd { display: block; padding: 1px 6px; font-size: 13px; border: 1px solid var(--line); border-radius: 5px; }
+  .site-header .my-learning { margin-left: 8px; }
+}
+@media(max-width:610px) {
+  .site-header .brand { font-size: 1.32rem; }
+  .site-header .nav-shell { gap: 4px; width: calc(100% - 28px); height: 64px; }
+  .mobile-nav a { padding-inline: var(--space-3); }
+  .mobile-nav a.active { background: var(--tint); color: var(--accent); }
+}
+@media(max-width:350px) {
+  .site-header .brand { font-size: 1.2rem; gap: 5px; }
+  .site-header .brand-mark { width: 28px; height: 28px; }
+}

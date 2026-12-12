@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
-import { BookOpen, ChevronRight, Menu, Moon, Search, Sun, X } from 'lucide-react'
+import { BookOpen, ChevronDown, ChevronRight, Compass, Library, Menu, Moon, Route as RouteIcon, Search, Sparkles, Sun, X, Info } from 'lucide-react'
 import { Explore, MissingPage } from './Home'
 import Home from './HomeLanding'
 import { categoryUrl, circuitUrl, lessonUrl, orderedCategories } from './catalog'
@@ -36,10 +36,19 @@ const navigation = [
   ['Pathways', '/pathways'],
   ['EE Calculators', '/calculators'],
   ['AI Tutor', '/ai-tutor'],
+  ['Glossary', '/glossary'],
   ['About', '/about'],
 ]
 
+const libraryLinks = [
+  { name: 'All categories', path: '/explore', icon: Compass },
+  { name: 'Learning pathways', path: '/pathways', icon: RouteIcon },
+  { name: 'Glossary', path: '/glossary', icon: Library },
+  { name: 'About ImmersEE', path: '/about', icon: Info },
+]
 const searchable = [
+  { title: 'My Learning', description: 'Progress and bookmarks', keywords: 'dashboard saved results', url: '/my-learning' },
+  ...navigation.slice(1,3).map(([title, url]) => ({ title, url, description: 'Learning library', keywords: 'categories lessons' })),
   ...(isCategoryAvailable('machines') ? [
     { title: 'Three-Phase Induction Motor', description: 'Interactive 3D lesson', keywords: 'stator rotor slip motor machine', url: lessonUrl },
     { title: 'Induction Motor Knowledge Check', description: 'Assessment', keywords: 'quiz identify components', url: '/quiz' },
@@ -65,6 +74,21 @@ const searchable = [
 
 function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [browse, setBrowse] = useState(false)
+  const browseArea = useRef<HTMLDivElement>(null)
+  const browseToggle = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!browse) return
+    function outside(event: PointerEvent | FocusEvent) {
+      if (!browseArea.current?.contains(event.target as Node)) setBrowse(false)
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('focusin', outside)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('focusin', outside)
+    }
+  }, [browse])
   const menuButton = useRef<HTMLButtonElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const searchInput = useRef<HTMLInputElement>(null)
@@ -73,6 +97,7 @@ function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
   const results = searchable.filter((item) => (item.title + ' ' + item.keywords).toLowerCase().includes(query.trim().toLowerCase()))
 
   function showSearch() {
+    setBrowse(false)
     setQuery('')
     dialog.current?.showModal()
     searchInput.current?.focus()
@@ -91,6 +116,11 @@ function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
 
   return (
     <header className="site-header" onKeyDown={event => {
+      if (event.key === 'Escape' && browse) {
+        setBrowse(false)
+        browseToggle.current?.focus()
+        return
+      }
       if (event.key !== 'Escape' || event.defaultPrevented || !menuOpen || dialog.current?.open) return
       event.preventDefault()
       setMenuOpen(false)
@@ -99,12 +129,21 @@ function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
       <div className="container nav-shell">
         <Logo />
         <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map(([name, path]) => (
-            <NavLink key={path} to={path} end={path === '/'}>{name}</NavLink>
-          ))}
+          <NavLink to="/" end>Home</NavLink>
+          <div ref={browseArea} className="nav-browse">
+            <button type="button" ref={browseToggle} aria-expanded={browse}
+              className={libraryLinks.some(l => location.pathname.startsWith(l.path)) ? 'active' : ''}
+              onClick={() => setBrowse(!browse)}>Explore <ChevronDown size={15} aria-hidden="true" /></button>
+            {browse && <div className="nav-directory">{libraryLinks.map(({ name, path, icon: Icon }) =>
+              <NavLink key={path} to={path} onClick={() => setBrowse(false)}><Icon size={18} aria-hidden="true" />{name}</NavLink>)}</div>}
+          </div>
+          <NavLink to="/modules">Modules</NavLink>
+          <NavLink to="/laboratory">Virtual Lab</NavLink>
+          <NavLink to="/calculators">Calculators</NavLink>
+          <NavLink to="/ai-tutor"><Sparkles size={16} aria-hidden="true" />AI Tutor</NavLink>
         </nav>
         <div className="nav-actions">
-          <button className="icon-button" type="button" aria-label="Search" onClick={showSearch} title="Search (/)"><Search size={19} /></button>
+          <button className="icon-button" type="button" aria-label="Search" onClick={showSearch} title="Search (/)"><Search size={19} aria-hidden="true" /><kbd aria-hidden="true">/</kbd></button>
           <button className="icon-button" type="button" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>
             {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
           </button>
@@ -170,7 +209,7 @@ function App() {
   }, [theme])
 
   useEffect(() => {
-    const pageName = [...navigation, ['My Learning', '/my-learning'], ['Glossary', '/glossary'], ['Induction Motor', lessonUrl], ['Knowledge Check', '/quiz'], ['DC Circuit Activity', '/activities/circuit'], ['Support', '/support'], ['Feedback', '/feedback']]
+    const pageName = [...navigation, ['My Learning', '/my-learning'], ['Induction Motor', lessonUrl], ['Knowledge Check', '/quiz'], ['DC Circuit Activity', '/activities/circuit'], ['Support', '/support'], ['Feedback', '/feedback']]
       .find(([, path]) => path === pathname)?.[0]
     document.title = pathname === '/' ? 'ImmersEE | Experience Electrical Engineering' : (pageName || 'Explore') + ' | ImmersEE'
     if (previousPath.current !== pathname) {

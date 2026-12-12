@@ -1,5 +1,9 @@
 # ImmersEE development status
 
+## Phase 10.2 · Make equipment and learning routes easier to discover
+
+Reused the 3D motor illustration with component leaders and an on-demand GLB preview. Simplified desktop navigation, added a keyboard-accessible Explore menu and linked the facts strip to the active registry. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.2.
+
 ## Phase 10.1 · Unify theme tokens and shared controls
 
 Added shared typography, spacing, color, surface, control, loading and focus treatments for dark and light themes. Captured the baseline on main b74309e before editing. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.1.

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useRef, useState } from 'react'
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Box, Calculator, ClipboardCheck, FlaskConical, X } from 'lucide-react'
+import { Activity, ArrowRight, ArrowUpRight, BookOpen, Box, Calculator, CirclePlay, ClipboardCheck, FlaskConical, Layers3, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { activeCategories, categoryUrl, lessonUrl, upcomingCategories } from './catalog'
 import { availableCurriculum } from './courses/registry'
@@ -19,26 +19,38 @@ export default function HomeLanding() {
   const [preview, showPreview] = useState(false)
   const equipmentCount = availableCurriculum.filter(lesson => lesson.level === '3D lesson').length
 
+  const facts = [
+    { value: activeCategories.length, label: 'Core categories', icon: Layers3 },
+    { value: availableCurriculum.length, label: 'Interactive lessons', icon: BookOpen },
+    { value: equipmentCount, label: '3D equipment lessons', icon: Box },
+    { value: availableCurriculum.length - equipmentCount, label: 'Scientific simulations', icon: Activity },
+  ]
   return <div className="learning-home">
     <section className="home-opening">
       <div className="container home-opening-grid">
         <div className="home-opening-copy">
-          <span className="eyebrow">ImmersEE · Experience Electrical Engineering</span>
-          <h1>See how electrical<br className="home-wide-break" /> systems <em>work.</em></h1>
-          <p>Look inside equipment, test an engineering prediction, and connect what you observe to the theory.</p>
+          <span className="eyebrow">Experience Electrical Engineering</span>
+          <h1>See how electrical<br className="home-wide-break" /> <em>systems work.</em></h1>
+          <p>Look inside 3D equipment and test electrical theory in guided virtual experiments.</p>
           <div className="home-opening-actions">
             <Link className="button primary" to="/modules">Start Learning <ArrowRight size={18} aria-hidden="true" /></Link>
-            <Link className="button secondary" to="/laboratory"><FlaskConical size={18} aria-hidden="true" /> Explore Virtual Laboratory</Link>
+            <Link className="button secondary" to="/laboratory" aria-label="Explore Virtual Laboratory"><FlaskConical size={18} aria-hidden="true" /> Explore Virtual Lab</Link>
           </div>
           <div className="home-intro-links">
-            <a className="home-jump" href="#engineering-categories"><ArrowDown size={15} aria-hidden="true" /> Browse engineering categories</a>
-            <button className="home-jump" type="button" onClick={() => tour.current?.showModal()}>Take a quick tour</button>
+            <button className="home-jump" type="button" onClick={() => tour.current?.showModal()}><CirclePlay size={19} aria-hidden="true" />Take a quick tour</button>
           </div>
         </div>
         <figure className="home-equipment">
-          <img src="/models/three-phase-induction-motor/cutaway.webp" alt="Induction motor cutaway showing the rotor, windings, shaft and housing" width="960" height="640" fetchPriority="high" />
+          <div className="motor-plate">
+            <img src="/images/motor-hero.webp" alt="Induction motor cutaway showing copper stator windings, rotor and drive shaft" width="1380" height="920" fetchPriority="high" />
+            <svg className="motor-guides" viewBox="0 0 800 533" aria-hidden="true">
+              <path d="M362 149 454 58H530 M407 257 520 149H610 M542 317 479 441H373" />
+              {[[362,149],[407,257],[542,317]].map(([cx,cy]) => <g key={cx}><circle cx={cx} cy={cy} r="11"/><circle cx={cx} cy={cy} r="5"/></g>)}
+              <text x="542" y="65">Stator windings</text><text x="622" y="156">Rotor</text><text x="302" y="448">Shaft</text>
+            </svg>
+          </div>
           <figcaption>
-            <div><span>Featured equipment</span><strong>Three-Phase Induction Motor</strong></div>
+            <strong>Three-Phase Induction Motor</strong>
             <button type="button" className="button secondary" onClick={() => { showPreview(true); dialog.current?.showModal() }}>
               <Box size={17} aria-hidden="true" /> Inspect in 3D
             </button>
@@ -47,11 +59,11 @@ export default function HomeLanding() {
       </div>
     </section>
     <div className="container home-facts" aria-label="Curriculum at a glance">
-      {[[availableCurriculum.length, 'Lessons'], [equipmentCount, '3D lessons'], [availableCurriculum.length - equipmentCount, 'Scientific simulations'], [24, 'Calculators']].map(([value, label]) =>
-        <div key={label}><strong>{value}</strong><span>{label}</span></div>)}
+      {facts.map(({ value, label, icon: Icon }) =>
+        <div key={label}><Icon size={25} aria-hidden="true" /><strong>{value}</strong><span>{label}</span></div>)}
     </div>
     <section className="container home-collection" id="engineering-categories">
-      <header><h2>Explore engineering categories</h2><Link className="text-link" to="/explore">Category library <ArrowUpRight size={16} aria-hidden="true" /></Link></header>
+      <header><h2>Engineering categories</h2><Link className="text-link" to="/explore">Browse all categories <ArrowUpRight size={16} aria-hidden="true" /></Link></header>
       <div className="home-category-list">{activeCategories.map(category => <Link key={category.id} to={categoryUrl(category.id)} className="home-category-link">
         <img src={'/images/' + category.id + '.webp'} width="504" height="336" loading="lazy" alt="" />
         <div><h3>{category.title}</h3><p>{category.description}</p><span>{availableCurriculum.filter(lesson => lesson.category === category.id).length} lessons <ArrowRight size={15} aria-hidden="true" /></span></div>

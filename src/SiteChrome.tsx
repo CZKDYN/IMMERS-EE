@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 export function Logo() {
   return <Link className="brand" to="/" aria-label="ImmersEE home">
-    <span className="brand-mark"><Zap size={20} strokeWidth={2.3} /></span>
+    <span className="brand-mark"><Zap size={24} fill="currentColor" strokeWidth={1.6} aria-hidden="true" /></span>
     <span>Immers<span>EE</span></span>
   </Link>
 }
