@@ -25,6 +25,7 @@ export function CourseLinks({ topics, progress }: { topics: typeof library; prog
     const record = progress[topic.id]
     if (status === 'saved' && !record?.bookmarked) return false
     if (status === 'new' && (record?.visited || record?.result)) return false
+    if (status === 'started' && (!record?.visited || record.result)) return false
     if (status === 'quiz' && !record?.result) return false
     return [topic.title, goals.get(topic.id)].join(' ').toLowerCase().includes(search)
   })
@@ -42,7 +43,7 @@ export function CourseLinks({ topics, progress }: { topics: typeof library; prog
       </select>
       <select aria-label="Lesson progress" value={status} onChange={e => setStatus(e.target.value)}>
         <option value="">All progress</option><option value="new">Unvisited</option>
-        <option value="saved">Bookmarked</option><option value="quiz">Assessed</option>
+        <option value="saved">Bookmarked</option><option value="started">In progress</option><option value="quiz">Completed</option>
       </select>
     </div>
     <div className="directory-count"><span role="status">{results.length} of {topics.length} results</span>
@@ -50,6 +51,7 @@ export function CourseLinks({ topics, progress }: { topics: typeof library; prog
         setQuery(''); setCategory(''); setLevel(''); setStatus('')
       }}>Clear filters</button>}
     </div>
+    {!results.length && <p className="directory-empty">No matching lessons. Try a different search or clear the filters.</p>}
     <div className="course-list">{results.map(topic => {
       const record = progress[topic.id]
       const score = record?.result
@@ -59,8 +61,8 @@ export function CourseLinks({ topics, progress }: { topics: typeof library; prog
         <span className="topic-group">{groups.find(group => group.id === topic.category)?.title}</span>
         <strong>{topic.title}</strong>
         <span>{goals.get(topic.id)}</span>
-        <span className="topic-action">{record?.bookmarked && <Bookmark size={16} aria-label="Bookmarked" />}
-          {score ? 'Quiz score · ' + score.score + '/' + score.total : record?.visited ? 'Continue lesson' : 'Start lesson'}
+        <span className="topic-action">{record?.bookmarked && <Bookmark size={16} role="img" aria-label="Bookmarked" fill="currentColor" />}
+          {score ? 'Completed · Quiz ' + score.score + '/' + score.total : record?.visited ? 'Continue lesson' : 'Start lesson'}
           <ArrowRight size={16} aria-hidden="true" />
         </span>
       </Link>

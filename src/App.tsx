@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
-import { BookOpen, ChevronDown, ChevronRight, Compass, Library, Menu, Moon, Route as RouteIcon, Search, Sparkles, Sun, X, Info } from 'lucide-react'
+import { BookOpen, ChevronDown, ChevronRight, Compass, Library, Menu, Moon, Route as RouteIcon, Search, Sparkles, Sun, X, Calculator } from 'lucide-react'
 import type { Progress } from './courses/types'
 import Home from './HomeLanding'
 import { categoryUrl, circuitUrl, lessonUrl, orderedCategories } from './catalog'
@@ -42,11 +42,14 @@ const navigation = [
   ['About', '/about'],
 ]
 
-const libraryLinks = [
+const learnLinks = [
   { name: 'All categories', path: '/explore', icon: Compass },
+  { name: 'Learning modules', path: '/modules', icon: BookOpen },
   { name: 'Learning pathways', path: '/pathways', icon: RouteIcon },
+]
+const toolLinks = [
+  { name: 'EE Calculators', path: '/calculators', icon: Calculator },
   { name: 'Glossary', path: '/glossary', icon: Library },
-  { name: 'About ImmersEE', path: '/about', icon: Info },
 ]
 const searchable = [
   { title: 'My Learning', description: 'Progress and bookmarks', keywords: 'dashboard saved results', url: '/my-learning' },
@@ -74,24 +77,53 @@ const searchable = [
   })),
 ]
 
-function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void }) {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [browse, setBrowse] = useState(false)
-  const browseArea = useRef<HTMLDivElement>(null)
-  const browseToggle = useRef<HTMLButtonElement>(null)
+function useDisclosure() {
+  const [open, setOpen] = useState(false)
+  const area = useRef<HTMLDivElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    if (!browse) return
+    if (!open) return
     function outside(event: PointerEvent | FocusEvent) {
-      if (!browseArea.current?.contains(event.target as Node)) setBrowse(false)
+      const node = event.target as Node
+      if (!area.current?.contains(node) && !toggle.current?.contains(node)) setOpen(false)
+    }
+    function resize() {
+      if (!toggle.current?.getClientRects().length) setOpen(false)
     }
     document.addEventListener('pointerdown', outside)
     document.addEventListener('focusin', outside)
+    window.addEventListener('resize', resize)
     return () => {
       document.removeEventListener('pointerdown', outside)
       document.removeEventListener('focusin', outside)
+      window.removeEventListener('resize', resize)
     }
-  }, [browse])
-  const menuButton = useRef<HTMLButtonElement>(null)
+  }, [open])
+  return { open, setOpen, area, toggle }
+}
+
+function NavGroup({ label, links }: { label: string; links: typeof learnLinks }) {
+  const { open, setOpen, area, toggle } = useDisclosure()
+  const { pathname } = useLocation()
+  const current = links.some(link => pathname.startsWith(link.path)) || (label === 'Learn' && pathname.startsWith('/learn/'))
+
+  return <div ref={area} className="nav-browse" onKeyDown={event => {
+    if (event.key !== 'Escape' || !open) return
+    event.preventDefault()
+    setOpen(false)
+    toggle.current?.focus()
+  }}>
+    <button type="button" ref={toggle} aria-expanded={open} aria-controls={open ? 'nav-' + label : undefined}
+      className={current ? 'active' : undefined} onClick={() => setOpen(!open)}>
+      {label}<ChevronDown size={15} aria-hidden="true" />
+    </button>
+    {open && <div id={'nav-' + label} className="nav-directory">{links.map(({ name, path, icon: Icon }) =>
+      <NavLink key={path} to={path} onClick={() => setOpen(false)}><Icon size={18} aria-hidden="true" />{name}</NavLink>)}</div>}
+  </div>
+}
+
+function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void }) {
+  const { open: menuOpen, setOpen: setMenuOpen, area: menuArea, toggle: menuButton } = useDisclosure()
   const dialog = useRef<HTMLDialogElement>(null)
   const searchInput = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState('')
@@ -99,7 +131,6 @@ function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
   const results = searchable.filter((item) => (item.title + ' ' + item.keywords).toLowerCase().includes(query.trim().toLowerCase()))
 
   function showSearch() {
-    setBrowse(false)
     setQuery('')
     dialog.current?.showModal()
     searchInput.current?.focus()
@@ -118,11 +149,6 @@ function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
 
   return (
     <header className="site-header" onKeyDown={event => {
-      if (event.key === 'Escape' && browse) {
-        setBrowse(false)
-        browseToggle.current?.focus()
-        return
-      }
       if (event.key !== 'Escape' || event.defaultPrevented || !menuOpen || dialog.current?.open) return
       event.preventDefault()
       setMenuOpen(false)
@@ -132,21 +158,14 @@ function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
         <Logo />
         <nav className="desktop-nav" aria-label="Main navigation">
           <NavLink to="/" end>Home</NavLink>
-          <div ref={browseArea} className="nav-browse">
-            <button type="button" ref={browseToggle} aria-expanded={browse}
-              className={libraryLinks.some(l => location.pathname.startsWith(l.path)) ? 'active' : ''}
-              onClick={() => setBrowse(!browse)}>Explore <ChevronDown size={15} aria-hidden="true" /></button>
-            {browse && <div className="nav-directory">{libraryLinks.map(({ name, path, icon: Icon }) =>
-              <NavLink key={path} to={path} onClick={() => setBrowse(false)}><Icon size={18} aria-hidden="true" />{name}</NavLink>)}</div>}
-          </div>
-          <NavLink to="/modules">Modules</NavLink>
-          <NavLink to="/laboratory">Virtual Lab</NavLink>
-          <NavLink to="/calculators">Calculators</NavLink>
+          <NavGroup label="Learn" links={learnLinks} />
+          <NavLink to="/laboratory">Virtual Laboratory</NavLink>
+          <NavGroup label="Tools" links={toolLinks} />
           <NavLink to="/ai-tutor"><Sparkles size={16} aria-hidden="true" />AI Tutor</NavLink>
         </nav>
         <div className="nav-actions">
           <button className="icon-button" type="button" aria-label="Search" onClick={showSearch} title="Search (/)"><Search size={19} aria-hidden="true" /><kbd aria-hidden="true">/</kbd></button>
-          <button className="icon-button" type="button" aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>
+          <button className="icon-button" type="button" title={theme === 'dark' ? 'Light mode' : 'Dark mode'} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>
             {theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}
           </button>
           <NavLink className="my-learning" to="/my-learning"><BookOpen size={16} /><span>My Learning</span></NavLink>
@@ -156,9 +175,11 @@ function Header({ theme, toggleTheme }: { theme: string; toggleTheme: () => void
         </div>
         {menuOpen && (
           <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-            {[...navigation, ['My Learning', '/my-learning']].map(([name, path]) => (
-              <NavLink key={path} to={path} end={path === '/'} onClick={() => setMenuOpen(false)}>{name}</NavLink>
-            ))}
+            <div ref={menuArea}>
+              {[...navigation, ['My Learning', '/my-learning']].map(([name, path]) => (
+                <NavLink key={path} to={path} end={path === '/'} onClick={() => setMenuOpen(false)}>{name}</NavLink>
+              ))}
+            </div>
           </nav>
         )}
       </div>
@@ -207,7 +228,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f8fafc' : '#0b1726')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f5f8fc' : '#0a1220')
   }, [theme])
 
   useEffect(() => {
@@ -229,7 +250,7 @@ function App() {
         <RouteError key={pathname}>
           <Suspense fallback={<div className="container route-loading" role="status">Loading…</div>}>
             <Routes>
-              <Route path="/" element={<Home />} />
+              <Route path="/" element={<Home progress={progress} />} />
               <Route path="/explore" element={<Explore progress={progress} />} />
               <Route path="/explore/:category" element={<CategoryPage progress={progress} />} />
               <Route path="/modules" element={<Modules progress={progress} />} />

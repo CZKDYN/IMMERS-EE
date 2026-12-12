@@ -3,20 +3,25 @@
   color: var(--text);
   background: var(--bg);
   color-scheme: dark;
-  --bg: #07111f;
-  --panel: #0e1c2e;
-  --surface: #152840;
+  --bg: #0a1220;
+  --panel: #111e30;
+  --surface: #182a40;
   --line: #263a54;
   --text: #f8fafc;
   --muted: #b0c1d7;
   --accent: #75afff;
-  --teal: #55dbcb;
-  --blue: #1c60e8;
+  --teal: #2dd4bf;
+  --blue: #2563eb;
   --focus: #94c6ff;
   --control-edge: #617c9d;
   --elevated: #13253d;
   --shadow: 0 8px 26px #01081338;
   --overlay: #010915ba;
+  --on-primary: #fff;
+  --studio: #031223;
+  --section: clamp(36px, 4vw, 60px);
+  --hairline: 1px solid var(--line);
+  --label: .75rem;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -24,8 +29,8 @@
   --space-5: 24px;
   --space-6: 32px;
   --pad: clamp(16px, 2vw, 26px);
-  --radius: 10px;
-  --card: 16px;
+  --radius: 9px;
+  --card: 14px;
   --pill: 999px;
   --target: 44px;
   --icon: 20px;
@@ -39,14 +44,14 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f8fafc;
+  --bg: #f5f8fc;
   --panel: #fff;
-  --surface: #edf3fb;
+  --surface: #eaf1fa;
   --line: #cbd8e8;
   --text: #0b1726;
   --muted: #475b72;
   --accent: #1755bf;
-  --teal: #006e65;
+  --teal: #00695f;
   --control-edge: #75879e;
   --focus: #104bb8;
   --elevated: #f1f6ff;
@@ -97,7 +102,7 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 44px; padding: 0 17px; border: 1px solid transparent; border-radius: 7px; font-size: 13px; font-weight: 650; line-height: 1.25; transition: background-color .18s, border-color .18s, transform .18s; }
 .button:not(:disabled):hover { transform: translateY(-1px); }
 .button:disabled { opacity: .55; cursor: default; }
-.button.primary { background: var(--blue); border-color: #3978fc; color: white; box-shadow: 0 4px 16px #1652cd25; }
+.button.primary { background: var(--blue); border-color: #3978fc; color: var(--on-primary); box-shadow: 0 4px 16px #1652cd25; }
 .button.primary:hover { background: #1f55cf; }
 .button.secondary { color: var(--text); border-color: var(--line); background: var(--panel); }
 .button.secondary:hover { border-color: var(--accent); background: var(--surface); }

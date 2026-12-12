@@ -1,12 +1,13 @@
 import { availableCurriculum, availableLibrary, pathFor } from './courses/registry'
 import { isCategoryAvailable } from './categoryAvailability'
+import { lessonPreview } from './courses/preview'
 import { CourseLinks } from './courses/CourseLinks'
 import type {Course, Progress} from './courses/types'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Activity, ArrowLeft, ArrowRight, BookOpen, Check, CircleHelp,
-  Clock3, Layers3, RotateCcw, Target, Trophy, X, Zap,
+  RotateCcw, Target, Trophy, X, Zap,
 } from 'lucide-react'
 import './learning.css'
 
@@ -16,6 +17,10 @@ const motorPath = '/learn/induction-motor'
 export function Modules({ progress }: { progress: Progress }) {
   const motorAvailable = isCategoryAvailable('machines')
   const circuitAvailable = isCategoryAvailable('circuits')
+  const resume = availableCurriculum
+    .filter(topic => progress[topic.id]?.visited && !progress[topic.id]?.result)
+    .sort((a, b) => (progress[b.id].visitedAt ?? 0) - (progress[a.id].visitedAt ?? 0))[0]
+  const suggested = resume ?? availableCurriculum.find(topic => topic.id === 'induction-motor')
   return (
     <div className="learning-shell module-index">
       <header className="learning-heading">
@@ -23,19 +28,14 @@ export function Modules({ progress }: { progress: Progress }) {
         <h1>Learning Modules</h1>
         <p>Explore engineering concepts through interactive models and short assessments at your own pace.</p>
       </header>
-      {motorAvailable && <article className="learning-feature">
-        <div className="learning-feature-copy">
-          <p className="learning-eyebrow"><Zap size={15} /> Electrical Machines</p>
-          <h2>{motorTitle}</h2>
-          <p>Look inside an induction motor, identify its components, and discover how a rotating magnetic field produces torque.</p>
-          <div className="learning-meta">
-            <span><Clock3 size={16} /> 15 min</span>
-            <span><Layers3 size={16} /> Interactive 3D</span>
-            <span><Target size={16} /> 5-question assessment</span>
-          </div>
-          <Link className="learning-button learning-primary" to={motorPath}>Open module <ArrowRight size={17} /></Link>
+      {suggested && <article className="learning-feature" data-resume={!!resume}>
+        <img src={lessonPreview(suggested.id, suggested.level)} alt="" width="192" height="128" />
+        <div>
+          <p className="learning-eyebrow">{resume ? 'Continue learning' : 'Suggested starting point'}</p>
+          <h2>{suggested.title}</h2>
+          <p>{suggested.level === '3D lesson' ? 'Interactive 3D equipment' : 'Scientific simulation'}</p>
         </div>
-        <img src="/images/motor-hero.webp" alt="Cutaway of an electric motor showing its copper windings" />
+        <Link className="button primary" to={suggested.path}>{resume ? 'Resume lesson' : 'Open module'} <ArrowRight size={17} aria-hidden="true" /></Link>
       </article>}
       <section className="learning-section"><h2>Learning library · {availableCurriculum.length} lessons</h2><CourseLinks progress={progress} topics={availableLibrary}/></section>
       {(circuitAvailable || motorAvailable) && <section className="learning-section" aria-labelledby="practiceActivities">
