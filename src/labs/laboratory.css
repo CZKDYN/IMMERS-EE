@@ -75,3 +75,38 @@
   .lab-step-strip li { flex-direction: column; justify-content: center; font-size: clamp(10px, 2.7vw, 11px); gap: 3px; padding: 5px 2px; }
   .lab-step-strip li span { flex: 0 0 17px; width: 17px; height: 17px; }
 }
+
+.laboratory-shell .lab-heading h1 { font-size: var(--title); }
+.lab-workspace .lab-heading h1 { font-size: clamp(1.8rem,3vw,2.6rem); }
+.lab-workspace .lab-heading p { font-size: 1rem; max-width: 80ch; }
+.laboratory-shell .lab-card { border-radius: var(--card); }
+.lab-index-link img { float: right; width: 31%; height: auto; margin: 0 0 12px 16px; border-radius: var(--radius); }
+.lab-index-link:hover { box-shadow: var(--shadow); }
+.lab-workspace.container { padding-top: 20px; }
+.lab-step-strip { container-type: inline-size; }
+.step-caption { display: flex; gap: 10px; color: var(--muted); font-size: .875rem; margin-bottom: 12px; }
+.step-caption strong { color: var(--teal); }
+.lab-step-strip li[aria-current] { background: var(--tint); }
+.lab-step-strip li[aria-current] span { color: white; background: var(--blue); }
+.lab-step-strip li[data-completed=true] { border-color: color-mix(in srgb, var(--teal) 45%, var(--line)); }
+@container (max-width: 1090px) {
+  .lab-step-strip ol { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .lab-step-strip li { font-size: .8rem; }
+}
+@container (max-width: 548px) {
+  .lab-step-strip ol { grid-template-columns: repeat(8,minmax(0,1fr)); gap: 3px; }
+  .lab-step-strip li { font-size: 0; justify-content: center; min-height: 34px; padding: 3px; gap: 0; }
+  .lab-step-strip li span { width: 22px; height: 22px; flex-basis: 22px; font-size: .8125rem; }
+}
+.guided-lab-main .lab { padding: clamp(10px,1.2vw,18px); }
+.guided-lab-main .guided-step { border-top: 3px solid var(--accent); }
+.guided-step textarea { min-height: 112px; font: inherit; line-height: 1.55; border-radius: var(--radius); }
+.lab-card :is(td,th), .lab-samples-inline { font-variant-numeric: tabular-nums; }
+.lab-card th { text-align: start; background: var(--surface); }
+.lab-card tbody tr:nth-child(even) { background: var(--tint); }
+.lab-observation-graph { background: var(--bg); padding: 14px; }
+.lab-observation-graph line { stroke: var(--control-edge); }
+.lab-card .lab-inline-status { color: var(--teal); }
+@media(max-width: 480px) {
+  .lab-index-link img { float: none; margin: 0 0 10px; width: 100%; object-fit: contain; height: 138px; background: #c8cdd0; }
+}

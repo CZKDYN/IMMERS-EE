@@ -14,6 +14,7 @@ import { referencesByLesson } from '../education/sources'
 import { laboratories, laboratoryPath } from './catalog'
 import { additionalAssessments } from './additionalAssessments'
 import { formatSetting, labReading, ObservationGraph, ObservationTable, restoreLabDraft } from './LabObservations'
+import { lessonPreview } from '../courses/preview'
 import { emptyDraft, labReportPath, labSteps, summaryStep, type LabDraft, type LabProgress, type LabRecord } from './labProgress'
 import type { LabDefinition } from './types'
 import './laboratory.css'
@@ -32,9 +33,11 @@ function LabIndex({ records }: Pick<Props, 'records'>) {
       <h2>{category.title}</h2>
       <div className="lab-index-grid">{laboratories.filter(lab => lab.category === category.id).map(lab => {
         const record = records?.[lab.id]
+        const topic = availableCurriculum.find(item => item.id === lab.lesson)
         return <Link className="lab-card lab-index-link" to={laboratoryPath(lab.id)} key={lab.id}>
+          {topic && <img loading="lazy" decoding="async" width="160" height="108" src={lessonPreview(topic.id, topic.level)} alt="" />}
           <h3>{lab.title}</h3><p>{lab.objective}</p>
-          <span>{record?.draft && record.draft.step < summaryStep ? 'Resume experiment' : record?.result ? 'Completed · Review' : 'Open experiment'} <ArrowRight size={16} aria-hidden="true" /></span>
+          <span>{record?.draft && record.draft.step < summaryStep ? `Resume experiment · Step ${record.draft.step + 1} of ${labSteps.length}` : record?.result ? 'Completed · Review' : 'Open experiment'} <ArrowRight size={16} aria-hidden="true" /></span>
         </Link>
       })}</div>
     </section>)}
@@ -116,10 +119,11 @@ function GuidedLabBody({ lab, activity, saved, saveLab }: GuidedProps) {
     <Link className="text-link" to="/laboratory"><ArrowLeft size={16} aria-hidden="true" /> Virtual Laboratory</Link>
     <header className="lab-heading"><h1>{lab.title}</h1><p>{lab.objective}</p></header>
     <div className="lab-step-strip">
+      <div className="step-caption">Step {draft.step + 1} of {labSteps.length} <strong>{labSteps[draft.step]}</strong></div>
       <ol aria-label="Experiment steps">{labSteps.map((step, index) => <li key={step}
         aria-current={index === draft.step ? 'step' : undefined} data-completed={index < draft.step}>
         <span>{index < draft.step ? <Check size={13} aria-hidden="true" /> : index + 1}</span>{step}</li>)}</ol>
-      <progress aria-label="Experiment progress" value={draft.step} max={summaryStep} />
+      <progress aria-label="Experiment progress" aria-valuetext={`Step ${draft.step + 1} of ${labSteps.length}`} value={draft.step} max={summaryStep} />
     </div>
     <div className="guided-lab-layout">
       <div className="guided-lab-main">

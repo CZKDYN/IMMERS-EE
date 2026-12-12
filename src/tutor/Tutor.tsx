@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
-import { BookOpen, Calculator, ChevronRight, Copy, History, MessageCircleQuestion, Plus, Send, Settings2, Trash2 } from 'lucide-react'
+import { BookOpen, Calculator, ChevronRight, Copy, History, Plus, Send, Settings2, Sparkles, Trash2 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import type { TutorModule } from './LearningTutor'
 import type { TutorPrompt, WorkspaceContext } from './lessonContext'
@@ -458,9 +458,10 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
 
   return <div className={embedded ? "embedded-chat" : "container tutor-page"}>
     {!embedded && <header className="tutor-header">
-      <div className="tutor-title-icon"><MessageCircleQuestion size={27} aria-hidden="true" /></div>
+      <div className="tutor-title-icon"><Sparkles size={27} aria-hidden="true" /></div>
       <div><h1>ImmersEE AI Tutor</h1><p>Explore electrical engineering concepts using the ImmersEE reference library.</p></div>
       {modeLabel && <span className="tutor-mode">{modeLabel}</span>}
+        {available && <button type="button" className="button secondary tutor-jump" onClick={() => input.current?.focus()}>Go to question</button>}
     </header>}
     <div className={embedded ? "embedded-chat-body" : "tutor-layout"}>
       {!embedded && <aside className="tutor-sidebar" aria-label="Tutor settings">{conversationsPanel}{preferences}</aside>}
@@ -543,9 +544,10 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
         {settings?.mode === 'disabled' && <div className="tutor-empty"><h2>Tutor access is currently off</h2>
           <p>Explore the existing lessons, laboratories and glossary.</p><Link className="button secondary" to="/explore">Explore lessons</Link></div>}
         {!threads.length && available && (suggested.length > 0 || formulaSuggestion) && <div className="tutor-empty">
+          <span className="tutor-prompt-label"><BookOpen size={15} aria-hidden="true" /> {embedded ? 'Current activity' : 'Guided questions'}</span>
           <h2>{embedded ? 'Ask about this lesson' : 'What would you like to understand?'}</h2>
           <div className="tutor-suggestions">{suggested.map(suggestion => <button key={suggestion} className="tutor-suggestion" type="button"
-            onClick={() => { setQuestion(suggestion); input.current?.focus() }}>{suggestion}<ChevronRight size={15} aria-hidden="true" /></button>)}
+            onClick={() => { setQuestion(suggestion); input.current?.focus() }}><span>{suggestion}</span><ChevronRight size={15} aria-hidden="true" /></button>)}
           {embedded && formulaSuggestion && <button type="button" className="tutor-suggestion" onClick={() => {
             setQuestion('Explain this formula using the current values.')
             setCalculation(current.formula?.calculation)

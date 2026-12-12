@@ -211,3 +211,13 @@ html:has(.embedded-tutor:modal) { overflow: hidden; }
   }
   .workspace-popover { max-height: max(62px, calc(var(--tutor-viewport, 100dvh) - 145px)); }
 }
+
+.embedded-chat .tutor-workspace .tutor-suggestion { min-height: var(--target); font-size: .875rem; line-height: 1.5; }
+.embedded-chat .tutor-prompt-label { font-size: .75rem; }
+.embedded-chat .workspace-sources blockquote { border-inline-start: 2px solid var(--control-edge); padding-inline-start: 12px; line-height: 1.65; }
+.embedded-chat .workspace-source-type { color: var(--teal); font-size: .8rem; }
+.embedded-chat .workspace-source-link { min-height: 36px; text-decoration: underline; text-underline-offset: 4px; }
+.embedded-tutor:modal .tutor-composer { padding-bottom: max(12px,env(safe-area-inset-bottom)); }
+@container tutor-drawer (max-height: 405px) {
+  .embedded-tutor .tutor-prompt-label { display: none; }
+}

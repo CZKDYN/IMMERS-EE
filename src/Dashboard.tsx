@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Award, Bookmark, BookOpen, Check, FileText, FlaskConical, GraduationCap, History } from 'lucide-react'
 import { activeCategories, categoryUrl } from './catalog'
 import { availableCurriculum as curriculum } from './courses/registry'
+import { lessonPreview } from './courses/preview'
 import type { Progress } from './courses/types'
 import { downloadFile, downloadJson } from './download'
 import { emptyProgress, parseProgress, type Snapshot } from './progress'
@@ -101,7 +102,7 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
     }
   }
 
-  return <div className="learning-shell">
+  return <div className="learning-shell student-dashboard">
     <header className="learning-heading">
       <p className="learning-eyebrow"><GraduationCap size={17} /> Student dashboard</p>
       <h1>My Learning</h1>
@@ -109,19 +110,22 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
     </header>
     <div className="learning-stat-grid phase-five-stats">
       <section className="learning-card learning-stat"><span className="learning-icon"><BookOpen size={21} /></span>
-        <div><strong>{visited.length}</strong><p>Lessons explored</p></div>
+        <div><strong>{visited.length}</strong><p>Lessons explored</p><progress aria-label="Lessons explored" value={visited.length} max={curriculum.length} /></div>
       </section>
       <section className="learning-card learning-stat"><span className="learning-icon"><Check size={21} /></span>
-        <div><strong>{completed} / {curriculum.length}</strong><p>Lessons completed</p></div>
+        <div><strong>{completed} / {curriculum.length}</strong><p>Lessons completed</p><progress aria-label="Completed lessons" value={completed} max={curriculum.length} /></div>
       </section>
       <section className="learning-card learning-stat"><span className="learning-icon"><FlaskConical size={21} /></span>
-        <div><strong>{finishedLabs.length} / {laboratories.length}</strong><p>Virtual labs completed</p></div>
+        <div><strong>{finishedLabs.length} / {laboratories.length}</strong><p>Virtual labs completed</p><progress aria-label="Virtual labs completed" value={finishedLabs.length} max={laboratories.length} /></div>
       </section>
     </div>
     <div className="learning-dashboard-grid">
       {next && <section className="learning-card learning-dashboard-main">
+        <div className="learning-resume">
+        <img src={lessonPreview(next.id, next.level)} width="165" height="110" alt="" />
         <h2>{visited.includes(next) && !progress[next.id]?.result ? 'Continue learning' : 'Explore a lesson'}</h2>
         <Link to={next.path} className="learning-inline-link">{next.title} <ArrowRight size={16}/></Link>
+        </div>
         {nextLab && <div className="learning-next-lab"><p>{activeLab ? 'Resume experiment' : 'Suggested experiment'}</p>
           <Link to={laboratoryPath(nextLab.id)} className="learning-inline-link">{nextLab.title} <ArrowRight size={16} /></Link>
         </div>}

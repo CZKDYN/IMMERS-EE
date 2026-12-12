@@ -32,3 +32,14 @@
   .lab-report tr, .lab-report figure, .lab-report-header { break-inside: avoid; }
   .lab-report .lab-observation-graph { max-width: 112mm; }
 }
+
+@media screen {
+  .lab-report-page .lab-report { border-top: 4px solid var(--teal); box-shadow: var(--shadow); }
+  .lab-report-tools input { min-height: var(--target); border-radius: var(--radius); font-size: 1rem; }
+  .lab-report h2 { padding-top: .7em; border-top: 1px solid var(--line); }
+  .lab-report :is(p,li,td) { line-height: 1.6; }
+}
+@media print {
+  .lab-report h2, .lab-report h3 { break-after: avoid; }
+  .lab-report tr, .lab-report figure { break-inside: avoid; }
+}

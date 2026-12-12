@@ -1,5 +1,37 @@
 # ImmersEE development status
 
+## Phase 10.8 · Validate responsive layouts and defer directory code
+
+Completed 267 reflow checks, the 29-model mobile sweep, all 14 scientific benches, keyboard and browser tests, 63 AI tests and the Wrangler dry run. See [the Phase 10 review record](docs/phase-10/VALIDATION.md) and [interface guide](docs/phase-10/DESIGN_SYSTEM.md) for scope, screen comparisons, performance and remaining device checks. Review branch only. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.8.
+
+## Phase 10.7 · Improve My Learning and searchable calculators
+
+Add local-data progress bars and a resume card, shorten the mobile tool list, and make calculator input units, formulas and worked examples easier to scan. Browser data and export formats are unchanged. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.7.
+
+## Phase 10.6 · Polish Tutor conversations and mobile access
+
+Refine suggestions, citation targets, equations, wait and error states, mobile composer access and drawer spacing. No change to automatic hybrid assistance, privacy preferences, sources or limits. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.6.
+
+## Phase 10.5 · Clarify guided laboratory progress and observations
+
+Show the current experiment step, resume point and equipment preview. Refine prediction inputs, chart contrast, numeric tables and report print breaks while retaining saved drafts and export logic. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.5.
+
+## Phase 10.4 · Refine interactive lesson workspace and model controls
+
+Compact lesson navigation and parameter readouts, enlarge tall desktop stages and add native disclosure panels. Existing camera, lighting, fullscreen and component mapping stay intact. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.4.
+
+## Phase 10.3 · Organize categories and searchable lesson previews
+
+Filter by category, format, saved progress or objective. Chrome decoded all 40 lesson thumbnails from the existing assets. Upcoming categories remain separate. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.3.
+
+## Phase 10.2 · Make equipment and learning routes easier to discover
+
+Reused the 3D motor illustration with component leaders and an on-demand GLB preview. Simplified desktop navigation, added a keyboard-accessible Explore menu and linked the facts strip to the active registry. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.2.
+
+## Phase 10.1 · Unify theme tokens and shared controls
+
+Added shared typography, spacing, color, surface, control, loading and focus treatments for dark and light themes. Captured the baseline on main b74309e before editing. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.1.
+
 ## Phase 9.4 · Automatic hybrid assistance
 
 [Phase 9.4 automatic hybrid Tutor](docs/phase-9-4/AUTOMATIC.md) enables automatic selection on supported production questions, with reference-only answers available in settings. The Tutor now follows linked questions in English, Filipino and Taglish and provides 40 lesson-specific illustrations in each language. Local checks cover 480 follow-ups, automatic selection, topic switches, citation integrity, opt-out and quota fallback. Shared limits and the deployed Worker configuration are unchanged.
