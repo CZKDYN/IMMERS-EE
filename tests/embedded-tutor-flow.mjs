@@ -172,9 +172,12 @@ try {
     await touch.goto(site + '/learn/electrical-transmission')
     const voltage = touch.getByRole('slider', { name: 'Normalized sending voltage' })
     await voltage.fill('4')
-    const initialScroll = await touch.evaluate(() => scrollY)
     assert.ok(!requests.some(url => url.includes('/api/ai/') || url.includes('/assets/EmbeddedConversation-')))
     const trigger = touch.getByRole('button', { name: 'Ask ImmersEE', exact: true })
+    // Filling a below-fold slider can scroll the inline launcher out of view.
+    // Compare against the position at the actual tap, after Playwright brings it back.
+    await trigger.scrollIntoViewIfNeeded()
+    const initialScroll = await touch.evaluate(() => scrollY)
     await trigger.tap()
     await prompt(touch).waitFor()
     assert.equal(await pane(touch).evaluate(el => el.matches(':modal')), true)

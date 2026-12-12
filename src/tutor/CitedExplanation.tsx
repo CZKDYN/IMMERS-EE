@@ -12,6 +12,7 @@ export function CitedExplanation({ message, citations, prefix, onCitation }: {
   message: string; citations: Citation[]; prefix: string; onCitation?: (index: number) => void
 }) {
   function link(text: string, index: number): ReactNode {
+    if (text.startsWith('`') && text.endsWith('`') && text.length > 2) return <code key={index}>{text.slice(1, -1)}</code>
     const marker = /^\[(\d+)\]$/u.exec(text)
     const number = Number(marker?.[1])
     if (!marker || !citations[number - 1]) return text
@@ -24,10 +25,11 @@ export function CitedExplanation({ message, citations, prefix, onCitation }: {
         details.querySelector('summary')?.focus()
       }}>{text}</button>
   }
+  const tokens = (text: string) => text.split(/(\[\d+\]|`[^`\n]{1,200}`)/u).map(link)
   const inline = (text: string) => {
     const heading = /^(Supporting theory|Model relationship) · /u.exec(text)
-    if (heading) return [<strong key="heading">{heading[1]} · </strong>, ...text.slice(heading[0].length).split(/(\[\d+\])/u).map(link)]
-    return text.split(/(\[\d+\])/u).map(link)
+    if (heading) return [<strong key="heading">{heading[1]} · </strong>, ...tokens(text.slice(heading[0].length))]
+    return tokens(text)
   }
   const blocks: Block[] = []
   for (const paragraph of message.split(/\n{2,}/u)) {
@@ -48,6 +50,18 @@ export function CitedExplanation({ message, citations, prefix, onCitation }: {
         blocks.push({ kind: 'p', lines: [line] })
       }
     }
+  }
+  const comparison = blocks.flatMap(block => block.kind === 'ul' ? block.lines : [])
+  if (comparison.length === 2 && blocks.every(block => block.kind === 'ul') &&
+      comparison.every(line => line.includes(' · '))) {
+    return <div className="tutor-response"><table className="tutor-comparison">
+      <caption>Component comparison</caption>
+      <thead><tr><th scope="col">Part</th><th scope="col">Role</th></tr></thead>
+      <tbody>{comparison.map((line, index) => {
+        const split = line.indexOf(' · ')
+        return <tr key={index}><th scope="row">{line.slice(0, split)}</th><td>{inline(line.slice(split + 3))}</td></tr>
+      })}</tbody>
+    </table></div>
   }
   return <div className="tutor-response">
     {blocks.map((block, index) => block.kind === 'p'

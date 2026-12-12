@@ -1,5 +1,7 @@
 // A constrained language for corpus-backed synthesis. Braces mark interchangeable
 // expressions. An editor must recheck every proposition if the source digest changes.
+import { principles } from './principles.ts'
+
 export type Rule = [source: string, expression: string]
 type Outline = [lead: string, principle: Rule, detail: Rule]
 const self = (expression: string): Rule => ['', expression]
@@ -12,6 +14,8 @@ const period = 'term:period'
 const wind = 'lesson:wind-energy-systems:0'
 
 export const concepts: Record<string, Outline> = {
+  ...Object.fromEntries(Object.entries(principles).map(([lesson, [lead, reason, detail, source]]) =>
+    ['lesson:' + lesson + ':0', [lead, [source ?? '', reason], self(detail)] as Outline])),
   [slip]: [
     'Slip {measures|expresses} the difference between field speed and rotor speed as a fraction of synchronous speed.',
     [induction, 'The moving field {induces|produces} current in the rotor cage because the field and rotor move at different speeds.'],

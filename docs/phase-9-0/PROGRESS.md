@@ -25,3 +25,7 @@ Implemented restricted, sentence-level generation with evidence locks, an indepe
 ## Batches 5 and 6
 
 All nine formula tools now accept complete dimensioned conversational examples and reject ambiguous inputs. Eight targeted suites passed, including controlled contradictions, incorrect evidence and quantities, provider outage and timeout, role gates and equivalent source checks for five topics in English, Filipino and Taglish. Translation and teaching quality still need independent review.
+
+## Batch 7
+
+All 40 lesson principles have authored synthesis constraints. The docked and standalone Tutor now render comparison tables and numbered calculation steps and distinguish generation from evidence selection. The restricted fixture passed through the real Worker handler and browser at 390 and 1440 px. The mobile drawer test now measures the position after the inline trigger becomes visible.

@@ -36,7 +36,7 @@ test('all 40 operating principles stay grounded, independently of provider cover
   const { ask } = fixture()
   for (const lesson of Object.keys(corpus.contexts)) {
     const result = await ask(tutorApi, { question: 'Explain the operating principle for this lesson.', context: { lesson } })
-    assert.ok(['generated','reference'].includes(result.kind))
+    assert.equal(result.kind, 'generated', lesson)
     assert.equal(result.citations[0].id, 'lesson:' + lesson + ':0')
     for (const [index, citation] of result.citations.entries()) {
       assert.equal(citation.excerpt, corpusPassage(citation.id).text)

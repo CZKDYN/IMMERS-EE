@@ -32,12 +32,13 @@ const headings: Record<TutorAnswer['kind'], string> = {
 }
 const reasons: Partial<Record<NonNullable<TutorAnswer['reason']>, string>> = {
   'reference-only': 'AI generation is off in this configuration, so this answer is quoted and summarised from the module’s reviewed text.',
+  consent: 'You can use reference answers without opting in to AI assistance.',
   unavailable: 'AI assistance is unavailable right now, so this answer uses the module’s reviewed text.',
   quota: 'The AI-assisted allowance for now has been reached — this can be a short cooldown or the daily limit. Lesson-based answers stay available.',
   beta: 'An authorized beta code is required for AI generation.',
-  evidence: 'The suggested sources did not pass the grounding checks, so this answer uses the module’s reviewed text.',
+  evidence: 'The AI response did not pass the grounding checks, so this answer uses the module’s reviewed text.',
   'weak-match': 'These references are related, but they give limited support for this question.',
-  'insufficient-evidence': 'The selected sources do not provide enough detail for a direct answer.',
+  'insufficient-evidence': 'AI synthesis is unavailable for this question. The answer uses the reference library.',
 }
 
 function sessionId() {
@@ -81,7 +82,8 @@ const Answer = memo(function Answer({ data, copy, closeOnNavigate, turnId, selec
     {data.answerLabel && <p className="tutor-answer-label"><strong>{data.answerLabel}</strong></p>}
     <CitedExplanation message={data.message} citations={data.citations} prefix={prefix}
       onCitation={selectSources && (index => selectSources(turnId, index))} />
-    {data.kind === 'generated' && <p className="tutor-note">AI-assisted source selection. The explanation uses reviewed module text.</p>}
+    {data.kind === 'generated' && <p className="tutor-note">{data.synthesis ? 'AI-assisted explanation checked against the cited lesson statements.' :
+      'AI-assisted source selection. The explanation uses reviewed module text.'}</p>}
     {reason && (!selectSources || data.reason !== 'reference-only') && <p className="tutor-note">{reason}</p>}
     {data.translationCoverage !== undefined && data.translationCoverage < data.citations.length &&
       <p className="tutor-note">Some passages are shown in the source language because a translation is unavailable.</p>}
@@ -89,12 +91,14 @@ const Answer = memo(function Answer({ data, copy, closeOnNavigate, turnId, selec
     {math && <section className="tutor-math" aria-label={math.title}>
       <h4>{math.title}</h4>
       {math.relationship && <p>{math.relationship}</p>}
-      <p className="tutor-equation">{math.equation}</p>
+      <p className="tutor-equation" role="math" aria-label={math.equation}>{math.equation}</p>
       <dl>{math.variables.map(variable => <div key={variable.symbol}>
         <dt>{variable.symbol} · {variable.label}</dt><dd>{formatValue.format(variable.value)} {variable.unit}</dd>
       </div>)}</dl>
-      {math.previousStep && <p>{math.previousStep}</p>}
-      <p><output>{math.substitution} = <strong>{formatValue.format(math.result)} {math.unit}</strong></output></p>
+      <ol className="tutor-solution" aria-label="Calculation steps">
+        {math.previousStep && <li>{math.previousStep}</li>}
+        <li><output>{math.substitution} = <strong>{formatValue.format(math.result)} {math.unit}</strong></output></li>
+      </ol>
       <p className="tutor-note">{math.assumptions}</p>
     </section>}
     {selectSources && data.citations.length > 0 && <button type="button" className="tutor-quiet workspace-source-link"
@@ -182,6 +186,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     else { selectSpecialStyle(undefined); rememberStyle(value) }
   }
   const [consent, giveConsent] = useState(false)
+  const synthesis = settings?.mode === 'experimental' || settings?.mode === 'generative'
   const [beta, setBeta] = useState('')
   const [historyContext, sendHistory] = useState(false)
   const [formulaId, setFormula] = useState<FormulaId>(() => lesson && Object.hasOwn(formulaForLesson, lesson)
@@ -392,7 +397,8 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
             Include up to two recent questions as context</label>
           {settings?.generation && <>
             <label className="tutor-check"><input type="checkbox" checked={consent} onChange={event => giveConsent(event.target.checked)} />
-              Allow Cloudflare Workers AI to process my question and included context</label>
+              {synthesis ? 'Allow Workers AI to compose an explanation using the topic, style, language and lesson evidence' :
+                'Allow Cloudflare Workers AI to process my question and included context'}</label>
             {inviteMode(settings.mode) && <label>Restricted beta code<input type="password" autoComplete="off" maxLength={256}
               value={beta} onChange={event => setBeta(event.target.value)} /></label>}
           </>}
@@ -478,7 +484,8 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
         </div><Link to={'/learn/' + context.lesson}>Back to lesson</Link></div>}
         {!embedded && <details className="tutor-disclosure"><summary>About Tutor answers and privacy</summary>
           <p>For learning and virtual practice. {settings?.generation
-            ? 'AI can help select reviewed module passages. ImmersEE displays the approved wording.'
+            ? synthesis ? 'AI can compose cited explanations within the supported lesson material. If a check fails, the Tutor returns to reference answers.' :
+              'AI can help select reviewed module passages. ImmersEE displays the approved wording.'
             : 'Answers are composed from the module’s reviewed lesson text.'}
             {' '}Check the cited passages and ask an instructor when you need to verify a claim. Keep names, contact information and private documents out of questions.</p>
         </details>}
@@ -512,7 +519,8 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
         </li>)}</ol>}
         {followUp && !pending && <button type="button" className="tutor-quiet workspace-follow-up"
           onClick={() => { setQuestion(followUp); input.current?.focus() }}>{followUp}<ChevronRight size={14} aria-hidden="true" /></button>}
-        {pending && <div className="tutor-request" role="status"><span>Preparing your answer…</span>
+        {pending && <div className="tutor-request" role="status"><span>{synthesis && consent && settings?.generation && !last?.calculation
+          ? 'Checking references and preparing your explanation…' : 'Preparing your answer…'}</span>
           <button type="button" className="tutor-quiet" onClick={() => { request.current?.abort(); announce('Request canceled.') }}>Cancel</button></div>}
         {problem && <div className="tutor-request" role="alert"><p>{problem}</p>
           {last && <button type="button" className="button secondary" onClick={() => void submit(last)}>Retry question</button>}</div>}

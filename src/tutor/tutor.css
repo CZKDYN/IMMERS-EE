@@ -94,3 +94,11 @@
 .tutor-disclosure summary { padding-block: 3px; color: var(--accent); cursor: pointer; }
 .tutor-disclosure p { margin-block: .35rem 0; }
 .tutor-source-card summary { overflow-wrap: anywhere; cursor: pointer; }
+
+.tutor-comparison { width: 100%; table-layout: fixed; border-collapse: collapse; overflow-wrap: anywhere; }
+.tutor-comparison caption { text-align: left; font-weight: 650; padding-bottom: .35rem; }
+.tutor-comparison th, .tutor-comparison td { padding: .4rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.tutor-comparison th:first-child { width: 34%; }
+.tutor-solution { padding-inline-start: 1.25rem; line-height: 1.55; overflow-wrap: anywhere; }
+.tutor-solution li + li { margin-block-start: .35rem; }
+.tutor-response code, .tutor-equation { white-space: pre-wrap; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
