@@ -9,6 +9,19 @@ const page = await browser.newPage({
 const modelRequests = []
 page.on('request', request => { if (request.url().endsWith('.glb')) modelRequests.push(request.url()) })
 await page.addInitScript(() => {
+  // Reproduce a fast exit and re-entry delivered together, without relying on scroll timing.
+  const NativeObserver = window.IntersectionObserver
+  window.IntersectionObserver = class extends NativeObserver {
+    constructor(callback, options) {
+      super((entries, observer) => {
+        const current = entries.at(-1)
+        if (current.isIntersecting && current.target.matches('.transformer-canvas, .bench-view')) {
+          const exit = { target: current.target, time: current.time - 1, isIntersecting: false }
+          callback([exit, current], observer)
+        } else callback(entries, observer)
+      }, options)
+    }
+  }
   const bus = new EventTarget()
   window.__THREE_DEVTOOLS__ = bus
   bus.addEventListener('observe', event => {
@@ -58,10 +71,19 @@ try {
   await model.getByRole('button', { name: 'Zoom in', exact: true }).click()
   await canvas.evaluate(el => el.scrollIntoView({ block: 'center' }))
   await page.waitForFunction(() => Number(document.querySelector('.transformer-inspector canvas')?.dataset.testZoom) > 1)
-  const view = await canvas.boundingBox()
+  const point = await canvas.evaluate(element => {
+    const view = element.getBoundingClientRect()
+    for (const vertical of [.08, .92, .25, .65]) {
+      for (const horizontal of [.08, .92, .25, .65]) {
+        const x = view.left + horizontal * view.width
+        const y = view.top + vertical * view.height
+        if (document.elementFromPoint(x, y) === element) return { x, y }
+      }
+    }
+    throw new Error('No exposed canvas point for a touch gesture')
+  })
   const cdp = await page.context().newCDPSession(page)
   const start = Date.now() / 1000
-  const point = { x: view.x + 10, y: view.y + 10 }
   for (const offset of [0, .14]) {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point], timestamp: start + offset })
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [], timestamp: start + offset + .04 })
@@ -86,7 +108,9 @@ try {
   await bench.getByLabel('Graphics quality').selectOption('medium')
   await bench.getByText('Camera controls', { exact: true }).click()
   await bench.getByRole('button', { name: 'Zoom in', exact: true }).press('Enter')
+  await page.waitForFunction(() => Number(document.querySelector('.bench-view canvas')?.dataset.testZoom) > 1)
   await bench.locator('canvas').press('Home')
+  await page.waitForFunction(() => Number(document.querySelector('.bench-view canvas')?.dataset.testZoom) === 1)
   await bench.getByRole('combobox', { name: 'Inspect station' }).selectOption('0')
   await bench.locator('.bench-callout:visible').waitFor()
   await page.locator('.bench-numeric input').fill('2')

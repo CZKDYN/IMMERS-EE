@@ -116,7 +116,10 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
     draw()
   })
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;draw()})
+  const observer = new IntersectionObserver(entries => {
+    visible = entries[entries.length - 1].isIntersecting
+    draw()
+  })
   observer.observe(host)
   let planView=false
   function size() {
@@ -363,7 +366,7 @@ export function createBench(host: HTMLDivElement, layout: Layout, labels: HTMLEl
   canvas.addEventListener('keydown',keyboard)
   canvas.addEventListener('webglcontextlost',contextLost);document.addEventListener('visibilitychange',draw)
   return {load,update,preset,moveCamera,
-    setQuality(value: ViewerQuality) { quality.set(value); size() },
+    setQuality(value: ViewerQuality) { if (!disposed && quality.set(value)) size() },
     setPageScroll(scroll: boolean) { setViewerPageScroll(canvas, controls, scroll) },
     dispose(){
     disposed=true;cancelAnimationFrame(frame);cancelAnimationFrame(resizeFrame);observer.disconnect();resize.disconnect();controls.dispose()

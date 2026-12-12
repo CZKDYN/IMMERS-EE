@@ -19,7 +19,10 @@ export function createViewerQuality(canvasSize: number) {
 
   return {
     set(value: ViewerQuality) {
-      requested = Object.hasOwn(profiles, value) ? value : 'auto'
+      const next = Object.hasOwn(profiles, value) ? value : 'auto'
+      if (next === requested) return false
+      requested = next
+      return true
     },
     profile() { return profiles[requested === 'auto' ? automatic : requested] },
     record(milliseconds: number) {

@@ -492,8 +492,9 @@ export async function createTransformerScene(options: Options) {
   }
   const resize = new ResizeObserver(invalidate)
   resize.observe(host)
-  const intersection = new IntersectionObserver(([entry]) => {
-    onscreen = entry.isIntersecting
+  const intersection = new IntersectionObserver(entries => {
+    // Rapid scrolling can queue both exit and re-entry for this single host.
+    onscreen = entries[entries.length - 1].isIntersecting
     previousFrame = 0
     if (!onscreen) { cancelAnimationFrame(frame); frame = 0 }
     else invalidate()
@@ -545,7 +546,11 @@ export async function createTransformerScene(options: Options) {
 
   return {
     dispose, moveCamera, setPose, setSelected, setInspection, setOperating, sampleOperation,
-    setQuality(value: ViewerQuality) { quality.set(value); invalidate() },
+    setQuality(value: ViewerQuality) {
+      if (disposed || !quality.set(value)) return
+      sizeRenderer()
+      invalidate()
+    },
     setPageScroll(scroll: boolean) { setViewerPageScroll(canvas, controls, scroll) },
     setScreen(reading: InstrumentScreenReading) {
       if (selector && reading.selectorAngle !== undefined && selector.rotation.z !== reading.selectorAngle) {
