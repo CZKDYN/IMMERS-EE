@@ -84,6 +84,15 @@ export default function SimulationBench({spec,values,time,metrics,revision: rese
   const tutor=useMemo(()=>station ? {kind:'equipment' as const,asset:'bench-'+spec.id,id:station.id,
     label:station.title,description:station.description,pose:'assembled' as const,reading}:undefined,[spec.id,station,reading])
   useTutorContext(tutor)
+  useTutorContext({kind:'viewer',port:{
+    asset:'bench-'+spec.id,parts:spec.slots.map(slot=>({id:slot.id,label:slot.title})),
+    camera:status==='ready',views:[],isolate:false,
+    run(action){
+      if(action.action==='reset') engine.current?.preset(false)
+      else if(action.action==='highlight') select(spec.slots.findIndex(slot=>slot.id===action.target))
+      view.current?.scrollIntoView({block:'nearest'})
+    },
+  }})
   function toggleExpanded(){
     if(expanded && document.fullscreenElement) void document.exitFullscreen().catch(()=>{})
     else if(!expanded && document.fullscreenEnabled) {

@@ -1,0 +1,18 @@
+.study-tools { display:grid; gap:6px; margin:0 0 12px; font-size:.86rem; line-height:1.45; }
+.study-tools details { min-width:0; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+.study-tools summary,.ee-calc-output .study-help summary { padding:10px; color:var(--accent); cursor:pointer; font-weight:650; }
+.study-tools summary svg { vertical-align:middle; }
+.study-tools details[open] { padding-bottom:10px; }
+.study-tools :is(label,p,.study-actions) { display:block; margin:5px 10px 9px; overflow-wrap:anywhere; }
+.study-tools select { width:100%; min-width:0; margin-top:4px; border:1px solid var(--line); border-radius:7px; background:var(--bg); color:inherit; font-size:1rem; padding:8px; }
+.study-tools .study-actions,.study-actions { display:flex; flex-wrap:wrap; gap:6px; margin-block:8px; }
+.study-actions button { min-height:42px; padding:6px 10px; font:inherit; color:var(--accent); background:var(--bg); border:1px solid var(--line); border-radius:8px; cursor:pointer; overflow-wrap:anywhere; }
+.study-actions .study-request,.study-actions button:hover { border-color:var(--accent); font-weight:650; }
+.study-actions button:disabled { opacity:.55; cursor:default; }
+.study-results { min-width:0; color:inherit; font-size:.85rem; }
+.study-results table { width:100%; border-collapse:collapse; table-layout:fixed; font-variant-numeric:tabular-nums; }
+.study-results caption { text-align:left; color:var(--teal); font-weight:650; padding-block:6px; }
+.study-results :is(th,td) { text-align:left; overflow-wrap:anywhere; padding:7px 5px; border-bottom:1px solid var(--line); }
+.study-results figure { margin:12px 0; }
+.study-results svg { width:100%; display:block; color:var(--teal); background:var(--bg); border:1px solid var(--line); border-radius:8px; }
+.study-results figcaption { color:var(--muted); margin-top:4px; }

@@ -281,6 +281,34 @@ export default function BlenderTransformerViewer({ diagram, asset, initialPart, 
     group.push(component)
     groups.set(component.groupLabel, group)
   }
+  const [focus, requestFocus] = useState<{ id: string }>()
+  useEffect(() => {
+    if (focus && ready && focus.id === shownSelection) renderer.current?.focusPart(focus.id)
+  }, [focus, ready, shownSelection])
+  useTutorContext(!assessment && manifest && part ? { kind: 'viewer', port: {
+    asset: assetId,
+    parts: [...groups.values()].flat().filter(p => !p.visibleWhenOperating).map(p => ({ id: p.componentId, label: p.educationalLabel })),
+    views: poses.map(p => p.id),
+    camera: ready, isolate: ready,
+    operation: ready && !operationSample ? operation?.description : undefined,
+    playback: operating === 'off' ? playback : operating,
+    run(command) {
+      if (command.action === 'reset') renderer.current?.moveCamera('Reset camera')
+      else if (command.action === 'operation') toggleOperation()
+      else if (command.action === 'view') choosePose(command.target as TransformerPose)
+      else {
+        const next = resolveTransformerSelection(manifest, command.target, pose)
+        animatePose.current = false
+        if (next.pose !== pose) { setOperating('off'); onPoseChange?.(next.pose) }
+        setPose(next.pose)
+        select(next.component)
+        setInspection(command.action === 'isolate' ? 'isolated' : 'normal')
+        setLabelsShown(true)
+        requestFocus(command.action === 'focus' ? { id: next.component } : undefined)
+      }
+      inspector.current?.scrollIntoView({ block: 'nearest' })
+    },
+  }} : undefined)
   const showPreview = previewOnly || loadState === 'fallback' || loadState === 'error'
   function changeRenderMode() {
     if (showPreview) {

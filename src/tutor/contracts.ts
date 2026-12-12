@@ -18,7 +18,7 @@ export type TutorPose = 'assembled' | 'cutaway' | 'exploded'
 export type TutorInspection = 'isolated' | 'xray'
 export const studyModes = ['Explain', 'Guide Me', 'Experiment', 'Solve', 'Quiz Me', 'Compare'] as const
 export type StudyMode = typeof studyModes[number]
-export type Sample = { state: number[]; cursorTime?: number }
+export type Sample = { state: number[]; probe?: number; cursorTime?: number }
 export type StudyResult = {
   rows: { label: string; value: string; before?: string }[]
   trace?: number[]
@@ -26,6 +26,7 @@ export type StudyResult = {
   change?: string
 }
 export type TutorContext = {
+  probe?: number
   playback?: 'playing' | 'paused' | 'idle'
   explorer?: { id: string; values: number[] }
   lesson: string; asset?: string; component?: string; state?: number[]; cursorTime?: number; pose?: TutorPose; inspection?: TutorInspection; laboratory?: { id: string; step: number } }

@@ -11,12 +11,14 @@ import { useStoredState } from '../storage'
 import { formulaCatalog, formatValue, type FormulaId } from '../education/formulaCatalog'
 import { formulaForLesson } from '../education/formulaLinks'
 import { questionLimit, tutorStyles, type TutorAnswer, type TutorContext, type TutorLanguage, type TutorRequest, type TutorSettings, type TutorStyle } from './contracts'
+import type { StudyMode } from './contracts'
+import { ResultVisual, StudyTools, SuggestedAction } from './StudyTools'
 import './tutor.css'
 
 type HistoryItem = { id: string; question: string; answer: TutorAnswer; snapshot?: TutorContext }
 type Conversation = { id: string; items: HistoryItem[] }
 type RequestDetails = Pick<TutorRequest, 'question' | 'calculation'>
-type SubmittedQuestion = RequestDetails & Pick<TutorRequest, 'context' | 'history' | 'style' | 'language'>
+type SubmittedQuestion = RequestDetails & Pick<TutorRequest, 'context' | 'history' | 'style' | 'language' | 'study' | 'before'>
 const sameContext = (first?: TutorContext, second?: TutorContext) => JSON.stringify(first) === JSON.stringify(second)
 const storageKey = 'immersee.tutor.history.v1'
 // The Worker stops inference at 12 seconds; this only catches a stalled connection.
@@ -87,6 +89,7 @@ const Answer = memo(function Answer({ data, copy, closeOnNavigate, turnId, selec
     {reason && (!selectSources || data.reason !== 'reference-only') && <p className="tutor-note">{reason}</p>}
     {data.translationCoverage !== undefined && data.translationCoverage < data.citations.length &&
       <p className="tutor-note">Some passages are shown in the source language because a translation is unavailable.</p>}
+    {data.study && <ResultVisual data={data.study} />}
     {data.practice && <Practice data={data.practice} />}
     {math && <section className="tutor-math" aria-label={math.title}>
       <h4>{math.title}</h4>
@@ -188,6 +191,8 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
   const [consent, giveConsent] = useState(false)
   const synthesis = settings?.mode === 'experimental' || settings?.mode === 'generative'
   const [beta, setBeta] = useState('')
+  const [mode, chooseMode] = useState<StudyMode>('Explain')
+  const [baseline, pin] = useState<TutorContext>()
   const [historyContext, sendHistory] = useState(false)
   const [formulaId, setFormula] = useState<FormulaId>(() => lesson && Object.hasOwn(formulaForLesson, lesson)
     ? formulaForLesson[lesson] : 'transformer-ratio')
@@ -296,6 +301,8 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
   }, [question])
 
   function newThread() {
+    pin(undefined)
+    chooseMode('Explain')
     request.current?.abort()
     request.current = null
     setPending(false)
@@ -309,14 +316,26 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     input.current?.focus()
   }
 
-  function prepare(details: RequestDetails, captureFormula = false): SubmittedQuestion {
+  function prepare(details: RequestDetails, captureFormula = false, study: StudyMode = mode): SubmittedQuestion {
     const snapshot = embedded?.readContext()
     const payloadContext = captureContext(lesson, embedded?.module.lab, snapshot, linked)
     const currentCalculation = snapshot?.formula?.calculation
     const selectedCalculation = captureFormula && details.calculation && currentCalculation?.id === details.calculation.id
       ? currentCalculation : details.calculation
     const calculation = selectedCalculation && { ...selectedCalculation, values: selectedCalculation.values.slice() }
+    const prior = baseline ?? threads.at(-1)?.snapshot
+    const comparable = prior && prior.lesson === payloadContext?.lesson && prior.laboratory?.id === payloadContext?.laboratory?.id
+    const explorer = payloadContext?.explorer && (study === 'Solve' || !payloadContext.state?.length || /explorer/i.test(details.question))
+    const samples = snapshot?.lab?.samples
+    const recorded = !baseline && samples && samples.length>=2 && snapshot?.lab?.step===4
+    if (recorded && payloadContext && study==='Compare') payloadContext.state = samples.at(-1)?.slice()
+    const priorValues = recorded && study==='Compare' ? samples.at(-2) : comparable ?
+      explorer ? prior.explorer?.id === payloadContext?.explorer?.id ? prior.explorer?.values : undefined : prior.state : undefined
+    const before = priorValues?.length ? { state: priorValues.slice(), cursorTime: explorer || recorded ? undefined : prior?.cursorTime,
+      probe: explorer || recorded ? undefined : prior?.probe } : undefined
     return { ...details, calculation, context: payloadContext, style, language,
+      ...(embedded && study !== 'Explain' && { study }),
+      ...(embedded && before && { before }),
       history: historyContext ? threads.filter(item => sameContext(item.snapshot, payloadContext))
         .slice(-2).map(item => item.question.slice(0, 300)) : undefined }
   }
@@ -478,6 +497,11 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
         <div ref={scrollArea} className={embedded ? 'embedded-scroll' : 'tutor-messages'}
           id={embedded ? navigationId + 'chat-panel' : undefined} role={embedded ? 'tabpanel' : undefined}
           aria-labelledby={embedded ? navigationId + 'chat' : undefined} hidden={!!embedded && tab !== 'chat'}>
+        {embedded && available && current && <StudyTools lesson={embedded.module.lesson} current={current}
+          read={embedded.readContext} close={embedded.closeOnNavigate} pending={pending} mode={mode} setMode={chooseMode}
+          hasExplorer={!!lesson && Object.hasOwn(formulaForLesson,lesson)} saved={baseline}
+          save={()=>pin(captureContext(lesson,embedded.module.lab,embedded.readContext()))}
+          ask={text=>void submit(prepare({question:text},false,mode))} />}
         {available && embedded && style === 'formula' && formulaTools}
         {context && !embedded && <div className="tutor-context"><BookOpen size={18} aria-hidden="true" /><div>
           <strong>Lesson context</strong><p>{linked?.title ?? context.lesson}{context.component && ' · Selected equipment component'}</p>
@@ -512,10 +536,14 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
             <summary>{[item.answer.context.component ?? item.answer.context.title, item.answer.context.visualization,
               item.answer.context.laboratory].filter(Boolean).join(' · ')}</summary>
             <p>{[item.answer.context.title, ...(item.answer.context.controls ?? []), item.answer.context.reading].filter(Boolean).join(' · ')}</p>
+            {item.snapshot?.playback && <p>Playback · {item.snapshot.playback}</p>}
             {item.answer.context.description && <p>{item.answer.context.description}</p>}
           </details>}
           <Answer closeOnNavigate={embedded?.closeOnNavigate} data={item.answer} copy={copy} turnId={item.id}
             selectSources={embedded ? selectSources : undefined} />
+          {embedded && current && index===threads.length-1 && item.answer.kind==='reference' &&
+            <SuggestedAction lesson={embedded.module.lesson} read={embedded.readContext} current={current}
+              close={embedded.closeOnNavigate} question={item.question} snapshot={item.snapshot}/>}
         </li>)}</ol>}
         {followUp && !pending && <button type="button" className="tutor-quiet workspace-follow-up"
           onClick={() => { setQuestion(followUp); input.current?.focus() }}>{followUp}<ChevronRight size={14} aria-hidden="true" /></button>}

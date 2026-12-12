@@ -1,3 +1,4 @@
+import { singleField, dcTorque } from './operatingPoints'
 import { lazy } from 'react'
 import type { ActivityProps } from './types'
 import { Plot,fmt } from './graphics'
@@ -25,7 +26,7 @@ const fixedField = [{ angle: 0, magnitude: 1, color: mint, label: 'Stationary fi
 
 export function SinglePhase({values:[mode,initial],time}:ActivityProps) {
   const phase=time+initial*Math.PI/180
-  const b=Math.cos(phase)
+  const b=singleField(phase)
   const fields=mode===0?[{angle:b>=0?0:Math.PI,magnitude:Math.abs(b),color:mint,label:'Resultant field'}]
     :[{angle:phase,magnitude:0.5,color:mint,label:'Forward field'},{angle:-phase,magnitude:0.5,color:orange,label:'Reverse field'}]
   const summary='Net horizontal field = '+fmt(b)+' per unit; transverse components cancel. '+(mode===0?'Teal shows the resultant.':'Teal and amber are equal counter-rotating components.')+' The rotor is held at standstill. Playback uses illustrative angular speed.'
@@ -41,7 +42,7 @@ export function SinglePhase({values:[mode,initial],time}:ActivityProps) {
 }
 export function DirectMotor({values:[initial,current],time}:ActivityProps) {
   const angle=initial*Math.PI/180+time
-  const torque=(a:number)=>current*Math.abs(Math.sin(a))
+  const torque=(a:number)=>dcTorque(current,a)
   const signedTorque = torque(angle)
   const visible = Math.abs(signedTorque) < 0.001 ? ['fixed_field'] : ['fixed_field', signedTorque > 0 ? 'torque_positive' : 'torque_negative']
   const summary='Teal shows the stationary field. With NB·area = 1 N·m/A, instantaneous ideal torque is '+fmt(signedTorque)+' N·m. Angle is swept at an imposed illustrative rate; the torque calculation does not determine the speed.'

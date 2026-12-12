@@ -15,6 +15,7 @@ import {
   Zap,
   type LucideIcon,
 } from 'lucide-react'
+import { ResultVisual } from './tutor/StudyTools'
 import { academicCalculators } from './academicCalculators'
 import { idealSecondaryVoltage } from './courses/learningMath'
 import './calculators.css'
@@ -407,7 +408,9 @@ function example(method: Method) {
   return method.fields.map((field) => field.example)
 }
 
-function ResultPanel({ result, formula }: { result: Calculation | null; formula: string }) {
+function ResultPanel({ result, formula, inputs }: { result: Calculation | null; formula: string; inputs: {label:string; value:string}[] }) {
+  const [before, save] = useState<{formula:string; result:Calculation; inputs: typeof inputs}>()
+  const prior = before?.formula===formula && before.result.label===result?.label && before.result.unit===result?.unit ? before : undefined
   return (
     <div className="ee-calc-output">
       <div className="ee-calc-result" aria-live="polite" aria-atomic="true">
@@ -428,6 +431,15 @@ function ResultPanel({ result, formula }: { result: Calculation | null; formula:
         ) : (
           <p>Each step will appear here after you calculate.</p>
         )}
+        {result && <details className="study-help"><summary>Ask ImmersEE · Check and compare</summary>
+          <p>Use {formula}. {result.steps[0]}</p>
+          <ResultVisual data={{ rows: [...inputs.map((v,i)=>({...v,before:prior?.inputs[i]?.value})), {
+            label:result.label, value:format(result.value)+' '+result.unit,
+            before:prior && format(prior.result.value)+' '+result.unit,
+          }] }}/>
+          <p>Keep the same method, change one input and calculate again. Does the result follow your prediction?</p>
+          <button className="button secondary" type="button" onClick={()=>save({result,formula,inputs})}>Save calculator baseline</button>
+        </details>}
       </div>
     </div>
   )
@@ -530,7 +542,8 @@ function CalculatorForm({ tool }: { tool: CalculatorTool }) {
         </div>
         {error && <p className="ee-calc-error" role="alert">{error}</p>}
       </form>
-      <ResultPanel result={result} formula={method.formula} />
+      <ResultPanel key={methodIndex} result={result} formula={method.formula}
+        inputs={method.fields.map((field,i)=>({label:field.label,value:inputs[i]+' '+field.unit}))} />
     </div>
   )
 }
@@ -644,7 +657,7 @@ function UnitConverter() {
         </div>
         {error && <p className="ee-calc-error" role="alert">{error}</p>}
       </form>
-      <ResultPanel result={result} formula={`1 ${units[from][0]} = ${format(units[from][1] / units[to][1])} ${units[to][0]}`} />
+      <ResultPanel result={result} inputs={[{label:'Original quantity',value:value+' '+units[from][0]}]} formula={`1 ${units[from][0]} = ${format(units[from][1] / units[to][1])} ${units[to][0]}`} />
     </div>
   )
 }

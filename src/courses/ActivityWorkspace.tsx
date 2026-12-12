@@ -21,7 +21,7 @@ export function ActivityWorkspace({ activity, values, onValues, sampling }: Work
   const spec = benches.get(activity.id)
   const surface = useRef<HTMLElement>(null)
   const [time, setTime] = useState(0)
-  const cursorTime = spec?.id === 'introduction-to-power-quality' || spec?.id === 'introduction-to-inverters' ? time : undefined
+  const cursorTime = activity.timed ? time : undefined
   const [playing, play] = useState(false)
   const canAnimate = activity.timed && (activity.animateWhen?.(values) ?? true)
   const tutorActivity = useMemo(() => ({

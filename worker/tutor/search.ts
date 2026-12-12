@@ -10,7 +10,7 @@ export type Passage = {
 }
 type Context = {
   id: string; title: string; category: string; path: string; level: string; componentIds: string[]
-  controls: { index: number; label: string; unit: string; min: number; max: number; choices?: string[] }[]
+  controls: { index: number; label: string; unit: string; min: number; max: number; step: number; choices?: string[] }[]
   labs: Resource[]; calculator: boolean; formula?: string; reading?: string; references?: string[]
 }
 const { documents, contexts, labControls, passages } = indexedCorpus as {
@@ -104,7 +104,7 @@ export function normalizeContext(context?: TutorContext) {
   const calculate = Object.hasOwn(benchReadings, lesson.id) ? benchReadings[lesson.id] : undefined
   const metrics = calculate && values && values.length === schema.length && !schema.some(c => c.label === 'Sample count' && !Number.isInteger(values[c.index]))
     ? calculate(values, context?.cursorTime ?? 0) : []
-  return { lesson, metrics, component: componentPassage?.component, componentPassage, controls, reading, readingKey, values, labId: lab ? labId : undefined,
+  return { lesson, schema, metrics, component: componentPassage?.component, componentPassage, controls, reading, readingKey, values, labId: lab ? labId : undefined,
     laboratory: lab && step !== undefined ? lab.title + ' · ' + labSteps[step] : undefined }
 
 }

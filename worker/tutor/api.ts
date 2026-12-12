@@ -1,5 +1,7 @@
 import { labSteps } from '../../src/labs/labSteps.ts'
-import { questionLimit, tutorStyles, type TutorAnswer, type TutorMode, type TutorRequest } from '../../src/tutor/contracts.ts'
+import { studyAnswer } from './study.ts'
+import { validSample } from '../../src/tutor/studySchema.ts'
+import { studyModes, questionLimit, tutorStyles, type TutorAnswer, type TutorMode, type TutorRequest } from '../../src/tutor/contracts.ts'
 import { calculationFromText, evaluateFormula, exampleInputs } from './formulas.ts'
 import { planReferenceAnswer, presentReferenceAnswer } from './directAnswer.ts'
 import { hybridSearch, interpret } from './intent.ts'
@@ -99,6 +101,15 @@ function parse(body: unknown): TutorRequest | undefined {
       !uuid.test(body.session) || typeof body.consent !== 'boolean') return undefined
   const input: TutorRequest = { question, style: body.style as TutorRequest['style'], language: body.language as TutorRequest['language'],
     session: body.session, consent: body.consent }
+  if (body.study !== undefined) {
+    const mode = studyModes.find(mode => mode === body.study)
+    if (!mode || !body.context) return undefined
+    input.study = mode
+  }
+  if (body.before !== undefined) {
+    if (!validSample(body.before) || !body.context) return undefined
+    input.before = body.before
+  }
   if (body.history !== undefined) {
     if (!Array.isArray(body.history) || body.history.length > 2) return undefined
     const history = body.history.map(value => plain(value, 300))
@@ -109,6 +120,20 @@ function parse(body: unknown): TutorRequest | undefined {
     const context = body.context
     if (!record(context) || typeof context.lesson !== 'string' || !idPattern.test(context.lesson)) return undefined
     input.context = { lesson: context.lesson }
+    if (context.playback !== undefined) {
+      if (context.playback !== 'idle' && context.playback !== 'playing' && context.playback !== 'paused') return undefined
+      input.context.playback = context.playback
+    }
+    if (context.probe !== undefined) {
+      if (context.lesson !== 'oscilloscope' || typeof context.probe !== 'number' || !validSample({state:[],probe:context.probe})) return undefined
+      input.context.probe = context.probe
+    }
+    if (context.explorer !== undefined) {
+      const x = context.explorer
+      if (!record(x) || typeof x.id !== 'string' || !Array.isArray(x.values) || x.values.length>8 ||
+        !evaluateFormula(x.id,x.values) || normalizeContext(input.context)?.lesson.formula !== x.id) return undefined
+      input.context.explorer = {id:x.id,values:x.values}
+    }
     if (context.asset !== undefined) {
       if (typeof context.asset !== 'string' || !idPattern.test(context.asset)) return undefined
       input.context.asset = context.asset
@@ -240,6 +265,9 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   if (!input) return failure('Enter a valid question and options.', 400)
   if (restricted([...(input.history ?? []), input.question].join(' ')) ||
       (input.context?.laboratory?.step === 6 && /\b(answer|pick|choose|option|correct|solve)\b/iu.test(input.question))) return json({ ...empty, kind: 'safety', message: guidance } satisfies TutorAnswer)
+  if (input.context?.laboratory?.step === 6) return json({ ...empty, kind:'safety',
+    message:'Use your own observations for this assessment. Feedback is released by the laboratory after submission.' } satisfies TutorAnswer)
+  if (input.study === 'Quiz Me') input.style = 'practice'
   const previous = input.history?.slice().reverse().map(calculationFromText).find(item => item)
   const formulaFollowUp = /^(?:explain (?:the |that )?previous formula|explain that formula|paliwanag ng nakaraang formula)[?.!]*$/iu.test(input.question)
   const example = !input.calculation && asksForExample(input.question)
@@ -263,6 +291,8 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
         input.language === 'taglish' ? 'Ang result sa model na ito ay ' : 'With these inputs, the model gives ') + printed + ' ' + calculation.unit + '. [1]',
       calculation, citations: citations(formulaEvidence) } satisfies TutorAnswer)
   }
+  const study = studyAnswer(input)
+  if (study) return json(study)
   const query = interpret(input)
   const interpreted = query.input
   const limit = bound(env.AI_TUTOR_MAX_PASSAGES, 4, 5)
