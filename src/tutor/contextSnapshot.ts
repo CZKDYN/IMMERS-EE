@@ -9,6 +9,8 @@ export function captureContext(lesson: string | undefined, lab: string | undefin
   const state = activity?.values ?? step?.values ?? linked?.state
   return {
     lesson,
+    playback: activity?.playback ?? current?.viewer?.port.playback,
+    explorer: current?.formula && { id: current.formula.calculation.id, values: current.formula.calculation.values.slice() },
     asset: equipment?.asset ?? linked?.asset,
     component: equipment?.id ?? linked?.component,
     pose: equipment?.pose ?? linked?.pose,

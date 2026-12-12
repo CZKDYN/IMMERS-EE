@@ -67,9 +67,10 @@ function GuidedLabBody({ lab, activity, saved, saveLab }: GuidedProps) {
   const parameter = activity.controls[lab.parameter]
   const practiceStep = draft.step < summaryStep - 1
   const tutorLab = useMemo(() => ({
-    kind: 'lab' as const, step: draft.step, label: labSteps[draft.step], values: practiceStep ? draft.values : [],
+    kind: 'lab' as const, parameter: lab.parameter, compare: lab.compare, samples: draft.samples,
+    task: lab.task, hint: lab.hint, objective: lab.objective, step: draft.step, label: labSteps[draft.step], values: practiceStep ? draft.values : [],
     reading: practiceStep ? lab.metric + ' · ' + labReading(lab, draft.values) : 'Conceptual guidance is available.',
-  }), [draft.step, draft.values, lab, practiceStep])
+  }), [draft.step, draft.values, draft.samples, lab, practiceStep])
   useTutorContext(tutorLab)
   const distinct = new Set(draft.samples.map(row => row[lab.parameter])).size
   const mayAdvance = [true, Boolean(draft.prediction.trim()), true, distinct >= 2,
