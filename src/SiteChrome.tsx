@@ -14,6 +14,7 @@ export function SiteFooter() {
       <div><Logo /><p>Experience Electrical Engineering.</p></div>
       <nav aria-label="Footer">
         <Link to="/about">About</Link>
+        <Link to="/about#educational-scope">Educational scope</Link>
         <Link to="/glossary">Glossary</Link>
         <Link to="/support">Support ImmersEE</Link>
         <Link to="/feedback">Feedback</Link>

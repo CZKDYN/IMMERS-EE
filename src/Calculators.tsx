@@ -420,7 +420,7 @@ function ResultPanel({ result, formula, inputs }: { result: Calculation | null; 
         ) : (
           <p className="ee-calc-placeholder">Enter values and select Calculate to see your result.</p>
         )}
-        <span className="ee-calc-result-formula">{formula}</span>
+        <span className="ee-calc-result-formula" role="math">{formula}</span>
       </div>
       <div className="ee-calc-steps">
         <h3><BookOpen size={18} /> Step-by-step solution</h3>
@@ -518,7 +518,7 @@ function CalculatorForm({ tool }: { tool: CalculatorTool }) {
             <span>{field.label}</span>
             <span className="ee-calc-number">
               <input
-                type="number"
+                type="number" inputMode="decimal"
                 step="any"
                 min={0}
                 max={field.max}
@@ -620,7 +620,7 @@ function UnitConverter() {
           <span>Value</span>
           <span className="ee-calc-number">
             <input
-              type="number"
+              type="number" inputMode="decimal"
               step="any"
               value={value}
               onChange={(event) => {
@@ -663,14 +663,24 @@ function UnitConverter() {
 }
 
 const calculators: (CalculatorTool | null)[] = [...tools, null, ...academicCalculators(format)]
+const subjects = [
+  { title: 'Circuit basics', tools: ['Ohm’s Law', 'Series Resistance', 'Parallel Resistance', 'Capacitance', 'Inductance'] },
+  { title: 'Power and energy', tools: ['Electrical Power', 'Electrical Energy', 'Three-Phase Power', 'Power Factor', 'Apparent Power', 'Reactive Power', 'Efficiency'] },
+  { title: 'AC and transients', tools: ['Frequency & Wavelength', 'Capacitive Reactance', 'Inductive Reactance', 'Impedance', 'Resonant Frequency', 'RC Time Constant', 'RL Time Constant'] },
+  { title: 'Machines', tools: ['Transformer Ratio', 'Synchronous Speed', 'Slip'] },
+  { title: 'Conversions', tools: ['Electrical Unit Conversion', 'RMS and Peak Conversion'] },
+]
+const searchName = (name: string) => name.trim().toLowerCase().replace(/[’']/g, '').replace(/-/g, ' ')
 const calculatorMenu = calculators.map((tool) => tool ?? { name: 'Electrical Unit Conversion', icon: ArrowDownUp })
 
 export default function Calculators() {
   const [selected, setSelected] = useState(0)
   const tool = calculators[selected]
   const [query, setQuery] = useState('')
+  const [subject, setSubject] = useState('')
+  const group = subjects.find(item => item.title === subject)
   const matches = calculatorMenu.map((entry, index) => ({ ...entry, index }))
-    .filter(entry => entry.name.toLowerCase().includes(query.trim().toLowerCase()))
+    .filter(entry => (!group || group.tools.includes(entry.name)) && searchName(entry.name).includes(searchName(query)))
 
   return (
     <section className="ee-calculators" aria-labelledby="ee-calculators-title">
@@ -687,6 +697,16 @@ export default function Calculators() {
             <input type="search" placeholder="Find a calculator" aria-label="Find a calculator" value={query}
               onChange={event => setQuery(event.target.value)} />
           </label>
+          <label className="calc-category">Topic
+            <select value={subject} onChange={event => setSubject(event.target.value)}>
+              <option value="">All topics</option>
+              {subjects.map(item => <option key={item.title}>{item.title}</option>)}
+            </select>
+          </label>
+          {!matches.length && <div className="calc-empty">
+            <p>No tools match these filters. Your current inputs are still available.</p>
+            <button type="button" onClick={() => { setSubject(''); setQuery('') }}>Clear filters</button>
+          </div>}
           <div className="calc-options">
           {matches.map(({ name, icon: Icon, index }) => (
             <button

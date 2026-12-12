@@ -1,7 +1,7 @@
 import { downloadJson } from './download'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { ArrowRight, BookOpen, Box, Building2, CircleCheck, ClipboardList, Download, GraduationCap, HandHeart, Handshake, Landmark, MessageSquare, ShieldCheck } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { categories, lessonUrl } from './catalog'
 import './community.css'
 
@@ -15,6 +15,16 @@ const supportOptions = [
 ]
 
 export function About() {
+  const { hash, key } = useLocation()
+  useEffect(() => {
+    if (hash !== '#educational-scope') return
+    const frame = requestAnimationFrame(() => {
+      const section = document.getElementById('educational-scope')
+      section?.focus({ preventScroll: true })
+      section?.scrollIntoView()
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [hash, key])
   return (
     <section className="container content-page">
       <div className="community-intro">
@@ -46,6 +56,11 @@ export function About() {
           <Link className="text-link" to="/my-learning">Go to My Learning <ArrowRight size={15} /></Link>
         </article>
       </div>
+      <section id="educational-scope" tabIndex={-1} className="community-scope">
+        <h2>Educational scope</h2>
+        <p>ImmersEE offers supplementary practice. The models simplify real equipment and the labs use synthetic readings. Use them to explore concepts. Leave real installation, operation and design decisions to qualified professionals.</p>
+        <p>Independent educational review is pending. Check Tutor citations against your course materials and discuss discrepancies with your instructor.</p>
+      </section>
     </section>
   )
 }
@@ -56,7 +71,7 @@ export function Support() {
       <div className="page-heading community-heading">
         <span className="eyebrow"><HandHeart size={16} /> Support ImmersEE</span>
         <h1>Help keep engineering education open.</h1>
-        <p>Free access is central to ImmersEE. These are potential ways to support the project as its learning library grows.</p>
+        <p>Free access is central to ImmersEE. These are proposals for future support. ImmersEE currently accepts feedback and does not collect payments.</p>
       </div>
       <div className="community-grid">
         {supportOptions.map(({ icon: Icon, title, description }) => (
@@ -165,11 +180,11 @@ export function Feedback() {
           <div className="community-form-grid">
             <label className="community-field">
               Did you encounter any technical difficulties?
-              <textarea name="technicalDifficulties" rows={4} maxLength={1000} defaultValue={saved?.technicalDifficulties ?? ''} />
+              <textarea placeholder="Which page or control was difficult to use?" name="technicalDifficulties" rows={4} maxLength={1000} defaultValue={saved?.technicalDifficulties ?? ''} />
             </label>
             <label className="community-field">
               What would you improve?
-              <textarea name="improvements" rows={4} maxLength={1000} defaultValue={saved?.improvements ?? ''} />
+              <textarea placeholder="What would make a concept easier to understand?" name="improvements" rows={4} maxLength={1000} defaultValue={saved?.improvements ?? ''} />
             </label>
             <label className="community-field">
               Which topic would you like to learn next?

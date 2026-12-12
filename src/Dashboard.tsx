@@ -9,7 +9,7 @@ import { downloadFile, downloadJson } from './download'
 import { emptyProgress, parseProgress, type Snapshot } from './progress'
 import { laboratories, laboratoryPath } from './labs/catalog'
 import { additionalAssessments } from './labs/additionalAssessments'
-import { labReportPath, summaryStep } from './labs/labProgress'
+import { labReportPath, labSteps, summaryStep } from './labs/labProgress'
 import './learning.css'
 
 type Props = {
@@ -106,8 +106,16 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
     <header className="learning-heading">
       <p className="learning-eyebrow"><GraduationCap size={17} /> Student dashboard</p>
       <h1>My Learning</h1>
-      <p>Resume a lesson or virtual lab, open a bookmark, and review your results. Progress is stored in this browser.</p>
+      <p>{visited.length || recent.length ? 'Pick up where you left off.' : 'Start with a lesson or follow a pathway.'} Progress is stored in this browser.</p>
     </header>
+    <nav className="study-index" aria-label="My learning sections">
+      <a href="#resume-study">Study plan</a>
+      <a href="#saved-topics">Bookmarks <span>{bookmarks.length}</span></a>
+      <a href="#quiz-history-heading">Quiz attempts <span>{attempts.length}</span></a>
+      <a href="#lab-history">Experiments</a>
+      <a href="#saved-reports">Reports <span>{reports.length}</span></a>
+      <a href="#learning-records">Manage data</a>
+    </nav>
     <div className="learning-stat-grid phase-five-stats">
       <section className="learning-card learning-stat"><span className="learning-icon"><BookOpen size={21} /></span>
         <div><strong>{visited.length}</strong><p>Lessons explored</p><progress aria-label="Lessons explored" value={visited.length} max={curriculum.length} /></div>
@@ -120,20 +128,21 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
       </section>
     </div>
     <div className="learning-dashboard-grid">
-      {next && <section className="learning-card learning-dashboard-main">
+      {next && <section className="learning-card learning-dashboard-main" id="resume-study" tabIndex={-1}>
         <div className="learning-resume">
         <img src={lessonPreview(next.id, next.level)} width="165" height="110" alt="" />
-        <h2>{visited.includes(next) && !progress[next.id]?.result ? 'Continue learning' : 'Explore a lesson'}</h2>
+        <h2>{completed === curriculum.length ? 'Revisit a lesson' : visited.includes(next) && !progress[next.id]?.result ? 'Continue learning' : 'Explore a lesson'}</h2>
         <Link to={next.path} className="learning-inline-link">{next.title} <ArrowRight size={16}/></Link>
         </div>
         {nextLab && <div className="learning-next-lab"><p>{activeLab ? 'Resume experiment' : 'Suggested experiment'}</p>
           <Link to={laboratoryPath(nextLab.id)} className="learning-inline-link">{nextLab.title} <ArrowRight size={16} /></Link>
+          {activeLab && <small>Saved step · {labSteps[labs[activeLab.id].draft?.step ?? 0]}</small>}
         </div>}
         <div className="learning-dashboard-progress">
           <p><strong>Learning progress</strong><span>{completed} of {curriculum.length} completed</span></p>
           <progress aria-label="Lessons completed" max={curriculum.length} value={completed}/>
         </div>
-        <h2>Category progress</h2>
+        <div className="study-heading"><h2>Category progress</h2><Link to="/pathways" className="text-link">All pathways <ArrowRight size={16} /></Link></div>
         {activeCategories.map(category => {
           const lessons = curriculum.filter(item => item.category === category.id)
           const done = lessons.filter(item => progress[item.id]?.result).length
@@ -150,13 +159,13 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
         <Link to="/pathways" className="learning-inline-link">Review learning pathways <ArrowRight size={16} /></Link>
       </section>}
       <section className="learning-card learning-dashboard-side">
-        <section>
+        <section id="saved-topics" tabIndex={-1}>
           <h2><Bookmark size={19}/>Bookmarks</h2>
           {bookmarks.length ? bookmarks.map(item => <div className="learning-dashboard-row" key={item.id}>
             <Link to={item.path}>{item.title}</Link>
             <button type="button" className="button secondary" aria-label={'Remove bookmark for ' + item.title}
               onClick={() => update(item.id, { bookmarked: false })}>Remove</button>
-          </div>) : <p>No bookmarks yet.</p>}
+          </div>) : <p>No bookmarks yet. Select Bookmark in a lesson to save it here.</p>}
         </section>
         <section>
           <h2><History size={19}/>Recent activity</h2>
@@ -166,18 +175,18 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
           </li>)}</ul> : <p>Open a lesson or experiment to begin your activity history.</p>}
         </section>
         <section aria-labelledby="quiz-history-heading">
-          <h2 id="quiz-history-heading"><Check size={19}/>Quiz history</h2>
+          <h2 id="quiz-history-heading" tabIndex={-1}><Check size={19}/>Quiz history</h2>
           {attempts.length ? <ol className="learning-history">{attempts.map(attempt => <li key={attempt.key}>
             <div className="learning-dashboard-row"><Link to={attempt.path}>{attempt.title}</Link>
               <strong>{attempt.score}/{attempt.total}</strong></div>
             <small>{attempt.at === undefined ? 'Earlier result' : dateDisplay.format(attempt.at)}</small>
-          </li>)}</ol> : <p>No quiz attempts yet.</p>}
+          </li>)}</ol> : <p>No quiz attempts yet. Finish a lesson’s knowledge check to see your score here.</p>}
         </section>
       </section>
     </div>
     <div className="learning-dashboard-grid phase-five-dashboard">
       <section className="learning-card learning-dashboard-side">
-        <section><h2><FlaskConical size={19} /> Virtual laboratory progress</h2>
+        <section id="lab-history" tabIndex={-1}><h2><FlaskConical size={19} /> Virtual laboratory progress</h2>
           {activeLab && <Link className="learning-inline-link" to={laboratoryPath(activeLab.id)}>Resume {activeLab.title} <ArrowRight size={16} /></Link>}
           {recentLabs.length ? recentLabs.map(lab => <div className="learning-dashboard-row" key={lab.id}>
             <Link to={laboratoryPath(lab.id)}>{lab.title}</Link><strong>{labs[lab.id].result ? 'Completed' : 'In progress'}</strong>
@@ -189,7 +198,7 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
             <Link to={entry.route}>{entry.title}</Link><strong>{entry.result?.score}/{entry.result?.total}</strong>
           </div>) : <p>No component assessments completed.</p>}
         </section>
-        <section><h2><FileText size={19} aria-hidden="true" /> Laboratory report history</h2>
+        <section id="saved-reports" tabIndex={-1}><h2><FileText size={19} aria-hidden="true" /> Laboratory report history</h2>
           {reports.length ? <ol className="learning-history">{reports.slice(0, 8).map(report => <li key={report.key}>
             <div className="learning-dashboard-row"><Link to={report.route}>{report.title} · Attempt {report.number}</Link></div>
             <small>Completed {dateDisplay.format(report.completed)}{report.exported !== undefined && ' · Export opened ' + dateDisplay.format(report.exported)}</small>
@@ -206,7 +215,7 @@ export default function Dashboard({ snapshot, saveProgress, update }: Props) {
         </section>
       </section>
     </div>
-    <section className="learning-card learning-data">
+    <section className="learning-card learning-data" id="learning-records" tabIndex={-1}>
       <h2>Progress data</h2>
       <p>Your export includes bookmarks, progress, component results, report history and up to 50 attempts per lesson or lab.</p>
       <div className="learning-data-actions">

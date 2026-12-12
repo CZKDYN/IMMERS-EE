@@ -6,7 +6,7 @@ import { chromium } from 'playwright-core'
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:4860'
 const output = process.env.MOBILE_REPORT
 const auditOnly = process.env.MOBILE_AUDIT_ONLY === '1'
-const sizes = [[320, 568], [360, 800], [375, 812], [390, 844], [414, 896], [480, 900],
+const sizes = [[320, 568], [360, 800], [375, 812], [390, 844], [414, 896], [430, 932], [480, 900],
   [768, 1024], [1024, 768], [1280, 800], [1440, 900], [1920, 1080], [844, 390]]
 const captureOnly = process.env.MOBILE_CAPTURE_ONLY === '1'
 const representative = ['/', '/modules', '/learn/dc-motor', '/learn/introduction-to-inverters', '/learn/induction-motor',
@@ -25,6 +25,10 @@ try {
   for (const [width, height] of sizes) {
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: width <= 844, reducedMotion: 'reduce' })
     const routes = new Set(representative)
+    if ([320, 430, 1440].includes(width)) {
+      for (const path of ['/glossary', '/pathways/machines', '/about', '/support', '/feedback',
+        '/explore/electronics', '/unknown-address']) routes.add(path)
+    }
     if ([320, 390, 1440].includes(width)) {
       await page.goto(base + '/modules')
       await page.getByRole('link', { name: /Three-Phase Induction Motor/ }).first().waitFor()

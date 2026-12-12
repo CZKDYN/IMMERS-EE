@@ -34,8 +34,10 @@ export default function Pathways({ progress, labProgress }: { progress: Progress
       const completed = lessons.filter(lesson => progress[lesson.id]?.result).length
       const experiments = laboratories.filter(lab => lab.category === item.id)
       const finished = experiments.filter(lab => labProgress?.[lab.id]?.result).length
-      return <Link key={item.id} to={'/pathways/' + item.id} className="lab-card lab-index-link">
-        <h3>{item.title}</h3><p>{item.description}</p><span>{completed}/{lessons.length} lessons · {finished}/{experiments.length} labs <ArrowRight size={16} aria-hidden="true" /></span>
+      return <Link key={item.id} to={'/pathways/' + item.id} className="lab-card lab-index-link study-path">
+        <h2>{item.title}</h2><p>{item.description}</p>
+        <progress aria-label={item.title + ' progress'} max={lessons.length + experiments.length} value={completed + finished} />
+        <span>{completed}/{lessons.length} lessons · {finished}/{experiments.length} labs <ArrowRight size={16} aria-hidden="true" /></span>
       </Link>
     })}</div>
   </div>
@@ -54,9 +56,9 @@ export default function Pathways({ progress, labProgress }: { progress: Progress
         <section className="lab-card"><h2>Recommended lesson sequence</h2>
           <ol className="pathway-order">{lessons.map(lesson => {
             const done = Boolean(progress[lesson.id]?.result)
-            return <li key={lesson.id}>
+            return <li key={lesson.id} aria-current={next === lesson ? 'step' : undefined}>
               <div><Link to={lesson.path}>{lesson.title}</Link>
-                <span>{lesson.level === '3D lesson' ? '3D equipment' : 'Scientific simulation'}{done ? ' · Completed' : ''}</span></div>
+                <span>{lesson.level === '3D lesson' ? '3D equipment' : 'Scientific simulation'}{done ? ' · Completed' : next === lesson ? ' · Up next' : ''}</span></div>
               <Link className="text-link" to={lesson.id === 'induction-motor' ? '/quiz' : lesson.path + '/quiz'} aria-label={'Knowledge check for ' + lesson.title}>
                 {done && <Check size={15} aria-hidden="true" />} Knowledge check
               </Link>
@@ -74,7 +76,7 @@ export default function Pathways({ progress, labProgress }: { progress: Progress
             : <p>Pathway complete.</p>}
         </section>
         <section className="lab-card"><h2><FlaskConical size={19} aria-hidden="true" /> Guided experiments</h2>
-          {experiments.map(lab => <div className="pathway-experiment" key={lab.id}>
+          {experiments.map(lab => <div className="pathway-experiment" key={lab.id} data-next={!next && nextExperiment === lab}>
             <Link className="text-link" to={laboratoryPath(lab.id)}>{lab.title}</Link>
             <p>{labProgress?.[lab.id]?.result ? 'Completed' : labProgress?.[lab.id]?.draft ? 'In progress' : 'Ready to explore'}</p>
           </div>)}

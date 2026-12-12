@@ -248,7 +248,7 @@ function App() {
       <Header key={pathname} theme={theme} toggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
       <main id="main-content" tabIndex={-1}>
         <RouteError key={pathname}>
-          <Suspense fallback={<div className="container route-loading" role="status">Loading…</div>}>
+          <Suspense fallback={<div className="container route-loading" role="status">Loading page…</div>}>
             <Routes>
               <Route path="/" element={<Home progress={progress} />} />
               <Route path="/explore" element={<Explore progress={progress} />} />

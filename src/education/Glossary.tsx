@@ -28,7 +28,7 @@ export default function Glossary() {
     <header><h1>Electrical Engineering Glossary</h1><p>Look up terms used in ImmersEE lessons and equipment models.</p></header>
     <div className="glossary-filters">
       <label><span><Search size={16} aria-hidden="true" /> Search terms</span>
-        <input type="search" value={query} onChange={event => filter('q', event.target.value)} />
+        <input id="search-terms" type="search" value={query} onChange={event => filter('q', event.target.value)} />
       </label>
       <label><span id="glossary-category-label">Category</span>
         <select aria-labelledby="glossary-category-label" value={category} onChange={event => filter('category', event.target.value)}>
@@ -37,7 +37,15 @@ export default function Glossary() {
       </select></label>
       <p role="status">{entries.length ? entries.length + (entries.length === 1 ? ' term' : ' terms') : 'No matching terms. Try a different search or category.'}</p>
     </div>
+    {(query || category) && <button type="button" className="button secondary clear-terms" onClick={() => {
+      const next = new URLSearchParams(parameters)
+      next.delete('q')
+      next.delete('category')
+      setParameters(next, { replace: true })
+      document.getElementById('search-terms')?.focus()
+    }}>Clear filters</button>}
     <div className="glossary-grid">{entries.map(entry => <article className="lesson-panel glossary-entry" key={entry.id}>
+      <span className="term-subject">{activeCategories.find(item => item.id === entry.category)?.title}</span>
       <h2>{entry.term}</h2>
       <p>{entry.definition}</p>
       <dl><dt>Related concepts</dt><dd>{entry.concepts}</dd>

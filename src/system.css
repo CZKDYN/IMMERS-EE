@@ -27,7 +27,8 @@
   border-radius: var(--card); box-shadow: var(--shadow);
 }
 #root .library-search { border-color: var(--control-edge); border-radius: var(--radius); }
-#root .route-loading { min-height: 65vh; display: flex; justify-content: center; align-items: center; gap: var(--space-3); }
+/* Keep the footer below the fold until a lazy route has its actual height. */
+#root .route-loading { min-height: 100vh; min-height: 100svh; display: flex; justify-content: center; align-items: center; gap: var(--space-3); }
 .route-loading::before, .tutor-request[role=status] > span::before {
   content: ""; display: inline-block; width: 1em; height: 1em; border: 2px solid var(--line);
   border-top-color: var(--accent); border-radius: 50%; vertical-align: -.15em;
@@ -97,3 +98,11 @@
   .site-header .mobile-nav a { min-height: 46px; }
   .site-header .mobile-nav a:last-child { color: var(--accent); border-top: var(--hairline); }
 }
+
+#root .recovery-panel { padding: clamp(20px,4vw,50px); max-width: 740px; margin: 4vh auto; background: var(--panel); border: var(--hairline); border-radius: var(--card); }
+#root .recovery-panel h1 { font-size: var(--title); }
+.recovery-panel .text-link, .category-preview .text-link { min-height: var(--target); margin-inline: 12px; }
+.category-preview { margin-top: 20px; border-top: var(--hairline); padding-top: 12px; }
+.site-footer nav { flex-wrap: wrap; }
+.site-footer nav a { display: inline-flex; align-items: center; gap: 4px; min-height: var(--target); }
+.route-loading { color: var(--muted); font-weight: 600; }

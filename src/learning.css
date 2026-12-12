@@ -959,3 +959,21 @@ button.learning-marker:not(:disabled) {
   .student-dashboard .learning-stat strong { grid-column: 2; grid-row: 1; font-size: 1.15rem; }
   .student-dashboard .learning-stat progress { grid-column: 1 / -1; margin-top: 0; }
 }
+
+.study-index, .study-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.study-index { padding-block: 4px; border-block: var(--hairline); margin-bottom: 20px; }
+.study-index a, .study-heading .text-link { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); font-size: .875rem; min-height: var(--target); font-weight: 600; }
+.study-index a:is(:focus-visible,:hover) { text-decoration: underline; }
+.study-index span { background: var(--tint); border-radius: var(--pill); padding: 3px 8px; font-variant-numeric: tabular-nums; }
+.student-dashboard [tabindex="-1"] { scroll-margin-block: 26px; }
+.student-dashboard [tabindex="-1"]:target { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: var(--radius); }
+.study-heading { justify-content: space-between; }
+.study-heading h2 { margin: 0; }
+.learning-next-lab small { display: block; color: var(--muted); margin-top: 6px; }
+.student-dashboard .learning-history li { padding-inline-start: 12px; border-inline-start: 2px solid var(--line); }
+.student-dashboard .learning-dashboard-progress { font-variant-numeric: tabular-nums; }
+@media(max-width: 620px) {
+  .study-index { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 8px; }
+  .study-index a { font-size: .8125rem; }
+  .student-dashboard .learning-stat-grid { gap: 8px; }
+}
