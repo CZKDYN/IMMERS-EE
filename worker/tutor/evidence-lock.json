@@ -1,5 +1,6 @@
 {
   "asset:dc-motor:commutator": "cc7b5d776e3206cc3d61a118e128b84a5a5117bc91daf48a1e12e66a92c002ca",
+  "asset:solar-cell-operating-principles:junction": "24c65cc65861640ed6175302d380b2d8b07802ab5474359d404dd95866b4fe16",
   "asset:three-phase-induction-motor:cage": "0a0646f4a715628ea58e8dab3a89e17d41877193784f081a95fba6f8814a1034",
   "asset:three-phase-induction-motor:rotor": "98469d1bc5bdbfedaa7d2823fa5bf4e167794931b8dd00e2a0421634b20563c2",
   "asset:transformer:magnetic_core": "1e41707501a5bf25247d5aad658ea0b7414262f0faae38d2b7bd9d9a5897a25b",

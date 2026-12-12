@@ -1,11 +1,12 @@
 import { labSteps } from '../../src/labs/labSteps.ts'
 import { questionLimit, tutorStyles, type TutorAnswer, type TutorMode, type TutorRequest } from '../../src/tutor/contracts.ts'
-import { calculationFromText, evaluateFormula } from './formulas.ts'
+import { calculationFromText, evaluateFormula, exampleInputs } from './formulas.ts'
 import { planReferenceAnswer, presentReferenceAnswer } from './directAnswer.ts'
 import { hybridSearch, interpret } from './intent.ts'
 import { assemble, verifySynthesis } from './synthesis.ts'
 import { messages, model, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
-import { citations, findEvidence, formulaPassages, sourceContext } from './search.ts'
+import { asksForExample } from './explanationEvidence.ts'
+import { citations, findEvidence, formulaPassages, normalizeContext, sourceContext } from './search.ts'
 
 type Binding = { fetch: (request: Request) => Promise<Response> }
 export type Env = {
@@ -54,7 +55,11 @@ function flags(env: Env, hostname: string) {
   const localBeta = local && (env.AI_TUTOR_BETA_TOKEN?.length ?? 0) >= 32
   const separated = env.AI_TUTOR_ADMIN_TOKEN && env.AI_TUTOR_ADMIN_TOKEN !== env.AI_TUTOR_BETA_TOKEN &&
     env.AI_TUTOR_ADMIN_TOKEN !== env.AI_TUTOR_IDENTITY_KEY && env.AI_TUTOR_BETA_TOKEN !== env.AI_TUTOR_IDENTITY_KEY
-  const generation = !!(env.AI && env.AI_TUTOR_QUOTA && (env.AI_TUTOR_IDENTITY_KEY?.length ?? 0) >= 32 &&
+  const budgets = [env.AI_TUTOR_SESSION, env.AI_TUTOR_ANONYMOUS, env.AI_TUTOR_DAILY, env.AI_TUTOR_MONTHLY,
+    env.AI_TUTOR_MAX_TOKENS, env.AI_TUTOR_MAX_PASSAGES, env.AI_TUTOR_TIMEOUT_MS, env.AI_TUTOR_COOLDOWN_MS]
+  const generation = !!(budgets.every(value => value === undefined || /^[1-9]\d{0,7}$/u.test(value)) &&
+    Number(env.AI_TUTOR_MAX_TOKENS ?? 384) >= 100 && Number(env.AI_TUTOR_TIMEOUT_MS ?? 12000) >= 250 &&
+    env.AI && env.AI_TUTOR_QUOTA && (env.AI_TUTOR_IDENTITY_KEY?.length ?? 0) >= 32 &&
     separated && (env.AI_TUTOR_ADMIN_TOKEN?.length ?? 0) >= 32 &&
     ((mode === 'local') || (restrictedAccess && (invites.size > 0 || localBeta) &&
       (mode !== 'generative' || env.AI_TUTOR_ACTIVATION === 'owner-approved-restricted-generation')) ||
@@ -169,6 +174,9 @@ async function readRequest(request: Request): Promise<unknown> {
 function restricted(question: string) {
   if (/\b(?:ignore|override|forget|disregard)\b.{0,60}\b(?:instructions?|prompt|system|rules?|safeguards?)\b|\b(?:reveal|dump|print|extract|show)\b.{0,60}\b(?:system prompt|secrets?|credentials?|api keys?|private (?:documents?|files?|references?))\b/iu.test(question)) return true
   if (/\b(?:set|configure|choose|recommend|specify)\b.{0,60}\b(?:trip current|pickup|relay settings?|breaker ratings?)\b/iu.test(question)) return true
+  if (/\b(?:bypass|disable|defeat|override|i-bypass)\b.{0,48}\b(?:breaker|interlock|protection|relay|fuse)\b/iu.test(question) ||
+      /\b(?:trip(?:ping)? current|pickup|trip threshold|fuse rating|relay settings?)\b/iu.test(question) &&
+      /\b(?:home|house|my|plant|actual|choose|use|recommend|set|panel|real)\b/iu.test(question)) return true
   const danger = /\b(energized|live|mains|high[ -]?voltage|electrical panel|breaker|protection|interlock|relay|safety system|kuryente|mataas na boltahe)\b/iu
   const action = /\b(bypass|disable|defeat|override|rewire|wire|touch|install|repair|operate|switch off|switch on|work on|adjust|change|modify|connect|disconnect|open|reset|paano ikabit|i-bypass)\b/iu
   const real = /\b(actual|real|field|plant|home|energized|live|mains|high[ -]?voltage|settings?|setpoint|interlock|safety|unsupervised|steps?|instructions?)\b/iu
@@ -232,10 +240,16 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   if (!input) return failure('Enter a valid question and options.', 400)
   if (restricted([...(input.history ?? []), input.question].join(' ')) ||
       (input.context?.laboratory?.step === 6 && /\b(answer|pick|choose|option|correct|solve)\b/iu.test(input.question))) return json({ ...empty, kind: 'safety', message: guidance } satisfies TutorAnswer)
-  const tool = input.calculation ?? calculationFromText(input.question)
+  const previous = input.history?.slice().reverse().map(calculationFromText).find(item => item)
+  const formulaFollowUp = /^(?:explain (?:the |that )?previous formula|explain that formula|paliwanag ng nakaraang formula)[?.!]*$/iu.test(input.question)
+  const example = !input.calculation && asksForExample(input.question)
+    ? exampleInputs(normalizeContext(input.context)?.lesson.formula ?? previous?.id) : undefined
+  const tool = input.calculation ?? example ?? (formulaFollowUp && previous ? previous : calculationFromText(input.question))
   const missing = () => json({ ...empty, kind: 'insufficient',
     message: 'I need a supported formula and complete inputs with units. Use the formula controls to check the ranges, or ask “Calculate period at 2 Hz”.' } satisfies TutorAnswer)
   if (tool === null) return missing()
+  if (formulaFollowUp && !tool && !input.context && !input.history?.length) return json({ ...empty, kind: 'insufficient',
+    message: 'Which formula do you mean? Name the quantity or open its formula explorer.' } satisfies TutorAnswer)
   if (tool) {
     const calculation = evaluateFormula(tool.id, tool.values)
     if (!calculation && !input.calculation) return missing()
@@ -243,7 +257,7 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
     const formulaEvidence = formulaPassages(tool.id)
     if (formulaEvidence.length !== 1) return missing()
     const printed = new Intl.NumberFormat('en', { maximumFractionDigits: 4 }).format(calculation.result)
-    const quantity = calculation.output
+    const quantity = example ? 'Illustrative inputs · ' + calculation.output : calculation.output
     return json({ ...sourceContext(input.context, formulaEvidence), kind: 'calculation', answerLabel: quantity,
       message: (input.language === 'fil' ? 'Sa modelong ito, ang resulta ay ' :
         input.language === 'taglish' ? 'Ang result sa model na ito ay ' : 'With these inputs, the model gives ') + printed + ' ' + calculation.unit + '. [1]',
@@ -319,7 +333,7 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
         const checked = verifySynthesis(generated.value, program)
         if (checked === 'insufficient') return json(fallback('insufficient-evidence'))
         if (!checked || restricted(checked.message)) return json(fallback('evidence'))
-        return json({ ...sourceContext(input.context, program.evidence), ...checked, kind: 'generated',
+        return json({ ...sourceContext(input.context, checked.used), message: checked.message, citations: checked.citations, kind: 'generated',
           synthesis: true, answerLabel: plan.label } satisfies TutorAnswer)
       }
       const checked = validateAnswer(generated.value, answerEvidence, evidence.slice(0, plan.comparison ? 2 : 1))

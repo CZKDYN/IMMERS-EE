@@ -1,6 +1,11 @@
 import { formulaCatalog, type FormulaId } from '../../src/education/formulaCatalog.ts'
 import type { CalculationCard } from '../../src/tutor/contracts.ts'
 
+export function exampleInputs(id?: string) {
+  if (!id || !Object.hasOwn(formulaCatalog, id)) return
+  return { id, values: formulaCatalog[id as FormulaId].variables.map(variable => variable.initial) }
+}
+
 export function evaluateFormula(id: string, values: number[]): CalculationCard | undefined {
   if (!Object.hasOwn(formulaCatalog, id)) return undefined
   const formula = formulaCatalog[id as FormulaId]

@@ -1,5 +1,6 @@
 import { after, test } from 'node:test'
 import assert from 'node:assert/strict'
+import { randomBytes, createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'vite'
 import { fixture } from './rag-fixture.mjs'
@@ -174,4 +175,68 @@ test('outage, abstention and ignored cancellation all fail back without retrying
     }
     assert.equal(usage.length, 3)
   } finally { clearTimeout(timer) }
+})
+
+test('paraphrases, private follow-ups, hazardous requests and invalid budgets fail safely', async () => {
+  const { ask, calls } = fixture()
+  for (const question of ['What is the appropriate tripping current for my home breaker?', 'How do I bypass a breaker?']) {
+    assert.equal((await ask(tutorApi, { question })).kind, 'safety')
+  }
+  for (const value of ['0', '-1', 'unlimited']) {
+    assert.equal((await ask(tutorApi, slip, { env: { AI_TUTOR_DAILY: value } })).reason, 'unavailable')
+  }
+  const question = 'Explain the previous formula'
+  assert.equal((await ask(tutorApi, { question })).kind, 'insufficient')
+  const period = await ask(tutorApi, { question, history: ['Calculate period at 2 Hz'] })
+  assert.equal(period.calculation.result, .5)
+  assert.equal(calls.length, 0)
+  for (const paraphrase of ['Can you tell me what slip is?', 'What is slip in a motor?', 'Paki-explain ang slip']) {
+    const answer = await ask(tutorApi, { question: paraphrase })
+    assert.equal(answer.kind, 'generated', paraphrase)
+    assert.equal(answer.citations[0].id, 'term:slip')
+  }
+  const why = await ask(tutorApi, { question: 'Why do induction motors need slip?' })
+  assert.match(why.message, /^Relative motion/u)
+})
+
+test('a provider may choose an alternate explanation but cannot mix its claim with another source', async () => {
+  const f = fixture()
+  const provider = { async generate(messages) {
+    const { slots } = JSON.parse(messages[1].content)
+    return { value: { claims: slots.map(slot => {
+      const sentence = slot.alternative ?? slot
+      return { source: sentence.source, text: sentence.phrases.map(options => options[0]).join('') }
+    }) } }
+  } }
+  const result = await f.ask(tutorApi, slip, { provider })
+  assert.equal(result.kind, 'generated')
+  assert.deepEqual(result.citations.map(c => c.id), ['term:slip', 'formula:induction-slip'])
+  assert.match(result.message, /lowers rotor speed. \[2\]/u)
+  assert.doesNotMatch(result.message, /\[3\]/u)
+  const example = await f.ask(tutorApi, { question: 'Give me an example', context: { lesson: 'oscilloscope' } })
+  assert.match(example.answerLabel, /Illustrative inputs/u)
+  assert.equal(example.calculation.result, .5)
+  assert.equal(f.usage.length, 1)
+})
+
+test('a remote experimental session needs a valid invite, never a local token or reused admin credential', async () => {
+  const { env, provider, calls } = fixture()
+  const code = randomBytes(32).toString('hex')
+  const digest = createHash('sha256').update(code).digest('hex')
+  const origin = 'https://evaluation.example'
+  const remote = async (token, expires) => {
+    const response = await tutorApi(new Request(origin + '/api/ai/ask', {
+      method: 'POST',
+      headers: { Origin: origin, 'Content-Type': 'application/json', 'X-ImmersEE-Beta': token, 'CF-Connecting-IP': '192.0.2.12' },
+      body: JSON.stringify({ ...slip, session: crypto.randomUUID(), style: 'academic', language: 'en', consent: true }),
+    }), { ...env, AI_TUTOR_BETA_INVITES: JSON.stringify({ [digest]: expires }) }, { waitUntil() {} }, provider)
+    return response.json()
+  }
+  for (const token of [env.AI_TUTOR_BETA_TOKEN, env.AI_TUTOR_ADMIN_TOKEN, env.AI_TUTOR_IDENTITY_KEY]) {
+    assert.equal((await remote(token, Date.now() + 90_000)).reason, 'beta')
+  }
+  assert.equal((await remote(code, Date.now() - 1000)).reason, 'unavailable')
+  assert.equal(calls.length, 0)
+  assert.equal((await remote(code, Date.now() + 90_000)).kind, 'generated')
+  assert.equal(calls.length, 1)
 })

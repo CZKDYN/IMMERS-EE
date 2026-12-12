@@ -21,6 +21,13 @@ const previousFormula = /^(?:explain (?:the |that )?previous formula|explain tha
 
 export function interpret(raw: TutorRequest) {
   const question = raw.question.replace(/\s+/gu, ' ').trim()
+    .replace(/^(?:(?:could|can|would) you (?:please )?(?:tell me |help me understand )|please )/iu, '')
+    .replace(/^what (.+) is[?.]?$/iu, 'What is $1?')
+    .replace(/^(?:how come|why do) (?:three.phase )?induction motors? (?:need|require) slip[?.]?$/iu, 'Why is slip needed in an induction motor?')
+    .replace(/^what is slip in (?:a |an )?motor[?.]?$/iu, 'What is motor slip?')
+    .replace(/^what is motor slip[?.]?$/iu, 'What is slip in an induction motor?')
+    .replace(/^(?:describe|tell me about|explain) (?:the )?(?:function|role|purpose) of (?:the |a )?(.+?)[?.]?$/iu, 'What does the $1 do?')
+    .replace(/^(?:paki-explain|pakipaliwanag|explain mo) (?!pa[?.!]*$)(?:ang |yung )?(.+?)[?.]?$/iu, 'Explain $1')
   const previous = raw.history?.slice().reverse().find(q => !repeat.test(q) && !simplify.test(q) && !previousFormula.test(q))
   const followUp = !!previous && (repeat.test(question) || simplify.test(question) || previousFormula.test(question))
   let input = followUpRequest({ ...raw, question })
@@ -40,6 +47,9 @@ export type Interpretation = ReturnType<typeof interpret>
 // A small, explicit concept index complements term frequency. Require both the topic and
 // its relation. Never promote a lesson just because the student has it open.
 const topics: [RegExp, RegExp, string, ...string[]][] = [
+  [/\bdistribution transformer\b/iu, /\b(?:housing|enclosure|tank)\b/iu, 'asset:distribution-transformer:housing', 'lesson:distribution-transformers:0'],
+  [/\bsubstation\b/iu, /\b(?:busbars?|collection points?)\b/iu, 'lesson:electrical-substations:0', 'term:substation'],
+  [/\b(?:generation|transmission)\b/iu, /\b(?:stage|follows|energy path)\b/iu, 'lesson:introduction-to-power-systems:0', 'term:transmission'],
   [/\bpower generation\b/iu, /\b(?:energy|conversion|output)\b/iu, 'lesson:power-generation:0'],
   [/\b(?:selective protection|electrical protection)\b/iu, /\b(?:branch|isolate|isolation)\b/iu, 'lesson:fundamentals-of-electrical-protection:0'],
   [/\b(?:ohmmeter|resistance meter)\b/iu, /\b(?:resistance|measure|source|reading)\b/iu, 'lesson:ohmmeter:0'],
@@ -53,7 +63,7 @@ const topics: [RegExp, RegExp, string, ...string[]][] = [
   [/\b(?:loss|losses|pagkawala)\b/iu, /\b(?:transmission|sending voltage|line voltage|boltahe)\b/iu, 'formula:line-energy-balance', 'term:resistive-loss'],
   [/\b(?:resistive loss|resistive losses)\b/iu, /\b(?:what|ano|define|explain)\b/iu, 'term:resistive-loss', 'lesson:electrical-transmission:0'],
   [/\b(?:fusible element|fuse)\b/iu, /\b(?:melt\w*|happens|function|fusible|natutunaw)\b/iu, 'term:fusible-element', 'lesson:fuses:0'],
-  [/\b(?:breaker|circuit breaker)\b/iu, /\b(?:interrupt\w*|contacts?|current)\b/iu, 'term:circuit-breaker', 'lesson:circuit-breakers:0'],
+  [/\b(?:breaker|circuit breaker)\b/iu, /\b(?:interrupt\w*|current)\b/iu, 'term:circuit-breaker', 'lesson:circuit-breakers:0'],
   [/\bprotective relay\b/iu, /\b(?:signal|decision|what|ano|function)\b/iu, 'term:protective-relay', 'lesson:protective-relays:0'],
   [/\b(?:period|cycle)\b/iu, /\b(?:frequency|dalas)\b/iu, 'formula:waveform-period', 'term:period'],
   [/\b(?:period|waveform period)\b/iu, /^(?:define|what is|ano ang|explain)\b/iu, 'term:period', 'lab:oscilloscope-waveforms:theory'],
