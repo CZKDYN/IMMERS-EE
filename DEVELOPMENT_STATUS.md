@@ -1,5 +1,13 @@
 # ImmersEE development status
 
+## Phase 10.1 of 10.3 · Visual identity revision after PR #28
+
+Based on deployed main `551f724`. Implementation `78287fa` updates the homepage, shared visual tokens, navigation, category progress and module discovery. The previous 10.1–10.8 entries below describe the earlier PR #28 release.
+
+[Design system](docs/phase-10/DESIGN_SYSTEM.md) · [Review evidence, comparisons and limitations](docs/phase-10-1/REVIEW.md)
+
+The branch passed local build, lint, type, corpus, Tutor, navigation, progress, responsive, accessibility and Wrangler dry-run checks. Production configuration and educational assets remain unchanged. Physical testing and instructor review are still outstanding. Phase 10.2 requires approval and the merged 10.1 baseline.
+
 ## Phase 10.8 · Validate responsive layouts and defer directory code
 
 Completed 267 reflow checks, the 29-model mobile sweep, all 14 scientific benches, keyboard and browser tests, 63 AI tests and the Wrangler dry run. See [the Phase 10 review record](docs/phase-10/VALIDATION.md) and [interface guide](docs/phase-10/DESIGN_SYSTEM.md) for scope, screen comparisons, performance and remaining device checks. Review branch only. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.8.
