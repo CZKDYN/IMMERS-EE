@@ -5,6 +5,11 @@ type LocalizedPassage = { source: string; fil: string; taglish: string }
 
 // These translations follow the complete source excerpt. A changed source must be reviewed again.
 export const localizedPassages: Readonly<Record<string, LocalizedPassage>> = {
+  'term:resistive-loss': {
+    source: 'Power converted to heat by resistance. The modeled loss is current squared times resistance.',
+    fil: 'Ang resistive loss ay ang power na nagiging init dahil sa resistansiya. Sa modelong ito, makukuha ang pagkawala ng power sa pagmultiplika ng parisukat ng current sa resistansiya.',
+    taglish: 'Ang resistive loss ay power na nagiging heat dahil sa resistance. Sa model na ito, ang power loss ay current squared times resistance.',
+  },
   'term:slip': {
     source: 'The difference between synchronous field speed and rotor speed divided by synchronous speed. Positive slip in the motoring examples means the rotor turns more slowly than the field.',
     fil: 'Ang slip ay ang diperensiya ng synchronous field speed at rotor speed na hinati sa synchronous speed. Kapag positibo ang slip sa mga halimbawa ng pagpapatakbo bilang motor, mas mabagal ang ikot ng rotor kaysa sa magnetic field.',

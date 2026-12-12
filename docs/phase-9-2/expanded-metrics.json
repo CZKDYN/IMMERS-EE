@@ -1,0 +1,538 @@
+{
+  "stats": {
+    "aiAccepted": 17,
+    "controlRequests": 12,
+    "inlineMarkers": 37,
+    "sourceEntries": 35,
+    "distinctSources": 21,
+    "matchesFixture": 16,
+    "byCategory": {
+      "machines": {
+        "total": 4,
+        "generated": 4
+      },
+      "power": {
+        "total": 4,
+        "generated": 2
+      },
+      "protection": {
+        "total": 4,
+        "generated": 4
+      },
+      "instrumentation": {
+        "total": 4,
+        "generated": 3
+      },
+      "renewables": {
+        "total": 4,
+        "generated": 4
+      }
+    },
+    "endToEnd": {
+      "median": 1343.5,
+      "p95": 1702,
+      "min": 812,
+      "max": 1814
+    },
+    "binding": {
+      "median": 1330.5,
+      "p95": 1688,
+      "min": 797,
+      "max": 1756
+    },
+    "ledger": {
+      "period": "2026-12-12",
+      "admitted": 20,
+      "reservedBytes": 36628,
+      "reservedOutput": 7680,
+      "inputTokens": 8489,
+      "outputTokens": 3019,
+      "measured": 20
+    },
+    "matchedEvents": 20,
+    "neurons": 236.68158626556396,
+    "inferenceMs": {
+      "median": 1273.5,
+      "p95": 1603,
+      "min": 737,
+      "max": 1635
+    }
+  },
+  "reviewed": [
+    {
+      "id": "motor-stator-fil",
+      "lang": "fil",
+      "category": "machines",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "term:slip",
+        "lesson:induction-motor:0"
+      ],
+      "elapsedMs": 1814,
+      "bindingMs": 1756,
+      "input": 427,
+      "output": 187,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:30:00Z",
+        "inferenceTimeMs": 1462,
+        "inputTokens": 427,
+        "neurons": 12.86362361907959,
+        "outputTokens": 187,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "motor-stator-taglish",
+      "lang": "taglish",
+      "category": "machines",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "term:slip",
+        "lesson:induction-motor:0"
+      ],
+      "elapsedMs": 1690,
+      "bindingMs": 1651,
+      "input": 417,
+      "output": 162,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:30:04Z",
+        "inferenceTimeMs": 1593,
+        "inputTokens": 417,
+        "neurons": 11.999988555908203,
+        "outputTokens": 162,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "motor-lab-fil",
+      "lang": "fil",
+      "category": "machines",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "term:slip",
+        "lesson:induction-motor:0"
+      ],
+      "elapsedMs": 1409,
+      "bindingMs": 1396,
+      "input": 427,
+      "output": 190,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:30:08Z",
+        "inferenceTimeMs": 1341,
+        "inputTokens": 427,
+        "neurons": 12.945442199707031,
+        "outputTokens": 190,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "motor-lab-taglish",
+      "lang": "taglish",
+      "category": "machines",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "term:slip",
+        "lesson:induction-motor:0"
+      ],
+      "elapsedMs": 1397,
+      "bindingMs": 1384,
+      "input": 417,
+      "output": 162,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:30:12Z",
+        "inferenceTimeMs": 1328,
+        "inputTokens": 417,
+        "neurons": 11.999988555908203,
+        "outputTokens": 162,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "loss-fil",
+      "lang": "fil",
+      "category": "power",
+      "kind": "reference",
+      "markers": 1,
+      "sourceIds": [
+        "term:resistive-loss"
+      ],
+      "elapsedMs": 1302,
+      "bindingMs": 1288,
+      "input": 432,
+      "output": 149,
+      "matchesFixture": false,
+      "event": {
+        "datetime": "2026-12-12T05:30:16Z",
+        "inferenceTimeMs": 1233,
+        "inputTokens": 432,
+        "neurons": 11.918169975280762,
+        "outputTokens": 149,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "loss-taglish",
+      "lang": "taglish",
+      "category": "power",
+      "kind": "reference",
+      "markers": 1,
+      "sourceIds": [
+        "term:resistive-loss"
+      ],
+      "elapsedMs": 1163,
+      "bindingMs": 1150,
+      "input": 424,
+      "output": 131,
+      "matchesFixture": false,
+      "event": {
+        "datetime": "2026-12-12T05:30:20Z",
+        "inferenceTimeMs": 1093,
+        "inputTokens": 424,
+        "neurons": 11.281806945800781,
+        "outputTokens": 131,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "transmission",
+      "lang": "en",
+      "category": "power",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "formula:line-energy-balance",
+        "term:resistive-loss"
+      ],
+      "elapsedMs": 1689,
+      "bindingMs": 1668,
+      "input": 481,
+      "output": 205,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:30:25Z",
+        "inferenceTimeMs": 1603,
+        "inputTokens": 481,
+        "neurons": 14.336349487304688,
+        "outputTokens": 205,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "distribution",
+      "lang": "en",
+      "category": "power",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "lesson:electrical-distribution:0"
+      ],
+      "elapsedMs": 1169,
+      "bindingMs": 1158,
+      "input": 367,
+      "output": 155,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:30:28Z",
+        "inferenceTimeMs": 1100,
+        "inputTokens": 367,
+        "neurons": 10.899989128112793,
+        "outputTokens": 155,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "fuse-fil",
+      "lang": "fil",
+      "category": "protection",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "term:fusible-element",
+        "lesson:fuses:0"
+      ],
+      "elapsedMs": 1385,
+      "bindingMs": 1373,
+      "input": 430,
+      "output": 153,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:30:33Z",
+        "inferenceTimeMs": 1314,
+        "inputTokens": 430,
+        "neurons": 11.990897178649902,
+        "outputTokens": 153,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "fuse-taglish",
+      "lang": "taglish",
+      "category": "protection",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "term:fusible-element",
+        "lesson:fuses:0"
+      ],
+      "elapsedMs": 1247,
+      "bindingMs": 1236,
+      "input": 419,
+      "output": 167,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:30:37Z",
+        "inferenceTimeMs": 1178,
+        "inputTokens": 419,
+        "neurons": 12.172715187072754,
+        "outputTokens": 167,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "breaker",
+      "lang": "en",
+      "category": "protection",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "term:circuit-breaker",
+        "lesson:circuit-breakers:0"
+      ],
+      "elapsedMs": 812,
+      "bindingMs": 797,
+      "input": 412,
+      "output": 101,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:30:41Z",
+        "inferenceTimeMs": 737,
+        "inputTokens": 412,
+        "neurons": 10.245444297790527,
+        "outputTokens": 101,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "relay",
+      "lang": "en",
+      "category": "protection",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "term:protective-relay",
+        "lesson:protective-relays:0"
+      ],
+      "elapsedMs": 996,
+      "bindingMs": 982,
+      "input": 403,
+      "output": 128,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:30:45Z",
+        "inferenceTimeMs": 924,
+        "inputTokens": 403,
+        "neurons": 10.818171501159668,
+        "outputTokens": 128,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "period-fil",
+      "lang": "fil",
+      "category": "instrumentation",
+      "kind": "reference",
+      "markers": 1,
+      "sourceIds": [
+        "term:period"
+      ],
+      "elapsedMs": 1525,
+      "bindingMs": 1514,
+      "input": 388,
+      "output": 183,
+      "matchesFixture": false,
+      "event": {
+        "datetime": "2026-12-12T05:30:50Z",
+        "inferenceTimeMs": 1457,
+        "inputTokens": 388,
+        "neurons": 12.045442581176758,
+        "outputTokens": 183,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "period-taglish",
+      "lang": "taglish",
+      "category": "instrumentation",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "term:period",
+        "lab:oscilloscope-waveforms:theory"
+      ],
+      "elapsedMs": 1177,
+      "bindingMs": 1163,
+      "input": 381,
+      "output": 114,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:30:54Z",
+        "inferenceTimeMs": 1106,
+        "inputTokens": 381,
+        "neurons": 10.036354064941406,
+        "outputTokens": 114,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "uncertainty",
+      "lang": "en",
+      "category": "instrumentation",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "term:accuracy",
+        "term:precision"
+      ],
+      "elapsedMs": 1062,
+      "bindingMs": 1045,
+      "input": 369,
+      "output": 103,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:30:58Z",
+        "inferenceTimeMs": 979,
+        "inputTokens": 369,
+        "neurons": 9.518172264099121,
+        "outputTokens": 103,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "frequency",
+      "lang": "en",
+      "category": "instrumentation",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "formula:waveform-period",
+        "term:period"
+      ],
+      "elapsedMs": 1100,
+      "bindingMs": 1087,
+      "input": 414,
+      "output": 118,
+      "matchesFixture": false,
+      "event": {
+        "datetime": "2026-12-12T05:31:02Z",
+        "inferenceTimeMs": 1026,
+        "inputTokens": 414,
+        "neurons": 10.745444297790527,
+        "outputTokens": 118,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "wind-fil",
+      "lang": "fil",
+      "category": "renewables",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "formula:wind-conversion",
+        "lesson:wind-energy-systems:0"
+      ],
+      "elapsedMs": 1702,
+      "bindingMs": 1688,
+      "input": 528,
+      "output": 197,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:31:07Z",
+        "inferenceTimeMs": 1635,
+        "inputTokens": 528,
+        "neurons": 14.972712516784668,
+        "outputTokens": 197,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "wind-taglish",
+      "lang": "taglish",
+      "category": "renewables",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "formula:wind-conversion",
+        "lesson:wind-energy-systems:0"
+      ],
+      "elapsedMs": 1669,
+      "bindingMs": 1657,
+      "input": 508,
+      "output": 154,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:31:11Z",
+        "inferenceTimeMs": 1583,
+        "inputTokens": 508,
+        "neurons": 13.436349868774414,
+        "outputTokens": 154,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "solar",
+      "lang": "en",
+      "category": "renewables",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "lesson:solar-cell-operating-principles:0",
+        "term:photovoltaic-cell"
+      ],
+      "elapsedMs": 1027,
+      "bindingMs": 1010,
+      "input": 479,
+      "output": 120,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:31:14Z",
+        "inferenceTimeMs": 955,
+        "inputTokens": 479,
+        "neurons": 11.981806755065918,
+        "outputTokens": 120,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "inverter",
+      "lang": "en",
+      "category": "renewables",
+      "kind": "generated",
+      "markers": 2,
+      "sourceIds": [
+        "lesson:introduction-to-inverters:0"
+      ],
+      "elapsedMs": 1486,
+      "bindingMs": 1462,
+      "input": 366,
+      "output": 140,
+      "matchesFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:31:19Z",
+        "inferenceTimeMs": 1404,
+        "inputTokens": 366,
+        "neurons": 10.47271728515625,
+        "outputTokens": 140,
+        "sampleInterval": 1
+      }
+    }
+  ]
+}

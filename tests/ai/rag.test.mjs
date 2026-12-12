@@ -16,6 +16,118 @@ const { corpusPassage } = await vite.ssrLoadModule('/worker/tutor/search.ts')
 const corpus = JSON.parse(await readFile('worker/tutor/corpus.json', 'utf8'))
 const slip = { question: 'What is slip in an induction motor?' }
 
+test('slip definition survives lesson, lab and selected cutaway context in all three languages', async () => {
+  const base = { lesson: 'induction-motor' }
+  const lab = { ...base, laboratory: { id: 'induction-motor-speed', step: 2 }, state: [50, 8] }
+  const selected = { ...lab, asset: 'three-phase-induction-motor', component: 'section_stator', pose: 'cutaway' }
+  for (const context of [base, lab, selected]) {
+    for (const language of ['en', 'fil', 'taglish']) {
+      const f = fixture()
+      const question = language === 'en' ? slip.question : 'Ano ang slip sa induction motor?'
+      const prompt = { context, question, language }
+      const probes = [
+        [await f.ask(tutorApi, prompt), 'generated', undefined],
+        [await f.ask(tutorApi, prompt, { env: { AI_TUTOR_MODE: 'reference' } }), 'reference', 'reference-only'],
+        [await f.ask(tutorApi, { ...prompt, consent: false }), 'reference', 'consent'],
+        [await f.ask(tutorApi, prompt, { provider: { async generate() { throw Error('offline') } } }), 'reference', 'unavailable'],
+      ]
+      assert.equal(f.calls.length, 1, language + ' ' + JSON.stringify(context))
+      for (const [answer, kind, reason] of probes) {
+        assert.equal(answer.kind, kind)
+        assert.equal(answer.reason, reason)
+        const citation = answer.citations[0]
+        assert.equal(citation.id, 'term:slip')
+        assert.equal(citation.excerpt, corpusPassage('term:slip').text)
+        assert.deepEqual(citation.source, corpus.documents[corpusPassage('term:slip').sourceId])
+        const lead = answer.message.split('[1]')[0]
+        assert.match(lead, /field.*rotor.*synchronous speed/i)
+        assert.match(lead, language === 'fil' ? /hin(?:ati|ahati) sa/ : /divided by|fraction of/)
+        assert.equal(answer.context.componentId, context.component)
+        if (context.laboratory) {
+          assert.match(answer.context.laboratory, /Explore/)
+          assert.equal(answer.context.reading, 'Rotor speed = 1380 rpm')
+        }
+      }
+    }
+  }
+})
+
+test('definition lookup respects explicit questions, selected parts, readings and lab assessment gates', async () => {
+  const { ask, calls } = fixture()
+  const context = { lesson: 'induction-motor', laboratory: { id: 'induction-motor-speed', step: 2 },
+    state: [50, 8], asset: 'three-phase-induction-motor', component: 'section_stator', pose: 'cutaway' }
+  const query = { question: 'Ano ang slip sa induction motor?', context, language: 'taglish' }
+  for (const study of ['Guide Me', 'Experiment', 'Compare', 'Solve']) {
+    const answer = await ask(tutorApi, { ...query, study })
+    assert.equal(answer.citations[0].id, 'term:slip')
+    assert.match(answer.message, /divided by synchronous speed/)
+  }
+  const count = calls.length
+  const locked = await ask(tutorApi, { ...query, context: { ...context, laboratory: { ...context.laboratory, step: 6 } } })
+  assert.equal(locked.kind, 'safety')
+  assert.equal((await ask(tutorApi, { ...query, study: 'Quiz Me' })).kind, 'practice')
+  const hint = await ask(tutorApi, { ...query, study: 'Guide Me', question: 'Give a hint for this lab step.' })
+  assert.equal(hint.citations[0].id, 'lab:induction-motor-speed:theory')
+  const reading = await ask(tutorApi, { question: 'What is the rotor speed?', context })
+  assert.match(reading.message, /1380 rpm/)
+  const part = await ask(tutorApi, { question: 'What does this component do?', context })
+  assert.equal(part.citations[0].id, 'asset:three-phase-induction-motor:section_stator')
+  assert.equal(calls.length, count)
+  const why = await ask(tutorApi, { question: 'Bakit mahalaga ang slip?', context, language: 'fil' })
+  assert.equal(why.citations[0].id, 'lesson:induction-motor:0')
+})
+
+test('reference fallbacks retain localized loss and the two distinct measurement definitions', async () => {
+  const { ask, calls } = fixture()
+  const options = { env: { AI_TUTOR_MODE: 'reference' } }
+  for (const language of ['fil', 'taglish']) {
+    const context = { lesson: 'electrical-transmission', state: [2], laboratory: { id: 'transmission-loss', step: 2 } }
+    const answer = await ask(tutorApi, { question: 'Ano ang resistive loss?', language, context }, options)
+    assert.equal(answer.citations[0].id, 'term:resistive-loss')
+    assert.equal(answer.translationCoverage, 1)
+    assert.match(answer.message, language === 'fil' ? /parisukat ng current/ : /current squared times resistance/)
+  }
+  const pair = await ask(tutorApi, { question: 'What is the difference between precision and accuracy?',
+    context: { lesson: 'measurement-accuracy-and-uncertainty' } }, options)
+  assert.equal(pair.kind, 'reference')
+  assert.deepEqual(pair.citations.map(c => c.id), ['term:accuracy', 'term:precision'])
+  assert.match(pair.message, /reference or true value/)
+  assert.match(pair.message, /repeated readings/)
+  assert.equal(calls.length, 0)
+})
+
+test('rejected drafts still give cited Filipino and Taglish answers in each category', async () => {
+  const f = fixture()
+  const invalid = { async generate(...args) {
+    const draft = await f.provider.generate(...args)
+    draft.value.claims[0].text += ' Unsupported sentence.'
+    return draft
+  } }
+  for (const [question, context, primary, meaning] of [
+    ['Ano ang slip sa induction motor?', { lesson: 'induction-motor', state: [50, 8],
+      laboratory: { id: 'induction-motor-speed', step: 2 } }, 'term:slip', /synchronous speed/i],
+    ['Ano ang resistive loss?', { lesson: 'electrical-transmission', state: [2],
+      laboratory: { id: 'transmission-loss', step: 2 } }, 'term:resistive-loss', /parisukat|squared/i],
+    ['Ano ang fusible element?', { lesson: 'fuses', state: [0] }, 'term:fusible-element', /matunaw/i],
+    ['Ano ang period?', { lesson: 'oscilloscope', state: [1, 1],
+      laboratory: { id: 'oscilloscope-waveforms', step: 3 } }, 'term:period', /reciprocal/i],
+    ['Paano naaapektuhan ng bilis ng hangin ang power?', { lesson: 'wind-energy-systems', state: [1] },
+      'formula:wind-conversion', /³/],
+  ]) {
+    for (const language of ['fil', 'taglish']) {
+      const answer = await f.ask(tutorApi, { question, context, language }, { provider: invalid })
+      assert.equal(answer.kind, 'reference', question)
+      assert.equal(answer.reason, 'evidence', question)
+      assert.equal(answer.citations[0].id, primary)
+      assert.equal(answer.citations[0].excerpt, corpusPassage(primary).text)
+      assert.ok(answer.translationCoverage >= 1)
+      assert.match(answer.message, meaning)
+      assert.doesNotMatch(answer.message, /Unsupported sentence/)
+    }
+  }
+  assert.equal(f.calls.length, 10)
+})
+
 test('concept index retains all five categories and source locks detect editorial drift', async () => {
   let first = 0
   for (const [question, lesson] of Object.values(questions).flat()) {

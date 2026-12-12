@@ -10,6 +10,7 @@ import { qualityTrace, inverterTrace } from '../../src/simulationBench/readings.
 import { labReadings } from '../../src/labs/labReadings.ts'
 import { citations, corpusPassage, normalizeContext, sourceContext, type Passage } from './search.ts'
 import { formulaCatalog, type FormulaId } from '../../src/education/formulaCatalog.ts'
+import { slipDefinition } from './explanationEvidence.ts'
 import { evaluateFormula } from './formulas.ts'
 
 type Normal = NonNullable<ReturnType<typeof normalizeContext>>
@@ -83,6 +84,7 @@ export function studyAnswer(input: TutorRequest): TutorAnswer | undefined {
   const current = normalizeContext(context)
   if (!current || (context.laboratory && !current.labId)) return study ? noData('Open a registered lesson or laboratory first.') : undefined
   const {lesson,labId} = current
+  if (lesson.id === 'induction-motor' && slipDefinition.test(question)) return
   const step = context.laboratory?.step
   const source = (key: string) => corpusPassage(key)
   const theory = source('lab:'+labId+':theory') ?? source('lesson:'+lesson.id+':0')

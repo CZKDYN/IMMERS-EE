@@ -1,0 +1,207 @@
+{
+  "stats": {
+    "requests": 10,
+    "citationOccurrences": 20,
+    "distinctPassages": 18,
+    "otherChecks": 14,
+    "identicalToFixture": 9,
+    "elapsedMs": {
+      "median": 1685.5,
+      "p95": 1967,
+      "minimum": 1258
+    },
+    "bindingMs": {
+      "median": 1638.5,
+      "p95": 1955,
+      "minimum": 1245
+    },
+    "ledger": {
+      "period": "2026-12-12",
+      "admitted": 10,
+      "reservedBytes": 19534,
+      "reservedOutput": 3840,
+      "inputTokens": 4531,
+      "outputTokens": 1660,
+      "measured": 10
+    },
+    "matchedEvents": 10,
+    "neurons": 127.6544189453125,
+    "providerMs": {
+      "median": 1323.5,
+      "p95": 1776,
+      "minimum": 1060
+    }
+  },
+  "records": [
+    {
+      "id": "dc",
+      "utc": "2026-12-12T05:20:28.485Z",
+      "elapsedMs": 1693,
+      "bindingMs": 1647,
+      "tokensIn": 425,
+      "tokensOut": 192,
+      "identicalToFixture": false,
+      "event": {
+        "datetime": "2026-12-12T05:20:29Z",
+        "inferenceTimeMs": 1060,
+        "inputTokens": 425,
+        "neurons": 12.963623046875,
+        "outputTokens": 192,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "lab",
+      "utc": "2026-12-12T05:20:34.477Z",
+      "elapsedMs": 1678,
+      "bindingMs": 1630,
+      "tokensIn": 502,
+      "tokensOut": 220,
+      "identicalToFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:20:35Z",
+        "inferenceTimeMs": 1451,
+        "inputTokens": 502,
+        "neurons": 15.12725830078125,
+        "outputTokens": 220,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "rotor",
+      "utc": "2026-12-12T05:20:40.508Z",
+      "elapsedMs": 1731,
+      "bindingMs": 1718,
+      "tokensIn": 377,
+      "tokensOut": 141,
+      "identicalToFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:20:41Z",
+        "inferenceTimeMs": 1544,
+        "inputTokens": 377,
+        "neurons": 10.699989318847656,
+        "outputTokens": 141,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "core",
+      "utc": "2026-12-12T05:20:46.069Z",
+      "elapsedMs": 1258,
+      "bindingMs": 1245,
+      "tokensIn": 414,
+      "tokensOut": 145,
+      "identicalToFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:20:47Z",
+        "inferenceTimeMs": 1071,
+        "inputTokens": 414,
+        "neurons": 11.481806755065918,
+        "outputTokens": 145,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "loss",
+      "utc": "2026-12-12T05:20:51.767Z",
+      "elapsedMs": 1386,
+      "bindingMs": 1371,
+      "tokensIn": 481,
+      "tokensOut": 205,
+      "identicalToFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:20:53Z",
+        "inferenceTimeMs": 1196,
+        "inputTokens": 481,
+        "neurons": 14.336349487304688,
+        "outputTokens": 205,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "relay",
+      "utc": "2026-12-12T05:20:57.811Z",
+      "elapsedMs": 1734,
+      "bindingMs": 1720,
+      "tokensIn": 403,
+      "tokensOut": 128,
+      "identicalToFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:20:59Z",
+        "inferenceTimeMs": 1551,
+        "inputTokens": 403,
+        "neurons": 10.818171501159668,
+        "outputTokens": 128,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "scope",
+      "utc": "2026-12-12T05:21:03.439Z",
+      "elapsedMs": 1317,
+      "bindingMs": 1304,
+      "tokensIn": 414,
+      "tokensOut": 127,
+      "identicalToFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:21:04Z",
+        "inferenceTimeMs": 1130,
+        "inputTokens": 414,
+        "neurons": 10.990898132324219,
+        "outputTokens": 127,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "wind",
+      "utc": "2026-12-12T05:21:09.718Z",
+      "elapsedMs": 1967,
+      "bindingMs": 1955,
+      "tokensIn": 528,
+      "tokensOut": 198,
+      "identicalToFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:21:10Z",
+        "inferenceTimeMs": 1776,
+        "inputTokens": 528,
+        "neurons": 14.999984741210938,
+        "outputTokens": 198,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "wind-mixed",
+      "utc": "2026-12-12T05:21:15.805Z",
+      "elapsedMs": 1777,
+      "bindingMs": 1763,
+      "tokensIn": 508,
+      "tokensOut": 149,
+      "identicalToFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:21:17Z",
+        "inferenceTimeMs": 1592,
+        "inputTokens": 508,
+        "neurons": 13.299986839294434,
+        "outputTokens": 149,
+        "sampleInterval": 1
+      }
+    },
+    {
+      "id": "solar",
+      "utc": "2026-12-12T05:21:21.398Z",
+      "elapsedMs": 1282,
+      "bindingMs": 1267,
+      "tokensIn": 479,
+      "tokensOut": 155,
+      "identicalToFixture": true,
+      "event": {
+        "datetime": "2026-12-12T05:21:22Z",
+        "inferenceTimeMs": 1096,
+        "inputTokens": 479,
+        "neurons": 12.93635082244873,
+        "outputTokens": 155,
+        "sampleInterval": 1
+      }
+    }
+  ]
+}
