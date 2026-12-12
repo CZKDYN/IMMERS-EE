@@ -2,9 +2,11 @@
 
 ## Public curriculum corpus
 
-The generated `worker/tutor/corpus.json` is part of the Worker package. It includes original ImmersEE educational copy for the five active categories. The generator reads the active course registry, public component metadata, approved lesson and simulation copy, lab theory and objectives, formula definitions and glossary entries. The primary index contains 743 passages across 40 lessons and 145 source records, including external bibliographic records. Instructor review remains pending. Assessment prompts, answers and answer explanations are deliberately excluded from the tutor corpus, including formative challenge answers.
+The generated `worker/tutor/corpus.json` is part of the Worker package. It includes original ImmersEE educational copy for the five active categories. The generator reads the active course registry, public component metadata, approved lesson and simulation copy, lab theory and objectives, formula definitions and glossary entries. The primary index contains 782 passages across 40 lessons and 159 source records, including external bibliographic records. Instructor review remains pending. Assessment prompts, answers and answer explanations are deliberately excluded from the tutor corpus, including formative challenge answers.
 
 Publisher entries preserve title, attribution, year where available, chapter or section and URL. They are presented as further reading, with provenance distinct from the actual ImmersEE excerpts. The corpus includes no external full text. Search citations use stable passage IDs and link to current ImmersEE resources.
+
+The Phase 9 audit found 132 indexed sources and 27 bibliography-only entries. No external full text or new document was imported. New private editions can record publisher and license alongside the existing authorization, URL, year, chapter, section and page fields. Unknown fields stay absent. The private chunker tracks Markdown and numbered headings, keeps sentences together within paragraph and page limits, and deduplicates repeated text. Existing approved editions retain legacy boundaries. A local extraction hash flags changes before approval and rebuild. File-system access is still the trust boundary. Never treat a private index as a Worker publication manifest.
 
 ## Local intake and review
 

@@ -29,3 +29,13 @@ All nine formula tools now accept complete dimensioned conversational examples a
 ## Batch 7
 
 All 40 lesson principles have authored synthesis constraints. The docked and standalone Tutor now render comparison tables and numbered calculation steps and distinguish generation from evidence selection. The restricted fixture passed through the real Worker handler and browser at 390 and 1440 px. The mobile drawer test now measures the position after the inline trigger becomes visible.
+
+## Batch 8
+
+All 43 Node tests, type checking, linting, corpus validation, the production build and Wrangler dry run passed. The production dependency audit reported zero vulnerabilities. The dry run exposed only the static assets binding and the reference-mode setting. Worker upload was 94.36 KiB compressed. No model, Worker deployment configuration, dependency or curriculum asset changed.
+
+All seven Chromium Playwright suites passed locally. These were rag-browser-flow, ai-browser-flow, embedded-tutor-flow, tutor-workspace-flow, tutor-context-flow, equipment-inspection-flow and mobile-accessibility-interactions. The disabled and reference Workers used separate local persistence directories for the final pass. The 40-lesson sweep included the 10 labs and nine formula explorers. Mobile coverage is emulated.
+
+[Paired evaluation](EVALUATION.md) · [Provider decision and controls](PROVIDERS.md) · [Architecture](../../AI_TUTOR_ARCHITECTURE.md)
+
+Resume with code review and independent educator testing. Any live trial requires separate authorization and an account budget check. No production activation is part of this branch.

@@ -2,7 +2,9 @@
 
 ## Phase 9.0 restricted Tutor research
 
-[Progress and test scope](docs/phase-9-0/PROGRESS.md). Production remains in Reference Mode.
+The restricted implementation is ready for code review. All 43 automated Tutor tests and seven local browser suites passed. Production remains in Reference Mode. Live model trials and independent educational validation are pending.
+
+[Progress and test scope](docs/phase-9-0/PROGRESS.md) · [Paired results](docs/phase-9-0/EVALUATION.md) · [Provider configuration](docs/phase-9-0/PROVIDERS.md)
 
 ## Phase 7.6 mobile compatibility and accessibility
 
