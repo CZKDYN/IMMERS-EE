@@ -1,0 +1,7 @@
+# Phase 9.0 development record
+
+Branch `feature/phase-09-0-generative-ai-tutor` starts from release `656666b`. Production and PR preview settings remain reference-only. No provider provisioning, student accounts or public uploads.
+
+## Batch 0
+
+The existing evaluator only confirms planned evidence IDs. The Worker already validates context, calculates from the formula catalog and uses an atomic quota ledger. Local intake is separate from the compiled curriculum. The previous 31 tests passed, including PDF extraction. The published index has 782 passages from 132 indexed sources plus 27 bibliography records. The previous 69-question workspace run returned 60 reference answers, seven insufficient, one calculation and one safeguard response. Twelve answers cited multiple passages. The lesson-match metric alone misses weak answers such as the alternator question returning a terminal box.

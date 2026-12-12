@@ -1,4 +1,8 @@
-# Phase 7 development status
+# ImmersEE development status
+
+## Phase 9.0 restricted Tutor research
+
+[Progress and test scope](docs/phase-9-0/PROGRESS.md). Production remains in Reference Mode.
 
 ## Phase 7.6 mobile compatibility and accessibility
 
