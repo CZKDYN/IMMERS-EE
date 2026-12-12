@@ -1,5 +1,7 @@
 # Tutor usage and cost
 
+[Phase 9.0 provider and budget guide](docs/phase-9-0/PROVIDERS.md) covers the new restricted modes. The following limits describe the legacy selector. The new path permits up to three verified statements and defaults to four retrieved sources including alternatives.
+
 The checked-in configuration has **zero inference calls**. Reference search, formula cards and formative practice use the existing Worker and local browser. The example Worker uses Cloudflare Workers AI `@cf/openai/gpt-oss-20b`, with no paid fallback. Cloudflare currently lists 10,000 free Neurons per day account-wide and $0.011 per 1,000 Neurons beyond the free allocation on Workers Paid. The listed gpt-oss-20b equivalents are 18,182 Neurons per million input tokens and 27,273 per million output tokens ($0.20 and $0.30 respectively). Account entitlements and usage from other Workers still need owner verification. [Cloudflare pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
 
 | Server limit | Default | Maximum |

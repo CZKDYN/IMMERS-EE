@@ -97,3 +97,21 @@ test('local library validates file extension, size, PDF signature, path, metadat
   await assert.rejects(runLibrary(privateRoot, 'ingest', [txt, await meta({ ...metadata, categories: ['circuits'], version: 'archived' })]), /metadata/u)
   await assert.rejects(runLibrary(privateRoot, 'review', ['../not-allowed', 'v1']), /Invalid source ID/u)
 })
+
+test('private reference sections retain provenance and editorial changes invalidate review', async () => {
+  const root = join(base, 'sections')
+  const body = 'The laboratory model compares the two normalized input signals.'
+  const source = await file('sections.md', '# Chapter 2 Signals\n## 2.1 Readings\n' + body + '\n\n' + body)
+  const fields = { ...demo, id: 'test-sections', version: 'v7', publisher: 'Fixture', license: 'Original' }
+  await runLibrary(root, 'ingest', [source, await meta(fields)])
+  await runLibrary(root, 'approve', [fields.id, fields.version, '--verified-rights-and-content'])
+  assert.equal((await runLibrary(root, 'rebuild', [])).passages, 1)
+  const [entry] = JSON.parse(await readFile(join(root, 'local-index.json'), 'utf8'))
+  assert.equal(entry.source.publisher, 'Fixture')
+  assert.equal(entry.source.license, 'Original')
+  assert.equal(entry.passages[0].chapter, 'Chapter 2 Signals')
+  assert.equal(entry.passages[0].section, '2.1 Readings')
+  assert.equal(entry.passages[0].id, 'test-sections:v7:0')
+  await writeFile(join(root, fields.id, fields.version, 'extracted.json'), '[]')
+  await assert.rejects(runLibrary(root, 'rebuild', []), /Extraction changed/u)
+})

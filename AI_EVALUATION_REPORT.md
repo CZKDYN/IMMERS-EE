@@ -1,5 +1,9 @@
 # AI Tutor evaluation
 
+## Phase 9.0 restricted development
+
+[Paired evaluation and limitations](docs/phase-9-0/EVALUATION.md). The 113-case mock comparison and unchanged 69-answer Reference Mode benchmark are software tests. No independent review or live model evaluation was performed in this phase.
+
 ## Phase 7.4 station context
 
 The checked corpus has 782 passages across 40 lessons, including 39 station descriptions. The Worker validates the lesson, station, scenario and cursor time and recomputes the readings. The complete Node test run passed 31 of 31, including PDF extraction, evidence matching, captured component context, waveform samples and scenario coverage. Browser regressions exercised citations, retry, persisted history and the mobile workspace. The local release Worker reported `mode: reference` and `generation: false`. [Delivery evidence](docs/phase-7-4/DELIVERY.md)

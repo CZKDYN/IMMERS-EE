@@ -2,7 +2,19 @@
 
 The tutor uses a lazy React route at `/ai-tutor`, the embedded learning sidebar and a narrowly routed Workers API under `/api/ai/*`. The production Worker provides reference-based answers and deterministic calculations. The inference and quota bindings belong only to a separately authorized evaluator configuration.
 
-## Answer flow
+## Phase 9.0 restricted synthesis
+
+[Evaluation](docs/phase-9-0/EVALUATION.md) · [Provider selection, costs and settings](docs/phase-9-0/PROVIDERS.md) · [Checkpoints](docs/phase-9-0/PROGRESS.md)
+
+The public reference flow and older evidence-selection experiment remain available. The additional experimental and generative paths are both restricted to evaluators. They use the existing provider abstraction, quota service, approved public corpus and docked workspace. There are no new dependencies, account services, uploads or public inference bindings.
+
+1. The Worker validates and normalizes the bounded request, applies safety checks and recomputes simulation readings. Explicit formula inputs and recognized complete questions go to the existing formula catalog. Typed inputs require matching dimensions and educational ranges. A request for an example may use clearly labeled catalog defaults. A reference to a prior calculation reuses its typed inputs only when present in the bounded history.
+2. [Intent and retrieval](worker/tutor/intent.ts) resolve short follow-ups, bilingual aliases and concept relationships. Reference Mode retains the lexical ranker. Restricted retrieval adds a curated topic and relationship index, preserves the exact selected context and limits unrelated queries. The existing ranker weights term rarity, headings, neighboring words, source diversity and the current lesson. No hosted embeddings or private index are required.
+3. [Synthesis](worker/tutor/synthesis.ts) retrieves the primary passage and relevant connected statements from [lesson outlines](worker/tutor/principles.ts) and [concept and language mappings](worker/tutor/knowledge.ts). The first statement answers the question. Standard adds a principle and Detailed adds another relationship or constraint. A comparison can retain both sides in Simple mode. Where allowed, the model can choose a different supporting explanation and source. Missing mappings or translations use the reference path.
+4. The Worker checks the approved source lock before inference. Each digest covers the JSON array of passage ID, source ID, section and exact excerpt, hashed with SHA-256. Recheck every connected claim and translation before accepting a changed source. The provider sees a bounded grammar and approved evidence. It must generate structured sentences with local source handles or abstain. The verifier checks every sentence against the legal combinations of phrases for that specific source. It rejects extra keys, reordered claims, altered quantities, unapproved conclusions and unrecognized citations. Only used sources are renumbered into the student response. Calculated results always come from the application tools.
+5. The browser renders React text, inline source buttons, code spans, comparison tables, equations and calculation steps. Response labels distinguish a constrained explanation from legacy selection and deterministic fallback. The conversation remains browser-local.
+
+## Reference and legacy evaluator flow
 
 1. The Worker validates the request, origin, lesson ID, equipment asset, component ID, numerical inputs and optional recent questions. An equipment asset and its component ID together identify the published part. Older lesson links that omit the asset can resolve an ID when it is unique in the lesson.
 2. The approved corpus is searched with weighted term and adjacent-term matching. Passage headings, source titles and rarer terms get more weight. Verified component IDs and allowed simulation state add context. English, Filipino and Taglish aliases normalize common technical phrases. Closely ranked passages from the same lesson can provide complementary evidence when they share query terms. Excerpts are deduplicated and split into chunks of at most 900 characters.
