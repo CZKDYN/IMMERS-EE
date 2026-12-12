@@ -1,8 +1,9 @@
 import { accuracyComparison, slipDefinition } from './explanationEvidence.ts'
 import { concepts, translations, type Rule } from './knowledge.ts'
-import type { Interpretation } from './intent.ts'
+import { principle, type Interpretation } from './intent.ts'
 import type { Message } from './provider.ts'
 import { citations, corpusPassage, type Passage } from './search.ts'
+import { illustrations } from './illustrations.ts'
 import { localizedPrinciples } from './localizedPrinciples.ts'
 import fingerprints from './evidence-lock.json'
 
@@ -79,19 +80,29 @@ export async function assemble(query: Interpretation, primary: Passage, limit: n
   const outline = concepts[id]
   if (!outline || !relevant(id, input.question) || input.style === 'formula') return
   const language = input.language
-  const localLesson = language !== 'en' && input.question === 'Explain the operating principle for this lesson.'
+  const localLesson = language !== 'en' && input.question === principle
     ? localizedPrinciples[id]?.[language] : undefined
   const localized = localLesson ?? (language === 'en' ? undefined : translations[id]?.[language])
   if (language !== 'en' && !localized) return
-  const rules: Rule[] = [[id, outline[0]], outline[1], outline[2]]
-  const count = input.style === 'engineering' ? 3 : input.style === 'beginner' && intent !== 'comparison' ? 1 : 2
+  const rules: Rule[] = [[id, outline[0]], outline[1], outline[2]].map(([key, text], i) =>
+    [localLesson ? id : key || id, localized?.[i] ?? text])
+  let count = input.style === 'engineering' ? 3 : input.style === 'beginner' && intent !== 'comparison' ? 1 : 2
+  const illustration = input.question === principle && illustrations[id]?.[language]
+  if (illustration && query.turn === 'example') {
+    rules[0] = [id, illustration]
+    count = 1
+  } else if (illustration && query.followUp && (query.turn === 'more' || query.turn === 'why')) {
+    // Start with a concrete application instead of repeating the opening definition.
+    rules[0] = [id, illustration]
+    if (query.turn === 'why') rules.splice(2)
+  }
   const evidence: Passage[] = []
   const slots: Slot[] = []
-  for (const [i, [key, expression]] of rules.slice(0, count).entries()) {
-    const passage = corpusPassage(localLesson ? id : key || id)
+  for (const [key, expression] of rules.slice(0, count)) {
+    const passage = corpusPassage(key)
     if (!passage) return
     if (!evidence.includes(passage)) evidence.push(passage)
-    slots.push({ source: 'E' + (evidence.indexOf(passage) + 1), phrases: phrases(localized?.[i] ?? expression) })
+    slots.push({ source: 'E' + (evidence.indexOf(passage) + 1), phrases: phrases(expression) })
   }
   if (localLesson && count === 2) slots[1].alternative = { source: 'E1', phrases: phrases(localLesson[2]) }
   const alternative = language === 'en' && count === 2 && alternatives[id]

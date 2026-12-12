@@ -23,7 +23,7 @@ const failed = { async generate() { throw Error('Provider unavailable') } }
 async function ask(prompt, provider = choose, overrides = {}) {
   const request = new Request(origin + '/api/ai/ask', { method: 'POST',
     headers: { Origin: origin, 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.20' },
-    body: JSON.stringify({ session: crypto.randomUUID(), language: 'en', style: 'academic', consent: true, ...prompt }) })
+    body: JSON.stringify({ session: crypto.randomUUID(), language: 'en', style: 'academic', ...prompt }) })
   const response = await tutorApi(request, { ...env, ...overrides }, { waitUntil() {} }, provider)
   const data = await response.json()
   assert.equal(response.status, 200, JSON.stringify(data))
@@ -39,7 +39,7 @@ function grounded(answer, id) {
   }
 }
 
-test('all 40 lessons × three languages retain exact citations on opt-in, opt-out and outage', async () => {
+test('all 40 lessons × three languages retain exact citations on automatic selection, opt-out and outage', async () => {
   assert.equal(Object.keys(corpus.contexts).length, 40)
   for (const [lesson, { title }] of Object.entries(corpus.contexts)) {
     const id = 'lesson:' + lesson + ':0'
@@ -77,7 +77,7 @@ test('a named subject beats stale context without inferring ambiguous equipment'
   assert.equal(lessonByTitle('transformer'), undefined)
 })
 
-test('hybrid restricts inference to consented production requests with a complete policy', async () => {
+test('automatic selection requires a complete hybrid production policy', async () => {
   const settings = async (url, overrides = {}) => (await tutorApi(new Request(url + '/api/ai/settings'), { ...env, ...overrides })).json()
   assert.equal((await settings(origin)).mode, 'hybrid')
   assert.equal((await settings(origin)).generation, true)
@@ -97,6 +97,92 @@ test('hybrid restricts inference to consented production requests with a complet
   assert.equal((await ask(prompt, failed, { AI_TUTOR_QUOTA: quota })).reason, 'quota')
   assert.equal(f.usage.length, before)
 })
+test('automatic selection sends no raw question or history, respects opt-out and reserves once', async () => {
+  const before = f.usage.length
+  let calls = 0
+  const result = await ask({ question: 'Could you explain the ammeter?', history: ['private-note'] },
+    { async generate(messages, tokens) {
+      calls++
+      assert.doesNotMatch(JSON.stringify(messages), /could you|private-note|priorStudentQuestions/i)
+      return choose.generate(messages, tokens)
+    } })
+  assert.equal(result.kind, 'generated')
+  grounded(result, 'lesson:ammeter:0')
+  assert.equal(calls, 1)
+  assert.equal(f.usage.length, before + 1)
+  const { daily, monthly, identity, session, cooldown, maxTokens } = f.usage.at(-1)
+  assert.deepEqual({ daily, monthly, identity, session, cooldown, maxTokens },
+    { daily: 25, monthly: 500, identity: 10, session: 5, cooldown: 4000, maxTokens: 384 })
+  for (const [mode, consent] of [['hybrid', null], ['hybrid', 'false'], ['experimental', undefined], ['public', undefined]]) {
+    const request = new Request(origin + '/api/ai/ask', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: 'What is slip?', language: 'en', style: 'academic', session: crypto.randomUUID(), consent }) })
+    assert.equal((await tutorApi(request, { ...env, AI_TUTOR_MODE: mode })).status, 400)
+  }
+  assert.equal(f.usage.length, before + 1)
+})
+
+test('40 lessons × three languages keep the subject through examples, explanations and summaries', async () => {
+  const { illustrations } = await vite.ssrLoadModule('/worker/tutor/illustrations.ts')
+  assert.equal(Object.keys(illustrations).length, 40)
+  for (const [lesson, { title }] of Object.entries(corpus.contexts)) {
+    const id = 'lesson:' + lesson + ':0'
+    for (const [language, [topic, more, example, short, why]] of Object.entries({
+      en: ['Could you explain the ' + title + '?', 'Tell me more about that.', 'Could you give me an example?', 'In simpler terms, please', 'Why is that?'],
+      fil: ['Ipaliwanag ang araling ito.', 'Pakipaliwanag pa.', 'Magbigay ng halimbawa.', 'Sa madaling salita?', 'Bakit ganoon?'],
+      taglish: ['Explain mo yung lesson na ito.', 'Explain mo pa.', 'Sample naman?', 'Paki-simple naman.', 'Bakit kaya?'],
+    })) {
+      const context = language === 'en' ? undefined : { lesson }
+      const send = (question, history) => ask({ question, history, context, language })
+      const detail = await send(more, [topic])
+      const before = f.usage.length
+      const sample = await send(example, [topic, more])
+      assert.equal(f.usage.length, before)
+      const brief = await send(short, [topic, example])
+      const cause = await send(why, [topic, short])
+      for (const answer of [detail, sample, brief, cause]) {
+        grounded(answer, id)
+        assert.equal(answer.context.lesson, lesson)
+      }
+      assert.equal(sample.message, illustrations[id][language] + ' [1]')
+      assert.equal(sample.kind, 'reference')
+      assert.ok(detail.message.startsWith(illustrations[id][language]))
+      assert.ok(brief.message.length < detail.message.length, lesson + ' ' + language)
+      assert.notEqual(brief.message, sample.message)
+      assert.notEqual(cause.message, brief.message)
+    }
+  }
+})
+
+test('follow-ups respect an explicit topic switch, prior concept, formula and assessment boundaries', async () => {
+  const context = { lesson: 'dc-motor', asset: 'dc-motor', component: 'commutator' }
+  const history = ['How does an alternator work?', 'Tell me more']
+  const next = await ask({ question: 'How about a voltmeter?', context, history })
+  grounded(next, 'lesson:voltmeter:0')
+  assert.equal(next.context.componentId, undefined)
+  grounded(await ask({ question: 'Explain it more simply', history: ['How about a voltmeter?'], context }), 'lesson:voltmeter:0')
+  const calculation = await ask({ question: 'What is the formula?', history: ['Calculate period at 2 Hz', 'Tell me more'] })
+  assert.equal(calculation.calculation.result, 0.5)
+  const priorPeriod = ['What is the period?']
+  const otherLesson = { lesson: 'induction-motor' }
+  const formula = await ask({ question: 'What about the formula?', history: priorPeriod, context: otherLesson })
+  grounded(formula, 'formula:waveform-period')
+  assert.equal(formula.context.lesson, 'oscilloscope')
+  const previousValue = await ask({ question: 'Why?', history: ['Calculate period at 4 Hz'] })
+  assert.equal(previousValue.calculation.result, 0.25)
+  for (const language of ['en', 'fil', 'taglish']) {
+    const why = await ask({ language, question: 'Why?', history: ['Calculate period at 4 Hz'] })
+    assert.ok(why.message.includes('T = 1 ÷ f'))
+    assert.ok(why.message.includes('1 ÷ 4 Hz = 0.25 s. [1]'))
+    grounded(why, 'formula:waveform-period')
+  }
+  assert.equal((await ask({ question: 'Give me an example', history: priorPeriod, context: otherLesson })).calculation.result, 0.5)
+  assert.equal((await ask({ question: 'Why?', history: ['Give me the answer key'] })).kind, 'safety')
+  assert.equal((await ask({ question: 'Tell me more', context })).kind, 'insufficient')
+  const slip = await ask({ question: 'Bakit?', history: ['Ano ang slip sa induction motor?'], language: 'fil' })
+  grounded(slip, 'lesson:induction-motor:0')
+  assert.match(slip.message, /torque/i)
+})
+
 test('hybrid refuses added claims, invalid picks, fake source IDs and partial answers', async () => {
   for (const value of [{ pick: 1, text: 'false answer' }, { pick: 0 }, { pick: 'E1' },
     { pick: '1' }, { pick: 1.1 }, { pick: 4 }, { pick: [1] }, { pick: 1, source: 'E2' }, 'invalid']) {

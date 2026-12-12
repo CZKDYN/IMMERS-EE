@@ -19,7 +19,7 @@ Phase 6 gives each guided experiment seven learning steps and a saved completion
 
 [Lab and assessment routes](LABORATORY_INVENTORY.md) · [Formula and reference inventory](EDUCATIONAL_REFERENCE_INVENTORY.md) · [Instructor review](INSTRUCTOR_REVIEW.md)
 
-Phase 7 adds the ImmersEE reference tutor with approved reference search, lesson and component context, formula examples and formative practice. [Phase 9.3 hybrid Tutor](docs/phase-9-3/HYBRID.md) offers opt-in Workers AI selection among verified explanations. Reference answers work without opt-in. [Tutor architecture](AI_TUTOR_ARCHITECTURE.md) · [Local setup and evaluator access](AI_SETUP_GUIDE.md) · [Production readiness](PRODUCTION_READINESS.md) · [Evaluation](AI_EVALUATION_REPORT.md)
+Phase 7 adds the ImmersEE reference tutor with approved reference search, lesson and component context, formula examples and formative practice. [Phase 9.4 automatic hybrid Tutor](docs/phase-9-4/AUTOMATIC.md) automatically selects among verified explanations when possible. Students can choose reference-only answers and turn off recent-question context in settings. [Tutor architecture](AI_TUTOR_ARCHITECTURE.md) · [Local setup and evaluator access](AI_SETUP_GUIDE.md) · [Production readiness](PRODUCTION_READINESS.md) · [Evaluation](AI_EVALUATION_REPORT.md)
 
 | Page | What you can do |
 | --- | --- |

@@ -30,19 +30,8 @@ export const slipDefinition = /^(?:define|what is|explain|ano (?:po )?ang) (?:mo
 export const accuracyComparison = /^(?:what is the difference between|compare) (?:precision and accuracy|accuracy and precision)(?: in synthetic measurements)?[.?]?$/iu
 
 const explanatory = /^(?:how|why|explain|what happens|what does .* do)\b/iu
-const more = /^(?:why|how does that happen|can you explain (?:further|more)|explain (?:further|more)|how does this affect the equipment)[?.!]?$/iu
-const simpler = /^(?:explain (?:it |that )?in simpler terms|simplify (?:it|that)|can you explain that more simply)[?.!]?$/iu
 const formula = /^(?:what formula (?:is related to this|applies here)|explain the related formula)[?.!]?$/iu
 const example = /^(?:give me an example|can you give (?:me )?an example)[?.!]?$/iu
-
-export function followUpRequest(input: TutorRequest): TutorRequest {
-  if (!more.test(input.question) && !simpler.test(input.question)) return input
-  // The client only opts in with prior questions from the exact same captured workspace snapshot.
-  const previous = input.history?.at(-1)
-  if (!previous || more.test(previous) || simpler.test(previous)) return input
-  if (simpler.test(input.question)) return { ...input, question: previous, style: 'beginner' }
-  return { ...input, question: previous, style: 'engineering' }
-}
 
 export const asksForFormula = (question: string) => formula.test(question)
 export const asksForExample = (question: string) => example.test(question)
