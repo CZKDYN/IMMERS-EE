@@ -1,5 +1,6 @@
 import type { TutorRequest } from '../../src/tutor/contracts.ts'
-import { followUpRequest } from './explanationEvidence.ts'
+import { followUpKind, previousSubject } from '../../src/tutor/conversation.ts'
+import { slipDefinition } from './explanationEvidence.ts'
 import { lessonByTitle, normalizeContext, findEvidence, corpusPassage } from './search.ts'
 
 const intents = [
@@ -14,10 +15,6 @@ const intents = [
   ['principle', /\b(?:principle|how|paano|works?)\b/iu],
   ['definition', /^(?:define|what (?:is|are)|ano ang)\b/iu],
 ] as const
-
-const repeat = /^(?:why|why is that|how does that happen|can you explain (?:further|more)|explain (?:further|more)|how does this affect the equipment|bakit|bakit po|paki(?:paliwanag| explain) pa|explain mo pa|tell me more(?: about it)?|explain (?:it|that)|paano iyon|paano ito gumagana|how does it work)[?.!]*$/iu
-const simplify = /^(?:simplify (?:it|that)|explain (?:it |that )?in simpler terms|paki-?simple|simplify mo|mas simple|can you explain that more simply)[?.!]*$/iu
-const previousFormula = /^(?:explain (?:the |that )?previous formula|explain that formula|paliwanag ng nakaraang formula|what formula applies here|what formula is related to this)[?.!]*$/iu
 
 export const principle = 'Explain the operating principle for this lesson.'
 export const partRole = 'What does this component do?'
@@ -47,31 +44,47 @@ function resolveContext(input: TutorRequest, selected: boolean) {
   return { ...input, question }
 }
 
-export function interpret(raw: TutorRequest) {
-  const question = raw.question.replace(/\s+/gu, ' ').trim()
+function normalizeQuestion(text: string) {
+  return text.replace(/\s+/gu, ' ').trim()
     .replace(/^(?:(?:could|can|would) you (?:please )?(?:tell me |help me understand )|please )/iu, '')
+    .replace(/^(?:can|could|would) you (?:please )?(explain|describe|summarize) /iu, '$1 ')
+    .replace(/^(?:what about|how about|tell me about|what is|ano (?:po )?ang|paano naman (?:ang|yung)) (?:the |an? )?(.+?)[?.!]*$/iu,
+      (original, topic) => lessonByTitle(topic) ? 'Explain ' + topic : original)
     .replace(/^what (.+) is[?.]?$/iu, 'What is $1?')
     .replace(/^(?:how come|why do) (?:three.phase )?induction motors? (?:need|require) slip[?.]?$/iu, 'Why is slip needed in an induction motor?')
     .replace(/^what is slip in (?:a |an )?motor[?.]?$/iu, 'What is motor slip?')
     .replace(/^what is motor slip[?.]?$/iu, 'What is slip in an induction motor?')
     .replace(/^(?:describe|tell me about|explain) (?:the )?(?:function|role|purpose) of (?:the |a )?(.+?)[?.]?$/iu, 'What does the $1 do?')
     .replace(/^(?:paki-explain|pakipaliwanag|explain mo) (?!pa[?.!]*$)(?:ang |yung )?(.+?)[?.]?$/iu, 'Explain $1')
-  const previous = raw.history?.slice().reverse().find(q => !repeat.test(q) && !simplify.test(q) && !previousFormula.test(q))
-  const followUp = !!previous && (repeat.test(question) || simplify.test(question) || previousFormula.test(question))
-  let input = followUpRequest({ ...raw, question })
+}
+
+export function interpret(raw: TutorRequest) {
+  const turn = followUpKind(raw.question)
   const selected = !!normalizeContext(raw.context)?.component
-  if (selected && deictic.test(question)) input = { ...raw, question }
-  if (previous && followUp && !previousFormula.test(question) &&
-      !(selected && deictic.test(question))) {
-    input = { ...input, question: previous, style: simplify.test(question) ? 'beginner' : 'engineering' }
+  const previous = turn && !(selected && turn === 'pronoun') ? previousSubject(raw.history) : undefined
+  const followUp = !!previous
+  const subject = normalizeQuestion(previous ?? raw.question)
+  let input = resolveContext({ ...raw, question: subject }, selected)
+  // An explicit concept in the conversation takes priority over a different open lesson.
+  if (previous && (turn === 'formula' || turn === 'example' || turn === 'why')) {
+    const topic = slipDefinition.test(input.question) ? 'induction-motor'
+      : /^(?:what is|ano ang|define|explain) (?:the )?period[?.!]*$/iu.test(input.question) ? 'oscilloscope'
+      : /^(?:what is|ano ang|define|explain) resistive loss[?.!]*$/iu.test(input.question) ? 'electrical-transmission'
+      : undefined
+    if (topic && topic !== input.context?.lesson) input.context = { lesson: topic }
   }
-  if (previousFormula.test(question)) {
-    input = { ...input, question: input.context ? 'What formula is related to this?' : 'Explain the formula for ' + (previous ?? ''), style: 'formula' }
+  if (turn === 'example' && !previous && normalizeContext(input.context)) {
+    input.question = principle
   }
-  input = resolveContext(input, selected)
+  if (turn === 'formula') {
+    input = { ...input, question: input.context ? 'What formula is related to this?' : 'Explain the formula for ' + subject, style: 'formula' }
+  } else if (turn && turn !== 'example' && followUp && raw.style !== 'practice') {
+    input = { ...input, style: turn === 'short' ? 'beginner' : 'engineering' }
+    if (turn === 'why' && slipDefinition.test(subject)) input.question = 'Why is slip needed in an induction motor?'
+  }
   const intent = input.style === 'practice' ? 'practice' : input.style === 'formula' ? 'formula'
     : intents.find(([, pattern]) => pattern.test(input.question))?.[0] ?? 'concept'
-  return { input, intent, followUp }
+  return { input, intent, followUp, turn, previous }
 }
 export type Interpretation = ReturnType<typeof interpret>
 

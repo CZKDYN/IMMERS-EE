@@ -3,6 +3,7 @@ import { BookOpen, Calculator, ChevronRight, Copy, History, MessageCircleQuestio
 import { Link, useLocation } from 'react-router-dom'
 import type { TutorModule } from './LearningTutor'
 import type { TutorPrompt, WorkspaceContext } from './lessonContext'
+import { followUpKind, previousSubject } from './conversation'
 import { captureContext } from './contextSnapshot'
 import { workspaceSuggestions } from './suggestions'
 import { CitedExplanation, useCitationPrefix } from './CitedExplanation'
@@ -20,6 +21,20 @@ type Conversation = { id: string; items: HistoryItem[] }
 type RequestDetails = Pick<TutorRequest, 'question' | 'calculation'>
 type SubmittedQuestion = RequestDetails & Pick<TutorRequest, 'context' | 'history' | 'style' | 'language' | 'study' | 'before'>
 const sameContext = (first?: TutorContext, second?: TutorContext) => JSON.stringify(first) === JSON.stringify(second)
+function relatedHistory(threads: HistoryItem[], snapshot: TutorContext | undefined, question: string) {
+  if (!followUpKind(question)) return []
+  const questions: string[] = []
+  for (const turn of threads.slice().reverse()) {
+    if (!sameContext(turn.snapshot, snapshot) || turn.answer.kind === 'safety' ||
+        turn.answer.kind === 'insufficient' || turn.answer.kind === 'practice' || turn.question.length > 300) break
+    questions.unshift(turn.question)
+    if (!followUpKind(turn.question)) break
+  }
+  const subject = previousSubject(questions)
+  const last = questions.at(-1)
+  return subject ? last && last !== subject ? [subject, last] : [subject] : []
+}
+
 const storageKey = 'immersee.tutor.history.v1'
 // The Worker stops inference at 12 seconds; this only catches a stalled connection.
 const responseTimeout = 30_000
@@ -34,7 +49,7 @@ const headings: Record<TutorAnswer['kind'], string> = {
 }
 const reasons: Partial<Record<NonNullable<TutorAnswer['reason']>, string>> = {
   'reference-only': 'AI generation is off in this configuration, so this answer is quoted and summarised from the module’s reviewed text.',
-  consent: 'You can use reference answers without opting in to AI assistance.',
+  consent: 'This answer uses the reference library only.',
   unavailable: 'AI assistance is unavailable right now, so this answer uses the module’s reviewed text.',
   quota: 'The AI-assisted allowance for now has been reached — this can be a short cooldown or the daily limit. Lesson-based answers stay available.',
   beta: 'An authorized beta code is required for AI generation.',
@@ -189,12 +204,14 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     else { selectSpecialStyle(undefined); rememberStyle(value) }
   }
   const [consent, giveConsent] = useState(false)
+  const [referenceOnly, setReferenceOnly] = useStoredState<boolean>('immersee.tutor.reference-only', false)
   const hybrid = settings?.mode === 'hybrid'
   const synthesis = hybrid || settings?.mode === 'experimental' || settings?.mode === 'generative'
   const [beta, setBeta] = useState('')
   const [mode, chooseMode] = useState<StudyMode>('Explain')
   const [baseline, pin] = useState<TutorContext>()
-  const [historyContext, sendHistory] = useState(false)
+  const [historyPreference, sendHistory] = useState<boolean>()
+  const historyContext = historyPreference ?? hybrid
   const [formulaId, setFormula] = useState<FormulaId>(() => lesson && Object.hasOwn(formulaForLesson, lesson)
     ? formulaForLesson[lesson] : 'transformer-ratio')
   const [pending, setPending] = useState(false)
@@ -250,7 +267,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     current?.equipment?.description.includes('eddy-current') && 'Why is this component laminated?',
   ].find(candidate => candidate && !threads.some(item => item.question === candidate && sameContext(item.snapshot, context))) : undefined
   const modeLabel = settingsError || settings?.mode === 'disabled' ? 'Service unavailable'
-    : settings?.generation ? hybrid ? 'Hybrid · AI optional' : (inviteMode(settings.mode) ? 'Restricted AI' : 'AI-assisted answers')
+    : settings?.generation ? hybrid ? (referenceOnly ? 'Reference mode' : 'Hybrid · Automatic') : (inviteMode(settings.mode) ? 'Restricted AI' : 'AI-assisted answers')
     : settings ? (embedded ? 'Reference mode' : 'Lesson-based answers') : undefined
 
   useEffect(() => {
@@ -337,8 +354,8 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     return { ...details, calculation, context: payloadContext, style, language,
       ...(embedded && study !== 'Explain' && { study }),
       ...(embedded && before && { before }),
-      history: historyContext ? threads.filter(item => sameContext(item.snapshot, payloadContext))
-        .slice(-2).map(item => item.question.slice(0, 300)) : undefined }
+      history: !historyContext ? undefined : hybrid ? relatedHistory(threads, payloadContext, details.question)
+        : threads.filter(item => sameContext(item.snapshot, payloadContext)).slice(-2).map(item => item.question.slice(0, 300)) }
   }
 
   async function submit(details: SubmittedQuestion) {
@@ -357,8 +374,8 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     try {
       const response = await fetch('/api/ai/ask', {
         method: 'POST', signal: controller.signal, headers: { 'Content-Type': 'application/json',
-          ...(consent && beta ? { 'X-ImmersEE-Beta': beta } : {}) },
-        body: JSON.stringify({ ...details, session, consent } satisfies TutorRequest),
+          ...(!hybrid && consent && beta ? { 'X-ImmersEE-Beta': beta } : {}) },
+        body: JSON.stringify({ ...details, session, consent: hybrid ? (referenceOnly ? false : undefined) : consent } satisfies TutorRequest),
       })
       const data = await response.json()
       if (controller.signal.aborted) return
@@ -415,10 +432,14 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
           <p className="tutor-note">Available reviewed translations are shown with their sources.</p>
           <label className="tutor-check"><input type="checkbox" checked={historyContext} onChange={event => sendHistory(event.target.checked)} />
             Include up to two recent questions as context</label>
-          {settings?.generation && <>
+          {settings?.generation && hybrid && <>
+            <label className="tutor-check"><input type="checkbox" checked={referenceOnly}
+              onChange={event => setReferenceOnly(event.target.checked)} />Use reference answers only</label>
+            <p className="tutor-note">Workers AI can automatically select a cited explanation. Your question and conversation stay out of the AI prompt.</p>
+          </>}
+          {settings?.generation && !hybrid && <>
             <label className="tutor-check"><input type="checkbox" checked={consent} onChange={event => giveConsent(event.target.checked)} />
-              {hybrid ? 'Allow Workers AI to select cited explanations using lesson evidence, topic, style and language' :
-                synthesis ? 'Allow Workers AI to compose an explanation using the topic, style, language and lesson evidence' :
+              {synthesis ? 'Allow Workers AI to compose an explanation using the topic, style, language and lesson evidence' :
                 'Allow Cloudflare Workers AI to process my question and included context'}</label>
             {inviteMode(settings.mode) && <label>Restricted beta code<input type="password" autoComplete="off" maxLength={256}
               value={beta} onChange={event => setBeta(event.target.value)} /></label>}
@@ -510,7 +531,8 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
         </div><Link to={'/learn/' + context.lesson}>Back to lesson</Link></div>}
         {!embedded && <details className="tutor-disclosure"><summary>About Tutor answers and privacy</summary>
           <p>For learning and virtual practice. {settings?.generation
-            ? synthesis ? 'AI can compose cited explanations within the supported lesson material. If a check fails, the Tutor returns to reference answers.' :
+            ? hybrid ? 'ImmersEE uses relevant earlier questions to understand follow-ups. Workers AI can select an explanation from checked lesson material. You can turn either option off in settings.'
+              : synthesis ? 'AI can compose cited explanations within the supported lesson material. If a check fails, the Tutor returns to reference answers.' :
               'AI can help select reviewed module passages. ImmersEE displays the approved wording.'
             : 'Answers are composed from the module’s reviewed lesson text.'}
             {' '}Check the cited passages and ask an instructor when you need to verify a claim. Keep names, contact information and private documents out of questions.</p>
@@ -549,7 +571,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
         </li>)}</ol>}
         {followUp && !pending && <button type="button" className="tutor-quiet workspace-follow-up"
           onClick={() => { setQuestion(followUp); input.current?.focus() }}>{followUp}<ChevronRight size={14} aria-hidden="true" /></button>}
-        {pending && <div className="tutor-request" role="status"><span>{synthesis && consent && settings?.generation && !last?.calculation
+        {pending && <div className="tutor-request" role="status"><span>{synthesis && (hybrid ? !referenceOnly : consent) && settings?.generation && !last?.calculation
           ? 'Checking references and preparing your explanation…' : 'Preparing your answer…'}</span>
           <button type="button" className="tutor-quiet" onClick={() => { request.current?.abort(); announce('Request canceled.') }}>Cancel</button></div>}
         {problem && <div className="tutor-request" role="alert"><p>{problem}</p>

@@ -1,6 +1,6 @@
 # Tutor production readiness
 
-[Phase 9.3 hybrid Tutor](docs/phase-9-3/HYBRID.md) enables opt-in, bounded AI selection on the production hostname. Previews and local sessions default to reference answers. Check the operating limits and rollback procedure before release.
+[Phase 9.4 automatic hybrid Tutor](docs/phase-9-4/AUTOMATIC.md) enables bounded selection by default on the production hostname. Test a fresh session without opening settings and verify that choosing reference-only answers prevents selection. Previews and local sessions default to reference answers. Check the operating limits and rollback procedure before release.
 
 ## Answer verification
 

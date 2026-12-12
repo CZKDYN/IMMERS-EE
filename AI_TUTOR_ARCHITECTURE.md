@@ -1,6 +1,6 @@
 # ImmersEE AI Tutor architecture
 
-The tutor uses a lazy React route at `/ai-tutor`, the embedded learning sidebar and a narrowly routed Workers API under `/api/ai/*`. The production Worker provides reference-based answers and deterministic calculations. [Phase 9.3 hybrid Tutor](docs/phase-9-3/HYBRID.md) adds optional, quota-controlled selection in production. Restricted evaluator modes retain separate credentials.
+The tutor uses a lazy React route at `/ai-tutor`, the embedded learning sidebar and a narrowly routed Workers API under `/api/ai/*`. The production Worker provides reference-based answers and deterministic calculations. [Phase 9.4 automatic hybrid Tutor](docs/phase-9-4/AUTOMATIC.md) selects cited answers automatically in production subject to quota. Restricted evaluator modes retain separate credentials.
 
 ## Phase 9.0 restricted synthesis
 
@@ -47,7 +47,7 @@ The lesson and laboratory shells own a small external context store. Activity co
 
 The embedded and standalone interfaces share request handling, response rendering, consent, invitation handling and cancellation. Only a submitted question makes a POST. The embedded Tutor reads the committed workspace at submission, including the displayed part, pose, numeric controls and any registered lab step. Sectioned parts retain distinct published IDs and descriptions. The same snapshot is reused on retry. The Worker reconstructs labels and descriptions against the public corpus and derives supported synthetic readings from the activities’ shared formulas. Lab drafts, quiz responses and answer keys stay outside the request.
 
-The original standalone conversation key is preserved. Embedded histories are namespaced by lesson or lab and retain up to eight threads per module, with ten turns per thread. Each new answer keeps its submitted context and marks it separately from the current selection. Optional history contains up to two questions with matching context in the selected thread. Clear history affects the open module. Existing saved answers keep their original text and available context. Inference still requires authorization and explicit consent.
+The original standalone conversation key is preserved. Embedded histories are namespaced by lesson or lab and retain up to eight threads per module, with ten turns per thread. Each new answer keeps its submitted context and marks it separately from the current selection. Hybrid follow-ups use up to two prior questions from the same uninterrupted workspace context. The student can disable this. Clear history affects the open module. Existing saved answers keep their original text and available context. Restricted evaluator modes still require authorization and explicit consent.
 
 ## Phase 7.3 academic workspace
 

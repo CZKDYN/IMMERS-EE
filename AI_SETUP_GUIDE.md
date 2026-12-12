@@ -22,7 +22,7 @@ Vite serves the React application. Use Wrangler for tutor API calls. `npm run ai
 
 | Mode | Behavior |
 | --- | --- |
-| hybrid | Production. Optional selection among approved explanations. See [Phase 9.3 hybrid Tutor](docs/phase-9-3/HYBRID.md). |
+| hybrid | Production. Automatic selection among approved explanations with a reference-only option. See [Phase 9.4 automatic hybrid Tutor](docs/phase-9-4/AUTOMATIC.md). |
 | reference | Preview and local use. Uses approved reference passages, lesson context, citations, formative practice and deterministic formulas. Model inference and the administrator usage route are off. |
 | `disabled` | Tutor landing page explains availability and links to existing learning resources. Question requests return 503. |
 | `local` | Enables local reference search on loopback by default. |
@@ -32,7 +32,7 @@ Vite serves the React application. Use Wrangler for tutor API calls. `npm run ai
 
 Reference answers need no AI credentials. The production hybrid configuration requires a private identity secret for quota enforcement.
 
-`GET /api/ai/settings` reports whether the Worker configuration can support inference. A `generation:true` response does not authorize any individual question. The Worker still checks consent, evaluator access, evidence and quota on each request.
+`GET /api/ai/settings` reports whether the Worker configuration can support inference. A `generation:true` response does not authorize any individual question. The Worker checks evidence, quota and the reference-only preference. Restricted modes also check consent and evaluator access on each request.
 
 | Gate | Configuration | Notes |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Reference answers need no AI credentials. The production hybrid configuration re
 | Beta token | secret `AI_TUTOR_BETA_TOKEN`, at least 32 characters | A shared test code for loopback `beta` only. Hosted beta uses individual invitations, and `local` mode does not require a beta code. |
 | Public activation | var `AI_TUTOR_ACTIVATION` = `owner-approved-public-inference` | Required for `public`, so inference cannot switch on by accident. |
 | Invitations | secret `AI_TUTOR_BETA_INVITES` JSON `{ "<sha256 hex>": <expiry ms> }` | Required for hosted `beta`; up to 50 entries, windows of at most 72 hours. |
-| Per-request consent | `consent: true` in the POST body | The Tutor sends it only after the student ticks the Workers AI checkbox. |
+| Restricted mode consent | `consent: true` in the POST body | The Tutor sends it only after the student ticks the Workers AI checkbox. |
 | Browser origin | `Origin` equal to the deployment origin | Cross-origin submissions are rejected with 403 before any work. |
 | Client identity | `CF-Connecting-IP` header | Hosted inference requires the Cloudflare client IP. Loopback uses a local identity when that header is absent. |
 
@@ -65,7 +65,7 @@ When the Worker receives a valid Tutor question, it can return a reference answe
 | Condition | `reason` | Result |
 | --- | --- | --- |
 | Mode `reference` | `reference-only` | Reviewed lesson text with source cards. |
-| Consent checkbox not ticked | `consent` | The same reference answer. |
+| Reference-only preference or missing evaluator consent | `consent` | The same reference answer. |
 | Beta code missing, expired or revoked | `beta` | The same reference answer; no quota consumed. |
 | Question only weakly matches the module | `weak-match` | “Not covered by this module” with the closest reviewed passage as a source. |
 | The provider abstains | `insufficient-evidence` | Reference answer limited to the evidence the Worker can support. |
@@ -154,7 +154,7 @@ The offline failure test uses `--local`, `--var AI_TUTOR_TEST_OFFLINE:yes`, and 
 
 ## Verify the production configuration
 
-Follow the [Phase 9.3 hybrid Tutor](docs/phase-9-3/HYBRID.md) checklist. Confirm hybrid mode and generation enabled on production, reference mode on previews, HTTP 401 for usage and HTTP 404 for private documents. Keep evaluator secrets off production.
+Follow the [Phase 9.4 automatic hybrid Tutor](docs/phase-9-4/AUTOMATIC.md) checklist. Confirm hybrid mode and generation enabled on production, reference mode on previews, HTTP 401 for usage and HTTP 404 for private documents. Keep evaluator secrets off production.
 
 ### Reference grounding retest
 
@@ -172,6 +172,6 @@ Run `CHROMIUM_PATH=/usr/bin/chromium node tests/embedded-tutor-flow.mjs` against
 
 ## Phase 7.3 workspace
 
-Use Chat for questions and Sources for the evidence from a specific answer. The settings icon opens Simple, Standard or Detailed explanations and the existing language, formula and practice options. Conversation history and New conversation are separate actions. Follow-up context is opt-in and limited to previous questions from the same workspace snapshot.
+Use Chat for questions and Sources for the evidence from a specific answer. The settings icon opens Simple, Standard or Detailed explanations and the existing language, formula and practice options. Conversation history and New conversation are separate actions. Hybrid follow-up context is on by default and limited to two previous questions from the same workspace snapshot. Students can turn it off.
 
-The root Worker remains in Reference Mode. The existing isolated evaluator still requires its own bindings, expiring hashed invitations and explicit consent. Phase 7.3 did not activate a provider or change the bindings.
+The historical Phase 7.3 release used Reference Mode. The existing isolated evaluator still requires its own bindings, expiring hashed invitations and explicit consent. Phase 7.3 did not activate a provider or change the bindings.

@@ -34,7 +34,7 @@ export type TutorSettings = { mode: TutorMode; generation: boolean; model?: stri
 export type TutorRequest = {
   study?: StudyMode; before?: Sample
   question: string; style: TutorStyle; language: TutorLanguage; context?: TutorContext
-  session: string; consent: boolean; history?: string[]; calculation?: { id: string; values: number[] }
+  session: string; consent?: boolean; history?: string[]; calculation?: { id: string; values: number[] }
 }
 export type CalculationCard = {
   title: string; output?: string; equation: string; result: number; unit: string; substitution: string; previousStep?: string; assumptions: string; relationship?: string

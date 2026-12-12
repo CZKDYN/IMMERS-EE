@@ -7,7 +7,6 @@ import { planReferenceAnswer, presentReferenceAnswer } from './directAnswer.ts'
 import { hybridSearch, interpret, partRole, principle } from './intent.ts'
 import { assemble, selectionPlan, verifySynthesis } from './synthesis.ts'
 import { messages, model, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
-import { asksForExample } from './explanationEvidence.ts'
 import { citations, findEvidence, formulaPassages, normalizeContext, sourceContext } from './search.ts'
 
 type Binding = { fetch: (request: Request) => Promise<Response> }
@@ -98,12 +97,12 @@ function plain(value: unknown, maximum: number) {
   const text = value.normalize('NFKC').replace(/[\p{Cc}\u200b-\u200f\u202a-\u202e\u2066-\u2069]/gu, ' ').trim()
   return text.length <= maximum ? text : undefined
 }
-function parse(body: unknown): TutorRequest | undefined {
+function parse(body: unknown, automatic: boolean): TutorRequest | undefined {
   if (!record(body)) return undefined
   const question = plain(body.question, questionLimit)
   if (!question || question.length < 3 || typeof body.style !== 'string' || !Object.hasOwn(tutorStyles, body.style) ||
       typeof body.language !== 'string' || !languages.has(body.language) || typeof body.session !== 'string' ||
-      !uuid.test(body.session) || typeof body.consent !== 'boolean') return undefined
+      !uuid.test(body.session) || (typeof body.consent !== 'boolean' && !(automatic && body.consent === undefined))) return undefined
   const input: TutorRequest = { question, style: body.style as TutorRequest['style'], language: body.language as TutorRequest['language'],
     session: body.session, consent: body.consent }
   if (body.study !== undefined) {
@@ -265,7 +264,7 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   if (request.headers.get('Origin') !== url.origin) return failure('Submit from the ImmersEE site.', 403)
   if (request.headers.get('Content-Type')?.split(';')[0].trim() !== 'application/json') return failure('Use a JSON request.', 415)
   let input
-  try { input = parse(await readRequest(request)) }
+  try { input = parse(await readRequest(request), configuration.mode === 'hybrid') }
   catch (error) { return failure(error instanceof RangeError ? 'Request is too large.' : 'Enter a valid question and options.', error instanceof RangeError ? 413 : 400) }
   if (!input) return failure('Enter a valid question and options.', 400)
   if (restricted([...(input.history ?? []), input.question].join(' ')) ||
@@ -273,11 +272,14 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   if (input.context?.laboratory?.step === 6) return json({ ...empty, kind:'safety',
     message:'Use your own observations for this assessment. Feedback is released by the laboratory after submission.' } satisfies TutorAnswer)
   if (input.study === 'Quiz Me') input.style = 'practice'
-  const previous = input.history?.slice().reverse().map(calculationFromText).find(item => item)
-  const formulaFollowUp = /^(?:explain (?:the |that )?previous formula|explain that formula|paliwanag ng nakaraang formula)[?.!]*$/iu.test(input.question)
-  const example = !input.calculation && asksForExample(input.question)
-    ? exampleInputs(normalizeContext(input.context)?.lesson.formula ?? previous?.id) : undefined
-  const tool = input.calculation ?? example ?? (formulaFollowUp && previous ? previous : calculationFromText(input.question))
+  const query = interpret(input)
+  const interpreted = query.input
+  const priorTool = query.previous ? calculationFromText(query.previous) : undefined
+  const formulaFollowUp = query.turn === 'formula'
+  const illustration = query.followUp && interpreted.question === principle
+  const example = !input.calculation && query.turn === 'example' && !illustration
+    ? exampleInputs(priorTool?.id ?? normalizeContext(interpreted.context)?.lesson.formula) : undefined
+  const tool = input.calculation ?? example ?? priorTool ?? calculationFromText(input.question)
   const missing = () => json({ ...empty, kind: 'insufficient',
     message: 'I need a supported formula and complete inputs with units. Use the formula controls to check the ranges, or ask “Calculate period at 2 Hz”.' } satisfies TutorAnswer)
   if (tool === null) return missing()
@@ -291,15 +293,20 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
     if (formulaEvidence.length !== 1) return missing()
     const printed = new Intl.NumberFormat('en', { maximumFractionDigits: 4 }).format(calculation.result)
     const quantity = example ? 'Illustrative inputs · ' + calculation.output : calculation.output
-    return json({ ...sourceContext(input.context, formulaEvidence), kind: 'calculation', answerLabel: quantity,
+    return json({ ...sourceContext(interpreted.context, formulaEvidence), kind: 'calculation', answerLabel: quantity,
       message: (input.language === 'fil' ? 'Sa modelong ito, ang resulta ay ' :
         input.language === 'taglish' ? 'Ang result sa model na ito ay ' : 'With these inputs, the model gives ') + printed + ' ' + calculation.unit + '. [1]',
       calculation, citations: citations(formulaEvidence) } satisfies TutorAnswer)
   }
-  const query = interpret(input)
-  const interpreted = query.input
+  if (!query.followUp && (query.turn === 'why' || query.turn === 'more' || query.turn === 'short' ||
+      (query.turn === 'example' && !normalizeContext(input.context)))) {
+    return json({ ...empty, kind: 'insufficient', message: input.language === 'fil'
+      ? 'Aling paksa ang tinutukoy mo? Banggitin ang aralin, bahagi o sukat na gusto mong talakayin.'
+      : input.language === 'taglish' ? 'Anong topic ang tinutukoy mo? Sabihin ang lesson, component o reading.'
+      : 'Which idea do you mean? Name the lesson, component or reading you want to discuss.' } satisfies TutorAnswer)
+  }
   // Explicit requests about the lesson, selection or reading take priority over a workspace preset.
-  const direct = [principle, partRole, 'What does this simulation show?'].includes(interpreted.question) ||
+  const direct = query.followUp || [principle, partRole, 'What does this simulation show?'].includes(interpreted.question) ||
     interpreted.question.endsWith(' at the current settings?')
   const study = direct ? undefined : studyAnswer(input)
   if (study) return json(study)
@@ -313,16 +320,17 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   const hybrid = configuration.mode === 'hybrid'
   const eligible = strong && !plan.weak && !plan.limitation && !plan.reading && !plan.settings?.length &&
     !plan.clarification && !plan.comparison && query.intent !== 'practice' && evidence.length > 0
-  const prepared = eligible && (hybrid || input.language !== 'en')
+  const prepared = eligible && (hybrid || input.language !== 'en' || !!query.turn)
     ? await assemble(query, evidence[0], limit) : undefined
   const selection = prepared ? selectionPlan(prepared) : undefined
   const fallback = (reason: TutorAnswer['reason']): TutorAnswer => {
     const copy = selection?.reference
-    if (copy && typeof copy !== 'string' && input.language !== 'en' && (hybrid ||
-        interpreted.question === principle)) {
+    const lessonTurn = interpreted.question === principle && query.turn !== undefined
+    if (copy && typeof copy !== 'string' && (lessonTurn || (hybrid && query.followUp) ||
+        (input.language !== 'en' && (hybrid || interpreted.question === principle)))) {
       return { ...sourceContext(interpreted.context, copy.used), kind: 'reference', reason,
         message: copy.message, citations: copy.citations, answerLabel: plan.label,
-        translationCoverage: copy.used.length }
+        translationCoverage: input.language === 'en' ? undefined : copy.used.length }
     }
     return presentReferenceAnswer(interpreted, plan, details, reason)
   }
@@ -339,7 +347,9 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   // Calculations, exact readings and single-wording answers need no provider.
   if (hybrid && !selection?.hasChoice) return json(fallback(undefined))
   if (!configuration.generation) return json(fallback('unavailable'))
-  if (!input.consent) return json(fallback('consent'))
+  // Missing consent means automatic selection only on the verified hybrid host.
+  // An explicit false still requests reference-only answers, including older clients.
+  if (hybrid ? input.consent === false : !input.consent) return json(fallback('consent'))
   if (configuration.restrictedAccess) {
     const betaCode = request.headers.get('X-ImmersEE-Beta')
     if (!await evaluatorCode(betaCode, configuration.invites) &&

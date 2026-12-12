@@ -1,5 +1,9 @@
 # ImmersEE development status
 
+## Phase 9.4 · Automatic hybrid assistance
+
+[Phase 9.4 automatic hybrid Tutor](docs/phase-9-4/AUTOMATIC.md) enables automatic selection on supported production questions, with reference-only answers available in settings. The Tutor now follows linked questions in English, Filipino and Taglish and provides 40 lesson-specific illustrations in each language. Local checks cover 480 follow-ups, automatic selection, topic switches, citation integrity, opt-out and quota fallback. Shared limits and the deployed Worker configuration are unchanged.
+
 ## Phase 9.3 · Hybrid Tutor
 
 [Phase 9.3 hybrid Tutor](docs/phase-9-3/HYBRID.md) covers the 40-lesson multilingual matrix, five-category live sample, safeguards and rollback. Production offers optional Workers AI selection with deterministic reference answers by default. Previews and loopback remain in Reference Mode. The final five live selections passed with a median round trip of 1,385 ms. Automated tests cover source integrity and context routing. Broader language and instructor review remains open.

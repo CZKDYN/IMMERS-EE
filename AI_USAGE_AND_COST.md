@@ -2,12 +2,12 @@
 
 [Phase 9.0 provider and budget guide](docs/phase-9-0/PROVIDERS.md) covers the new restricted modes. The following limits describe the legacy selector. The new path permits up to three verified statements and defaults to four retrieved sources including alternatives.
 
-[Phase 9.3 hybrid Tutor](docs/phase-9-3/HYBRID.md) uses Workers Free only, with 25 daily and 500 monthly attempts shared across production. Students must opt in. Reference search, formula cards and formative practice use the existing Worker and local browser. The example Worker uses Cloudflare Workers AI `@cf/openai/gpt-oss-20b`, with no paid fallback. Cloudflare currently lists 10,000 free Neurons per day account-wide and $0.011 per 1,000 Neurons beyond the free allocation on Workers Paid. The listed gpt-oss-20b equivalents are 18,182 Neurons per million input tokens and 27,273 per million output tokens ($0.20 and $0.30 respectively). Account entitlements and usage from other Workers still need owner verification. [Cloudflare pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
+[Phase 9.4 automatic hybrid Tutor](docs/phase-9-4/AUTOMATIC.md) uses Workers Free only, with 25 daily and 500 monthly attempts shared across production. Selection runs automatically when a supported question has multiple approved answers. Students can choose reference-only answers. Reference search, formula cards and formative practice use the existing Worker and local browser. The example Worker uses Cloudflare Workers AI `@cf/openai/gpt-oss-20b`, with no paid fallback. Cloudflare currently lists 10,000 free Neurons per day account-wide and $0.011 per 1,000 Neurons beyond the free allocation on Workers Paid. The listed gpt-oss-20b equivalents are 18,182 Neurons per million input tokens and 27,273 per million output tokens ($0.20 and $0.30 respectively). Account entitlements and usage from other Workers still need owner verification. [Cloudflare pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)
 
 | Server limit | Default | Maximum |
 | --- | ---: | ---: |
 | Question | 600 characters | 600 |
-| Recent questions | 2 × 300 characters, opt-in | 2 × 300 |
+| Recent questions | 2 × 300 characters, scoped follow-ups | 2 × 300 |
 | Retrieved passages | 4 | 5 |
 | Total request body | 8,192 bytes | 8,192 |
 | Inference envelope | 6,800 UTF-8 bytes | 6,800 |
