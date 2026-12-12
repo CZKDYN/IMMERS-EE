@@ -96,6 +96,38 @@ test('reference fallbacks retain localized loss and the two distinct measurement
   assert.equal(calls.length, 0)
 })
 
+test('rejected drafts still give cited Filipino and Taglish answers in each category', async () => {
+  const f = fixture()
+  const invalid = { async generate(...args) {
+    const draft = await f.provider.generate(...args)
+    draft.value.claims[0].text += ' Unsupported sentence.'
+    return draft
+  } }
+  for (const [question, context, primary, meaning] of [
+    ['Ano ang slip sa induction motor?', { lesson: 'induction-motor', state: [50, 8],
+      laboratory: { id: 'induction-motor-speed', step: 2 } }, 'term:slip', /synchronous speed/i],
+    ['Ano ang resistive loss?', { lesson: 'electrical-transmission', state: [2],
+      laboratory: { id: 'transmission-loss', step: 2 } }, 'term:resistive-loss', /parisukat|squared/i],
+    ['Ano ang fusible element?', { lesson: 'fuses', state: [0] }, 'term:fusible-element', /matunaw/i],
+    ['Ano ang period?', { lesson: 'oscilloscope', state: [1, 1],
+      laboratory: { id: 'oscilloscope-waveforms', step: 3 } }, 'term:period', /reciprocal/i],
+    ['Paano naaapektuhan ng bilis ng hangin ang power?', { lesson: 'wind-energy-systems', state: [1] },
+      'formula:wind-conversion', /³/],
+  ]) {
+    for (const language of ['fil', 'taglish']) {
+      const answer = await f.ask(tutorApi, { question, context, language }, { provider: invalid })
+      assert.equal(answer.kind, 'reference', question)
+      assert.equal(answer.reason, 'evidence', question)
+      assert.equal(answer.citations[0].id, primary)
+      assert.equal(answer.citations[0].excerpt, corpusPassage(primary).text)
+      assert.ok(answer.translationCoverage >= 1)
+      assert.match(answer.message, meaning)
+      assert.doesNotMatch(answer.message, /Unsupported sentence/)
+    }
+  }
+  assert.equal(f.calls.length, 10)
+})
+
 test('concept index retains all five categories and source locks detect editorial drift', async () => {
   let first = 0
   for (const [question, lesson] of Object.values(questions).flat()) {

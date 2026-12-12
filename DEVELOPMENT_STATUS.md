@@ -1,10 +1,16 @@
 # ImmersEE development status
 
-## Phase 9.2 · Restricted live Tutor evaluation
+## Phase 9.2 · Multilingual repair and expanded trial
+
+Local implementation 0693357 resolves the previously incomplete Filipino and Taglish slip definition in the lab and with the cutaway stator selected. All four prior misses passed live. The expanded trial made 20 restricted calls across five categories. The evidence gate accepted 17 generated answers. Three localized reference fallbacks gave the correct definitions. All 37 inline citation markers matched the reviewed sources. The trial used 236.6816 Neurons. Production stayed in Reference Mode.
+
+55 automated tests, three browser suites, lint, type checks, corpus verification, production build, dependency audit and Wrangler dry run passed. Independent language and instructor review remain open. [Expanded trial and limitations](docs/phase-9-2/EXPANDED_EVALUATION.md) · [Answer review](docs/phase-9-2/EXPANDED_ANSWERS.md)
+
+## Phase 9.2 · Initial restricted live Tutor evaluation
 
 The 12 December 2026 loopback trial tested dc79ff6 with only the Cloudflare Workers AI binding remote. All ten admitted calls returned grounded answers with 20 matching citation occurrences. Fourteen other requests used no inference. Cloudflare recorded 127.6544 Neurons for this trial. The temporary Worker is stopped, its local credentials removed and production verified in Reference Mode.
 
-A separate Taglish fallback in the motor lab omitted the slip ratio. An offline comparison reproduced the incomplete definition in Filipino and Taglish when the lab was active. Keep access restricted while this routing issue remains open. No production changes are included.
+A separate Taglish fallback in the motor lab omitted the slip ratio. An offline comparison reproduced the incomplete definition in Filipino and Taglish when the lab was active. The expanded trial above documents the repair and retest. No production changes are included.
 
 [Evaluation and limitations](docs/phase-9-2/EVALUATION.md) · [Answer review](docs/phase-9-2/ANSWERS.md) · [Provider metrics](docs/phase-9-2/metrics.json)
 
