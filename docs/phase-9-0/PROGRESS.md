@@ -17,3 +17,7 @@ Private PDF, text and Markdown intake now records optional publisher and license
 ## Batch 3
 
 On the 50 existing no-context questions, the lexical baseline returned the expected lesson first 46 times. The concept and lexical ranking experiment reached 49, with both returning 50 in the top four. This tests lesson routing only. The inverter question still ranks inverter theory above the photovoltaic module. Keep the deterministic retrieval path for Reference Mode.
+
+## Batch 4
+
+Implemented restricted, sentence-level generation with evidence locks, an independently checked claim grammar and source bindings. The provider receives the resolved intent, language, style and approved context. Added a paired evaluator and a credential-free provider fixture. The first 113-case trial exposed two unsupported conversational calculations, to be addressed in batch 5.

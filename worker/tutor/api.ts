@@ -2,7 +2,8 @@ import { labSteps } from '../../src/labs/labSteps.ts'
 import { questionLimit, tutorStyles, type TutorAnswer, type TutorMode, type TutorRequest } from '../../src/tutor/contracts.ts'
 import { evaluateFormula } from './formulas.ts'
 import { planReferenceAnswer, presentReferenceAnswer } from './directAnswer.ts'
-import { followUpRequest } from './explanationEvidence.ts'
+import { hybridSearch, interpret } from './intent.ts'
+import { assemble, verifySynthesis } from './synthesis.ts'
 import { messages, model, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
 import { citations, findEvidence, formulaPassages, sourceContext } from './search.ts'
 
@@ -241,15 +242,18 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
       message: 'With these inputs, the model gives ' + printed + ' ' + calculation.unit + '. [1]',
       calculation, citations: citations(formulaEvidence) } satisfies TutorAnswer)
   }
-  const interpreted = followUpRequest(input)
-  const { passages: retrieved, strong } = findEvidence(interpreted.question, interpreted.context,
-    bound(env.AI_TUTOR_MAX_PASSAGES, 4, 5), input.history?.at(-1))
+  const query = interpret(input)
+  const interpreted = query.input
+  const limit = bound(env.AI_TUTOR_MAX_PASSAGES, 4, 5)
+  const { passages: retrieved, strong } = configuration.synthesis
+    ? hybridSearch(query, limit)
+    : findEvidence(interpreted.question, interpreted.context, limit, input.history?.at(-1))
   const plan = planReferenceAnswer(interpreted, retrieved, strong)
   const evidence = plan.evidence
   const details = sourceContext(input.context, [...evidence, ...(plan.supplement ?? [])])
   const fallback = (reason: TutorAnswer['reason']) => presentReferenceAnswer(interpreted, plan, details, reason)
   if (plan.clarification || !evidence.length) return json(fallback(undefined))
-  if (input.style === 'practice') {
+  if (query.intent === 'practice' && !plan.weak) {
     const [first] = evidence
     return json({ ...details, citations: [], kind: 'practice', message: 'Formative practice · try explaining the concept in your own words before revealing the reference feedback.',
       practice: { question: 'What can you explain about ' + first.section + ' in the context of ' + details.resources[0].title + '?',
@@ -257,7 +261,7 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
         explanation: first.text } } satisfies TutorAnswer)
   }
   if (configuration.mode === 'reference') return json(fallback('reference-only'))
-  if (plan.reading || plan.supplement?.length) return json(fallback(undefined))
+  if (plan.reading || plan.settings?.length || (!configuration.synthesis && plan.supplement?.length)) return json(fallback(undefined))
   if (!configuration.generation) return json(fallback('unavailable'))
   if (!input.consent) return json(fallback('consent'))
   if (configuration.restrictedAccess) {
@@ -273,7 +277,10 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   const ip = request.headers.get('CF-Connecting-IP') ?? (configuration.local ? 'local' : undefined)
   if (!ip || !env.AI || !env.AI_TUTOR_IDENTITY_KEY) return json(fallback('unavailable'))
   try {
-    const prompt = messages(input, answerEvidence, details.context)
+    const program = configuration.synthesis && !plan.weak && !plan.limitation
+      ? await assemble(query, answerEvidence[0], limit) : undefined
+    if (configuration.synthesis && !program) return json(fallback('insufficient-evidence'))
+    const prompt = program?.messages ?? messages(input, answerEvidence, details.context)
     const bytes = encoder.encode(JSON.stringify(prompt)).byteLength
     if (bytes > maximumInputBytes) return json(fallback('evidence'))
     const maxTokens = bound(env.AI_TUTOR_MAX_TOKENS, 384, 640, 100)
@@ -301,6 +308,13 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
       })
       const generated = await Promise.race([inference, timeout])
       if (generated.usage) execution.waitUntil(quota(env, 'record', { ...generated.usage, day: reserved.day, month: reserved.month }).catch(() => {}))
+      if (program) {
+        const checked = verifySynthesis(generated.value, program)
+        if (checked === 'insufficient') return json(fallback('insufficient-evidence'))
+        if (!checked || restricted(checked.message)) return json(fallback('evidence'))
+        return json({ ...sourceContext(input.context, program.evidence), ...checked, kind: 'generated',
+          synthesis: true, answerLabel: plan.label } satisfies TutorAnswer)
+      }
       const checked = validateAnswer(generated.value, answerEvidence, evidence.slice(0, plan.comparison ? 2 : 1))
       if (checked === 'insufficient') return json(fallback('insufficient-evidence'))
       if (!checked) return json(fallback('evidence'))
