@@ -1,5 +1,9 @@
 # ImmersEE development status
 
+## Phase 10.7 · Improve My Learning and searchable calculators
+
+Add local-data progress bars and a resume card, shorten the mobile tool list, and make calculator input units, formulas and worked examples easier to scan. Browser data and export formats are unchanged. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.7.
+
 ## Phase 10.6 · Polish Tutor conversations and mobile access
 
 Refine suggestions, citation targets, equations, wait and error states, mobile composer access and drawer spacing. No change to automatic hybrid assistance, privacy preferences, sources or limits. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.6.

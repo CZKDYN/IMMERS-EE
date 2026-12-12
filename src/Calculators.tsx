@@ -668,6 +668,9 @@ const calculatorMenu = calculators.map((tool) => tool ?? { name: 'Electrical Uni
 export default function Calculators() {
   const [selected, setSelected] = useState(0)
   const tool = calculators[selected]
+  const [query, setQuery] = useState('')
+  const matches = calculatorMenu.map((entry, index) => ({ ...entry, index }))
+    .filter(entry => entry.name.toLowerCase().includes(query.trim().toLowerCase()))
 
   return (
     <section className="ee-calculators" aria-labelledby="ee-calculators-title">
@@ -679,7 +682,13 @@ export default function Calculators() {
       <div className="ee-calc-layout">
         <aside className="ee-calc-menu" aria-label="Choose a calculator">
           <h2>Calculators</h2>
-          {calculatorMenu.map(({ name, icon: Icon }, index) => (
+          <label className="calc-search">
+            <span role="status">{matches.length} of {calculatorMenu.length} tools</span>
+            <input type="search" placeholder="Find a calculator" aria-label="Find a calculator" value={query}
+              onChange={event => setQuery(event.target.value)} />
+          </label>
+          <div className="calc-options">
+          {matches.map(({ name, icon: Icon, index }) => (
             <button
               className={index === selected ? 'ee-calc-menu-active' : undefined}
               aria-pressed={index === selected}
@@ -691,6 +700,7 @@ export default function Calculators() {
               <span>{name}</span>
             </button>
           ))}
+          </div>
         </aside>
         {tool ? <CalculatorForm key={tool.name} tool={tool} /> : <UnitConverter />}
       </div>
