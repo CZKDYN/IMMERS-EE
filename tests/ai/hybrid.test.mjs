@@ -169,6 +169,12 @@ test('follow-ups respect an explicit topic switch, prior concept, formula and as
   assert.equal(formula.context.lesson, 'oscilloscope')
   const previousValue = await ask({ question: 'Why?', history: ['Calculate period at 4 Hz'] })
   assert.equal(previousValue.calculation.result, 0.25)
+  for (const language of ['en', 'fil', 'taglish']) {
+    const why = await ask({ language, question: 'Why?', history: ['Calculate period at 4 Hz'] })
+    assert.ok(why.message.includes('T = 1 ÷ f'))
+    assert.ok(why.message.includes('1 ÷ 4 Hz = 0.25 s. [1]'))
+    grounded(why, 'formula:waveform-period')
+  }
   assert.equal((await ask({ question: 'Give me an example', history: priorPeriod, context: otherLesson })).calculation.result, 0.5)
   assert.equal((await ask({ question: 'Why?', history: ['Give me the answer key'] })).kind, 'safety')
   assert.equal((await ask({ question: 'Tell me more', context })).kind, 'insufficient')

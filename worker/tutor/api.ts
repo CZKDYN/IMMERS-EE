@@ -293,9 +293,17 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
     if (formulaEvidence.length !== 1) return missing()
     const printed = new Intl.NumberFormat('en', { maximumFractionDigits: 4 }).format(calculation.result)
     const quantity = example ? 'Illustrative inputs · ' + calculation.output : calculation.output
+    const result = printed + ' ' + calculation.unit
+    const explain = priorTool && !input.calculation && !example && query.turn !== 'short'
+    const message = explain
+      ? (input.language === 'fil' ? 'Ang batayan ng sagot ay ' : input.language === 'taglish'
+        ? 'Gamit natin ang formula na ' : 'The result follows from ') + calculation.equation + '. ' +
+        (input.language === 'fil' ? 'Kapag ipinalit ang mga halaga, ' : input.language === 'taglish'
+          ? 'Kapag ipinasok ang values, ' : 'Substituting your values gives ') + calculation.substitution + ' = ' + result
+      : (input.language === 'fil' ? 'Sa modelong ito, ang resulta ay ' :
+        input.language === 'taglish' ? 'Ang result sa model na ito ay ' : 'With these inputs, the model gives ') + result
     return json({ ...sourceContext(interpreted.context, formulaEvidence), kind: 'calculation', answerLabel: quantity,
-      message: (input.language === 'fil' ? 'Sa modelong ito, ang resulta ay ' :
-        input.language === 'taglish' ? 'Ang result sa model na ito ay ' : 'With these inputs, the model gives ') + printed + ' ' + calculation.unit + '. [1]',
+      message: message + '. [1]',
       calculation, citations: citations(formulaEvidence) } satisfies TutorAnswer)
   }
   if (!query.followUp && (query.turn === 'why' || query.turn === 'more' || query.turn === 'short' ||
