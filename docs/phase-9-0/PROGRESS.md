@@ -9,3 +9,7 @@ The existing evaluator only confirms planned evidence IDs. The Worker already va
 ## Batch 1
 
 Added experimental and generative configuration, per-evaluator access, explicit activation for generative mode and a bounded deadline. Reused the server-only provider interface and quota ledger. All 31 prior tests passed. No binding was provisioned.
+
+## Batch 2
+
+Private PDF, text and Markdown intake now records optional publisher and license metadata, detects numbered headings, respects sentence boundaries and checks extraction integrity. Existing versions keep their passage IDs. Four intake tests passed. No private reference was added to the public index.

@@ -17,13 +17,13 @@ const clean = value => value.normalize('NFC').replace(/[^\S\n]+/gu, ' ').replace
 
 function metadata(input) {
   const required = ['id', 'title', 'author', 'version', 'authorization', 'permissionNote']
-  const allowed = [...required, 'categories', 'edition', 'year', 'chapter', 'section', 'url', 'printedPages']
+  const allowed = [...required, 'categories', 'publisher', 'license', 'edition', 'year', 'chapter', 'section', 'url', 'printedPages']
   if (!input || typeof input !== 'object' || Object.keys(input).some(key => !allowed.includes(key)) ||
       required.some(key => typeof input[key] !== 'string' || !input[key].trim() || input[key].length > 500) ||
       !safeId.test(input.id) || !safeId.test(input.version) || !rights.has(input.authorization) ||
       !Array.isArray(input.categories) || !input.categories.length || input.categories.length > 5 ||
       input.categories.some(category => !categories.has(category))) throw new Error('Invalid source metadata or missing authorization.')
-  for (const key of ['edition', 'chapter', 'section']) {
+  for (const key of ['publisher', 'license', 'edition', 'chapter', 'section']) {
     if (input[key] !== undefined && (typeof input[key] !== 'string' || input[key].length > 250)) throw new Error('Invalid ' + key)
   }
   if (input.year !== undefined && (!Number.isInteger(input.year) || input.year < 1 || input.year > 2100)) throw new Error('Invalid year.')
@@ -92,6 +92,60 @@ function chunks(pages, id, version) {
   return result
 }
 
+// Keep the legacy chunk boundaries for previously approved private editions.
+function indexPassages(pages, source) {
+  if (!source.chunkVersion) return chunks(pages, source.id, source.version)
+  let chapter = source.chapter
+  let section = source.section
+  const seen = new Set()
+  const passages = []
+  const segmenter = new Intl.Segmenter('en', { granularity: 'sentence' })
+  for (const page of pages) {
+    if (page.needsOcr) continue
+    let pending = ''
+    const flush = () => {
+      const text = pending.trim()
+      pending = ''
+      if (!text || seen.has(text)) return
+      seen.add(text)
+      passages.push({ id: [source.id, source.version, passages.length].join(':'),
+        chapter, section, pdfPageIndex: page.pdfPageIndex, printedPage: page.printedPage, text })
+    }
+    for (const block of page.text.split(/\n\s*\n|\n(?=#+ |(?:chapter|section) \d|\d+\.\d+ )/iu)) {
+      const lines = block.trim().split('\n')
+      const heading = /^(?:#{1,6}\s+|(?:chapter|section)\s+\d+\b|\d+\.\d+(?:\.\d+)*\s+)/iu
+      if (heading.test(lines[0]) && lines[0].length < 190) {
+        const title = lines.shift().replace(/^#+\s*/u, '')
+        if (/^chapter\s+\d+/iu.test(title)) { chapter = title; section = undefined }
+        else section = title
+      }
+      for (const { segment } of segmenter.segment(lines.join(' '))) {
+        const sentence = segment.trim()
+        if (!sentence) continue
+        if (pending.length + sentence.length + 1 > 850) flush()
+        for (const word of sentence.split(/\s+/u)) {
+          for (const piece of word.match(/.{1,400}/gu) ?? []) {
+            if (pending.length + piece.length + 1 > 850) flush()
+            pending += (pending ? ' ' : '') + piece
+          }
+        }
+      }
+      flush()
+    }
+  }
+  return passages
+}
+
+const hashPages = pages => createHash('sha256').update(JSON.stringify(pages)).digest('hex')
+async function checkedPages(file, item) {
+  const directory = resolve(file, '..')
+  const path = await realpath(join(directory, 'extracted.json'))
+  if (!within(directory, path)) throw new Error('Unexpected extraction location.')
+  const pages = JSON.parse(await readFile(path, 'utf8'))
+  if (item.chunkVersion && item.extractionHash !== hashPages(pages)) throw new Error('Extraction changed. Review a new version.')
+  return pages
+}
+
 function within(parent, child) {
   const path = relative(parent, child)
   return path && path !== '..' && !path.startsWith('..' + sep) && !isAbsolute(path)
@@ -153,7 +207,10 @@ export async function runLibrary(directory, command, args) {
       result.ocrPages = pages.filter(page => page.needsOcr).map(page => page.pdfPageIndex)
       result.review = ['Check equations, tables, diagrams, page numbering and educational suitability against the original.']
       result.status = result.ocrPages.length ? 'ocr-required' : 'pending-review'
-      result.chunks = chunks(pages, meta.id, meta.version).length
+      result.chunkVersion = 2
+      result.extractionHash = hashPages(pages)
+      result.chunks = indexPassages(pages, result).length
+      if (!result.chunks && !result.ocrPages.length) throw new Error('No passages')
       await save(join(destination, 'extracted.json'), pages)
       await save(file, result)
     } catch (error) {
@@ -170,8 +227,10 @@ export async function runLibrary(directory, command, args) {
     const index = []
     for (const item of new Map(active.toReversed().map(item => [item.id, item])).values()) {
       const { file } = await record(root, item.id, item.version)
-      const pages = JSON.parse(await readFile(join(resolve(file, '..'), 'extracted.json'), 'utf8'))
-      index.push({ source: item, passages: chunks(pages, item.id, item.version) })
+      const pages = await checkedPages(file, item)
+      const passages = indexPassages(pages, item)
+      if (!passages.length || passages.length !== item.chunks) throw new Error('Review changed passage boundaries.')
+      index.push({ source: item, passages })
     }
     await save(join(root, 'local-index.json'), index)
     return { indexedSources: index.length, passages: index.reduce((total, item) => total + item.passages.length, 0) }
@@ -187,8 +246,9 @@ export async function runLibrary(directory, command, args) {
   }
   const [id, version, confirmed] = args
   const { file, item } = await record(root, id, version)
-  if (command === 'review') return { ...item, pages: JSON.parse(await readFile(join(resolve(file, '..'), 'extracted.json'), 'utf8')) }
+  if (command === 'review') return { ...item, pages: await checkedPages(file, item) }
   if (command === 'approve' && item.status === 'pending-review' && confirmed === '--verified-rights-and-content') {
+    await checkedPages(file, item)
     item.status = 'approved'
     item.approvedAt = new Date().toISOString()
   } else if (command === 'retire' && item.status !== 'processing') {
