@@ -196,3 +196,11 @@
     grid-template-columns: 1fr;
   }
 }
+
+.community-scope { max-width: 75ch; border-inline-start: 3px solid var(--teal); padding-inline-start: 20px; margin-block: 32px; scroll-margin-top: 20px; }
+.community-scope h2 { font: 650 var(--subtitle)/1.22 var(--display); }
+.community-scope p { line-height: 1.65; color: var(--muted); margin-top: 10px; }
+.community-feedback fieldset:focus-within { border-color: var(--accent); }
+.community-feedback :is(textarea,input,select) { font-size: 1rem; line-height: 1.55; }
+.community-feedback textarea::placeholder { opacity: 1; color: var(--muted); }
+.community-feedback legend { padding-inline: 8px; color: var(--teal); }

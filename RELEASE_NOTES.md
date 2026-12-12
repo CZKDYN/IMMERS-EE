@@ -1,3 +1,11 @@
+# ImmersEE Phase 10 · Interface modernization
+
+- [10.1](https://github.com/CZKDYN/IMMERS-EE/pull/29) refined navigation, discovery, the homepage and on-demand motor preview.
+- [10.2](https://github.com/CZKDYN/IMMERS-EE/pull/30) added lesson focus and section navigation, refined equipment framing and lab reporting, and improved the embedded and standalone Tutor interface.
+- 10.3 improves dashboard navigation, topic filtering for calculators, pathway progress, glossary entries, educational scope, feedback and route recovery.
+
+The [release report](docs/phase-10-3/REPORT.md) includes comparisons and validation limits. Core access, saved records, the educational models and hybrid Tutor configuration remain compatible.
+
 # ImmersEE Phase 7.4 · Interactive simulation benches
 
 Development branch for review. The 14 scientific simulations now feature selectable Blender equipment and teaching paths synchronized with scenario choices and readings. Students can use the scientific diagram, live values and lightweight studio view on devices with limited graphics support. The Tutor can explain a selected station from the captured lesson state in Reference Mode. [Comparison images, checks and limitations](docs/phase-7-4/DELIVERY.md)

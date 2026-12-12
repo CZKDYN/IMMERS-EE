@@ -57,8 +57,11 @@ export function Explore({ category, progress }: { category?: string; progress: P
             <h1>{active.title}</h1>
             <p>{active.description}</p>
             <p className="topic-line">{active.topics}</p>
-            {!available &&
-              <Link className="button secondary" to="/modules">Browse available lessons <ArrowRight size={17} /></Link>}
+            {!available && <div className="category-preview">
+              <p>This category is planned. You can study the active topics now or suggest a lesson.</p>
+              <Link className="button secondary" to="/modules">Browse available lessons <ArrowRight size={17} /></Link>
+              <Link className="text-link" to="/feedback">Suggest a topic</Link>
+            </div>}
           </div>
           <img src={'/images/' + active.id + '.webp'} width="504" height="336" alt={'Illustration for ' + active.title} />
         </div>
@@ -104,10 +107,12 @@ export function Explore({ category, progress }: { category?: string; progress: P
 export function MissingPage() {
   return (
     <section className="container content-page">
-      <div className="page-heading">
+      <div className="page-heading recovery-panel">
+        <span className="eyebrow">Unknown address</span>
         <h1>Page not found</h1>
         <p>Choose a topic from the engineering library to continue learning.</p>
         <Link to="/explore" className="button primary">Browse categories <ChevronRight size={17} /></Link>
+        <Link className="text-link" to="/my-learning">Return to My Learning</Link>
       </div>
     </section>
   )

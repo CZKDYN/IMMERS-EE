@@ -1,5 +1,11 @@
 # ImmersEE development status
 
+## Phase 10.3 · Product refinement
+
+[PR #29](https://github.com/CZKDYN/IMMERS-EE/pull/29) landed at `1d78b82` and [PR #30](https://github.com/CZKDYN/IMMERS-EE/pull/30) at `a55aa5f`. Both main builds and production browser checks passed. The second release served `index-DMgGRQ7g.js` on both phone-sized and desktop Chromium, with hybrid generation enabled. No production questions were sent.
+
+The final interface pass covers personal learning records, the 24 calculators, pathways, the glossary, educational scope, supporting pages and recovery states. [Delivery evidence](docs/phase-10-3/REPORT.md) records checks and limitations. Existing progress schemas, models, calculations and Workers configuration remain unchanged.
+
 ## Phase 10.2 · Learning workspace
 
 Based on the deployed Phase 10.1 merge `1d78b82`. Shared focus and lesson navigation, equipment framing and labels, responsive scientific panels, laboratory progress, printable reports and Tutor presentation now cover all active routes. See the [workspace review](docs/phase-10-2/REVIEW.md) and [40-lesson audit](docs/phase-10-2/inventory.json). Existing Blender files, formulas, saved data, Worker configuration and inference limits are unchanged. Testing used local reference responses and controlled hybrid fixtures.

@@ -20,3 +20,14 @@
 .lesson-sources .text-link { margin-block: 5px; }
 .lesson-sources .source-review { margin-top: 10px; color: var(--muted); font-size: 12px; }
 @media (max-width: 600px) { .glossary-filters { grid-template-columns: minmax(0, 1fr); } }
+
+.glossary-page .glossary-entry { display: flex; flex-direction: column; background: var(--panel); border: var(--hairline); border-radius: var(--card); padding: clamp(16px,2vw,26px); line-height: 1.6; overflow-wrap: anywhere; }
+.glossary-entry .term-subject { color: var(--teal); font-size: .8rem; font-weight: 650; margin-bottom: 7px; }
+.glossary-page .glossary-entry h2 { font: 650 1.25rem/1.25 var(--display); letter-spacing: -.02em; }
+.glossary-entry dl { font-size: .9rem; }
+.glossary-entry dt { margin-top: 6px; }
+.glossary-entry ul { margin: auto 0 0; padding-top: 6px; border-top: var(--hairline); }
+.glossary-entry ul a { min-height: 36px; }
+.glossary-page .clear-terms { margin-bottom: 16px; }
+.glossary-filters :is(input,select) { min-height: var(--target); font-size: 1rem; }
+@media (pointer: coarse) { .glossary-entry ul a { min-height: var(--target); } }

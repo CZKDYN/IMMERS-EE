@@ -1,5 +1,9 @@
 # ImmersEE laboratory and assessment inventory
 
+## Phase 10 workspace
+
+The ten guided experiments retain the existing eight-step sequence, attempt format and synthetic measurements. Wide layouts show the upcoming step, while narrow screens show the current step and progress. Collection shows trial capacity and the current parameter beside its reading. Completed attempts support printable A4 reports and CSV observations. The [lesson map](docs/phase-10-2/inventory.json) includes linked experiments and assessment destinations. The 14 lesson benches are counted separately from the guided experiments.
+
 ## Phase 7.4 lesson benches
 
 Fourteen lesson activities now include a Blender equipment bench. The ten guided experiments retain their observation, report and export workflow. [Bench inventory, routes and interactions](docs/phase-7-4/INVENTORY.md)

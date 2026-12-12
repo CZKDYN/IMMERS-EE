@@ -52,7 +52,9 @@ try {
     assert.ok(dimensions.pixels <= dimensions.width * 1.36, id + ' mobile pixel ratio is capped')
     await button('Reset camera').tap()
     const home = await pixels()
-    const verifyAnchors = ['three-phase-transformer', 'oscilloscope', 'digital-multimeter'].includes(id)
+    // Software WebGL can round a pixel differently after orbit. Compare projected
+    // component anchors, while still requiring a visible change for orbit and reset.
+    const verifyAnchors = ['three-phase-transformer', 'oscilloscope', 'digital-multimeter', 'circuit-breakers'].includes(id)
     const homeAnchors = verifyAnchors ? await transformerAnchors() : []
     if (verifyAnchors) assert.ok(homeAnchors.length > 0, id + ' projected anchors')
     await swipe()
