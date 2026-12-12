@@ -13,3 +13,7 @@ Added experimental and generative configuration, per-evaluator access, explicit 
 ## Batch 2
 
 Private PDF, text and Markdown intake now records optional publisher and license metadata, detects numbered headings, respects sentence boundaries and checks extraction integrity. Existing versions keep their passage IDs. Four intake tests passed. No private reference was added to the public index.
+
+## Batch 3
+
+On the 50 existing no-context questions, the lexical baseline returned the expected lesson first 46 times. The concept and lexical ranking experiment reached 49, with both returning 50 in the top four. This tests lesson routing only. The inverter question still ranks inverter theory above the photovoltaic module. Keep the deterministic retrieval path for Reference Mode.

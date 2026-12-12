@@ -1,0 +1,82 @@
+import type { TutorRequest } from '../../src/tutor/contracts.ts'
+import { followUpRequest } from './explanationEvidence.ts'
+import { normalizeContext, findEvidence, corpusPassage } from './search.ts'
+
+const intents = [
+  ['practice', /\b(?:practice|quiz me|review question|pagsasanay)\b/iu],
+  ['comparison', /\b(?:compare|difference|different|versus|vs|pagkakaiba)\b/iu],
+  ['simulation', /\b(?:simulation|settings|reading|selected value|graph|trace)\b/iu],
+  ['calculation', /\b(?:calculate|compute|solve|kalkulahin)\b/iu],
+  ['formula', /\b(?:formula|equation|relationship|pormula)\b/iu],
+  ['troubleshooting', /\b(?:troubleshoot|fails?|fault|problem|stopped|malfunction)\b/iu],
+  ['cause', /\b(?:why|bakit|happen|affect|increase|decrease|effect|cause)\b/iu],
+  ['function', /\b(?:component|purpose|function|part|role|gamit|ginagawa|what does)\b/iu],
+  ['principle', /\b(?:principle|how|paano|works?)\b/iu],
+  ['definition', /^(?:define|what (?:is|are)|ano ang)\b/iu],
+] as const
+
+const repeat = /^(?:why|why is that|how does that happen|can you explain (?:further|more)|explain (?:further|more)|how does this affect the equipment|bakit|bakit po|paki(?:paliwanag| explain) pa|explain mo pa|tell me more(?: about it)?|explain (?:it|that)|paano iyon|paano ito gumagana|how does it work)[?.!]*$/iu
+const simplify = /^(?:simplify (?:it|that)|explain (?:it |that )?in simpler terms|paki-?simple|simplify mo|mas simple|can you explain that more simply)[?.!]*$/iu
+const previousFormula = /^(?:explain (?:the |that )?previous formula|explain that formula|paliwanag ng nakaraang formula|what formula applies here|what formula is related to this)[?.!]*$/iu
+
+export function interpret(raw: TutorRequest) {
+  const question = raw.question.replace(/\s+/gu, ' ').trim()
+  const previous = raw.history?.slice().reverse().find(q => !repeat.test(q) && !simplify.test(q) && !previousFormula.test(q))
+  const followUp = !!previous && (repeat.test(question) || simplify.test(question) || previousFormula.test(question))
+  let input = followUpRequest({ ...raw, question })
+  if (previous && followUp && !previousFormula.test(question) &&
+      !(normalizeContext(raw.context)?.component && /^(?:how does it work|paano ito gumagana)/iu.test(question))) {
+    input = { ...input, question: previous, style: simplify.test(question) ? 'beginner' : 'engineering' }
+  }
+  if (previousFormula.test(question)) {
+    input = { ...input, question: input.context ? 'What formula is related to this?' : 'Explain the formula for ' + (previous ?? ''), style: 'formula' }
+  }
+  const intent = input.style === 'practice' ? 'practice' : input.style === 'formula' ? 'formula'
+    : intents.find(([, pattern]) => pattern.test(input.question))?.[0] ?? 'concept'
+  return { input, intent, followUp }
+}
+export type Interpretation = ReturnType<typeof interpret>
+
+// A small, explicit concept index complements term frequency. Require both the topic and
+// its relation. Never promote a lesson just because the student has it open.
+const topics: [RegExp, RegExp, string, ...string[]][] = [
+  [/\bpower generation\b/iu, /\b(?:energy|conversion|output)\b/iu, 'lesson:power-generation:0'],
+  [/\b(?:selective protection|electrical protection)\b/iu, /\b(?:branch|isolate|isolation)\b/iu, 'lesson:fundamentals-of-electrical-protection:0'],
+  [/\b(?:ohmmeter|resistance meter)\b/iu, /\b(?:resistance|measure|source|reading)\b/iu, 'lesson:ohmmeter:0'],
+  [/\bslip\b/iu, /\b(?:why|bakit|needed|required|necessary)\b/iu, 'lesson:induction-motor:0', 'term:slip'],
+  [/\bslip\b/iu, /^(?:what is|define|ano ang|explain)\b/iu, 'term:slip', 'lesson:induction-motor:0'],
+  [/\bcommutator\b/iu, /\b(?:function|role|purpose|do|gamit|does|motor)\b/iu, 'asset:dc-motor:commutator', 'lesson:dc-motor:0'],
+  [/\bsingle.phase (?:induction )?motor\b/iu, /\bstart\w*\b/iu, 'lesson:single-phase-induction-motor:0'],
+  [/\bsynchronous motor\b/iu, /\b(?:field|rotor|speed)\b/iu, 'lesson:synchronous-motor:0'],
+  [/\balternator\b/iu, /\b(?:phase|induce|generate|voltage)\b/iu, 'lesson:alternator:0'],
+  [/\b(?:inverter|inverters)\b/iu, /\b(?:dc|ac|alternating|convert\w*)\b/iu, 'lesson:introduction-to-inverters:0'],
+  [/\b(?:loss|losses|pagkawala)\b/iu, /\b(?:transmission|sending voltage|line voltage|boltahe)\b/iu, 'formula:line-energy-balance', 'term:resistive-loss'],
+  [/\b(?:resistive loss|resistive losses)\b/iu, /\b(?:what|ano|define|explain)\b/iu, 'term:resistive-loss', 'lesson:electrical-transmission:0'],
+  [/\b(?:fusible element|fuse)\b/iu, /\b(?:melt\w*|happens|function|fusible|natutunaw)\b/iu, 'term:fusible-element', 'lesson:fuses:0'],
+  [/\b(?:breaker|circuit breaker)\b/iu, /\b(?:interrupt\w*|contacts?|current)\b/iu, 'term:circuit-breaker', 'lesson:circuit-breakers:0'],
+  [/\bprotective relay\b/iu, /\b(?:signal|decision|what|ano|function)\b/iu, 'term:protective-relay', 'lesson:protective-relays:0'],
+  [/\b(?:period|cycle)\b/iu, /\b(?:frequency|dalas)\b/iu, 'formula:waveform-period', 'term:period'],
+  [/\b(?:period|waveform period)\b/iu, /^(?:define|what is|ano ang|explain)\b/iu, 'term:period', 'lab:oscilloscope-waveforms:theory'],
+  [/\bprecision\b/iu, /\baccuracy\b/iu, 'term:accuracy', 'term:precision'],
+  [/\bwind speed\b|\bbilis ng hangin\b/iu, /\b(?:power|lakas|energy|doubl\w*|dinoble)\b/iu, 'formula:wind-conversion', 'lesson:wind-energy-systems:0'],
+  [/\b(?:solar cell|photovoltaic cell)\b/iu, /\b(?:junction|separate|charge)\b/iu, 'lesson:solar-cell-operating-principles:0', 'term:photovoltaic-cell'],
+  [/\b(?:transformer|three.phase)\b/iu, /\b(?:magnetic core|laminations?)\b/iu, 'asset:transformer:magnetic_core', 'lesson:three-phase-transformer:0'],
+]
+
+export function hybridSearch(query: Interpretation, limit: number) {
+  const { question, context, history } = query.input
+  const base = findEvidence(question, context, limit, history?.at(-1))
+  const current = normalizeContext(context)
+  if (query.intent === 'simulation' || current?.labId || current?.component ||
+      /\b(?:selected|this (?:lesson|activity|component|part)|these settings)\b/iu.test(question)) return base
+  const match = topics.find(([topic, relation]) => topic.test(question) && relation.test(question))
+  if (!match) return base
+  const [, , ...ids] = match
+  const promoted = ids.flatMap(id => corpusPassage(id) ?? [])
+  if (!promoted.length || (current && !promoted.some(p => p.lessons.includes(current.lesson.id)))) return base
+  // Keep the lexical confidence barrier for long or unrelated questions.
+  if (!base.strong && (question.split(' ').length > 11 || !base.passages.some(p =>
+    p.lessons.some(lesson => promoted[0].lessons.includes(lesson))))) return base
+  const passages = [...promoted, ...base.passages.filter(p => !ids.includes(p.id))].slice(0, limit)
+  return { passages, strong: base.strong || promoted.some(p => base.passages.includes(p)) }
+}
