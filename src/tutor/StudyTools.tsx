@@ -119,6 +119,12 @@ export function StudyTools({ current, mode, setMode, save, saved, ask, pending, 
         {studyModes.map(m=><option key={m}>{m}</option>)}
       </select></label>
       {lab && <p>{lab.label} · {lab.step===0?lab.objective:lab.step===1?'Predict the outcome before testing.':lab.hint}</p>}
+      {activity?.togglePlayback && <div className="study-actions">
+        <button type="button" onClick={() => {
+          const mounted = live.read()
+          if (mounted.activity === activity && mounted.lab?.step !== 6) activity.togglePlayback?.()
+        }}>{activity.playback === 'playing' ? 'Pause simulation' : 'Play simulation'}</button>
+      </div>}
       {mode==='Experiment' && <>
         <p><strong>{step+1} / 8 · {['Objective','Prediction','Settings','Observation','Calculation','Explanation','Conclusion','Reflection'][step]}</strong></p>
         <p>{guidance[step]}</p>

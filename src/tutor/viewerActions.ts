@@ -41,10 +41,11 @@ export function suggestion(question: string, lesson: string, current: string | u
   const id = /^(it|this component|this part)$/.test(name) ? current : exact?.id ?? (related.length === 1 ? related[0].id : undefined)
   const command: ViewerAction = { lesson, asset: port.asset, action: 'highlight', target: '' }
   if (verb === 'reset' && name === 'camera') command.action = 'reset'
-  else if (port.views.some(v => v === view)) { command.action = 'view'; command.target = view }
-  else if (/^(operation|energy[ -]flow( visualization)?|magnetic field)$/.test(name) && port.operation &&
-    (name === 'operation' || /energy|flow|field/i.test(port.operation))) command.action = 'operation'
-  else if (id) {
+  else if ((verb === 'show' || verb === 'open') && port.views.some(v => v === view)) { command.action = 'view'; command.target = view }
+  else if ((verb === 'play' || verb === 'show') && port.operation && (name === 'operation' ||
+    (/^energy[ -]flow( visualization)?$/.test(name) && /energy|power flow/i.test(port.operation)) ||
+    (name === 'magnetic field' && /field/i.test(port.operation)))) command.action = 'operation'
+  else if (id && ['show', 'highlight', 'isolate', 'focus on'].includes(verb)) {
     command.action = verb === 'isolate' ? 'isolate' : verb === 'focus on' ? 'focus' : 'highlight'
     command.target = id
   } else return

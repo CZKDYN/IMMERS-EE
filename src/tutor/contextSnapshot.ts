@@ -12,7 +12,7 @@ export function captureContext(lesson: string | undefined, lab: string | undefin
     probe: current?.probe?.value,
     playback: activity?.playback ?? current?.viewer?.port.playback,
     explorer: current?.formula && { id: current.formula.calculation.id, values: current.formula.calculation.values.slice() },
-    asset: equipment?.asset ?? linked?.asset,
+    asset: equipment?.asset ?? current?.viewer?.port.asset ?? linked?.asset,
     component: equipment?.id ?? linked?.component,
     pose: equipment?.pose ?? linked?.pose,
     ...(equipment?.inspection ? { inspection: equipment.inspection } : {}),

@@ -327,7 +327,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     const comparable = prior && prior.lesson === payloadContext?.lesson && prior.laboratory?.id === payloadContext?.laboratory?.id
     const explorer = payloadContext?.explorer && (study === 'Solve' || !payloadContext.state?.length || /explorer/i.test(details.question))
     const samples = snapshot?.lab?.samples
-    const recorded = !baseline && samples && samples.length>=2 && snapshot?.lab?.step===4
+    const recorded = samples && samples.length>=2 && snapshot?.lab?.step===4
     if (recorded && payloadContext && study==='Compare') payloadContext.state = samples.at(-1)?.slice()
     const priorValues = recorded && study==='Compare' ? samples.at(-2) : comparable ?
       explorer ? prior.explorer?.id === payloadContext?.explorer?.id ? prior.explorer?.values : undefined : prior.state : undefined
@@ -393,7 +393,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
           {conversations.length > 0 && <>
             <label>Open recent conversation
               <select value={active ?? ''} disabled={pending} onChange={event => {
-                activate(event.target.value || null); setProblem(''); setLast(null); setSelection(undefined); setTab('chat')
+                pin(undefined); chooseMode('Explain'); activate(event.target.value || null); setProblem(''); setLast(null); setSelection(undefined); setTab('chat')
               }}>
                 <option value="">New conversation</option>
                 {conversations.map(thread => <option key={thread.id} value={thread.id}>{thread.items[0]?.question.slice(0, 48)}</option>)}

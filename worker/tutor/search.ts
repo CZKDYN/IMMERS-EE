@@ -1,3 +1,4 @@
+import { within } from '../../src/tutor/studySchema.ts'
 import { benchReadings } from '../../src/simulationBench/readings.ts'
 import { labReadings } from '../../src/labs/labReadings.ts'
 import { labSteps, summaryStep } from '../../src/labs/labSteps.ts'
@@ -91,13 +92,13 @@ export function normalizeContext(context?: TutorContext) {
     : lab ? [] : lesson.controls
   const controls = schema.map(control => {
     const value = context?.state?.[control.index]
-    if (value === undefined || value < control.min || value > control.max) return null
+    if (value === undefined || !within(control, value)) return null
     if (control.choices) return control.choices[value] ? control.label + ' = ' + control.choices[value] : null
     return [control.label + ' = ' + value, control.unit].filter(Boolean).join(' ')
   }).filter((value): value is string => value !== null)
   const readingKey = lab ? labId : lesson.reading
   const metric = readingKey ? labReadings[readingKey] : undefined
-  const values = schema.length && controls.length === schema.length ? context?.state : undefined
+  const values = schema.length && controls.length === schema.length && context?.state?.length === schema.length ? context.state : undefined
   const value = metric && values ? metric.sample(values) : undefined
   const reading = metric && value !== undefined && Number.isFinite(value)
     ? [metric.metric + ' = ' + Number(value.toFixed(4)), metric.unit].filter(Boolean).join(' ') : undefined

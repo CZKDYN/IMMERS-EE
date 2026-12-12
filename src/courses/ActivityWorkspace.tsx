@@ -26,6 +26,7 @@ export function ActivityWorkspace({ activity, values, onValues, sampling }: Work
   const canAnimate = activity.timed && (activity.animateWhen?.(values) ?? true)
   const tutorActivity = useMemo(() => ({
     kind: 'activity' as const, mode: activity.mode, values, cursorTime,
+    togglePlayback: canAnimate ? () => play(previous => !previous) : undefined,
     playback: canAnimate ? (playing ? 'playing' as const : 'paused' as const) : 'idle' as const,
     adjust: { controls: activity.controls, change: (index: number, value: number) =>
       onValues(previous => previous.map((prior, i) => i === index ? value : prior)) },

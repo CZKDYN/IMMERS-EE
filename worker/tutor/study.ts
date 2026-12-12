@@ -9,6 +9,7 @@ import { inductionSpeeds } from '../../src/courses/learningMath.ts'
 import { qualityTrace, inverterTrace } from '../../src/simulationBench/readings.ts'
 import { labReadings } from '../../src/labs/labReadings.ts'
 import { citations, corpusPassage, normalizeContext, sourceContext, type Passage } from './search.ts'
+import { formulaCatalog, type FormulaId } from '../../src/education/formulaCatalog.ts'
 import { evaluateFormula } from './formulas.ts'
 
 type Normal = NonNullable<ReturnType<typeof normalizeContext>>
@@ -94,6 +95,34 @@ export function studyAnswer(input: TutorRequest): TutorAnswer | undefined {
   if (/^(?:(?:can|could) you |please )?(?:highlight|isolate|focus on|reset (?:the )?camera|open (?:the )?(?:cutaway|exploded|assembled)|show (?:me )?(?:the )?(?:rotor|stator|commutator|energy flow|cutaway|exploded|assembled))\b/i.test(question)) {
     return reply('Use a matching control in Viewer actions to change the view. If the part is ambiguous, select it from the list.\n\n'+theory.text+' [1]',[theory])
   }
+  // Component questions still use the component evidence path in experiment modes.
+  if (context.component && /\b(component|its function|important|made (?:from|of)|copper|laminated|fails?|failure|interact|this part|what is it)\b/i.test(question)) return
+  const trial = /^what if i (increase|decrease) (?:the )?([a-z -]+)[?.!]*$/i.exec(question.trim())
+  const explorer = context.explorer
+  const useExplorer = explorer && explorer.id === lesson.formula && formula &&
+    (study === 'Solve' || !context.state?.length || /explorer/i.test(question))
+  if (trial) {
+    const fields = useExplorer ? formulaCatalog[explorer.id as FormulaId].variables : current.schema
+    const initial = useExplorer ? explorer.values : current.values
+    const name = trial[2].trim().toLowerCase()
+    const matches = fields.filter(field => field.label.toLowerCase().split(' ').includes(name) ||
+      field.label.toLowerCase().endsWith(' ' + name) || field.label.toLowerCase() === name)
+    const field = matches[0]
+    if (!initial || !name || matches.length !== 1 || ('choices' in field && field.choices))
+      return noData('Select one adjustable numerical input in the activity or formula explorer.')
+    const index = fields.findIndex(item => item === field)
+    const state = initial.slice()
+    state[index] = Number((state[index] + (trial[1].toLowerCase() === 'increase' ? 1 : -1) * field.step).toFixed(8))
+    if (!within(field, state[index])) return noData('That change exceeds the supported range for ' + field.label + '.')
+    // Compare one step using the same engine. The fixed prompt cannot trigger another trial.
+    const simulated = studyAnswer({ ...input, question:'Compare the two settings.', study:useExplorer ? 'Solve' : 'Compare',
+      context:useExplorer ? {...context, explorer:{id:explorer.id,values:state}} : {...context, state},
+      before:{state:initial, cursorTime:context.cursorTime, probe:context.probe} })
+    if (!simulated?.study) return noData('Choose a supported pair of settings.')
+    return {...simulated, context:sourceContext(context,[]).context,
+      message:'Hypothetical one-step change to ' + state[index] + ' ' + field.unit + ' (' + field.label + '). Your controls are unchanged.\n\n' + simulated.message}
+  }
+  if (/^what if i (increase|decrease)\b/i.test(question)) return noData('Try one supported input at a time using the experiment controls.')
   if (step !== undefined && (study === 'Guide Me' || /\b(?:objective|hint|laboratory step|lab task|conclusion|observations?)\b/i.test(question)) && objective) {
     const observed = step >= 2 && step <= 5 && current.reading ? current.reading + '. ' : ''
     return reply(observed + stepHints[step] + '\n\n' + objective.text + ' [2]\n\n' + theory.text + ' [1]',[theory,objective])
@@ -102,15 +131,17 @@ export function studyAnswer(input: TutorRequest): TutorAnswer | undefined {
   const compare = study === 'Compare' || study === 'Experiment' ||
     /\b(what changed|compare (?:the )?(?:two |these |my |current |previous )?(?:readings|states|samples|settings)|why (?:did|has) .{0,42}(?:decrease[ds]?|increase[ds]?|change[ds]?|drop|fall|rise)|what if i (?:increase|decrease)|explain (?:my|these|the current) (?:readings|results|outputs)|probe reading|playback state)\b/i.test(question)
   if (!compare && study !== 'Solve') return
-  const explorer = context.explorer
-  if (explorer && explorer.id === lesson.formula && formula && (study === 'Solve' || !context.state?.length || /explorer/i.test(question))) {
+  if (useExplorer) {
     const card = evaluateFormula(explorer.id, explorer.values)
     const previous = before && evaluateFormula(explorer.id,before.state)
     if (!card || (before && !previous)) return noData('Check the selected explorer values and units.')
     const rows = card.variables.map((v,i) => ({label:v.label, value:format(v.value)+' '+v.unit,
       before: previous && format(previous.variables[i].value)+' '+v.unit}))
     rows.push({label:card.output ?? card.title,value:format(card.result)+' '+card.unit,before:previous && format(previous.result)+' '+previous.unit})
-    return {...reply('The explorer gives '+format(card.result)+' '+card.unit+'. [1]',[formula],{rows}),kind:'calculation',calculation:card}
+    const changes = rows.slice(0,-1).filter(r => r.before && r.before !== r.value)
+    const change = previous ? (changes.map(r=>r.label+' changed from '+r.before+' to '+r.value+'.').join(' ') || 'The two settings match.') : ''
+    const lead = (card.output ?? card.title)+' = '+format(card.result)+' '+card.unit+'. '
+    return {...reply(lead+change+' '+card.relationship+' [1]',[formula],{rows,change}),kind:'calculation',calculation:card}
   }
   if (!context.state?.length) return reply(theory.text+' [1]\n\nOpen the activity controls to capture a reading.',[theory])
   const now = {...context,state:context.state}
@@ -118,6 +149,9 @@ export function studyAnswer(input: TutorRequest): TutorAnswer | undefined {
   const prior = before && normalizeContext({ ...context, ...before, cursorTime:before.cursorTime, probe:before.probe } as TutorContext)
   const old = prior && before ? measurements(prior,before) : []
   const rows = measurements(current,now).map(r=>({...r,before:old.find(v=>v.label===r.label)?.value}))
+  for (const priorRow of old) {
+    if (!rows.some(r=>r.label === priorRow.label)) rows.push({label:priorRow.label, before:priorRow.value, value:'—'})
+  }
   const changes: string[] = []
   for (const control of current.schema) {
     const i = control.index
@@ -133,7 +167,7 @@ export function studyAnswer(input: TutorRequest): TutorAnswer | undefined {
   const change = before ? (changes.join('. ') || 'The two settings match')+'.'+(changes.length>1?' Several inputs changed. Hold the others fixed to isolate one effect.':'')
     : 'This is one observation. Save it before changing one setting.'
   const sources = formula && !labId ? [formula,theory] : [theory]
-  const first = rows.find(r=>r.before && r.before!==r.value) ?? rows[0]
+  const first = rows.find(r=>r.value!=='—' && r.before && r.before!==r.value) ?? rows[0]
   const lead = first ? first.label+' = '+first.value+'. ' : ''
   const caution = 'Educational model · '+(context.playback ?? 'snapshot')+'. These are illustrative values from the simulation.'
   return reply(lead+change+'\n\n'+sources.map((p,i)=>p.text+' ['+(i+1)+']').join('\n\n')+'\n\n'+caution,
