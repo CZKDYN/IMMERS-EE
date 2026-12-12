@@ -7,11 +7,13 @@ import { ArrowLeft, ArrowRight, ChevronRight, Grid2X2, Search } from 'lucide-rea
 import { categories, categoryUrl, orderedCategories } from './catalog'
 import { isCategoryAvailable } from './categoryAvailability'
 
-function CategoryGrid({ items }: { items: readonly (typeof categories)[number][] }) {
+function CategoryGrid({ items, progress }: { progress: Progress; items: readonly (typeof categories)[number][] }) {
   return (
     <div className="category-grid">
       {items.map((category) => {
         const available = isCategoryAvailable(category.id)
+        const topics = categoryTopics(category.id)
+        const completed = topics.filter(item => progress[item.id]?.result).length
         return (
           <article className={available ? 'category-card' : 'category-card category-upcoming'} key={category.id}>
             <div className="category-image">
@@ -23,7 +25,10 @@ function CategoryGrid({ items }: { items: readonly (typeof categories)[number][]
             <div className="category-card-content">
               <h3><Link to={categoryUrl(category.id)}>{category.title}</Link></h3>
               <p>{category.description}</p>
-              {available && <div className="category-card-module">{categoryTopics(category.id).length} available</div>}
+              {available && <div className="category-card-module">
+                {topics.length} lessons · {completed} completed
+                <progress aria-label={category.title + ' lessons completed'} value={completed} max={topics.length} />
+              </div>}
               <Link className="text-link" to={categoryUrl(category.id)} aria-label={(available ? 'Explore ' : 'About this category · ') + category.title}>
                 {available ? 'Explore' : 'About this category'} <ArrowRight size={16} />
               </Link>
@@ -88,7 +93,7 @@ export function Explore({ category, progress }: { category?: string; progress: P
         const group = items.filter(item => isCategoryAvailable(item.id) === available)
         return group.length > 0 && <section className="category-group" key={String(available)}>
           <h2>{available ? 'Active categories' : 'Upcoming categories'} <span>{group.length}</span></h2>
-          <CategoryGrid items={group} />
+          <CategoryGrid items={group} progress={progress} />
         </section>
       })}
       {!items.length && <p className="library-empty" role="status">No categories match your search and filter.</p>}

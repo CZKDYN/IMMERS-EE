@@ -1,19 +1,50 @@
 import { lazy, Suspense, useRef, useState } from 'react'
-import { Activity, ArrowRight, ArrowUpRight, BookOpen, Box, Calculator, CirclePlay, ClipboardCheck, FlaskConical, Layers3, X } from 'lucide-react'
+import { Activity, ArrowRight, ArrowUpRight, BookOpen, Box, Calculator, CirclePlay, ChevronRight, ClipboardCheck, FlaskConical, Sparkles, Route, Library, Layers3, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { activeCategories, categoryUrl, lessonUrl, upcomingCategories } from './catalog'
+import { activeCategories, categoryUrl, upcomingCategories } from './catalog'
 import { availableCurriculum } from './courses/registry'
+import type { Progress } from './courses/types'
+import { lessonPreview } from './courses/preview'
 import { inductionAsset } from './courses/inductionAsset'
 import './homeLanding.css'
 
 const EquipmentViewer = lazy(() => import('./courses/BlenderTransformerViewer'))
-const featured = [
-  { title: 'Three-phase transformer', path: '/learn/three-phase-transformer', image: '/models/transformer/transformer-cutaway.webp', detail: 'Trace the magnetic path through the core and windings.' },
-  { title: 'Oscilloscope', path: '/learn/oscilloscope', image: '/models/oscilloscope/assembled.webp', detail: 'Compare synthetic waveforms on a virtual instrument.' },
-  { title: 'Wind turbine', path: '/learn/wind-energy-systems', image: '/models/wind-energy-systems/assembled.webp', detail: 'Follow energy from the rotor through the drivetrain.' },
-]
+const highlights = [
+  ['three-phase-transformer', 'Trace the magnetic path through the core and copper windings.'],
+  ['electrical-substations', 'Follow the path of power through a substation.'],
+  ['circuit-breakers', 'Find the contacts and explore how they interrupt current.'],
+  ['oscilloscope', 'Compare the height and period of synthetic waveforms.'],
+  ['wind-energy-systems', 'Follow energy from the rotor through the drivetrain.'],
+].flatMap(([id, detail]) => {
+  const topic = availableCurriculum.find(item => item.id === id)
+  if (!topic) return []
+  const category = activeCategories.find(group => group.id === topic.category)
+  const image = id === 'three-phase-transformer' ? '/models/transformer/transformer-cutaway.webp' : lessonPreview(id, topic.level)
+  return [{ ...topic, group: category?.title, detail, image }]
+})
 
-export default function HomeLanding() {
+function FeaturedLessons() {
+  const [selected, select] = useState(0)
+  const topic = highlights[selected]
+  if (!topic) return null
+  return <section className="container home-collection">
+    <header><h2>Featured 3D lessons</h2><Link className="text-link" to="/modules">All modules <ArrowRight size={16} aria-hidden="true" /></Link></header>
+    <div className="home-feature">
+      <div className="feature-picker" role="group" aria-label="Preview a lesson">
+        {highlights.map((item, index) => <button key={item.id} type="button" aria-pressed={selected === index}
+          onClick={() => select(index)} aria-controls="featured-preview">
+          <span><small>{item.group}</small>{item.title}</span><ChevronRight size={18} aria-hidden="true" />
+        </button>)}
+      </div>
+      <div id="featured-preview" aria-live="polite" aria-atomic="true">
+        <img key={topic.id} src={topic.image} loading="lazy" width="960" height="640" alt={topic.title + ' model preview'} />
+        <div><p>{topic.detail}</p><Link className="button primary" to={topic.path}>Open lesson <ArrowRight size={16} aria-hidden="true" /></Link></div>
+      </div>
+    </div>
+  </section>
+}
+
+export default function HomeLanding({ progress }: { progress: Progress }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const tour = useRef<HTMLDialogElement>(null)
   const [preview, showPreview] = useState(false)
@@ -23,26 +54,30 @@ export default function HomeLanding() {
     { value: activeCategories.length, label: 'Core categories', icon: Layers3 },
     { value: availableCurriculum.length, label: 'Interactive lessons', icon: BookOpen },
     { value: equipmentCount, label: '3D equipment lessons', icon: Box },
-    { value: availableCurriculum.length - equipmentCount, label: 'Scientific simulations', icon: Activity },
+    { value: availableCurriculum.filter(lesson => lesson.level === 'VIS lesson').length, label: 'Scientific simulations', icon: Activity },
   ]
   return <div className="learning-home">
     <section className="home-opening">
       <div className="container home-opening-grid">
         <div className="home-opening-copy">
           <span className="eyebrow">Experience Electrical Engineering</span>
-          <h1>See how electrical<br className="home-wide-break" /> <em>systems work.</em></h1>
-          <p>Look inside 3D equipment and test electrical theory in guided virtual experiments.</p>
+          <h1>Go beyond theory.<br />Experience <em>engineering.</em></h1>
+          <p>Explore 3D equipment, test predictions in a virtual lab, and ask the AI Tutor how the theory fits what you see.</p>
           <div className="home-opening-actions">
             <Link className="button primary" to="/modules">Start Learning <ArrowRight size={18} aria-hidden="true" /></Link>
             <Link className="button secondary" to="/laboratory"><FlaskConical size={18} aria-hidden="true" /> Explore Virtual Laboratory</Link>
           </div>
           <div className="home-intro-links">
+            <Link className="home-jump" to="/ai-tutor"><Sparkles size={18} aria-hidden="true" />Try AI Tutor</Link>
             <button className="home-jump" type="button" onClick={() => tour.current?.showModal()}><CirclePlay size={19} aria-hidden="true" />Take a quick tour</button>
           </div>
         </div>
         <figure className="home-equipment">
           <div className="motor-plate">
-            <img src="/images/motor-hero.webp" alt="Induction motor cutaway showing copper stator windings, rotor and drive shaft" width="1380" height="920" fetchPriority="high" />
+            <picture>
+              <source type="image/avif" srcSet="/images/motor-hero.avif" />
+              <img src="/images/motor-hero.webp" alt="Induction motor cutaway showing copper stator windings, rotor and drive shaft" width="1380" height="920" fetchPriority="high" />
+            </picture>
             <svg className="motor-guides" viewBox="0 0 800 533" aria-hidden="true">
               <path d="M362 149 454 58H530 M407 257 520 149H610 M542 317 479 441H373" />
               {[[362,149],[407,257],[542,317]].map(([cx,cy]) => <g key={cx}><circle cx={cx} cy={cy} r="11"/><circle cx={cx} cy={cy} r="5"/></g>)}
@@ -64,32 +99,60 @@ export default function HomeLanding() {
     </div>
     <section className="container home-collection" id="engineering-categories">
       <header><h2>Engineering categories</h2><Link className="text-link" to="/explore">Browse all categories <ArrowUpRight size={16} aria-hidden="true" /></Link></header>
-      <div className="home-category-list">{activeCategories.map(category => <Link key={category.id} to={categoryUrl(category.id)} className="home-category-link">
-        <img src={'/images/' + category.id + '.webp'} width="504" height="336" loading="lazy" alt="" />
-        <div><h3>{category.title}</h3><p>{category.description}</p><span>{availableCurriculum.filter(lesson => lesson.category === category.id).length} lessons <ArrowRight size={15} aria-hidden="true" /></span></div>
-      </Link>)}</div>
+      <div className="home-category-list">{activeCategories.map(category => {
+        const topics = availableCurriculum.filter(topic => topic.category === category.id)
+        const completed = topics.filter(topic => progress[topic.id]?.result).length
+        const started = topics.some(topic => progress[topic.id]?.visited || progress[topic.id]?.result)
+        return <Link key={category.id} to={categoryUrl(category.id)} className="home-category-link">
+          <img src={'/images/' + category.id + '.webp'} width="504" height="336" loading="lazy" alt="" />
+          <h3>{category.title}</h3><p>{category.description}</p>
+          <span>{started ? completed + ' of ' + topics.length + ' completed' : topics.length + ' lessons'} <ArrowRight size={16} aria-hidden="true" /></span>
+        </Link>
+      })}</div>
     </section>
+    <FeaturedLessons />
+    <div className="container home-pair">
+      <section className="home-lab">
+        <span className="eyebrow"><FlaskConical size={17} aria-hidden="true" />Virtual laboratory</span>
+        <h2>Test a prediction</h2>
+        <p>What happens to the secondary voltage when you double the turns ratio? Compare synthetic readings and export your observations.</p>
+        <div className="home-example">
+          <strong>Ideal transformer · Example trials</strong>
+          <span>Fixed primary peak of 1 pu</span>
+          <div className="trial"><span>Ratio 1</span><i aria-hidden="true" /><b>1 pu</b></div>
+          <div className="trial"><span>Ratio 2</span><i aria-hidden="true" /><b>2 pu</b></div>
+          <small>Secondary peak voltage in per unit (pu)</small>
+        </div>
+        <Link className="text-link" to="/laboratory/transformer-voltage">Start the experiment <ArrowRight size={16} aria-hidden="true" /></Link>
+      </section>
+      <section className="home-tutor">
+        <span className="eyebrow"><Sparkles size={17} aria-hidden="true" />AI Tutor</span>
+        <h2>Ask about your lesson</h2>
+        <p>Ask for a formula explanation, follow up about a component, or check a response against its educational references.</p>
+        <div className="home-example">
+          <strong>Example questions</strong>
+          <p>Why does an induction motor need slip?</p>
+          <p lang="fil">Paano nagbabago ang slip kapag tumaas ang load?</p>
+          <small>Ask in English, Filipino or Taglish. Check important answers with your instructor.</small>
+        </div>
+        <Link className="text-link" to="/ai-tutor">Open AI Tutor <ArrowRight size={16} aria-hidden="true" /></Link>
+      </section>
+    </div>
     <section className="container home-collection">
-      <header><h2>Featured 3D lessons</h2><Link className="text-link" to={lessonUrl}>Explore the motor <ArrowUpRight size={16} aria-hidden="true" /></Link></header>
-      <div className="home-feature-grid">{featured.map(item => <Link className="home-feature" to={item.path} key={item.path}>
-        <img src={item.image} alt="" loading="lazy" width="960" height="640" />
-        <div><h3>{item.title} <ArrowUpRight size={16} aria-hidden="true" /></h3><p>{item.detail}</p></div>
-      </Link>)}</div>
-    </section>
-    <section className="container home-collection">
-      <header><h2>Put the theory to work</h2></header>
+      <header><h2>Study tools</h2></header>
       <div className="home-tools">
-        <Link to="/laboratory"><FlaskConical aria-hidden="true" /><span><strong>Virtual laboratory</strong> Make a prediction, collect synthetic data, and explain your results.</span><ArrowRight aria-hidden="true" /></Link>
-        <Link to="/calculators"><Calculator aria-hidden="true" /><span><strong>Academic calculators</strong> Work through equations with units and intermediate steps.</span><ArrowRight aria-hidden="true" /></Link>
+        <Link to="/calculators"><Calculator aria-hidden="true" /><span><strong>EE Calculators</strong>Work through formulas with units and steps.</span><ArrowUpRight aria-hidden="true" /></Link>
+        <Link to="/pathways"><Route aria-hidden="true" /><span><strong>Learning pathways</strong>Find the next lesson in your category.</span><ArrowUpRight aria-hidden="true" /></Link>
+        <Link to="/glossary"><Library aria-hidden="true" /><span><strong>Glossary</strong>Connect engineering terms to lessons.</span><ArrowUpRight aria-hidden="true" /></Link>
       </div>
     </section>
     <section className="container home-collection">
       <header><h2>How ImmersEE works</h2></header>
-      <div className="home-feature-grid home-method">
-        <article><BookOpen aria-hidden="true" /><h3>Build the concept</h3><p>Start with an explanation and a worked example, then revisit it at your own pace.</p></article>
-        <article><Box aria-hidden="true" /><h3>Explore the model</h3><p>Inspect a component, vary a parameter, and compare the results.</p></article>
-        <article><ClipboardCheck aria-hidden="true" /><h3>Check your understanding</h3><p>Read the assessment feedback and resume later with progress stored in this browser.</p></article>
-      </div>
+      <ol className="home-method">
+        <li><BookOpen aria-hidden="true" /><h3>Learn the concept</h3><p>Start with a lesson and a worked example.</p></li>
+        <li><Box aria-hidden="true" /><h3>Explore the model</h3><p>Inspect a part or change a parameter and compare the results.</p></li>
+        <li><ClipboardCheck aria-hidden="true" /><h3>Check your understanding</h3><p>Review feedback and pick up where you left off in this browser.</p></li>
+      </ol>
     </section>
     <section className="container home-collection home-scope">
       <div><h2>Upcoming categories</h2><p>{upcomingCategories.map(category => category.title).join(' · ')}</p><Link className="text-link" to="/explore">View the category library <ArrowRight size={16} aria-hidden="true" /></Link></div>

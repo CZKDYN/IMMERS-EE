@@ -87,3 +87,13 @@
   .site-header .brand { font-size: 1.2rem; gap: 5px; }
   .site-header .brand-mark { width: 28px; height: 28px; }
 }
+
+/* Header disclosures use standard links in the document tab order. */
+.site-header .nav-directory { width: 240px; border-radius: var(--radius); }
+.site-header .nav-directory a { font-size: .9rem; height: auto; }
+.nav-browse > button.active { color: var(--accent); }
+@media(max-width: 610px) {
+  .site-header .mobile-nav { padding-top: 12px; }
+  .site-header .mobile-nav a { min-height: 46px; }
+  .site-header .mobile-nav a:last-child { color: var(--accent); border-top: var(--hairline); }
+}
