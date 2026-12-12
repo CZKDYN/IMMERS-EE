@@ -115,11 +115,13 @@ function GuidedLabBody({ lab, activity, saved, saveLab }: GuidedProps) {
     focusStep()
   }
 
-  return <div className="container laboratory-shell lab-workspace">
+  return <div className="container laboratory-shell lab-workspace" data-practical={draft.step === 2 || draft.step === 3}>
     <Link className="text-link" to="/laboratory"><ArrowLeft size={16} aria-hidden="true" /> Virtual Laboratory</Link>
     <header className="lab-heading"><h1>{lab.title}</h1><p>{lab.objective}</p></header>
     <div className="lab-step-strip">
-      <div className="step-caption">Step {draft.step + 1} of {labSteps.length} <strong>{labSteps[draft.step]}</strong></div>
+      <div className="step-caption">Step {draft.step + 1} of {labSteps.length} <strong>{labSteps[draft.step]}</strong>
+        {draft.step < summaryStep && <span>Next · {labSteps[draft.step + 1]}</span>}
+      </div>
       <ol aria-label="Experiment steps">{labSteps.map((step, index) => <li key={step}
         aria-current={index === draft.step ? 'step' : undefined} data-completed={index < draft.step}>
         <span>{index < draft.step ? <Check size={13} aria-hidden="true" /> : index + 1}</span>{step}</li>)}</ol>
@@ -190,10 +192,11 @@ function GuidedLabBody({ lab, activity, saved, saveLab }: GuidedProps) {
             setStatus('')
           }}
           sampling={draft.step === 3 && <section className="lab-card lab-sampling" aria-label="Collect synthetic data">
+            <div className="sample-heading"><strong>Synthetic readings</strong><span>{draft.samples.length} of 6 samples</span></div>
             <div className="lab-trial-presets">{lab.compare.map((value, index) => <button key={value} className="button secondary" type="button"
               onClick={() => change({ values: draft.values.map((prior, i) => i === lab.parameter ? value : prior) })}>
               {index === 0 ? 'Trial A' : 'Trial B'} · {formatSetting(parameter, value)}</button>)}</div>
-            <div><p>{parameter.label} <strong>{formatSetting(parameter, draft.values[lab.parameter])}</strong></p>
+            <div className="sample-display"><p>{parameter.label} <strong>{formatSetting(parameter, draft.values[lab.parameter])}</strong></p>
               <p>{lab.metric} <strong>{labReading(lab, draft.values)}</strong></p></div>
             <button type="button" className="button primary" disabled={draft.samples.length >= 6}
               onClick={() => persist({ ...draft, samples: [...draft.samples, draft.values.slice()] }, 'Sample recorded.')}>Record sample</button>

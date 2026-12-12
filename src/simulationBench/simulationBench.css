@@ -46,3 +46,15 @@
   .bench-view{height:clamp(175px,58dvh,290px)}
   .bench-expanded .bench-view{height:clamp(185px,68dvh,330px)}
 }
+
+.bench-workspace .bench-control-panel { background: var(--panel); min-width: 0; }
+.bench-workspace .bench-control-panel :is(output,input) { font-variant-numeric: tabular-nums; }
+.bench-workspace .bench-control-panel .simulation-toolbar { gap: 8px; }
+details.bench-diagram { border-top: var(--hairline); margin-top: 14px; }
+details.bench-diagram > summary { color: var(--accent); min-height: var(--target); }
+@container (min-width: 815px) {
+  .bench-workspace:not(:fullscreen) { display: grid; grid-template-columns: minmax(0,1fr) minmax(211px,24%); gap: 14px; align-items: start; }
+  .bench-control-panel { padding: 6px 10px; border: var(--hairline); border-radius: var(--radius); }
+  .bench-control-panel .lab-controls { display: grid; grid-template-columns: minmax(0,1fr); }
+  .bench-control-panel .simulation-toolbar { flex-wrap: wrap; }
+}

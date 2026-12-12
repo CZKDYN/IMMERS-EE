@@ -35,7 +35,7 @@ function LessonView({course, progress, update, quiz}: Props & {course: Course}) 
       </aside>
     </div>
     <FormulaPanel lesson={course.id} />
-    <div className="lesson-reading">
+    <div id="lesson-notes" tabIndex={-1} className="lesson-reading">
       <details className="lesson-panel" open><summary><h2>Worked example</h2></summary><p>{course.example}</p></details>
       <details className="lesson-panel" open><summary><h2>Engineering application</h2></summary><p>{course.application}</p></details>
       {principle.length > 0 && <details className="lesson-panel" open><summary><h2>Operating principle</h2></summary><p>{principle.join(' ')}</p></details>}

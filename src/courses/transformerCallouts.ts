@@ -22,8 +22,10 @@ function locateLabel(anchor: Point, viewport: Rectangle, model: Rectangle, scree
     [model.right + gap, y - height / 2, 0, shift],
     [x - width / 2, model.top - height - gap, width / 2, 0],
     [x - width / 2, model.bottom + gap, width / 2, 0],
-    [x - width - 22, y - height / 2, 0, shift],
-    [x + 22, y - height / 2, 0, shift],
+    [x - width - 18, y - height / 2, 0, shift],
+    [x + 18, y - height / 2, 0, shift],
+    [x - width / 2, y - height - 18, width / 2, 0],
+    [x - width / 2, y + 18, width / 2, 0],
   ]
   let best: { rect: Rectangle; end: Point; length: number; cost: number } | undefined
   for (const [left, top, dx, dy] of sides) {
@@ -35,7 +37,8 @@ function locateLabel(anchor: Point, viewport: Rectangle, model: Rectangle, scree
       const end = { x: clamp(x, rect.left, rect.right), y: clamp(y, rect.top, rect.bottom) }
       const length = Math.hypot(end.x - x, end.y - y)
       if (length < 10 || length > maxLength) continue
-      const cost = length + overlap(rect, model) / (width * height) * 92
+      // Prefer the perimeter while avoiding leaders that cross much of the model.
+      const cost = length + Math.max(0, length - 72) * .6 + overlap(rect, model) / (width * height) * 92
       if (!best || cost < best.cost) best = { rect, end, length, cost }
     }
   }

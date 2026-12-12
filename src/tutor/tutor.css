@@ -136,3 +136,21 @@
   .tutor-page .tutor-header { flex-wrap: wrap; gap: 8px; }
   .tutor-page .tutor-jump { display: inline-flex; grid-column: 2; justify-self: start; }
 }
+
+/* Keep explanations, evidence and the next question close together. */
+.tutor-workspace .tutor-answer { line-height: 1.68; gap: 14px; }
+.tutor-answer :is(.tutor-equation,.tutor-solution) { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.tutor-answer .tutor-solution li::marker { font-weight: 700; color: var(--teal); }
+.tutor-workspace .tutor-source-card summary { padding-block: 10px; color: var(--teal); font-weight: 650; }
+.tutor-workspace .tutor-source-card[open] summary { border-bottom: var(--hairline); margin-bottom: 10px; }
+.tutor-workspace .tutor-turn-context { font-size: .875rem; line-height: 1.55; }
+.tutor-workspace .tutor-request[role=status] { background: var(--tint); border-inline-start: 3px solid var(--accent); }
+.tutor-shortcut { margin-left: auto; color: var(--muted); }
+.tutor-shortcut kbd { font: inherit; border: var(--hairline); padding: 2px 4px; border-radius: 4px; }
+@media (max-width: 900px), (pointer: coarse) { .tutor-shortcut { display: none; } }
+@media (min-width: 901px) and (min-height: 720px) {
+  .tutor-page .tutor-workspace:has(.tutor-thread) .tutor-composer:not(:has(.tutor-equation)) {
+    position: sticky; bottom: 0; background: var(--surface); z-index: 1; box-shadow: 0 -9px 24px #03162b0c;
+  }
+  .tutor-page .tutor-messages :is(button,summary,a,input,li[tabindex]) { scroll-margin-bottom: 245px; }
+}

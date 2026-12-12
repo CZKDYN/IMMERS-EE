@@ -1,0 +1,519 @@
+{
+  "counts": {
+    "categories": 5,
+    "upcoming": 7,
+    "lessons": 40,
+    "equipment": 26,
+    "models": 29,
+    "benches": 14,
+    "labs": 10,
+    "assessmentRoutes": 26,
+    "extra": 16,
+    "formulaLinks": 11,
+    "formulas": 9
+  },
+  "rows": [
+    {
+      "category": "Electrical Machines",
+      "title": "Three-Phase Induction Motor",
+      "path": "/learn/induction-motor",
+      "mode": "3D lesson",
+      "activity": "induction-motor",
+      "models": [
+        "three-phase-induction-motor"
+      ],
+      "experiment": [
+        "induction-motor-speed"
+      ],
+      "formula": "induction-slip",
+      "assessment": "/laboratory/induction-motor-speed/assessment"
+    },
+    {
+      "category": "Electrical Machines",
+      "title": "Single-phase induction motor",
+      "path": "/learn/single-phase-induction-motor",
+      "mode": "3D lesson",
+      "activity": "single-phase-induction-motor-lab",
+      "models": [
+        "single-phase-induction-motor"
+      ],
+      "experiment": [],
+      "assessment": "/components/single-phase-induction-motor"
+    },
+    {
+      "category": "Electrical Machines",
+      "title": "DC motor",
+      "path": "/learn/dc-motor",
+      "mode": "3D lesson",
+      "activity": "dc-motor-lab",
+      "models": [
+        "dc-motor"
+      ],
+      "experiment": [],
+      "assessment": "/components/dc-motor"
+    },
+    {
+      "category": "Electrical Machines",
+      "title": "Synchronous motor",
+      "path": "/learn/synchronous-motor",
+      "mode": "3D lesson",
+      "activity": "synchronous-motor-lab",
+      "models": [
+        "synchronous-motor"
+      ],
+      "experiment": [],
+      "assessment": "/components/synchronous-motor"
+    },
+    {
+      "category": "Electrical Machines",
+      "title": "Electrical generator",
+      "path": "/learn/electrical-generator",
+      "mode": "3D lesson",
+      "activity": "electrical-generator-lab",
+      "models": [
+        "electrical-generator"
+      ],
+      "experiment": [],
+      "formula": "induced-voltage",
+      "assessment": "/components/electrical-generator"
+    },
+    {
+      "category": "Electrical Machines",
+      "title": "Alternator",
+      "path": "/learn/alternator",
+      "mode": "3D lesson",
+      "activity": "alternator-lab",
+      "models": [
+        "alternator"
+      ],
+      "experiment": [],
+      "assessment": "/components/alternator"
+    },
+    {
+      "category": "Electrical Machines",
+      "title": "Single-phase transformer",
+      "path": "/learn/single-phase-transformer",
+      "mode": "3D lesson",
+      "activity": "single-phase-transformer-lab",
+      "models": [
+        "single-phase-transformer"
+      ],
+      "experiment": [
+        "transformer-voltage"
+      ],
+      "formula": "transformer-ratio",
+      "assessment": "/laboratory/transformer-voltage/assessment"
+    },
+    {
+      "category": "Electrical Machines",
+      "title": "Three-phase transformer",
+      "path": "/learn/three-phase-transformer",
+      "mode": "3D lesson",
+      "activity": "three-phase-transformer-lab",
+      "models": [
+        "immersee-transformer"
+      ],
+      "experiment": [],
+      "formula": "transformer-ratio",
+      "assessment": "/components/three-phase-transformer"
+    },
+    {
+      "category": "Power Systems",
+      "title": "Introduction to electrical power systems",
+      "path": "/learn/introduction-to-power-systems",
+      "mode": "VIS lesson",
+      "activity": "introduction-to-power-systems-lab",
+      "models": [
+        "introduction-to-power-systems"
+      ],
+      "experiment": []
+    },
+    {
+      "category": "Power Systems",
+      "title": "Power generation",
+      "path": "/learn/power-generation",
+      "mode": "VIS lesson",
+      "activity": "power-generation-lab",
+      "models": [
+        "power-generation"
+      ],
+      "experiment": []
+    },
+    {
+      "category": "Power Systems",
+      "title": "Electrical transmission",
+      "path": "/learn/electrical-transmission",
+      "mode": "VIS lesson",
+      "activity": "electrical-transmission-lab",
+      "models": [
+        "electrical-transmission"
+      ],
+      "experiment": [
+        "transmission-loss"
+      ],
+      "formula": "line-energy-balance",
+      "assessment": "/laboratory/transmission-loss/assessment"
+    },
+    {
+      "category": "Power Systems",
+      "title": "Electrical distribution",
+      "path": "/learn/electrical-distribution",
+      "mode": "VIS lesson",
+      "activity": "electrical-distribution-lab",
+      "models": [
+        "electrical-distribution"
+      ],
+      "experiment": []
+    },
+    {
+      "category": "Power Systems",
+      "title": "Electrical substations",
+      "path": "/learn/electrical-substations",
+      "mode": "3D lesson",
+      "activity": "electrical-substations-lab",
+      "models": [
+        "electrical-substation",
+        "current-transformer",
+        "voltage-transformer",
+        "disconnect-switch"
+      ],
+      "experiment": [
+        "substation-equipment"
+      ],
+      "assessment": "/laboratory/substation-equipment/assessment"
+    },
+    {
+      "category": "Power Systems",
+      "title": "Transmission towers and insulators",
+      "path": "/learn/transmission-towers-and-insulators",
+      "mode": "3D lesson",
+      "activity": "transmission-towers-and-insulators-lab",
+      "models": [
+        "transmission-tower"
+      ],
+      "experiment": [],
+      "assessment": "/laboratory/transmission-loss/assessment"
+    },
+    {
+      "category": "Power Systems",
+      "title": "Distribution transformers",
+      "path": "/learn/distribution-transformers",
+      "mode": "3D lesson",
+      "activity": "distribution-transformers-lab",
+      "models": [
+        "distribution-transformer"
+      ],
+      "experiment": [],
+      "formula": "transformer-ratio",
+      "assessment": "/components/distribution-transformers"
+    },
+    {
+      "category": "Power Systems",
+      "title": "Introduction to power quality",
+      "path": "/learn/introduction-to-power-quality",
+      "mode": "VIS lesson",
+      "activity": "introduction-to-power-quality-lab",
+      "models": [
+        "introduction-to-power-quality"
+      ],
+      "experiment": []
+    },
+    {
+      "category": "Electrical Protection",
+      "title": "Fundamentals of electrical protection",
+      "path": "/learn/fundamentals-of-electrical-protection",
+      "mode": "VIS lesson",
+      "activity": "fundamentals-of-electrical-protection-lab",
+      "models": [
+        "fundamentals-of-electrical-protection"
+      ],
+      "experiment": []
+    },
+    {
+      "category": "Electrical Protection",
+      "title": "Circuit breakers",
+      "path": "/learn/circuit-breakers",
+      "mode": "3D lesson",
+      "activity": "circuit-breakers-lab",
+      "models": [
+        "circuit-breaker"
+      ],
+      "experiment": [
+        "breaker-observation"
+      ],
+      "assessment": "/laboratory/breaker-observation/assessment"
+    },
+    {
+      "category": "Electrical Protection",
+      "title": "Fuses",
+      "path": "/learn/fuses",
+      "mode": "3D lesson",
+      "activity": "fuses-lab",
+      "models": [
+        "fuse"
+      ],
+      "experiment": [],
+      "assessment": "/components/fuses"
+    },
+    {
+      "category": "Electrical Protection",
+      "title": "Protective relays",
+      "path": "/learn/protective-relays",
+      "mode": "3D lesson",
+      "activity": "protective-relays-lab",
+      "models": [
+        "protective-relay"
+      ],
+      "experiment": [
+        "protective-device-comparison"
+      ],
+      "assessment": "/laboratory/protective-device-comparison/assessment"
+    },
+    {
+      "category": "Electrical Protection",
+      "title": "Surge protection devices",
+      "path": "/learn/surge-protection-devices",
+      "mode": "3D lesson",
+      "activity": "surge-protection-devices-lab",
+      "models": [
+        "surge-protection-device"
+      ],
+      "experiment": [],
+      "assessment": "/components/surge-protection-devices"
+    },
+    {
+      "category": "Electrical Protection",
+      "title": "Grounding and bonding concepts",
+      "path": "/learn/grounding-and-bonding-concepts",
+      "mode": "VIS lesson",
+      "activity": "grounding-and-bonding-concepts-lab",
+      "models": [
+        "grounding-and-bonding-concepts"
+      ],
+      "experiment": []
+    },
+    {
+      "category": "Electrical Protection",
+      "title": "Overcurrent and fault concepts",
+      "path": "/learn/overcurrent-and-fault-concepts",
+      "mode": "VIS lesson",
+      "activity": "overcurrent-and-fault-concepts-lab",
+      "models": [
+        "overcurrent-and-fault-concepts"
+      ],
+      "experiment": []
+    },
+    {
+      "category": "Electrical Protection",
+      "title": "Protection coordination fundamentals",
+      "path": "/learn/protection-coordination-fundamentals",
+      "mode": "VIS lesson",
+      "activity": "protection-coordination-fundamentals-lab",
+      "models": [
+        "protection-coordination-fundamentals"
+      ],
+      "experiment": []
+    },
+    {
+      "category": "Electrical Instrumentation",
+      "title": "Electrical measurement fundamentals",
+      "path": "/learn/electrical-measurement-fundamentals",
+      "mode": "VIS lesson",
+      "activity": "electrical-measurement-fundamentals-lab",
+      "models": [
+        "electrical-measurement-fundamentals"
+      ],
+      "experiment": []
+    },
+    {
+      "category": "Electrical Instrumentation",
+      "title": "Voltmeter",
+      "path": "/learn/voltmeter",
+      "mode": "3D lesson",
+      "activity": "voltmeter-lab",
+      "models": [
+        "voltmeter"
+      ],
+      "experiment": [],
+      "assessment": "/components/voltmeter"
+    },
+    {
+      "category": "Electrical Instrumentation",
+      "title": "Ammeter",
+      "path": "/learn/ammeter",
+      "mode": "3D lesson",
+      "activity": "ammeter-lab",
+      "models": [
+        "ammeter"
+      ],
+      "experiment": [],
+      "assessment": "/components/ammeter"
+    },
+    {
+      "category": "Electrical Instrumentation",
+      "title": "Ohmmeter",
+      "path": "/learn/ohmmeter",
+      "mode": "3D lesson",
+      "activity": "ohmmeter-lab",
+      "models": [
+        "ohmmeter"
+      ],
+      "experiment": [],
+      "assessment": "/components/ohmmeter"
+    },
+    {
+      "category": "Electrical Instrumentation",
+      "title": "Digital multimeter",
+      "path": "/learn/digital-multimeter",
+      "mode": "3D lesson",
+      "activity": "digital-multimeter-lab",
+      "models": [
+        "digital-multimeter"
+      ],
+      "experiment": [],
+      "assessment": "/laboratory/synthetic-measurement/assessment"
+    },
+    {
+      "category": "Electrical Instrumentation",
+      "title": "Oscilloscope",
+      "path": "/learn/oscilloscope",
+      "mode": "3D lesson",
+      "activity": "oscilloscope-lab",
+      "models": [
+        "oscilloscope"
+      ],
+      "experiment": [
+        "oscilloscope-waveforms"
+      ],
+      "formula": "waveform-period",
+      "assessment": "/laboratory/oscilloscope-waveforms/assessment"
+    },
+    {
+      "category": "Electrical Instrumentation",
+      "title": "Wattmeter",
+      "path": "/learn/wattmeter",
+      "mode": "3D lesson",
+      "activity": "wattmeter-lab",
+      "models": [
+        "wattmeter"
+      ],
+      "experiment": [],
+      "formula": "sinusoidal-power",
+      "assessment": "/components/wattmeter"
+    },
+    {
+      "category": "Electrical Instrumentation",
+      "title": "Measurement accuracy and uncertainty",
+      "path": "/learn/measurement-accuracy-and-uncertainty",
+      "mode": "VIS lesson",
+      "activity": "measurement-accuracy-and-uncertainty-lab",
+      "models": [
+        "measurement-accuracy-and-uncertainty"
+      ],
+      "experiment": [
+        "synthetic-measurement"
+      ],
+      "formula": "measurement-offset",
+      "assessment": "/laboratory/synthetic-measurement/assessment"
+    },
+    {
+      "category": "Renewable Energy",
+      "title": "Solar photovoltaic systems",
+      "path": "/learn/solar-photovoltaic-systems",
+      "mode": "3D lesson",
+      "activity": "solar-photovoltaic-systems-lab",
+      "models": [
+        "solar-photovoltaic-systems"
+      ],
+      "experiment": [
+        "solar-conversion"
+      ],
+      "formula": "photovoltaic-output",
+      "assessment": "/laboratory/solar-conversion/assessment"
+    },
+    {
+      "category": "Renewable Energy",
+      "title": "Solar cell operating principles",
+      "path": "/learn/solar-cell-operating-principles",
+      "mode": "3D lesson",
+      "activity": "solar-cell-operating-principles-lab",
+      "models": [
+        "solar-cell-operating-principles"
+      ],
+      "experiment": [],
+      "assessment": "/components/solar-cell-operating-principles"
+    },
+    {
+      "category": "Renewable Energy",
+      "title": "Wind energy systems",
+      "path": "/learn/wind-energy-systems",
+      "mode": "3D lesson",
+      "activity": "wind-energy-systems-lab",
+      "models": [
+        "wind-energy-systems"
+      ],
+      "experiment": [
+        "wind-conversion"
+      ],
+      "formula": "wind-conversion",
+      "assessment": "/laboratory/wind-conversion/assessment"
+    },
+    {
+      "category": "Renewable Energy",
+      "title": "Hydroelectric energy",
+      "path": "/learn/hydroelectric-energy",
+      "mode": "3D lesson",
+      "activity": "hydroelectric-energy-lab",
+      "models": [
+        "hydroelectric-energy"
+      ],
+      "experiment": [],
+      "assessment": "/components/hydroelectric-energy"
+    },
+    {
+      "category": "Renewable Energy",
+      "title": "Geothermal energy",
+      "path": "/learn/geothermal-energy",
+      "mode": "VIS lesson",
+      "activity": "geothermal-energy-lab",
+      "models": [
+        "geothermal-energy"
+      ],
+      "experiment": []
+    },
+    {
+      "category": "Renewable Energy",
+      "title": "Battery energy storage concepts",
+      "path": "/learn/battery-energy-storage-concepts",
+      "mode": "3D lesson",
+      "activity": "battery-energy-storage-concepts-lab",
+      "models": [
+        "battery-energy-storage-concepts"
+      ],
+      "experiment": [],
+      "assessment": "/components/battery-energy-storage-concepts"
+    },
+    {
+      "category": "Renewable Energy",
+      "title": "Renewable energy conversion",
+      "path": "/learn/renewable-energy-conversion",
+      "mode": "VIS lesson",
+      "activity": "renewable-energy-conversion-lab",
+      "models": [
+        "renewable-energy-conversion"
+      ],
+      "experiment": []
+    },
+    {
+      "category": "Renewable Energy",
+      "title": "Introduction to inverters",
+      "path": "/learn/introduction-to-inverters",
+      "mode": "VIS lesson",
+      "activity": "introduction-to-inverters-lab",
+      "models": [
+        "introduction-to-inverters"
+      ],
+      "experiment": []
+    }
+  ]
+}

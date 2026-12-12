@@ -115,10 +115,10 @@ export async function createTransformerScene(options: Options) {
   scene.add(model)
   configureStudioRenderer(renderer)
   const lighting = lightStudio(renderer, scene, model)
-  lighting.key.shadow.intensity = 0.44
-  lighting.key.shadow.radius = 5
+  lighting.key.shadow.intensity = 0.38
+  lighting.key.shadow.radius = 6
   lighting.key.position.y += lighting.radius * 1.4
-  lighting.floor.material.opacity = 0.29
+  lighting.floor.material.opacity = 0.25
   const contactTexture = surfaceTexture(128, 128, ctx => {
     const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64)
     gradient.addColorStop(0, '#172b42cc')
@@ -295,7 +295,9 @@ export async function createTransformerScene(options: Options) {
       const rect = footprint(camera, 2, 2)
       if (rect) {
         const extent = Math.max(1 - rect.left, rect.right - 1, 1 - rect.top, rect.bottom - 1)
-        fitProjection(THREE.MathUtils.clamp(extent / .86, .88, 1.45))
+        // Allow extra space around tall, narrow screens for the component callouts.
+        const fill = host.clientWidth < 580 ? .84 : .88
+        fitProjection(THREE.MathUtils.clamp(extent / fill, .88, 1.45))
       }
       framingDirty = false
     }

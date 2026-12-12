@@ -112,3 +112,53 @@ details.lesson-panel > summary svg { vertical-align: middle; margin-right: 3px; 
   .lesson-status { gap: 6px 10px; }
   .lesson-status a { border: 0; padding-inline: 0; }
 }
+
+/* Keep one live activity tree across focus changes and in-page navigation. */
+.lesson-trail .lesson-position { margin-inline-start: auto; font-size: var(--caption); font-variant-numeric: tabular-nums; }
+.lesson-presentation .lesson-status {
+  border: var(--hairline); border-radius: var(--radius); padding: 5px; background: var(--panel);
+  gap: 2px 5px; margin: 14px 0; font-size: .85rem; font-weight: 600;
+}
+.lesson-presentation .lesson-status :is(a,button) {
+  display: inline-flex; justify-content: center; gap: 7px; align-items: center; padding: 7px 10px;
+  border: 0; background: none; min-height: 40px; border-radius: 7px; margin: 0; color: var(--muted);
+  font-size: inherit; font-weight: inherit; text-decoration: none;
+}
+.lesson-presentation .lesson-status .focus-activity { background: var(--tint); color: var(--accent); }
+.lesson-presentation .lesson-status .embedded-ask { margin-inline-start: auto; color: var(--teal); }
+.lesson-presentation .lesson-status :is(a,button):hover { background: var(--surface); color: var(--text); }
+.lesson-presentation .lesson-status [aria-pressed=true] { background: var(--blue); color: var(--on-primary); }
+.lesson-presentation[data-focus=true] { width: min(100% - 28px,1600px); padding-top: 8px; }
+.lesson-presentation[data-focus=true] :is(.lesson-trail,.lesson-summary) { display: none; }
+.lesson-presentation[data-focus=true] .lesson-intro { flex-direction: row; align-items: center; margin: 0 0 6px; }
+.lesson-presentation[data-focus=true] h1 { font-size: 1.1rem; letter-spacing: -.025em; }
+.lesson-presentation[data-focus=true] .lesson-status { margin-top: 0; }
+.lesson-presentation[data-focus=true] .lesson-workspace { grid-template-columns: minmax(0,1fr); }
+.lesson-presentation[data-focus=true] .lesson-context { grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); align-items: start; }
+.lesson-presentation[data-focus=true] .transformer-inspector:not(:fullscreen):not(.transformer-expanded) .transformer-stage {
+  height: clamp(min(300px,70dvh), 68dvh, 890px);
+}
+.lesson-reading, .lesson-presentation .formula-panel { scroll-margin-top: 16px; }
+.lesson-reading:focus-visible { outline-offset: 4px; }
+.lab .activity-heading { display: flex; gap: 9px; align-items: center; }
+.activity-heading svg { color: var(--teal); }
+:is(.lesson-workspace,.guided-lab-main) .lab-controls label:focus-within { background: var(--tint); border-color: var(--accent); }
+:is(.lesson-workspace,.guided-lab-main) .lab-controls output { padding: 2px 6px; background: var(--surface); border-radius: 5px; }
+.lesson-presentation .lesson-panel > summary:focus-visible { outline-offset: 3px; }
+@container (max-width: 740px) {
+  .lesson-presentation .lesson-status { gap: 3px; }
+  .lesson-presentation .lesson-status :is(a,button) { padding: 6px; font-size: .8125rem; min-height: 44px; flex: 1 0 auto; }
+  .lesson-presentation .lesson-status .embedded-ask { margin: 0; }
+}
+@container (max-width: 490px) {
+  .lesson-trail .lesson-position { margin-inline-start: 0; }
+  .lesson-presentation .lesson-status .embedded-ask { flex-basis: 100%; border-top: var(--hairline); }
+  .lesson-intro .lesson-save { min-height: var(--target); }
+}
+.lesson-presentation[data-focus=true] .lesson-center { grid-column: 1 / -1; grid-row: 1; }
+.lesson-presentation[data-focus=true] .lesson-grid { align-items: start; }
+.lesson-presentation[data-focus=true] .lesson-information { grid-column: auto; }
+@container (max-width: 740px) {
+  .lesson-presentation[data-focus=true] .lesson-intro { flex-wrap: wrap; }
+  .lesson-presentation[data-focus=true] .lesson-status .embedded-ask { flex-basis: auto; border-top: none; }
+}

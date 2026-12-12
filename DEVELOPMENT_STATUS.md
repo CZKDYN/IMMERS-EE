@@ -1,5 +1,9 @@
 # ImmersEE development status
 
+## Phase 10.2 · Learning workspace
+
+Based on the deployed Phase 10.1 merge `1d78b82`. Shared focus and lesson navigation, equipment framing and labels, responsive scientific panels, laboratory progress, printable reports and Tutor presentation now cover all active routes. See the [workspace review](docs/phase-10-2/REVIEW.md) and [40-lesson audit](docs/phase-10-2/inventory.json). Existing Blender files, formulas, saved data, Worker configuration and inference limits are unchanged. Testing used local reference responses and controlled hybrid fixtures.
+
 ## Phase 10.1 of 10.3 · Visual identity revision after PR #28
 
 Based on deployed main `551f724`. Implementation `78287fa` updates the homepage, shared visual tokens, navigation, category progress and module discovery. The previous 10.1–10.8 entries below describe the earlier PR #28 release.

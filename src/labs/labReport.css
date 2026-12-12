@@ -43,3 +43,16 @@
   .lab-report h2, .lab-report h3 { break-after: avoid; }
   .lab-report tr, .lab-report figure { break-inside: avoid; }
 }
+
+@media screen {
+  .lab-report-tools { border-radius: var(--card); border: var(--hairline); padding: var(--pad); background: var(--panel); }
+  .lab-report-tools .lab-actions { display: grid; flex: 1 1 230px; }
+  .lab-report-header .report-measurements { color: var(--teal); font-size: .9rem; font-weight: 650; }
+}
+@media print {
+  .lab-report .lab-data-scroll { overflow: visible; }
+  .lab-report thead { display: table-header-group; }
+  .lab-report :is(th,td) { border-bottom: 1px solid #aaa; overflow-wrap: anywhere; }
+  .lab-report .report-measurements { font-size: 9pt; }
+  .lab-report p { widows: 2; orphans: 2; }
+}

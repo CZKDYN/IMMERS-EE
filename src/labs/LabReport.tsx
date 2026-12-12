@@ -63,7 +63,7 @@ export default function LabReport({ records, markReport }: {
   const { analysis, interpretation, prediction, reflection, samples } = restoreLabDraft(attempt.draft, activity)
   const result = attempt.result
   return <div className="container laboratory-shell lab-report-page">
-    <div className="lab-report-tools">
+    <div className="lab-report-tools" role="group" aria-label="Report exports">
       <Link className="text-link" to={laboratoryPath(lab.id)}><ArrowLeft size={16} aria-hidden="true" /> Back to experiment</Link>
       <label>Student name (optional)
         <input type="text" maxLength={100} autoComplete="off" value={student} onChange={event => setStudent(event.target.value)} />
@@ -86,6 +86,7 @@ export default function LabReport({ records, markReport }: {
       <header className="lab-report-header">
         <span className="lab-report-brand">ImmersEE</span>
         <p>Virtual laboratory report</p>
+        <p className="report-measurements">Synthetic measurements · {samples.length} recorded {samples.length === 1 ? 'trial' : 'trials'}</p>
         <h1>{lab.title}</h1>
         <p>Completed <time dateTime={new Date(result.at).toISOString()}>{completionDate.format(result.at)}</time></p>
         {student.trim() && <p>Student · {student.trim()}</p>}
