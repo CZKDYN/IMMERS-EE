@@ -95,6 +95,26 @@ export const concepts: Record<string, Outline> = {
 }
 
 export const translations: Record<string, Record<'fil' | 'taglish', [string, string, string]>> = {
+  'asset:dc-motor:commutator': {
+    fil: ['Pinagpapalit ng commutator ang mga koneksiyon ng armature tuwing kalahating ikot.', 'Dahil dito, {bumabaligtad|nagpapalit} ang direksiyon ng kuryente sa kawad.', 'Sa ideal na modelo, iisa ang direksiyon ng torque kapag hindi ito sero.'],
+    taglish: ['Bawat half-turn, pinagpapalit ng commutator ang armature connections.', 'Kaya {nagre-reverse|bumabaligtad} ang current sa loop.', 'Sa ideal model, iisa ang direction ng nonzero torque.'],
+  },
+  'asset:three-phase-induction-motor:rotor': {
+    fil: ['Tinitipon ng core ng rotor ang magnetic flux at dala nito ang konduktibong hawla.', 'Sa mga bar dumadaloy ang kuryente at sa mga singsing sa dulo ito bumabalik.', 'Ang ugnayan ng kuryente at magnetic field ang lumilikha ng torque.'],
+    taglish: ['Ang rotor core ang nagko-concentrate ng magnetic flux at may dala ng conducting cage.', 'Sa bars dumadaloy ang induced current at sa end rings ito bumabalik.', 'Ang interaction ng induced current at field ang nagbibigay ng torque.'],
+  },
+  'asset:transformer:magnetic_core': {
+    fil: ['Ginagabayan ng core ang salit-salitang magnetic flux sa tatlong sanga.', 'May winding sa bawat sanga para sa pagpasok at paglabas ng enerhiya.', 'Binabawasan ng maninipis na sapin ng bakal ang pagkawala ng enerhiya dahil sa eddy current.'],
+    taglish: ['Ang core ang gumagabay sa alternating flux sa tatlong limb.', 'Bawat limb ay may input at output winding group.', 'Nababawasan ang eddy-current losses dahil sa thin steel laminations.'],
+  },
+  'formula:waveform-period': {
+    fil: ['Kapag dinoble ang dalas, {nangangalahati ang tagal|kalahati na lang ang tagal} ng isang buong siklo.', 'Ang period ay katumbas ng isa na hinati sa positibong dalas.', 'Hindi nagbabago ang period kung amplitude lamang ang binago.'],
+    taglish: ['Kapag dinoble ang frequency, {kalahati na lang|nangangalahati} ang period.', 'Reciprocal ng positive frequency ang period.', 'Walang epekto sa period ang amplitude lang.'],
+  },
+  'formula:line-energy-balance': {
+    fil: ['Sa pare-parehong ipinadalang power at unity power factor, {bumababa|lumiliit} ang kuryente at pagkawala sa linya kapag itinaas ang boltahe.', 'Kapag pareho ang resistansiya, proporsiyonal sa parisukat ng kuryente ang power na nagiging init.', 'Sa modelong ito, ang natanggap at nawalang power kapag pinagsama ay katumbas ng ipinadalang power.'],
+    taglish: ['Kapag fixed ang sending power at unity ang power factor, {mas mababa|mas maliit} ang current at line loss sa mas mataas na voltage.', 'Sa fixed resistance, proportional sa square ng current ang power loss.', 'Ang received power plus power loss ay equal sa sending power sa model.'],
+  },
   [slip]: {
     fil: ['Ang slip ay ang agwat ng bilis ng field at rotor na {hinati sa|hinahati sa} synchronous speed.', 'Dahil magkaiba ang bilis ng field at rotor, nagkakaroon ng induced current sa rotor cage.', 'Sa modelong ito, kapag pareho ang supply frequency, bumabagal ang rotor habang lumalaki ang positibong slip.'],
     taglish: ['Ang slip ay ang {difference|agwat} ng field speed at rotor speed, divided by synchronous speed.', 'May induced current sa rotor cage dahil magkaiba ang speed ng field at rotor.', 'Sa fixed supply frequency, mas mabagal ang rotor kapag mas mataas ang positive slip sa model na ito.'],

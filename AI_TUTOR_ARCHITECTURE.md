@@ -1,6 +1,6 @@
 # ImmersEE AI Tutor architecture
 
-The tutor uses a lazy React route at `/ai-tutor`, the embedded learning sidebar and a narrowly routed Workers API under `/api/ai/*`. The production Worker provides reference-based answers and deterministic calculations. The inference and quota bindings belong only to a separately authorized evaluator configuration.
+The tutor uses a lazy React route at `/ai-tutor`, the embedded learning sidebar and a narrowly routed Workers API under `/api/ai/*`. The production Worker provides reference-based answers and deterministic calculations. [Phase 9.3 hybrid Tutor](docs/phase-9-3/HYBRID.md) adds optional, quota-controlled selection in production. Restricted evaluator modes retain separate credentials.
 
 ## Phase 9.0 restricted synthesis
 
