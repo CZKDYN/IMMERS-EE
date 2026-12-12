@@ -21,6 +21,7 @@ const sameContext = (first?: TutorContext, second?: TutorContext) => JSON.string
 const storageKey = 'immersee.tutor.history.v1'
 // The Worker stops inference at 12 seconds; this only catches a stalled connection.
 const responseTimeout = 30_000
+const inviteMode = (mode: TutorSettings['mode']) => ['beta', 'experimental', 'generative'].includes(mode)
 const examples = [
   'Why is slip needed in an induction motor?', 'How does a transformer’s magnetic core guide flux?',
   'How does a circuit breaker interrupt current?', 'How does wind speed affect power?',
@@ -238,7 +239,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     current?.equipment?.description.includes('eddy-current') && 'Why is this component laminated?',
   ].find(candidate => candidate && !threads.some(item => item.question === candidate && sameContext(item.snapshot, context))) : undefined
   const modeLabel = settingsError || settings?.mode === 'disabled' ? 'Service unavailable'
-    : settings?.generation ? (settings.mode === 'beta' ? 'AI-assisted beta' : 'AI-assisted answers')
+    : settings?.generation ? (inviteMode(settings.mode) ? 'Restricted AI' : 'AI-assisted answers')
     : settings ? (embedded ? 'Reference mode' : 'Lesson-based answers') : undefined
 
   useEffect(() => {
@@ -247,7 +248,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     void fetch('/api/ai/settings', { signal }).then(async response => {
       if (!response.ok) throw new Error()
       const data = await response.json() as TutorSettings
-      if (!['disabled', 'reference', 'local', 'beta', 'public'].includes(data.mode)) throw new Error()
+      if (!['disabled', 'reference', 'local', 'beta', 'public', 'experimental', 'generative'].includes(data.mode)) throw new Error()
       setSettings(data)
       setSettingsError(false)
     }).catch(() => { if (!controller.signal.aborted) setSettingsError(true) })
@@ -392,7 +393,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
           {settings?.generation && <>
             <label className="tutor-check"><input type="checkbox" checked={consent} onChange={event => giveConsent(event.target.checked)} />
               Allow Cloudflare Workers AI to process my question and included context</label>
-            {settings.mode === 'beta' && <label>Restricted beta code<input type="password" autoComplete="off" maxLength={256}
+            {inviteMode(settings.mode) && <label>Restricted beta code<input type="password" autoComplete="off" maxLength={256}
               value={beta} onChange={event => setBeta(event.target.value)} /></label>}
           </>}
         </div>

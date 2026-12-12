@@ -7,7 +7,7 @@ export const tutorStyles = {
 } as const
 export type TutorStyle = keyof typeof tutorStyles
 export type TutorLanguage = 'en' | 'fil' | 'taglish'
-export type TutorMode = 'disabled' | 'reference' | 'local' | 'beta' | 'public'
+export type TutorMode = 'disabled' | 'reference' | 'local' | 'beta' | 'public' | 'experimental' | 'generative'
 export type Resource = { title: string; url: string; kind: string }
 export type Source = {
   id: string; title: string; url: string; author: string; year?: number; edition?: string; chapter?: string
@@ -30,6 +30,7 @@ export type TutorAnswer = {
   kind: 'reference' | 'generated' | 'calculation' | 'practice' | 'insufficient' | 'safety'
   message: string; citations: Citation[]; resources: Resource[]; references?: Source[]
   reason?: 'reference-only' | 'consent' | 'unavailable' | 'quota' | 'beta' | 'evidence' | 'weak-match' | 'insufficient-evidence'
+  synthesis?: boolean
   translationCoverage?: number
   answerLabel?: string
   calculation?: CalculationCard; practice?: { question: string; hint: string; explanation: string }

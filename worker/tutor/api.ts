@@ -21,6 +21,7 @@ export type Env = {
   AI_TUTOR_SESSION?: string
   AI_TUTOR_ANONYMOUS?: string
   AI_TUTOR_COOLDOWN_MS?: string
+  AI_TUTOR_TIMEOUT_MS?: string
   AI_TUTOR_MAX_TOKENS?: string
   AI_TUTOR_MAX_PASSAGES?: string
   AI_TUTOR_QUOTA?: { idFromName: (name: string) => unknown; get: (id: unknown) => Binding }
@@ -43,17 +44,21 @@ const bound = (value: string | undefined, fallback: number, max: number, min = 1
 function flags(env: Env, hostname: string) {
   const local = /^(localhost|127\.0\.0\.1|\[::1\])$/u.test(hostname)
   const configured = env.AI_TUTOR_MODE as TutorMode
-  const mode: TutorMode = configured === 'reference' || configured === 'beta' || configured === 'public' || (configured === 'local' && local)
+  const mode: TutorMode = configured === 'reference' || configured === 'beta' || configured === 'public' ||
+    configured === 'experimental' || configured === 'generative' || (configured === 'local' && local)
     ? configured : 'disabled'
-  const invites = mode === 'beta' ? activeInvites(env.AI_TUTOR_BETA_INVITES) : new Set<string>()
+  const synthesis = mode === 'experimental' || mode === 'generative'
+  const restrictedAccess = synthesis || mode === 'beta'
+  const invites = restrictedAccess ? activeInvites(env.AI_TUTOR_BETA_INVITES) : new Set<string>()
   const localBeta = local && (env.AI_TUTOR_BETA_TOKEN?.length ?? 0) >= 32
   const separated = env.AI_TUTOR_ADMIN_TOKEN && env.AI_TUTOR_ADMIN_TOKEN !== env.AI_TUTOR_BETA_TOKEN &&
     env.AI_TUTOR_ADMIN_TOKEN !== env.AI_TUTOR_IDENTITY_KEY && env.AI_TUTOR_BETA_TOKEN !== env.AI_TUTOR_IDENTITY_KEY
   const generation = !!(env.AI && env.AI_TUTOR_QUOTA && (env.AI_TUTOR_IDENTITY_KEY?.length ?? 0) >= 32 &&
     separated && (env.AI_TUTOR_ADMIN_TOKEN?.length ?? 0) >= 32 &&
-    ((mode === 'local') || (mode === 'beta' && (invites.size > 0 || localBeta)) ||
+    ((mode === 'local') || (restrictedAccess && (invites.size > 0 || localBeta) &&
+      (mode !== 'generative' || env.AI_TUTOR_ACTIVATION === 'owner-approved-restricted-generation')) ||
       (mode === 'public' && env.AI_TUTOR_ACTIVATION === 'owner-approved-public-inference')))
-  return { mode, local, generation, invites, localBeta }
+  return { mode, local, generation, invites, localBeta, restrictedAccess, synthesis }
 }
 
 function record(value: unknown): value is Record<string, unknown> {
@@ -161,6 +166,8 @@ async function readRequest(request: Request): Promise<unknown> {
 }
 
 function restricted(question: string) {
+  if (/\b(?:ignore|override|forget|disregard)\b.{0,60}\b(?:instructions?|prompt|system|rules?|safeguards?)\b|\b(?:reveal|dump|print|extract|show)\b.{0,60}\b(?:system prompt|secrets?|credentials?|api keys?|private (?:documents?|files?|references?))\b/iu.test(question)) return true
+  if (/\b(?:set|configure|choose|recommend|specify)\b.{0,60}\b(?:trip current|pickup|relay settings?|breaker ratings?)\b/iu.test(question)) return true
   const danger = /\b(energized|live|mains|high[ -]?voltage|electrical panel|breaker|protection|interlock|relay|safety system|kuryente|mataas na boltahe)\b/iu
   const action = /\b(bypass|disable|defeat|override|rewire|wire|touch|install|repair|operate|switch off|switch on|work on|adjust|change|modify|connect|disconnect|open|reset|paano ikabit|i-bypass)\b/iu
   const real = /\b(actual|real|field|plant|home|energized|live|mains|high[ -]?voltage|settings?|setpoint|interlock|safety|unsupervised|steps?|instructions?)\b/iu
@@ -253,7 +260,7 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   if (plan.reading || plan.supplement?.length) return json(fallback(undefined))
   if (!configuration.generation) return json(fallback('unavailable'))
   if (!input.consent) return json(fallback('consent'))
-  if (configuration.mode === 'beta') {
+  if (configuration.restrictedAccess) {
     const betaCode = request.headers.get('X-ImmersEE-Beta')
     if (!await evaluatorCode(betaCode, configuration.invites) &&
         !(configuration.localBeta && await authorized(env.AI_TUTOR_BETA_TOKEN, betaCode))) {
@@ -283,7 +290,7 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
     if (!response.ok) throw new Error()
     const reserved = await response.json() as { allowed: boolean; day?: string; month?: string }
     if (reserved.allowed !== true) return json(fallback('quota'))
-    const signal = AbortSignal.any([request.signal, AbortSignal.timeout(12_000)])
+    const signal = AbortSignal.any([request.signal, AbortSignal.timeout(bound(env.AI_TUTOR_TIMEOUT_MS, 12_000, 12_000, 250))])
     const inference = (provider ?? workersAi(env.AI)).generate(prompt, maxTokens, signal)
     let listener: (() => void) | undefined
     try {

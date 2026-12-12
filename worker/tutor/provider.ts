@@ -5,7 +5,7 @@ import type { Passage } from './search.ts'
 export const model = '@cf/openai/gpt-oss-20b'
 export type Usage = { inputTokens: number; outputTokens: number }
 export type ProviderOutput = { value: unknown; usage?: Usage }
-type Message = { role: 'system' | 'user'; content: string }
+export type Message = { role: 'system' | 'user'; content: string }
 export type Provider = { generate: (messages: Message[], maxTokens: number, signal: AbortSignal) => Promise<ProviderOutput> }
 export type AiBinding = { run: (name: string, args: Record<string, unknown>, options?: Record<string, unknown>) => Promise<unknown> }
 const system = [
