@@ -3,6 +3,7 @@ import { BrowserRouter } from 'react-router-dom'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/space-grotesk'
 import './styles.css'
+import './system.css'
 import App from './App'
 
 createRoot(document.getElementById('root')!).render(<BrowserRouter><App /></BrowserRouter>)

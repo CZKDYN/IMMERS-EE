@@ -1,5 +1,9 @@
 # ImmersEE development status
 
+## Phase 10.1 · Unify theme tokens and shared controls
+
+Added shared typography, spacing, color, surface, control, loading and focus treatments for dark and light themes. Captured the baseline on main b74309e before editing. Desktop and phone captures are in the Phase 10 evidence folder under checkpoint 10.1.
+
 ## Phase 9.4 · Automatic hybrid assistance
 
 [Phase 9.4 automatic hybrid Tutor](docs/phase-9-4/AUTOMATIC.md) enables automatic selection on supported production questions, with reference-only answers available in settings. The Tutor now follows linked questions in English, Filipino and Taglish and provides 40 lesson-specific illustrations in each language. Local checks cover 480 follow-ups, automatic selection, topic switches, citation integrity, opt-out and quota fallback. Shared limits and the deployed Worker configuration are unchanged.
