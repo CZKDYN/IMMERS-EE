@@ -221,3 +221,8 @@ html:has(.embedded-tutor:modal) { overflow: hidden; }
 @container tutor-drawer (max-height: 405px) {
   .embedded-tutor .tutor-prompt-label { display: none; }
 }
+
+.embedded-chat .embedded-context { background: var(--tint); border-inline-start: 3px solid var(--accent); }
+.embedded-context strong { color: var(--teal); font-weight: 650; }
+.embedded-chat .tutor-turn-context summary { padding-block: 6px; overflow-wrap: anywhere; }
+.embedded-chat .tutor-suggestion:focus-visible { outline-offset: 2px; }

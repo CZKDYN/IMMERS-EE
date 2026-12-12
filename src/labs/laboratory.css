@@ -110,3 +110,33 @@
 @media(max-width: 480px) {
   .lab-index-link img { float: none; margin: 0 0 10px; width: 100%; object-fit: contain; height: 138px; background: #c8cdd0; }
 }
+
+.lab-workspace .step-caption { align-items: center; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.step-caption span { margin-left: auto; }
+.lab-workspace .lab-step-strip { padding: 13px; border: var(--hairline); background: var(--panel); border-radius: var(--card); }
+.lab-workspace .lab-step-strip li[data-completed=true] { background: color-mix(in srgb,var(--teal) 7%,var(--panel)); }
+.lab-workspace .lab-step-strip li[aria-current] { box-shadow: inset 0 -2px var(--accent); }
+.lab-workspace[data-practical=true] .lab-heading { margin-block: 6px 12px; }
+.lab-workspace[data-practical=true] .lab-heading h1 { font-size: var(--subtitle); }
+.lab-workspace[data-practical=true] .guided-step { padding: 14px; }
+.lab-workspace[data-practical=true] .guided-step h2 { font-size: 1.2rem; }
+.lab-workspace .guided-step textarea { resize: vertical; font-size: 1rem; }
+.lab-workspace .guided-step label { line-height: 1.6; }
+.lab-sampling .sample-heading {
+  display: flex; flex: 1 1 100%; justify-content: space-between; flex-wrap: wrap;
+  gap: 4px; font-size: .9rem; margin-bottom: 6px;
+}
+.sample-heading span { font-size: var(--caption); color: var(--muted); }
+.lab-sampling .sample-display { display: grid; gap: 8px; flex: 1 1 100%; grid-template-columns: repeat(auto-fit,minmax(min(100%,160px),1fr)); }
+.lab-sampling .sample-display p { background: var(--bg); padding: 10px; border-radius: var(--radius); margin: 0; overflow-wrap: anywhere; }
+.lab-sampling .sample-display strong { display: block; font: 650 1.23rem/1.4 var(--display); margin: 4px 0 0; font-variant-numeric: tabular-nums; color: var(--teal); }
+.lab-sampling .lab-inline-status:empty { display: none; }
+.lab-data-scroll table { font-variant-numeric: tabular-nums; }
+.lab-data-scroll tbody td:last-child { font-weight: 650; }
+.lab-data-scroll caption { padding-block: 8px; text-align: left; }
+.lab-workspace .lab-observation-graph { border: var(--hairline); border-radius: var(--radius); }
+@container (max-width: 400px) {
+  .lab-step-strip .step-caption { font-size: var(--caption); gap: 6px; }
+  .lab-step-strip .step-caption span { display: none; }
+  .lab-workspace .lab-step-strip li { min-height: 29px; padding: 0; }
+}

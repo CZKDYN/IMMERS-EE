@@ -206,3 +206,12 @@
 @media(min-width: 960px) and (min-height: 760px) {
   .transformer-inspector:not(:fullscreen):not(.transformer-expanded) .transformer-stage { height: clamp(554px, 63dvh, 675px); }
 }
+
+.transformer-inspector .transformer-callout { border-radius: 7px; letter-spacing: -.01em; }
+.transformer-inspector .transformer-callout[aria-pressed=true] {
+  box-shadow: inset 3px 0 var(--callout-active), 0 2px 5px #0a122028;
+  font-weight: 750; text-decoration: underline; text-underline-offset: 2px;
+}
+.transformer-info .transformer-description { border-inline-start: 3px solid var(--teal); padding-inline-start: 12px; }
+.transformer-info .transformer-description strong { font-family: var(--display); font-size: 1.1rem; }
+.transformer-camera-tools .button { font-variant-numeric: tabular-nums; }

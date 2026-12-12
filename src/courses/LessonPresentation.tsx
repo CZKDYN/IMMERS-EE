@@ -1,11 +1,12 @@
-import type { ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, Bookmark, ChevronRight, ClipboardCheck, Target } from 'lucide-react'
+import { useRef, useState, type ReactNode } from 'react'
+import { ArrowLeft, ArrowRight, Bookmark, ChevronRight, ClipboardCheck, Target, Scan, Minimize2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { categories, categoryUrl } from '../catalog'
 import { availableCurriculum } from './registry'
 import type { Course, Score } from './types'
 import AskTutorLink from '../tutor/AskTutorLink'
 import LearningTutor from '../tutor/LearningTutor'
+import { formulaForLesson } from '../education/formulaLinks'
 import './lessonPresentation.css'
 
 type Props = {
@@ -28,15 +29,22 @@ export function LearningObjectives({ objectives }: { objectives: readonly string
 }
 
 export function LessonPresentation({ id, title, category, summary, quizPath, bookmarked, onBookmark, result, children }: Props) {
+  const [focus, setFocus] = useState(false)
+  const top = useRef<HTMLDivElement>(null)
+  function toggleFocus() {
+    setFocus(value => !value)
+    requestAnimationFrame(() => top.current?.scrollIntoView({ block: 'start' }))
+  }
   const categoryName = categories.find(item => item.id === category)?.title
   const lessons = availableCurriculum.filter(item => item.category === category)
   const position = lessons.findIndex(item => item.id === id)
   const previous = lessons[position - 1]
   const next = lessons[position + 1]
-  return <LearningTutor module={{ lesson: id, title, category: categoryName }}><div className="lesson-presentation">
+  return <LearningTutor module={{ lesson: id, title, category: categoryName }}><div className="lesson-presentation" ref={top} data-focus={focus}>
     <nav className="lesson-trail" aria-label="Breadcrumb">
       <Link to="/explore">Explore</Link><ChevronRight size={14} aria-hidden="true" />
       <Link to={categoryUrl(category)}>{categoryName}</Link>
+      <span className="lesson-position">Lesson {position + 1} of {lessons.length}</span>
     </nav>
     <header className="lesson-intro">
       <div>
@@ -48,11 +56,19 @@ export function LessonPresentation({ id, title, category, summary, quizPath, boo
         {bookmarked ? 'Bookmarked' : 'Bookmark'}
       </button>
     </header>
-    <div className="lesson-status">
-      <span>Lesson {position + 1} of {lessons.length}</span>
-      <AskTutorLink />
+    <nav className="lesson-status" aria-label="Lesson sections">
+      <button className="focus-activity" type="button" aria-pressed={focus} onClick={toggleFocus}>
+        {focus ? <Minimize2 size={16} aria-hidden="true" /> : <Scan size={16} aria-hidden="true" />}
+        {focus ? 'Exit focus' : 'Focus activity'}
+      </button>
+      <a href="#lesson-notes">Study notes</a>
+      {Object.hasOwn(formulaForLesson, id) && <a href="#formula-explorer" onClick={() => {
+        const panel = document.getElementById('formula-explorer')
+        if (panel instanceof HTMLDetailsElement) panel.open = true
+      }}>Formula</a>}
       <a href="#lesson-assessment">{result ? `Latest quiz score · ${result.score}/${result.total}` : 'Jump to assessment'}</a>
-    </div>
+      <AskTutorLink />
+    </nav>
     {children}
     <section id="lesson-assessment" className="lesson-assessment lesson-panel" aria-label="Lesson assessment">
       <div><h2>Knowledge check</h2><p>{result ? `Latest score ${result.score}/${result.total}` : 'Five questions with feedback after each answer.'}</p></div>

@@ -1,5 +1,5 @@
 import { Fragment, Suspense, useEffect, useMemo, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react'
-import { Pause, Play, RotateCcw } from 'lucide-react'
+import { Box, Activity as Wave, Pause, Play, RotateCcw } from 'lucide-react'
 import type { Activity } from './types'
 import AskTutorLink from '../tutor/AskTutorLink'
 import { useTutorContext } from '../tutor/lessonContext'
@@ -81,7 +81,10 @@ export function ActivityWorkspace({ activity, values, onValues, sampling }: Work
   </Suspense>
   return <section ref={surface} className="learning-card lab" aria-label="Interactive laboratory" data-activity={activity.id}
     data-activity-mode={activity.mode}>
-    <h2>Interactive {activity.mode === '3D' ? 'model' : 'simulation'}</h2>
+    <h2 className="activity-heading">
+      {activity.mode === '3D' ? <Box size={19} aria-hidden="true" /> : <Wave size={19} aria-hidden="true" />}
+      Interactive {activity.mode === '3D' ? 'model' : 'simulation'}
+    </h2>
     <div className={spec ? "bench-workspace" : undefined}>
     {spec && <div className="bench-host" ref={setBenchHost} />}
     <div className={spec ? "bench-control-panel" : undefined}>

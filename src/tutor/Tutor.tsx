@@ -459,7 +459,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
   return <div className={embedded ? "embedded-chat" : "container tutor-page"}>
     {!embedded && <header className="tutor-header">
       <div className="tutor-title-icon"><Sparkles size={27} aria-hidden="true" /></div>
-      <div><h1>ImmersEE AI Tutor</h1><p>Explore electrical engineering concepts using the ImmersEE reference library.</p></div>
+      <div><h1>ImmersEE AI Tutor</h1><p>Ask in English, Filipino or Taglish. Check each explanation against its sources.</p></div>
       {modeLabel && <span className="tutor-mode">{modeLabel}</span>}
         {available && <button type="button" className="button secondary tutor-jump" onClick={() => input.current?.focus()}>Go to question</button>}
     </header>}
@@ -539,14 +539,14 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
             {' '}Check the cited passages and ask an instructor when you need to verify a claim. Keep names, contact information and private documents out of questions.</p>
         </details>}
         {!settings && !settingsError && <p role="status" className="tutor-empty">Checking tutor availability…</p>}
-        {settingsError && <div className="tutor-empty" role="alert"><p>The tutor service is unreachable.</p>
+        {settingsError && <div className="tutor-empty" role="alert"><p>We couldn’t connect to the Tutor. Check your connection and try again.</p>
           <button className="button secondary" type="button" onClick={() => { setSettingsError(false); retrySettings(value => value + 1) }}>Retry connection</button></div>}
         {settings?.mode === 'disabled' && <div className="tutor-empty"><h2>Tutor access is currently off</h2>
           <p>Explore the existing lessons, laboratories and glossary.</p><Link className="button secondary" to="/explore">Explore lessons</Link></div>}
         {!threads.length && available && (suggested.length > 0 || formulaSuggestion) && <div className="tutor-empty">
           <span className="tutor-prompt-label"><BookOpen size={15} aria-hidden="true" /> {embedded ? 'Current activity' : 'Guided questions'}</span>
           <h2>{embedded ? 'Ask about this lesson' : 'What would you like to understand?'}</h2>
-          <div className="tutor-suggestions">{suggested.map(suggestion => <button key={suggestion} className="tutor-suggestion" type="button"
+          <div className="tutor-suggestions" role="group" aria-label={embedded ? 'Questions about this activity' : 'Suggested questions'}>{suggested.map(suggestion => <button key={suggestion} className="tutor-suggestion" type="button"
             onClick={() => { setQuestion(suggestion); input.current?.focus() }}><span>{suggestion}</span><ChevronRight size={15} aria-hidden="true" /></button>)}
           {embedded && formulaSuggestion && <button type="button" className="tutor-suggestion" onClick={() => {
             setQuestion('Explain this formula using the current values.')
@@ -604,6 +604,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
                 }
               }} />
             <div className="tutor-send"><span className="tutor-note">{question.length}/{questionLimit}</span>
+              {!embedded && <small className="tutor-shortcut">Send with <kbd>Ctrl</kbd> or <kbd>⌘</kbd> + <kbd>Enter</kbd></small>}
               <button className="button primary" type="submit" disabled={pending || question.trim().length < 3}><Send size={16} aria-hidden="true" /> {embedded && (displayedPrompt?.calculation || preparedCalculation) ? 'Calculate and explain' : 'Send'}</button></div>
           </form>
         </div>}
