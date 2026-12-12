@@ -21,18 +21,22 @@ export function ActivityWorkspace({ activity, values, onValues, sampling }: Work
   const spec = benches.get(activity.id)
   const surface = useRef<HTMLElement>(null)
   const [time, setTime] = useState(0)
-  const cursorTime = spec?.id === 'introduction-to-power-quality' || spec?.id === 'introduction-to-inverters' ? time : undefined
+  const cursorTime = activity.timed ? time : undefined
+  const [playing, play] = useState(false)
+  const canAnimate = activity.timed && (activity.animateWhen?.(values) ?? true)
   const tutorActivity = useMemo(() => ({
     kind: 'activity' as const, mode: activity.mode, values, cursorTime,
+    togglePlayback: canAnimate ? () => play(previous => !previous) : undefined,
+    playback: canAnimate ? (playing ? 'playing' as const : 'paused' as const) : 'idle' as const,
+    adjust: { controls: activity.controls, change: (index: number, value: number) =>
+      onValues(previous => previous.map((prior, i) => i === index ? value : prior)) },
     controls: activity.controls.flatMap((control, i) => control.visibleWhen && !control.visibleWhen(values) ? [] : [
       control.label + ' = ' + (control.choices?.[values[i]] ?? [values[i], control.unit].filter(value => value !== '').join(' ')),
     ]),
-  }), [activity, values, cursorTime])
+  }), [activity, values, cursorTime, canAnimate, playing, onValues])
   useTutorContext(tutorActivity)
-  const [playing, play] = useState(false)
   const [revision, resetView] = useState(0)
   const [rate, setRate] = useState(1)
-  const canAnimate = activity.timed && (activity.animateWhen?.(values) ?? true)
   useEffect(() => {
     const element = surface.current
     if (!element || !playing || !canAnimate) return

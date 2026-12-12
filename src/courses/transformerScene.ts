@@ -449,6 +449,23 @@ export async function createTransformerScene(options: Options) {
   const leaveHome = () => { atHome = false }
   controls.addEventListener('change', invalidate)
   controls.addEventListener('start', leaveHome)
+  function focusPart(id: string) {
+    const node = nodes.get(id)
+    if (!node || !node.visible) return
+    const box = new THREE.Box3().setFromObject(node)
+    if (box.isEmpty()) return
+    const center = box.getCenter(new THREE.Vector3())
+    const diameter = box.getSize(new THREE.Vector3()).length()
+    leaveHome()
+    camera.position.add(center.clone().sub(controls.target))
+    controls.target.copy(center)
+    camera.zoom = THREE.MathUtils.clamp(0.76 * Math.min(camera.right - camera.left, camera.top - camera.bottom) /
+      Math.max(0.001, diameter), controls.minZoom, controls.maxZoom)
+    camera.updateProjectionMatrix()
+    controls.update()
+    invalidate()
+  }
+
   function moveCamera(command: CameraAction) {
     if (command === 'Reset camera') {
       atHome = true
@@ -545,7 +562,7 @@ export async function createTransformerScene(options: Options) {
   }
 
   return {
-    dispose, moveCamera, setPose, setSelected, setInspection, setOperating, sampleOperation,
+    dispose, moveCamera, focusPart, setPose, setSelected, setInspection, setOperating, sampleOperation,
     setQuality(value: ViewerQuality) {
       if (disposed || !quality.set(value)) return
       sizeRenderer()

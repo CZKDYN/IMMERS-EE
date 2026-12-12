@@ -19,7 +19,7 @@ try {
   const contexts = {}
   const labControls = {}
   const publishControl = (control, index) => ({ index, label: control.label, unit: control.unit,
-    min: control.min, max: control.max, choices: control.choices })
+    min: control.min, max: control.max, step: control.step, choices: control.choices })
   const calculatorLessons = new Set([
     'induction-motor', 'single-phase-induction-motor', 'synchronous-motor', 'electrical-generator',
     'single-phase-transformer', 'three-phase-transformer', 'distribution-transformers', 'electrical-transmission',

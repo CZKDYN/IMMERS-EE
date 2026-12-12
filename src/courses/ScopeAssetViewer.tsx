@@ -1,3 +1,4 @@
+import { useTutorContext } from '../tutor/lessonContext'
 import { useMemo, useState } from 'react'
 import BlenderTransformerViewer, { type EquipmentViewerAsset } from './BlenderTransformerViewer'
 import { Plot, fmt } from './graphics'
@@ -17,6 +18,7 @@ const asset: EquipmentViewerAsset = {
 
 export default function ScopeAssetViewer({ values: [amplitude, frequency], time }: ActivityProps) {
   const [probe, setProbe] = useState(0)
+  useTutorContext(useMemo(() => ({ kind: 'probe' as const, value: probe }), [probe]))
   const displayedTime = Math.floor(time * 24) / 24
   const reading = useMemo(() => ({
     caption: 'SYNTHETIC WAVEFORM',

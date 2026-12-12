@@ -1,3 +1,4 @@
+import { synchronousTorque, phaseEmf } from './operatingPoints'
 import { useMemo, useState } from 'react'
 import type { ActivityProps } from './types'
 import { Plot, fmt } from './graphics'
@@ -34,7 +35,7 @@ const rad = Math.PI / 180
 export function Synchronous({ values: [lag], time }: ActivityProps) {
   const rotor = time - lag * rad
   const fields = [{ angle: time, magnitude: 1, color: '#39c6ad' }, { angle: rotor, magnitude: 0.72, color: '#ef9b5c' }]
-  const summary = 'The field and rotor turn at the same illustrative speed of 1 rad/s. The rotor trails by ' + lag + '°. Normalized torque sin δ = ' + fmt(Math.sin(lag * rad)) + '. A larger steady lag increases torque over the displayed range.'
+  const summary = 'The field and rotor turn at the same illustrative speed of 1 rad/s. The rotor trails by ' + lag + '°. Normalized torque sin δ = ' + fmt(synchronousTorque(lag)) + '. A larger steady lag increases torque over the displayed range.'
   return <EquipmentAsset asset={synchronousAsset}
     operationSample={{ seconds: rotor, visible: synchronousFields, rotationsX: { field_stator: time } }}
     diagram={selected => <MachineFieldDiagram angle={rotor} fields={fields} selected={selected} summary={summary} />} />
@@ -88,7 +89,7 @@ export function Generator({ values: [initial, speed, load], time }: ActivityProp
 
 export function Alternator({ values: [initial, speed], time }: ActivityProps) {
   const theta = initial * rad + speed * time
-  const phase = (offset: number) => (degrees: number) => speed * Math.sin((degrees - offset) * rad)
+  const phase = (offset: number) => phaseEmf(speed, offset)
   const degrees = theta / rad
   const fields = [{ angle: theta, magnitude: 1, color: '#ef9b5c' }]
   const summary = 'Open-circuit phase emfs: A = ' + fmt(phase(0)(degrees)) + ' V, B = ' + fmt(phase(120)(degrees)) + ' V, C = ' + fmt(phase(240)(degrees)) + ' V. With balanced unit peak linkage, the three unrounded voltages sum to zero.'

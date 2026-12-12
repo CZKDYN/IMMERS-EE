@@ -55,10 +55,21 @@ try {
   for (const [name, value, unit, values, answer] of examples) {
     await choose(name)
     await expectResult(value, unit)
+    const help = page.locator('.study-help')
+    await help.locator('summary').click()
+    await help.getByRole('table', { name: 'Model snapshot' }).waitFor()
+    await help.getByRole('button', {name:'Save calculator baseline'}).click()
+    const comparison = help.getByRole('table', { name: 'Before and after' })
+    await comparison.waitFor()
+    const baseline = await comparison.locator('tbody tr').last().locator('td').first().innerText()
     if (values) {
       for (const [index, entry] of values.entries()) await input.nth(index).fill(String(entry))
       await calculate.click()
       await expectResult(answer, unit)
+      if (!await help.evaluate(el=>el.open)) await help.locator('summary').click()
+      const pair = comparison.locator('tbody tr').last().locator('td')
+      assert.equal(await pair.first().innerText(),baseline)
+      assert.notEqual(await pair.last().innerText(),baseline)
       await page.getByRole('button', { name: 'Reset', exact: true }).click()
       await expectResult(value, unit)
     }

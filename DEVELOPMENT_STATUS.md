@@ -1,5 +1,13 @@
 # ImmersEE development status
 
+## Phase 9.1 · Laboratory Tutor integration
+
+Ready for review on `feature/phase-09-1-intelligent-simulation-tutor` from Phase 9.0 main. The existing Tutor now reads typed lesson and lab snapshots, proposes student-confirmed viewer actions and compares verified observations. The 40 lessons retain their existing equipment and scientific engines. The calculator panel supports local comparisons.
+
+Local validation passed with 51 Tutor tests, 21 browser workflows and one navigation benchmark. Public inference remains disabled. No model revisions, production settings changes or live model calls were needed. Physical-device checks and independent educational review remain open.
+
+[Batch manifest](docs/phase-9-1/PROGRESS.md) · [Results and screenshots](docs/phase-9-1/EVALUATION.md) · [Security](docs/phase-9-1/SECURITY.md) · [Performance](docs/phase-9-1/PERFORMANCE.md)
+
 ## Phase 9.0 restricted Tutor research
 
 The restricted implementation is ready for code review. All 43 automated Tutor tests and seven local browser suites passed. Production remains in Reference Mode. Live model trials and independent educational validation are pending.

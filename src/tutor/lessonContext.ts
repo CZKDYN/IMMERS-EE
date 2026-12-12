@@ -1,11 +1,17 @@
 import { createContext, useContext, useLayoutEffect } from 'react'
 import type { TutorInspection, TutorPose, TutorRequest } from './contracts'
 
+import type { Control } from '../courses/types'
+import type { ViewerPort } from './viewerActions'
+
+export type Adjustable = { controls: readonly Control[]; change: (index: number, value: number) => void }
 type WorkspaceValue =
+  | { kind: 'probe'; value: number }
+  | { kind: 'viewer'; port: ViewerPort }
   | { kind: 'equipment'; asset: string; id: string; label: string; description: string; pose: TutorPose; inspection?: TutorInspection; reading?: string }
-  | { kind: 'activity'; values: number[]; mode: '3D' | 'VIS'; cursorTime?: number; controls: string[] }
-  | { kind: 'formula'; calculation: NonNullable<TutorRequest['calculation']>; label: string; reading: string }
-  | { kind: 'lab'; step: number; label: string; reading: string; values: number[] }
+  | { kind: 'activity'; togglePlayback?: () => void; values: number[]; adjust: Adjustable; playback: 'idle' | 'playing' | 'paused'; mode: '3D' | 'VIS'; cursorTime?: number; controls: string[] }
+  | { kind: 'formula'; adjust: Adjustable; calculation: NonNullable<TutorRequest['calculation']>; label: string; reading: string }
+  | { kind: 'lab'; parameter: number; compare: [number, number]; samples: number[][]; task: string; hint: string; objective: string; step: number; label: string; reading: string; values: number[] }
 
 export type WorkspaceContext = Partial<{
   [K in WorkspaceValue['kind']]: Extract<WorkspaceValue, { kind: K }>

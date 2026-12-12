@@ -13,6 +13,8 @@ export default function FormulaExplorer({ id }: { id: FormulaId }) {
   const calculation = useMemo(() => ({ id, values }), [id, values])
   const tutorFormula = useMemo(() => ({
     kind: 'formula' as const, calculation, label: model.title,
+    adjust: { controls: model.variables, change: (index: number, next: number) =>
+      setValues(prior => prior.map((v, i) => i === index ? next : v)) },
     reading: number(value) + ' ' + model.unit,
   }), [calculation, model, value])
   useTutorContext(tutorFormula)

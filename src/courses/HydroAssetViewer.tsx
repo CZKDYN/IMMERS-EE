@@ -1,3 +1,4 @@
+import { hydroOutput } from './operatingPoints'
 import BlenderTransformerViewer, { type EquipmentViewerAsset } from './BlenderTransformerViewer'
 import { Frame, fmt } from './graphics'
 import SystemStudyReadout from './SystemStudyReadout'
@@ -14,7 +15,7 @@ const asset: EquipmentViewerAsset = {
 const flowMarkers = ['water_marker', 'exit_marker']
 
 export default function HydroAssetViewer({ values: [flow], time }: ActivityProps) {
-  const output = fmt(.7 * flow)
+  const output = fmt(hydroOutput(flow))
   const phase = (time * .56 * flow + .10 * flow) % 1
   const turn = -time * flow * 3
   return <BlenderTransformerViewer asset={asset}
@@ -23,7 +24,7 @@ export default function HydroAssetViewer({ values: [flow], time }: ActivityProps
     diagram={selected => <>
       <SystemStudyReadout title="Hydroelectric operating point" metrics={[
         { label: 'Relative water flow', value: fmt(flow)+' pu', share: flow*100 },
-        { label: 'Relative electrical output', value: output+' pu', share: .7*flow*100, emphasis: true },
+        { label: 'Relative electrical output', value: output+' pu', share: hydroOutput(flow)*100, emphasis: true },
       ]} note="With head fixed, relative output = 0.7 × relative flow." />
       <Frame label="Hydroelectric conversion path and relative output"
       summary={`At ${fmt(flow)} pu modeled water flow, relative electrical output is ${output} pu with head and conversion factor fixed.`}>

@@ -7,7 +7,7 @@ import { asksForExample, asksForFormula, supplementalPassages } from './explanat
 
 type Plan = { evidence: Passage[]; supplement?: Passage[]; label?: string; reading?: string; settings?: string[]; comparison?: boolean; limitation?: string; clarification?: boolean; weak?: boolean; lead?: { start: number; count: number } }
 type Details = Pick<TutorAnswer, 'context' | 'resources' | 'references'>
-const material = /\b(?:made (?:from|of)|material|laminat\w*|eddy.currents?)\b/iu
+const material = /\b(?:copper|made (?:from|of)|material|laminat\w*|eddy.currents?)\b/iu
 const compare = /\b(?:difference|compare|versus|vs\.?)\b/iu
 const simulation = /\b(?:(?:current|selected|displayed|this|these) (?:simulation|graph|trace|slider|reading|settings?)|(?:what|why) did (?:the|this) (?:graph|trace|reading) change)\b/iu
 const generalReading = /^(?:what (?:do|does) (?:the |this )?(?:(?:current|selected|displayed) )?(?:simulation(?: settings?)?|settings?|graph|trace|reading) show|explain (?:the )?(?:(?:current|selected|displayed) )?(?:simulation(?: settings?)?|settings?|graph|trace|reading)(?: for this lesson)?)[.?]?$/iu
@@ -96,11 +96,14 @@ function componentPlan(part: Passage, question: string): Plan {
     if (other) return { evidence: [part, other], comparison: true, label: part.section + ' and ' + other.section }
     return { evidence: [part], clarification: true, limitation: 'Name the other component you want to compare with ' + part.section + '.' }
   }
+  if (/\b(?:fails?|failure|breaks?|defective|damaged)\b/iu.test(question)) {
+    return { evidence: [part], clarification: true, limitation: part.text + ' [1]\n\nThe model does not establish a failure outcome for this part. Compare its normal role with the lesson principle.' }
+  }
   if (material.test(question)) {
     // Show a material rationale only when the selected component explicitly describes it.
     const hasLaminationRationale = /laminat/iu.test(part.text) && /eddy.currents?/iu.test(part.text)
-    if (!hasLaminationRationale || !/laminat|eddy.currents?/iu.test(question)) {
-      return { evidence: [part], clarification: true, limitation: 'The lesson describes what this component does. It has no verified explanation for why this material was chosen, so I will not guess.' }
+    if (/copper/iu.test(question) || !hasLaminationRationale || !/laminat|eddy.currents?/iu.test(question)) {
+      return { evidence: [part], clarification: true, limitation: part.text + ' [1]\n\nThe lesson describes what this component does. It has no verified explanation for why this material was chosen, so I will not guess.' }
     }
     const start = sentences(part.text).findIndex(sentence => /laminat/iu.test(sentence) && /eddy.currents?/iu.test(sentence))
     if (start >= 0) return { evidence: [part], label: part.section, lead: { start, count: 1 } }
@@ -112,7 +115,7 @@ function chooseAnswer(input: TutorRequest, retrieved: Passage[], strong: boolean
   const current = normalizeContext(input.context)
   const part = current?.componentPassage
   const deictic = componentIntent(input.question)
-  if (deictic || (part && material.test(input.question) && /\b(?:it|this|the core)\b/iu.test(input.question))) {
+  if (deictic || (part && /^(?:why is (?:it|that component) important|what happens if it fails|how does it interact with other components|what is its function|what is it)[?.!]*$/iu.test(input.question)) || (part && material.test(input.question) && /\b(?:it|this|the core)\b/iu.test(input.question))) {
     return part ? componentPlan(part, input.question) : {
       evidence: [], clarification: true, limitation: 'Select a component in the equipment viewer, or name the component and the equipment you mean.',
     }
