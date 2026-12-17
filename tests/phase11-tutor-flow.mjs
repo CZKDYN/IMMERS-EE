@@ -18,10 +18,10 @@ try {
     const provider = {async generate(messages) {
       calls++
       const { facts } = JSON.parse(messages[1].content)
-      const first = facts[0]
-      const next = facts.find(row => !row.lead && row.source!==first.source)
-      const paragraphs = [first,next].map(({text,source})=>({text,sources:[source]}))
-      if (calls>1) paragraphs[0].text += ' Unverified claim.'
+      const paragraphs = facts.map(({text,source,rephrase})=>({
+        text: rephrase ? text.replace(rephrase.from,rephrase.to) : text, sources:[source],
+      }))
+      if (calls===2) paragraphs[0].text += ' Unverified claim.'
       return {value:{paragraphs}}
     }}
     await page.route('**/api/ai/**', async route => {
@@ -64,6 +64,16 @@ try {
     await page.locator('.tutor-math summary').last().click()
     assert.equal(calls,2)
     assert.equal(posts.length,7)
+    await page.getByLabel(/Allow Workers AI/).check()
+    const filipino = await send('Ipaliwanag ang Circuit breakers?',/AI-generated explanation/)
+    assert.match(filipino.message,/Kung magkadikit ang mga contact/)
+    const mixed = await send('Explain mo pa.',/AI-generated explanation/)
+    assert.equal(posts.at(-1).language,'taglish')
+    assert.equal(mixed.citations[0].id,'lesson:circuit-breakers:0')
+    await page.locator('.tutor-answer').last().getByRole('button',{name:'Show source 1'}).first().click()
+    assert.ok(await page.locator('.tutor-answer').last().locator('.tutor-source-card[open]').count())
+    assert.equal(calls,4)
+    assert.equal(posts.length,9)
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     console.log(width,'restricted mock prose, sources, rejected draft, language, step and opt-out passed')
     await page.close()
