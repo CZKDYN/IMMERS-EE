@@ -5,6 +5,7 @@ import { studyModes, questionLimit, tutorStyles, type TutorAnswer, type TutorMod
 import { calculationFromText, evaluateFormula, exampleInputs } from './formulas.ts'
 import { planReferenceAnswer, presentReferenceAnswer } from './directAnswer.ts'
 import { hybridSearch, interpret, partRole, principle } from './intent.ts'
+import { limitingCase } from './relationships.ts'
 import { composition } from './composition.ts'
 import { assemble, selectionPlan, verifySynthesis } from './synthesis.ts'
 import { messages, model, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
@@ -276,7 +277,14 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   if (input.study === 'Quiz Me') input.style = 'practice'
   const query = interpret(input)
   const interpreted = query.input
+  const boundary = await limitingCase(input, query)
+  if (boundary) return json(boundary)
+  if ((query.turn === 'simulation' && interpreted.question !== 'What does this simulation show?') ||
+      (query.turn === 'language' && !query.followUp && !input.context))
+    return json({ ...empty, kind: 'insufficient', message: 'Which lesson or simulation should I explain? Open the activity or name the topic.' } satisfies TutorAnswer)
   const priorTool = query.previous ? calculationFromText(query.previous) : undefined
+  if (query.turn === 'step' && !priorTool && !input.calculation) return json({ ...empty, kind: 'insufficient',
+    message: 'Which calculation step? Include the formula and the values with units.' } satisfies TutorAnswer)
   const formulaFollowUp = query.turn === 'formula'
   const illustration = query.followUp && interpreted.question === principle
   const example = !input.calculation && query.turn === 'example' && !illustration

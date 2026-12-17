@@ -354,8 +354,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     return { ...details, calculation, context: payloadContext, style, language,
       ...(embedded && study !== 'Explain' && { study }),
       ...(embedded && before && { before }),
-      history: !historyContext ? undefined : hybrid ? relatedHistory(threads, payloadContext, details.question)
-        : threads.filter(item => sameContext(item.snapshot, payloadContext)).slice(-2).map(item => item.question.slice(0, 300)) }
+      history: historyContext ? relatedHistory(threads, payloadContext, details.question) : undefined }
   }
 
   async function submit(details: SubmittedQuestion) {

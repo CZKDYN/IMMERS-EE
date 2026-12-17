@@ -19,7 +19,7 @@ const intents = [
 export const principle = 'Explain the operating principle for this lesson.'
 export const partRole = 'What does this component do?'
 const overview = /^(?:explain (?:the )?operating principle for this lesson|what is the operating principle of this lesson|how does this work|explain this lesson|what is this lesson about|ano (?:po )?ang (?:prinsipyo|operating principle) (?:ng|sa) (?:araling|lesson na) ito|ipaliwanag (?:ang )?(?:araling|lesson na) ito|explain (?:mo )?(?:ang |yung )?lesson na ito|paano (?:po )?gumagana (?:ito|ang modelong ito)|how does this model work)[?.!]*$/iu
-const deictic = /^(?:paano (?:po )?ito gumagana|how does it work)[?.!]*$/iu
+const deictic = /^(?:what does it do|how does that work|paano (?:po )?ito gumagana|how does it work)[?.!]*$/iu
 const part = /^(?:ano (?:po )?(?:ang |yung )?(?:gamit|tungkulin|ginagawa|role|function) (?:nito|ng (?:bahaging|component na|part na) ito)|para saan (?:ang )?(?:bahaging|component na|part na) ito|what does this (?:part|component) do|what is the (?:role|function) of this (?:part|component))[?.!]*$/iu
 const named = /^(?:how (?:do|does) (?:an? |the )?(.+?) work|paano (?:po )?gumagana (?:ang |yung )?(.+?)|explain (?:the )?(.+?)|ipaliwanag (?:ang )?(.+?))[?.!]*$/iu
 
@@ -81,9 +81,11 @@ export function interpret(raw: TutorRequest) {
   if (turn === 'example' && !previous && normalizeContext(input.context)) {
     input.question = principle
   }
-  if (turn === 'formula') {
+  if (turn === 'simulation' && raw.context?.state && raw.context.lesson === input.context?.lesson) {
+    input = { ...input, question: 'What does this simulation show?' }
+  } else if (turn === 'formula') {
     input = { ...input, question: input.context ? 'What formula is related to this?' : 'Explain the formula for ' + subject, style: 'formula' }
-  } else if (turn && turn !== 'example' && followUp && raw.style !== 'practice') {
+  } else if (turn && turn !== 'example' && turn !== 'language' && followUp && raw.style !== 'practice') {
     input = { ...input, style: turn === 'short' ? 'beginner' : 'engineering' }
     if (turn === 'why' && slipDefinition.test(subject)) input.question = 'Why is slip needed in an induction motor?'
   }
