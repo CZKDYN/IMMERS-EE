@@ -2,6 +2,8 @@
 
 ## Phase 11.0 · Restricted Tutor review
 
+[Offline follow-up](docs/phase-11-0/OFFLINE_REFINEMENT.md) at `625bb30` improved acceptance from 5/13 to 9/13 on reconstructed drafts. All 104 negative replays, 72 AI tests and six Tutor browser suites passed. The full 150-case matrix retains its two Filipino lexical flags. The new writer has no live measurements. Preserve production Hybrid and the exhausted live evaluation budget.
+
 Branch `feature/phase-11-0-generative-tutor` builds on #31 at `f61fa7c`. [Delivery and reproduction](docs/phase-11-0/PHASE_11_0_DELIVERY.md) covers controlled multi-source composition, language and topic continuity, speed and slip calculations, source checking and UI provenance. Production stays Hybrid and branch previews stay reference-only.
 
 The branch passed 68 AI tests, 29 browser suites, types, lint, build, 782-passage validation, dependency audit and Wrangler dry run. The separate offline evaluation scored 148/150 per condition. Two held Filipino keyword checks remain flagged. The [restricted Workers Free trial](docs/phase-11-0/LIVE_EVALUATION.md) subsequently used all 15 authorized calls. Five drafts passed and ten fell back, including every Taglish follow-up. The median round trip was 1.109 s. All displayed replies contained the expected source. Hold public activation pending generation improvements and independent educational and language review.

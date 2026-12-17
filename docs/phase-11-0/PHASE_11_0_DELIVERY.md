@@ -4,6 +4,10 @@
 
 **Ready for code review. Hold public activation.** The [follow-up live evaluation](LIVE_EVALUATION.md) completed all 15 calls. Five drafts passed the verifier, ten used references and all 15 displayed answers cited the expected source. Educational review, natural-language review and real-device testing remain open. There was no production release, credential or plan change, Blender work, external ingestion or dependency addition.
 
+## Subsequent offline refinement
+
+[Acceptance refinement at 625bb30](OFFLINE_REFINEMENT.md) supersedes the prompt and verification details below for restricted composition. Four more historical drafts passed the revised verifier. The historical live and original offline results below are retained for comparison. No new live calls were made.
+
 ## Student experience and trust boundary
 
 Previously, Hybrid selected a complete reviewed path. The older restricted flow could select authored phrases per slot. Both remain available. In the new restricted path the model receives the approved evidence and individual facts with intent, style and language. It writes short paragraphs, may combine clauses drawn from separate sources, use permitted paraphrases and select supporting detail. For example, the transformer test combines shared flux with the ideal voltage ratio. That complete sentence is absent from its prompt.

@@ -1,5 +1,9 @@
 # AI Tutor evaluation
 
+## Phase 11.0 · Offline follow-up for PR #32
+
+[Revised prompt, clause checks and replay results](docs/phase-11-0/OFFLINE_REFINEMENT.md). On the same 13 reconstructable drafts, acceptance rose from 5 to 9. The gains were two Filipino and two Taglish drafts. All 104 altered drafts were rejected. The 72 AI tests passed. Two pre-existing Filipino keyword flags remain in the separate full evaluation. No new inference was run. The live results below still describe the previous implementation.
+
 ## Phase 11.0 · Restricted live results for PR #32
 
 [Full trial and case review](docs/phase-11-0/LIVE_EVALUATION.md) · [Separate offline evaluation](docs/phase-11-0/PHASE_11_0_DELIVERY.md)
