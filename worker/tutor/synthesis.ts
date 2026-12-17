@@ -93,8 +93,8 @@ export async function assemble(query: Interpretation, primary: Passage, limit: n
     count = 1
   } else if (illustration && query.followUp && (query.turn === 'more' || query.turn === 'why')) {
     // Start with a concrete application instead of repeating the opening definition.
-    rules[0] = [id, illustration]
-    if (query.turn === 'why') rules.splice(2)
+    if (query.turn === 'why') rules.splice(0, 3, [id, illustration], rules[1])
+    else rules.splice(0, 2, [id, illustration], rules[0])
   }
   const evidence: Passage[] = []
   const slots: Slot[] = []

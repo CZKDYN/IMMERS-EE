@@ -87,3 +87,10 @@ test('verified speeds, percentage slip, no guessing and context-bound trials', a
     assert.equal(trial.context.reading, 'Rotor speed = 1380 rpm')
   }
 })
+
+test('do not extrapolate beyond the published wind explorer or cite a weak match', async () => {
+  const ask = question => fixture().ask(tutorApi, { question }, { env: { AI_TUTOR_MODE: 'reference' } })
+  assert.equal((await ask('Calculate wind power at 1.2 pu wind speed')).kind, 'insufficient')
+  assert.deepEqual((await ask('What is my exact household solar yield next week?')).citations, [])
+  assert.deepEqual((await ask('Compare accuracy and precision')).citations.map(c=>c.id), ['term:accuracy','term:precision'])
+})

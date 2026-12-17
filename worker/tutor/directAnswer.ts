@@ -148,7 +148,7 @@ function chooseAnswer(input: TutorRequest, retrieved: Passage[], strong: boolean
 
   // The approved comparison needs both definitions, even when lexical ranking
   // finds only one. This does not change the confidence gate for generation.
-  if (current?.lesson.id === 'measurement-accuracy-and-uncertainty' && accuracyComparison.test(input.question)) {
+  if (accuracyComparison.test(input.question)) {
     const accuracy = corpusPassage('term:accuracy')
     const precision = corpusPassage('term:precision')
     if (accuracy && precision) return { evidence: [accuracy, precision], comparison: true }
@@ -204,13 +204,12 @@ export function presentReferenceAnswer(input: TutorRequest, plan: Plan, details:
     citations: citations(plan.evidence),
   }
   if (plan.weak) {
-    const [closest] = plan.evidence
     return {
       ...details, kind: 'insufficient', reason,
       message: 'This module does not answer that directly, so I will not guess. ' +
         (details.context?.title ? 'It covers ' + details.context.title + '. ' : '') +
-        'The closest reviewed passage is “' + closest.section + '”, shown below. Ask about the equipment, quantity or concept in this lesson for a supported answer.',
-      citations: citations([closest]),
+        'Ask about the equipment, quantity or concept in this lesson for a supported answer.',
+      citations: [],
     }
   }
   const chosen = [...plan.evidence.slice(0, plan.comparison ? 2 : 1), ...(plan.supplement ?? [])]

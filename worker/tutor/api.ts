@@ -360,7 +360,7 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   const fallback = (reason: TutorAnswer['reason']): TutorAnswer => {
     const copy = selection?.reference
     const lessonTurn = interpreted.question === principle && (query.turn !== undefined || input.language !== 'en' ||
-      /\b(?:a transformer|an induction motor|ang transformer|ang induction motor)[?.!]*$/iu.test(input.question))
+      interpreted.question !== input.question && !input.context)
     if (copy && typeof copy !== 'string' && (lessonTurn || (hybrid && query.followUp) ||
         (input.language !== 'en' && (hybrid || interpreted.question === principle)))) {
       return { ...sourceContext(interpreted.context, copy.used), kind: 'reference', reason,
