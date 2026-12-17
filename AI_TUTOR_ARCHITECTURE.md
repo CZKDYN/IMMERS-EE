@@ -2,6 +2,16 @@
 
 The tutor uses a lazy React route at `/ai-tutor`, the embedded learning sidebar and a narrowly routed Workers API under `/api/ai/*`. The production Worker provides reference-based answers and deterministic calculations. [Phase 9.4 automatic hybrid Tutor](docs/phase-9-4/AUTOMATIC.md) selects cited answers automatically in production subject to quota. Restricted evaluator modes retain separate credentials.
 
+## Phase 11.0 controlled composition
+
+The [evaluation report](docs/phase-11-0/PHASE_11_0_DELIVERY.md) describes the limits of the checked language. The new path is opt-in for a separate evaluator Worker only. Leave the public configuration untouched.
+
+1. Confirm available Workers Free capacity and the existing model. Use an isolated AI binding and quota namespace. Never create separate identities to work around the shared account allocation.
+2. In the isolated environment only, set `AI_TUTOR_MODE=generative`, `AI_TUTOR_ACTIVATION=owner-approved-restricted-generation` and `AI_TUTOR_COMPOSITION=grounded-v1`. Keep the normal quota settings. Provide distinct identity and admin secrets through the secret store. Hosted evaluators require active individual hashed invitations. A distinct beta token of 32 or more characters works on loopback only. Never put secrets in the bundle or commit them.
+3. Check the isolated settings endpoint. An evaluator must consent and present the invite in the existing beta field. Confirm missing or invalid invitations cannot cause inference. Reference fallback must remain available on denial, timeout or rejected content.
+4. The Worker verifies the authored evidence mapping before sending a minimized prompt. It parses JSON paragraphs, checks every clause against source-specific variants, requires the direct lead and reconstructs citations. Generated content stays text. No model-generated HTML, executable commands, quota decisions, arithmetic or viewer actions are trusted.
+5. Remove the composition flag to resume the existing restricted phrase flow. To end testing, revert the isolated mode to reference, remove activation and revoke evaluator access. Verify generation is false. A normal preview requires none of these test secrets.
+
 ## Phase 9.0 restricted synthesis
 
 [Evaluation](docs/phase-9-0/EVALUATION.md) · [Provider selection, costs and settings](docs/phase-9-0/PROVIDERS.md) · [Checkpoints](docs/phase-9-0/PROGRESS.md)

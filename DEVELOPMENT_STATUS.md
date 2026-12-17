@@ -1,5 +1,11 @@
 # ImmersEE development status
 
+## Phase 11.0 · Restricted Tutor review
+
+Branch `feature/phase-11-0-generative-tutor` builds on #31 at `f61fa7c`. [Delivery and reproduction](docs/phase-11-0/PHASE_11_0_DELIVERY.md) covers controlled multi-source composition, language and topic continuity, speed and slip calculations, source checking and UI provenance. Production stays Hybrid and branch previews stay reference-only.
+
+The branch passed 68 AI tests, 29 browser suites, types, lint, build, 782-passage validation, dependency audit and Wrangler dry run. The separate offline evaluation scored 148/150 per condition. Two held Filipino keyword checks remain flagged. Shared Workers Free headroom could not be confirmed, so all 15 live calls remain unused. Hold public activation pending restricted live measurements and independent educational and language review.
+
 ## Phase 10.3 · Product refinement
 
 [PR #29](https://github.com/CZKDYN/IMMERS-EE/pull/29) landed at `1d78b82` and [PR #30](https://github.com/CZKDYN/IMMERS-EE/pull/30) at `a55aa5f`. Both main builds and production browser checks passed. The second release served `index-DMgGRQ7g.js` on both phone-sized and desktop Chromium, with hybrid generation enabled. No production questions were sent.
