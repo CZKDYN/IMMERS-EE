@@ -19,6 +19,7 @@ const { documents, contexts, labControls, passages } = indexedCorpus as {
 }
 // Keep a small set of unambiguous equipment names. Never guess which motor or transformer.
 const lessonAliases = new Map([
+  ['solar panel', 'solar-photovoltaic-systems'], ['oscilloscope waveform', 'oscilloscope'],
   ['circuit breaker', 'circuit-breakers'], ['fuse', 'fuses'], ['piyus', 'fuses'],
   ['protective relay', 'protective-relays'], ['surge protection device', 'surge-protection-devices'],
   ['distribution transformer', 'distribution-transformers'], ['substation', 'electrical-substations'],

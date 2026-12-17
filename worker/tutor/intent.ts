@@ -31,7 +31,12 @@ function resolveContext(input: TutorRequest, selected: boolean) {
   }
   if (current && (overview.test(q) || deictic.test(q))) return { ...input, question: principle }
   const title = named.exec(q)?.slice(1).find(Boolean)
-  const lesson = title && lessonByTitle(title)
+  // Preserve the active variant for a generic question, never a part from another lesson.
+  const example = title?.toLowerCase() === 'transformer' ? 'single-phase-transformer'
+    : title?.toLowerCase() === 'induction motor' ? 'induction-motor' : undefined
+  const sameFamily = (title?.toLowerCase() === 'transformer' && current?.lesson.id.endsWith('transformer')) ||
+    (title?.toLowerCase() === 'induction motor' && current?.lesson.id.endsWith('induction-motor'))
+  const lesson = sameFamily ? current?.lesson.id : example ?? (title && lessonByTitle(title))
   if (lesson) return { ...input, question: principle, context: current?.lesson.id === lesson ? input.context : { lesson } }
   const question = q
     .replace(/^(?:ilan|magkano|gaano kalaki|ano) (?:po )?ang (rotor speed|line loss|power loss|current|voltage|period|power|frequency) (?:sa|ng) (?:current |kasalukuyang )?(?:simulation|settings)[?.!]*$/iu, 'What is the $1 at the current settings?')
@@ -49,9 +54,9 @@ function normalizeQuestion(text: string) {
     .replace(/^(?:(?:could|can|would) you (?:please )?(?:tell me |help me understand )|please )/iu, '')
     .replace(/^(?:can|could|would) you (?:please )?(explain|describe|summarize) /iu, '$1 ')
     .replace(/^(?:what about|how about|tell me about|what is|ano (?:po )?ang|paano naman (?:ang|yung)) (?:the |an? )?(.+?)[?.!]*$/iu,
-      (original, topic) => lessonByTitle(topic) ? 'Explain ' + topic : original)
+      (original, topic) => lessonByTitle(topic) || /^(?:transformer|induction motor)$/iu.test(topic) ? 'Explain ' + topic : original)
     .replace(/^what (.+) is[?.]?$/iu, 'What is $1?')
-    .replace(/^(?:how come|why do) (?:three.phase )?induction motors? (?:need|require) slip[?.]?$/iu, 'Why is slip needed in an induction motor?')
+    .replace(/^(?:how come|why do|why does) (?:an? |the )?(?:three.phase )?induction motors? (?:need|require) slip[?.]?$/iu, 'Why is slip needed in an induction motor?')
     .replace(/^what is slip in (?:a |an )?motor[?.]?$/iu, 'What is motor slip?')
     .replace(/^what is motor slip[?.]?$/iu, 'What is slip in an induction motor?')
     .replace(/^(?:describe|tell me about|explain) (?:the )?(?:function|role|purpose) of (?:the |a )?(.+?)[?.]?$/iu, 'What does the $1 do?')
@@ -117,14 +122,14 @@ const topics: [RegExp, RegExp, string, ...string[]][] = [
   [/\b(?:transformer|three.phase)\b/iu, /\b(?:magnetic core|laminations?)\b/iu, 'asset:transformer:magnetic_core', 'lesson:three-phase-transformer:0'],
 ]
 
-export function hybridSearch(query: Interpretation, limit: number) {
+export function hybridSearch(query: Interpretation, limit: number, lexicalOnly = false) {
   const { question, context, history } = query.input
   const current = normalizeContext(context)
   const exact = current && question === principle ? corpusPassage('lesson:' + current.lesson.id + ':0')
     : question === partRole ? current?.componentPassage : undefined
   if (exact) return { passages: [exact], strong: true }
   const base = findEvidence(question, context, limit, history?.at(-1))
-  if (query.intent === 'simulation' || current?.labId || current?.component ||
+  if (lexicalOnly || query.intent === 'simulation' || current?.labId || current?.component ||
       /\b(?:selected|this (?:lesson|activity|component|part)|these settings)\b/iu.test(question)) return base
   const match = topics.find(([topic, relation]) => topic.test(question) && relation.test(question))
   if (!match) return base

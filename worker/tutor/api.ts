@@ -7,7 +7,7 @@ import { planReferenceAnswer, presentReferenceAnswer } from './directAnswer.ts'
 import { hybridSearch, interpret, partRole, principle } from './intent.ts'
 import { assemble, selectionPlan, verifySynthesis } from './synthesis.ts'
 import { messages, model, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
-import { citations, findEvidence, formulaPassages, normalizeContext, sourceContext } from './search.ts'
+import { citations, formulaPassages, normalizeContext, sourceContext } from './search.ts'
 
 type Binding = { fetch: (request: Request) => Promise<Response> }
 export type Env = {
@@ -319,21 +319,25 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   const study = direct ? undefined : studyAnswer(input)
   if (study) return json(study)
   const limit = bound(env.AI_TUTOR_MAX_PASSAGES, 4, 5)
-  const { passages: retrieved, strong } = configuration.synthesis
-    ? hybridSearch(query, limit)
-    : findEvidence(interpreted.question, interpreted.context, limit, input.history?.at(-1))
+  const { passages: retrieved, strong } = hybridSearch(query, limit, !configuration.synthesis)
   const plan = planReferenceAnswer(interpreted, retrieved, strong)
+  if (interpreted.question === principle && !plan.label && interpreted.context &&
+      /\b(?:a transformer|an induction motor|ang transformer|ang induction motor)[?.!]*$/iu.test(input.question)) {
+    const scope = normalizeContext(interpreted.context)?.lesson.title
+    if (scope) plan.label = scope + ' · conceptual example'
+  }
   const evidence = plan.evidence
   const details = sourceContext(interpreted.context, [...evidence, ...(plan.supplement ?? [])])
   const hybrid = configuration.mode === 'hybrid'
   const eligible = strong && !plan.weak && !plan.limitation && !plan.reading && !plan.settings?.length &&
     !plan.clarification && !plan.comparison && query.intent !== 'practice' && evidence.length > 0
-  const prepared = eligible && (hybrid || input.language !== 'en' || !!query.turn)
+  const prepared = eligible && (hybrid || interpreted.question === principle || input.language !== 'en' || !!query.turn)
     ? await assemble(query, evidence[0], limit) : undefined
   const selection = prepared ? selectionPlan(prepared) : undefined
   const fallback = (reason: TutorAnswer['reason']): TutorAnswer => {
     const copy = selection?.reference
-    const lessonTurn = interpreted.question === principle && query.turn !== undefined
+    const lessonTurn = interpreted.question === principle && (query.turn !== undefined || input.language !== 'en' ||
+      /\b(?:a transformer|an induction motor|ang transformer|ang induction motor)[?.!]*$/iu.test(input.question))
     if (copy && typeof copy !== 'string' && (lessonTurn || (hybrid && query.followUp) ||
         (input.language !== 'en' && (hybrid || interpreted.question === principle)))) {
       return { ...sourceContext(interpreted.context, copy.used), kind: 'reference', reason,
