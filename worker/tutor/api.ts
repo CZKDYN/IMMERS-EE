@@ -5,6 +5,7 @@ import { studyModes, questionLimit, tutorStyles, type TutorAnswer, type TutorMod
 import { calculationFromText, evaluateFormula, exampleInputs } from './formulas.ts'
 import { planReferenceAnswer, presentReferenceAnswer } from './directAnswer.ts'
 import { hybridSearch, interpret, partRole, principle } from './intent.ts'
+import { composition } from './composition.ts'
 import { assemble, selectionPlan, verifySynthesis } from './synthesis.ts'
 import { messages, model, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
 import { citations, formulaPassages, normalizeContext, sourceContext } from './search.ts'
@@ -14,6 +15,7 @@ export type Env = {
   ASSETS?: Binding
   AI?: AiBinding
   AI_TUTOR_MODE?: string
+  AI_TUTOR_COMPOSITION?: string
   AI_TUTOR_ACTIVATION?: string
   AI_TUTOR_BETA_TOKEN?: string
   AI_TUTOR_BETA_INVITES?: string
@@ -378,7 +380,9 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
     const program = hybrid ? prepared : configuration.synthesis && !plan.weak && !plan.limitation
       ? prepared ?? await assemble(query, answerEvidence[0], limit) : undefined
     if (configuration.synthesis && !program) return json(fallback('insufficient-evidence'))
-    const prompt = hybrid && selection ? selection.messages : program?.messages ?? messages(input, answerEvidence, details.context)
+    const writer = configuration.mode === 'generative' && env.AI_TUTOR_COMPOSITION === 'grounded-v1' && program
+      ? composition(program, query) : undefined
+    const prompt = writer?.messages ?? (hybrid && selection ? selection.messages : program?.messages ?? messages(input, answerEvidence))
     const bytes = encoder.encode(JSON.stringify(prompt)).byteLength
     if (bytes > maximumInputBytes) return json(fallback('evidence'))
     const maxTokens = bound(env.AI_TUTOR_MAX_TOKENS, 384, 640, 100)
@@ -407,11 +411,12 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
       const generated = await Promise.race([inference, timeout])
       if (generated.usage) execution.waitUntil(quota(env, 'record', { ...generated.usage, day: reserved.day, month: reserved.month }).catch(() => {}))
       if (program) {
-        const checked = hybrid && selection ? selection.verify(generated.value) : verifySynthesis(generated.value, program)
+        const checked = writer ? writer.verify(generated.value)
+          : hybrid && selection ? selection.verify(generated.value) : verifySynthesis(generated.value, program)
         if (checked === 'insufficient') return json(fallback('insufficient-evidence'))
         if (!checked || restricted(checked.message)) return json(fallback('evidence'))
         return json({ ...sourceContext(interpreted.context, checked.used), message: checked.message, citations: checked.citations, kind: 'generated',
-          synthesis: true, answerLabel: plan.label } satisfies TutorAnswer)
+          synthesis: true, provenance: hybrid ? 'selection' : writer ? 'composition' : 'constrained', answerLabel: plan.label } satisfies TutorAnswer)
       }
       const checked = validateAnswer(generated.value, answerEvidence, evidence.slice(0, plan.comparison ? 2 : 1))
       if (checked === 'insufficient') return json(fallback('insufficient-evidence'))
