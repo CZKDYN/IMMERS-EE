@@ -209,6 +209,8 @@ export function citations(evidence: Passage[]): Citation[] {
 }
 
 export function formulaPassages(id: string) {
+  if (id === 'field-speed') return passages.filter(p => p.id === 'lesson:synchronous-motor:2')
+  if (id === 'motor-slip') return passages.filter(p => p.id === 'term:slip')
   return passages.filter(passage => passage.sourceId === 'formula:' + id)
 }
 

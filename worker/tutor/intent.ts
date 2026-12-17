@@ -26,6 +26,7 @@ const named = /^(?:how (?:do|does) (?:an? |the )?(.+?) work|paano (?:po )?gumaga
 function resolveContext(input: TutorRequest, selected: boolean) {
   const q = input.question
   const current = normalizeContext(input.context)
+  if (selected && /^explain what i am currently seeing[?.!]*$/iu.test(q)) return { ...input, question: partRole }
   if (part.test(q) || (selected && (deictic.test(q) || /^paano (?:po )?gumagana ito[?.!]*$/iu.test(q)))) {
     return { ...input, question: partRole }
   }

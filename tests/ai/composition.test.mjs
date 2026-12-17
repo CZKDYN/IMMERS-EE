@@ -64,3 +64,26 @@ test('conversation uses requested language, topic continuity and a bounded stead
   assert.equal((await ask('Bakit umiinit ang motor?')).kind, 'insufficient')
   assert.equal((await ask('Explain it in Taglish.')).kind, 'insufficient')
 })
+
+test('verified speeds, percentage slip, no guessing and context-bound trials', async () => {
+  const ask = (question, options = {}) => fixture().ask(tutorApi, { question, ...options }, { env })
+  const speed = 'A four-pole induction motor operates at 60 Hz. What is its synchronous speed?'
+  const actual = await ask(speed)
+  assert.equal(actual.calculation.result, 1800)
+  assert.equal(actual.citations[0].id, 'lesson:synchronous-motor:2')
+  assert.equal((await ask('Paano nakuha yung sagot?', { language: 'fil', history: [speed] })).calculation.result, 1800)
+  assert.ok(Math.abs((await ask('Calculate synchronous speed at 50 Hz with 6 poles')).calculation.result - 1000) < 1e-9)
+  const slip = await ask('Calculate slip at 1800 rpm synchronous speed and 1740 rpm rotor speed')
+  assert.ok(Math.abs(slip.calculation.result - 3.33333) < 0.00001)
+  assert.equal(slip.citations[0].id, 'term:slip')
+  for (const q of ['Calculate slip at 0 rpm synchronous speed and 0 rpm rotor speed',
+    'Calculate slip at 1500 rpm synchronous speed and 1700 rpm rotor speed',
+    speed.replace('four', '5'), speed.replace('Hz', 'kHz'), speed.replace('four-pole ', ''),
+    'Bakit bumababa yung current?']) assert.equal((await ask(q)).kind, 'insufficient', q)
+  const context = { lesson: 'induction-motor', laboratory: { id: 'induction-motor-speed', step: 2 }, state: [50,8] }
+  for (const question of ['What happens if I increase the frequency?', 'Ano mangyayari kapag tinaasan ko ang frequency?']) {
+    const trial = await ask(question, { context, language: 'fil' })
+    assert.equal(trial.study.rows[0].value, '1407.6 rpm')
+    assert.equal(trial.context.reading, 'Rotor speed = 1380 rpm')
+  }
+})

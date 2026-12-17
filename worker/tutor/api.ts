@@ -5,7 +5,7 @@ import { studyModes, questionLimit, tutorStyles, type TutorAnswer, type TutorMod
 import { calculationFromText, evaluateFormula, exampleInputs } from './formulas.ts'
 import { planReferenceAnswer, presentReferenceAnswer } from './directAnswer.ts'
 import { hybridSearch, interpret, partRole, principle } from './intent.ts'
-import { requestedLanguage } from '../../src/tutor/conversation.ts'
+import { followUpKind, requestedLanguage } from '../../src/tutor/conversation.ts'
 import { limitingCase } from './relationships.ts'
 import { composition } from './composition.ts'
 import { assemble, selectionPlan, verifySynthesis } from './synthesis.ts'
@@ -295,9 +295,13 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   if (query.turn === 'step' && !priorTool && !input.calculation) return json({ ...empty, kind: 'insufficient',
     message: 'Which calculation step? Include the formula and the values with units.' } satisfies TutorAnswer)
   const formulaFollowUp = query.turn === 'formula'
-  const illustration = query.followUp && interpreted.question === principle
+  const another = query.turn === 'example' && followUpKind(input.history?.at(-1) ?? '') === 'example'
+  const illustration = query.followUp && interpreted.question === principle && !another
   const example = !input.calculation && query.turn === 'example' && !illustration
     ? exampleInputs(priorTool?.id ?? normalizeContext(interpreted.context)?.lesson.formula) : undefined
+  if (another && !example && !input.calculation) return json({ ...empty, kind: 'insufficient',
+    message: input.language === 'en' ? 'I do not have a second verified example for this topic. Which quantity would you like to change?'
+      : 'Wala pang ikalawang halimbawa para rito. Aling halaga ang gusto mong baguhin?' } satisfies TutorAnswer)
   const tool = input.calculation ?? example ?? priorTool ?? calculationFromText(input.question)
   const missing = () => json({ ...empty, kind: 'insufficient',
     message: 'I need a supported formula and complete inputs with units. Use the formula controls to check the ranges, or ask “Calculate period at 2 Hz”.' } satisfies TutorAnswer)
