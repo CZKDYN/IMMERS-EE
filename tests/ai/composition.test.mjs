@@ -50,3 +50,17 @@ test('wrong relation, wrong citations, incomplete proof and extra data reject th
     assert.doesNotMatch(a.message,/safe\.|unrelated|script|steady/u)
   }
 })
+
+test('conversation uses requested language, topic continuity and a bounded steady-state explanation', async () => {
+  const { detectLanguage } = await vite.ssrLoadModule('/src/tutor/conversation.ts')
+  const ask = (question, history, language = detectLanguage(question)) =>
+    fixture().ask(tutorApi, { question, language, history, consent: false }, { env })
+  assert.equal(detectLanguage('Paano gumagana ang transformer?'), 'fil')
+  assert.equal(detectLanguage('Paki-explain nang mas simple.'), 'taglish')
+  const history = ['What is a transformer?', 'How does it work?']
+  assert.match((await ask('Explain it in Taglish.', history, 'en')).message, /Parehong.*winding/i)
+  assert.match((await ask("Why doesn't it work with steady DC?", history)).message, /flux/)
+  assert.match((await ask('Ano ang induction motor?', history)).message, /umiikot/)
+  assert.equal((await ask('Bakit umiinit ang motor?')).kind, 'insufficient')
+  assert.equal((await ask('Explain it in Taglish.')).kind, 'insufficient')
+})

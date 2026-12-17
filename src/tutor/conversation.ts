@@ -25,3 +25,20 @@ export function previousSubject(history?: string[]) {
   const recent = history?.slice().reverse()
   return recent?.find(question => !followUpKind(question)) ?? recent?.find(question => followUpKind(question) === 'pronoun')
 }
+
+// Explicit language requests override automatic detection for this turn only.
+// Neither the language choice nor any previous question is sent as free text.
+export function requestedLanguage(question: string) {
+  const match = /\b(?:in|sa) (english|filipino|tagalog|taglish)[?.!]*$/iu.exec(question.trim())?.[1].toLowerCase()
+  if (match === 'english') return 'en'
+  if (match === 'taglish') return 'taglish'
+  if (match === 'filipino' || match === 'tagalog') return 'fil'
+}
+
+export function detectLanguage(question: string) {
+  const explicit = requestedLanguage(question)
+  if (explicit) return explicit
+  if (/\b(?:paki[- ]?explain|explain mo|ano yung|bakit (?:ganoon|ganun) yung|pwede bang|sample naman|mas simple)\b/iu.test(question)) return 'taglish'
+  if (/^(?:ano|bakit|paano|gaano|ipaliwanag|magbigay|pakipaliwanag|kalkulahin|ilang?|sa madaling salita)\b/iu.test(question.trim())) return 'fil'
+  return 'en'
+}

@@ -45,12 +45,14 @@ function resolveContext(input: TutorRequest, selected: boolean) {
     .replace(/^ano (?:po )?ang (?:mangyayari sa )?period (?:kapag|kung) (?:dinoble|doble|dumoble) ang (?:frequency|dalas)[?.!]*$/iu, 'What happens to the period when frequency doubles?')
     .replace(/^paano (?:maaapektuhan|naaapektuhan) (?:ng (?:mas mataas|pagtaas) (?:na|ng) (?:boltahe|line voltage)) ang (?:line loss|resistive loss|losses)[?.!]*$/iu, 'How does increasing line voltage affect resistive loss?')
     .replace(/^bakit (?:kailangan|importante) ang slip(?: sa (?:three.phase )?induction motor)?[?.!]*$/iu, 'Why is slip needed in an induction motor?')
+    .replace(/^(?:explain mo|ipaliwanag) (?:ang |yung )?slip[?.!]*$/iu, 'What is slip in an induction motor?')
     .replace(/^ano (?:ang )?(?:gamit|role|function|ginagawa) ng commutator(?: sa dc motor)?[?.!]*$/iu, 'What does the commutator do in a DC motor?')
   return { ...input, question }
 }
 
 function normalizeQuestion(text: string) {
   return text.replace(/\s+/gu, ' ').trim()
+    .replace(/\s+in (?:taglish|english|filipino|tagalog)[?.!]*$/iu, '')
     .replace(/^(?:(?:could|can|would) you (?:please )?(?:tell me |help me understand )|please )/iu, '')
     .replace(/^(?:can|could|would) you (?:please )?(explain|describe|summarize) /iu, '$1 ')
     .replace(/^(?:what about|how about|tell me about|what is|ano (?:po )?ang|paano naman (?:ang|yung)) (?:the |an? )?(.+?)[?.!]*$/iu,

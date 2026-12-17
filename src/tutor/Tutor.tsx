@@ -3,7 +3,7 @@ import { BookOpen, Calculator, ChevronRight, Copy, History, Plus, Send, Settings
 import { Link, useLocation } from 'react-router-dom'
 import type { TutorModule } from './LearningTutor'
 import type { TutorPrompt, WorkspaceContext } from './lessonContext'
-import { followUpKind, previousSubject } from './conversation'
+import { detectLanguage, followUpKind, previousSubject } from './conversation'
 import { captureContext } from './contextSnapshot'
 import { workspaceSuggestions } from './suggestions'
 import { CitedExplanation, useCitationPrefix } from './CitedExplanation'
@@ -195,7 +195,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     setDraft(value)
     setCalculation(undefined)
   }
-  const [language, setLanguage] = useState<TutorLanguage>('en')
+  const [language, setLanguage] = useState<TutorLanguage | 'auto'>('auto')
   const [storedStyle, rememberStyle] = useStoredState<TutorStyle>('immersee.tutor.response-style', 'academic')
   const [specialStyle, selectSpecialStyle] = useState<'formula' | 'practice'>()
   const style = specialStyle ?? (storedStyle === 'beginner' || storedStyle === 'engineering' ? storedStyle : 'academic')
@@ -351,7 +351,8 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
       explorer ? prior.explorer?.id === payloadContext?.explorer?.id ? prior.explorer?.values : undefined : prior.state : undefined
     const before = priorValues?.length ? { state: priorValues.slice(), cursorTime: explorer || recorded ? undefined : prior?.cursorTime,
       probe: explorer || recorded ? undefined : prior?.probe } : undefined
-    return { ...details, calculation, context: payloadContext, style, language,
+    return { ...details, calculation, context: payloadContext, style,
+      language: language === 'auto' ? detectLanguage(details.question) : language,
       ...(embedded && study !== 'Explain' && { study }),
       ...(embedded && before && { before }),
       history: historyContext ? relatedHistory(threads, payloadContext, details.question) : undefined }
@@ -425,8 +426,8 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
           <label>Explanation style<select value={style} onChange={event => setStyle(event.target.value as TutorStyle)}>
             {Object.entries(tutorStyles).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select></label>
-          <label>Answer language<select value={language} onChange={event => setLanguage(event.target.value as TutorLanguage)}>
-            <option value="en">English</option><option value="fil">Filipino</option><option value="taglish">Taglish</option>
+          <label>Answer language<select value={language} onChange={event => setLanguage(event.target.value as TutorLanguage | 'auto')}>
+            <option value="auto">Match question</option><option value="en">English</option><option value="fil">Filipino</option><option value="taglish">Taglish</option>
           </select></label>
           <p className="tutor-note">Available reviewed translations are shown with their sources.</p>
           <label className="tutor-check"><input type="checkbox" checked={historyContext} onChange={event => sendHistory(event.target.checked)} />

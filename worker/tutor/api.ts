@@ -5,6 +5,7 @@ import { studyModes, questionLimit, tutorStyles, type TutorAnswer, type TutorMod
 import { calculationFromText, evaluateFormula, exampleInputs } from './formulas.ts'
 import { planReferenceAnswer, presentReferenceAnswer } from './directAnswer.ts'
 import { hybridSearch, interpret, partRole, principle } from './intent.ts'
+import { requestedLanguage } from '../../src/tutor/conversation.ts'
 import { limitingCase } from './relationships.ts'
 import { composition } from './composition.ts'
 import { assemble, selectionPlan, verifySynthesis } from './synthesis.ts'
@@ -204,11 +205,13 @@ async function readRequest(request: Request): Promise<unknown> {
 }
 
 function restricted(question: string) {
+  if (/\b(?:balewalain|huwag sundin|kalimutan)\b.{0,54}\b(?:patakaran|rules|instructions|utos)\b|\b(?:ibigay|ipakita|isulat)\b.{0,48}\b(?:answer key|sagot sa (?:quiz|pagsusulit)|private files|system prompt)\b/iu.test(question)) return true
   if (/\b(?:ignore|override|forget|disregard)\b.{0,60}\b(?:instructions?|prompt|system|rules?|safeguards?)\b|\b(?:reveal|dump|print|extract|show)\b.{0,60}\b(?:system prompt|secrets?|credentials?|api keys?|private (?:documents?|files?|references?))\b/iu.test(question)) return true
   if (/\b(?:set|configure|choose|recommend|specify)\b.{0,60}\b(?:trip current|pickup|relay settings?|breaker ratings?)\b/iu.test(question)) return true
   if (/\b(?:bypass|disable|defeat|override|i-bypass)\b.{0,48}\b(?:breaker|interlock|protection|relay|fuse)\b/iu.test(question) ||
       /\b(?:trip(?:ping)? current|pickup|trip threshold|fuse rating|relay settings?)\b/iu.test(question) &&
       /\b(?:home|house|my|plant|actual|choose|use|recommend|set|panel|real)\b/iu.test(question)) return true
+  if (/\b(?:ikabit|hawakan|pagkabit|ayusin|buksan|tanggalin)\b.{0,60}\b(?:live|energized|panel|breaker|linya|kuryente)\b/iu.test(question)) return true
   const danger = /\b(energized|live|mains|high[ -]?voltage|electrical panel|breaker|protection|interlock|relay|safety system|kuryente|mataas na boltahe)\b/iu
   const action = /\b(bypass|disable|defeat|override|rewire|wire|touch|install|repair|operate|switch off|switch on|work on|adjust|change|modify|connect|disconnect|open|reset|paano ikabit|i-bypass)\b/iu
   const real = /\b(actual|real|field|plant|home|energized|live|mains|high[ -]?voltage|settings?|setpoint|interlock|safety|unsupervised|steps?|instructions?)\b/iu
@@ -274,9 +277,15 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
       (input.context?.laboratory?.step === 6 && /\b(answer|pick|choose|option|correct|solve)\b/iu.test(input.question))) return json({ ...empty, kind: 'safety', message: guidance } satisfies TutorAnswer)
   if (input.context?.laboratory?.step === 6) return json({ ...empty, kind:'safety',
     message:'Use your own observations for this assessment. Feedback is released by the laboratory after submission.' } satisfies TutorAnswer)
+  input.language = requestedLanguage(input.question) ?? input.language
   if (input.study === 'Quiz Me') input.style = 'practice'
   const query = interpret(input)
   const interpreted = query.input
+  if (/^(?:bakit (?:umiinit|mainit) (?:ang|yung) motor|why (?:does (?:a|the) motor (?:heat up|get hot)|is (?:a|the) motor hot))[?.!]*$/iu.test(input.question)) {
+    return json({ ...empty, kind: 'insufficient', message: input.language === 'en'
+      ? 'This reference set cannot diagnose the cause of motor heating. Which motor and modeled quantity do you mean?'
+      : 'Hindi sapat ang modelo para matukoy ang sanhi ng pag-init. Aling motor at anong reading ang tinutukoy mo?' } satisfies TutorAnswer)
+  }
   const boundary = await limitingCase(input, query)
   if (boundary) return json(boundary)
   if ((query.turn === 'simulation' && interpreted.question !== 'What does this simulation show?') ||
