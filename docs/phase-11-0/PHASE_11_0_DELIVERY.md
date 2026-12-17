@@ -2,7 +2,7 @@
 
 18 December 2026 · review branch `feature/phase-11-0-generative-tutor` · main baseline `f61fa7c` (Phase 10.3, PR #31) · code under review `0d28171`
 
-**Ready for code review and isolated offline evaluation. Hold public activation.** A live trial requires verified remaining free capacity. Educational review, natural-language review and real-device testing remain open. There was no production release, credential or plan change, Blender work, external ingestion or dependency addition.
+**Ready for code review. Hold public activation.** The [follow-up live evaluation](LIVE_EVALUATION.md) completed all 15 calls. Five drafts passed the verifier, ten used references and all 15 displayed answers cited the expected source. Educational review, natural-language review and real-device testing remain open. There was no production release, credential or plan change, Blender work, external ingestion or dependency addition.
 
 ## Student experience and trust boundary
 
@@ -31,7 +31,7 @@ The 150 distinct request scenarios use 30 per category across 40 lessons. Each l
 - All 137/137 technical answers per condition passed required-source, inline numbering, excerpt, title and link checks. Twenty-eight cooperative-run answers cited multiple passages. No automated percentage is asserted for semantic support of every displayed claim.
 - English scored 63/63, Filipino 42/44 and Taglish 43/43 on content and routing. The separate coarse English versus Filipino-family wording check matched 148/150. Two safety replies stayed in English. This test cannot score fluency or reliably distinguish Filipino from Taglish. Held cases 46 and 70 (zero-based) missed the power-quality and protection-coordination keywords. The responses use “anyo ng alon” and “proteksiyon” and appear relevant. No post-hoc credit or held-set tuning was applied. The full evaluation command returns **exit 1** for these two flags.
 - Initial development scoring exposed an invalid expected wind input of 1.2 pu. A separate rejection regression preserves that boundary and the scored example now uses 0.9³ = 0.729 pu. Development vocabulary checks gained missing Filipino equivalents. Weak citations and follow-up regressions were fixed in code. Earlier results are retained locally.
-- Local Worker-function p50/p95 in milliseconds were 0.32/1.14 reference, 0.63/1.51 cooperative, 0.60/1.13 corrupted and 0.60/1.31 outage. These exclude networking, real quotas and inference. The live five-second goal remains unmeasured.
+- Local Worker-function p50/p95 in milliseconds were 0.32/1.14 reference, 0.63/1.51 cooperative, 0.60/1.13 corrupted and 0.60/1.31 outage. These exclude networking, real quotas and inference. The separate live trial measured 1.109 seconds median end to end.
 
 ## Readability and examples
 
@@ -59,7 +59,7 @@ All 29 browser scripts passed. Coverage included 40 active lessons, 29 equipment
 
 ## Free-only restriction and rollback
 
-[Cloudflare Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) lists a shared 10,000 Neurons per day free allowance. The [configured model](https://developers.cloudflare.com/workers-ai/models/gpt-oss-20b/) is listed. The available dashboard required sign-in and the existing Wrangler authorization did not verify remaining account-wide usage. **No live inference was attempted**. All 15 trial slots remain unused. The test used zero provider tokens, zero Neurons and incurred no inference charge. Real token rates, consumption per answer, rejection rates and latency are unknown.
+[Cloudflare Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) lists a shared 10,000 Neurons per day free allowance. The [configured model](https://developers.cloudflare.com/workers-ai/models/gpt-oss-20b/) is listed. After the offline run, the dashboard confirmed Workers Free and 0/10,000 Neurons before the trial. The 15 live requests consumed 6,319 input and 2,449 output tokens, an estimated 181.68 Neurons. All authorized trial slots are used. Production remained Hybrid.
 
 Keep production Hybrid and ordinary previews in Reference Mode. An isolated evaluator deployment requires the existing generative activation, a separate `AI_TUTOR_COMPOSITION=grounded-v1` flag, valid identity and admin secrets, evaluator authorization, consent, the AI binding and Durable Object quota. See [architecture](../../AI_TUTOR_ARCHITECTURE.md). Production remains at 25 daily, 500 monthly, 10 anonymous, 5 per session, a 4-second cooldown, 384 output tokens and a 12-second timeout. A future trial must first check the Free plan, current UTC-day shared consumption and capacity for other users. Respect all lower limits. Stop on quota denial or uncertainty. Do not rotate identifiers or retry automatically.
 

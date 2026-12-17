@@ -4,7 +4,7 @@
 
 Branch `feature/phase-11-0-generative-tutor` builds on #31 at `f61fa7c`. [Delivery and reproduction](docs/phase-11-0/PHASE_11_0_DELIVERY.md) covers controlled multi-source composition, language and topic continuity, speed and slip calculations, source checking and UI provenance. Production stays Hybrid and branch previews stay reference-only.
 
-The branch passed 68 AI tests, 29 browser suites, types, lint, build, 782-passage validation, dependency audit and Wrangler dry run. The separate offline evaluation scored 148/150 per condition. Two held Filipino keyword checks remain flagged. Shared Workers Free headroom could not be confirmed, so all 15 live calls remain unused. Hold public activation pending restricted live measurements and independent educational and language review.
+The branch passed 68 AI tests, 29 browser suites, types, lint, build, 782-passage validation, dependency audit and Wrangler dry run. The separate offline evaluation scored 148/150 per condition. Two held Filipino keyword checks remain flagged. The [restricted Workers Free trial](docs/phase-11-0/LIVE_EVALUATION.md) subsequently used all 15 authorized calls. Five drafts passed and ten fell back, including every Taglish follow-up. The median round trip was 1.109 s. All displayed replies contained the expected source. Hold public activation pending generation improvements and independent educational and language review.
 
 ## Phase 10.3 · Product refinement
 
