@@ -46,6 +46,7 @@ export type TutorAnswer = {
   reason?: 'reference-only' | 'consent' | 'unavailable' | 'quota' | 'beta' | 'evidence' | 'weak-match' | 'insufficient-evidence'
   study?: StudyResult
   synthesis?: boolean
+  provenance?: 'selection' | 'composition' | 'constrained'
   translationCoverage?: number
   answerLabel?: string
   calculation?: CalculationCard; practice?: { question: string; hint: string; explanation: string }

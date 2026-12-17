@@ -19,19 +19,25 @@ const intents = [
 export const principle = 'Explain the operating principle for this lesson.'
 export const partRole = 'What does this component do?'
 const overview = /^(?:explain (?:the )?operating principle for this lesson|what is the operating principle of this lesson|how does this work|explain this lesson|what is this lesson about|ano (?:po )?ang (?:prinsipyo|operating principle) (?:ng|sa) (?:araling|lesson na) ito|ipaliwanag (?:ang )?(?:araling|lesson na) ito|explain (?:mo )?(?:ang |yung )?lesson na ito|paano (?:po )?gumagana (?:ito|ang modelong ito)|how does this model work)[?.!]*$/iu
-const deictic = /^(?:paano (?:po )?ito gumagana|how does it work)[?.!]*$/iu
+const deictic = /^(?:what does it do|how does that work|paano (?:po )?ito gumagana|how does it work)[?.!]*$/iu
 const part = /^(?:ano (?:po )?(?:ang |yung )?(?:gamit|tungkulin|ginagawa|role|function) (?:nito|ng (?:bahaging|component na|part na) ito)|para saan (?:ang )?(?:bahaging|component na|part na) ito|what does this (?:part|component) do|what is the (?:role|function) of this (?:part|component))[?.!]*$/iu
 const named = /^(?:how (?:do|does) (?:an? |the )?(.+?) work|paano (?:po )?gumagana (?:ang |yung )?(.+?)|explain (?:the )?(.+?)|ipaliwanag (?:ang )?(.+?))[?.!]*$/iu
 
 function resolveContext(input: TutorRequest, selected: boolean) {
   const q = input.question
   const current = normalizeContext(input.context)
+  if (selected && /^explain what i am currently seeing[?.!]*$/iu.test(q)) return { ...input, question: partRole }
   if (part.test(q) || (selected && (deictic.test(q) || /^paano (?:po )?gumagana ito[?.!]*$/iu.test(q)))) {
     return { ...input, question: partRole }
   }
   if (current && (overview.test(q) || deictic.test(q))) return { ...input, question: principle }
   const title = named.exec(q)?.slice(1).find(Boolean)
-  const lesson = title && lessonByTitle(title)
+  // Preserve the active variant for a generic question, never a part from another lesson.
+  const example = title?.toLowerCase() === 'transformer' ? 'single-phase-transformer'
+    : title?.toLowerCase() === 'induction motor' ? 'induction-motor' : undefined
+  const sameFamily = (title?.toLowerCase() === 'transformer' && current?.lesson.id.endsWith('transformer')) ||
+    (title?.toLowerCase() === 'induction motor' && current?.lesson.id.endsWith('induction-motor'))
+  const lesson = sameFamily ? current?.lesson.id : example ?? (title && lessonByTitle(title))
   if (lesson) return { ...input, question: principle, context: current?.lesson.id === lesson ? input.context : { lesson } }
   const question = q
     .replace(/^(?:ilan|magkano|gaano kalaki|ano) (?:po )?ang (rotor speed|line loss|power loss|current|voltage|period|power|frequency) (?:sa|ng) (?:current |kasalukuyang )?(?:simulation|settings)[?.!]*$/iu, 'What is the $1 at the current settings?')
@@ -39,19 +45,21 @@ function resolveContext(input: TutorRequest, selected: boolean) {
     .replace(/^ano (?:po )?ang (?:pormula|formula) (?:dito|nito|sa (?:araling|lesson na) ito)[?.!]*$/iu, 'What formula is related to this?')
     .replace(/^ano (?:po )?ang (?:mangyayari sa )?period (?:kapag|kung) (?:dinoble|doble|dumoble) ang (?:frequency|dalas)[?.!]*$/iu, 'What happens to the period when frequency doubles?')
     .replace(/^paano (?:maaapektuhan|naaapektuhan) (?:ng (?:mas mataas|pagtaas) (?:na|ng) (?:boltahe|line voltage)) ang (?:line loss|resistive loss|losses)[?.!]*$/iu, 'How does increasing line voltage affect resistive loss?')
-    .replace(/^bakit (?:kailangan|importante) ang slip(?: sa (?:three.phase )?induction motor)?[?.!]*$/iu, 'Why is slip needed in an induction motor?')
+    .replace(/^bakit (?:kailangan|importante) (?:ang|ng) slip(?: sa (?:three.phase )?induction motor)?[?.!]*$/iu, 'Why is slip needed in an induction motor?')
+    .replace(/^(?:explain mo|ipaliwanag) (?:ang |yung )?slip[?.!]*$/iu, 'What is slip in an induction motor?')
     .replace(/^ano (?:ang )?(?:gamit|role|function|ginagawa) ng commutator(?: sa dc motor)?[?.!]*$/iu, 'What does the commutator do in a DC motor?')
   return { ...input, question }
 }
 
 function normalizeQuestion(text: string) {
   return text.replace(/\s+/gu, ' ').trim()
+    .replace(/\s+in (?:taglish|english|filipino|tagalog)[?.!]*$/iu, '')
     .replace(/^(?:(?:could|can|would) you (?:please )?(?:tell me |help me understand )|please )/iu, '')
     .replace(/^(?:can|could|would) you (?:please )?(explain|describe|summarize) /iu, '$1 ')
     .replace(/^(?:what about|how about|tell me about|what is|ano (?:po )?ang|paano naman (?:ang|yung)) (?:the |an? )?(.+?)[?.!]*$/iu,
-      (original, topic) => lessonByTitle(topic) ? 'Explain ' + topic : original)
+      (original, topic) => lessonByTitle(topic) || /^(?:transformer|induction motor)$/iu.test(topic) ? 'Explain ' + topic : original)
     .replace(/^what (.+) is[?.]?$/iu, 'What is $1?')
-    .replace(/^(?:how come|why do) (?:three.phase )?induction motors? (?:need|require) slip[?.]?$/iu, 'Why is slip needed in an induction motor?')
+    .replace(/^(?:how come|why do|why does) (?:an? |the )?(?:three.phase )?induction motors? (?:need|require) slip[?.]?$/iu, 'Why is slip needed in an induction motor?')
     .replace(/^what is slip in (?:a |an )?motor[?.]?$/iu, 'What is motor slip?')
     .replace(/^what is motor slip[?.]?$/iu, 'What is slip in an induction motor?')
     .replace(/^(?:describe|tell me about|explain) (?:the )?(?:function|role|purpose) of (?:the |a )?(.+?)[?.]?$/iu, 'What does the $1 do?')
@@ -76,9 +84,11 @@ export function interpret(raw: TutorRequest) {
   if (turn === 'example' && !previous && normalizeContext(input.context)) {
     input.question = principle
   }
-  if (turn === 'formula') {
+  if (turn === 'simulation' && raw.context?.state && raw.context.lesson === input.context?.lesson) {
+    input = { ...input, question: 'What does this simulation show?' }
+  } else if (turn === 'formula') {
     input = { ...input, question: input.context ? 'What formula is related to this?' : 'Explain the formula for ' + subject, style: 'formula' }
-  } else if (turn && turn !== 'example' && followUp && raw.style !== 'practice') {
+  } else if (turn && turn !== 'example' && turn !== 'language' && followUp && raw.style !== 'practice') {
     input = { ...input, style: turn === 'short' ? 'beginner' : 'engineering' }
     if (turn === 'why' && slipDefinition.test(subject)) input.question = 'Why is slip needed in an induction motor?'
   }
@@ -117,14 +127,14 @@ const topics: [RegExp, RegExp, string, ...string[]][] = [
   [/\b(?:transformer|three.phase)\b/iu, /\b(?:magnetic core|laminations?)\b/iu, 'asset:transformer:magnetic_core', 'lesson:three-phase-transformer:0'],
 ]
 
-export function hybridSearch(query: Interpretation, limit: number) {
+export function hybridSearch(query: Interpretation, limit: number, lexicalOnly = false) {
   const { question, context, history } = query.input
   const current = normalizeContext(context)
   const exact = current && question === principle ? corpusPassage('lesson:' + current.lesson.id + ':0')
     : question === partRole ? current?.componentPassage : undefined
   if (exact) return { passages: [exact], strong: true }
   const base = findEvidence(question, context, limit, history?.at(-1))
-  if (query.intent === 'simulation' || current?.labId || current?.component ||
+  if (lexicalOnly || query.intent === 'simulation' || current?.labId || current?.component ||
       /\b(?:selected|this (?:lesson|activity|component|part)|these settings)\b/iu.test(question)) return base
   const match = topics.find(([topic, relation]) => topic.test(question) && relation.test(question))
   if (!match) return base

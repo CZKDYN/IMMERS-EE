@@ -8,6 +8,7 @@ export const relativeWindPower = (speed: number) => speed ** 3
 export const relativeSolarPower = (light: number) => light
 export const idealSecondaryVoltage = (primary: number, ratio: number) => primary * ratio
 export const periodForFrequency = (frequency: number) => 1 / frequency
+export const slipPercent = (ns: number, nr: number) => 100 * ((ns - nr) / ns)
 export const synchronousSpeed = (frequency: number, poles: number) => 120 * (frequency / poles)
 export const sinusoidalRealPower = (voltage: number, current: number, powerFactor: number) => voltage * current * powerFactor
 

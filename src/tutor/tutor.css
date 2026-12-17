@@ -154,3 +154,13 @@
   }
   .tutor-page .tutor-messages :is(button,summary,a,input,li[tabindex]) { scroll-margin-bottom: 245px; }
 }
+
+.tutor-answer .tutor-math-origin { color: var(--teal); font-size: .82rem; font-weight: 650; margin: 0 0 .45rem; }
+.tutor-answer .tutor-math dl div { flex-wrap: wrap; justify-content: space-between; gap: .25rem .6rem; }
+.tutor-answer .tutor-math dd { font-variant-numeric: tabular-nums; font-weight: 600; }
+.tutor-answer .tutor-math summary { cursor: pointer; padding-block: .5rem; }
+.tutor-answer .tutor-response strong { font-weight: 650; }
+.tutor-answer .tutor-response p + p { margin-block-start: .75em; }
+.tutor-answer .tutor-comparison { table-layout: fixed; width: 100%; overflow-wrap: anywhere; }
+.tutor-answer .tutor-comparison th:first-child { width: 36%; }
+.tutor-answer .tutor-inline-citation { padding-inline: .3em; font-variant-numeric: tabular-nums; }

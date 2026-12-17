@@ -3,7 +3,7 @@ import { BookOpen, Calculator, ChevronRight, Copy, History, Plus, Send, Settings
 import { Link, useLocation } from 'react-router-dom'
 import type { TutorModule } from './LearningTutor'
 import type { TutorPrompt, WorkspaceContext } from './lessonContext'
-import { followUpKind, previousSubject } from './conversation'
+import { detectLanguage, followUpKind, previousSubject } from './conversation'
 import { captureContext } from './contextSnapshot'
 import { workspaceSuggestions } from './suggestions'
 import { CitedExplanation, useCitationPrefix } from './CitedExplanation'
@@ -87,6 +87,7 @@ const Answer = memo(function Answer({ data, copy, closeOnNavigate, turnId, selec
 }) {
   const math = data.calculation
   const prefix = useCitationPrefix()
+  const hypothetical = data.answerLabel?.startsWith('Illustrative inputs') || /^(Hypothetical one-step|Halimbawa lang kung)/u.test(data.message)
   const reason = data.reason && reasons[data.reason]
   return <article className="tutor-answer" aria-label={headings[data.kind]}>
     <div className="tutor-answer-head">
@@ -99,7 +100,9 @@ const Answer = memo(function Answer({ data, copy, closeOnNavigate, turnId, selec
     {data.answerLabel && <p className="tutor-answer-label"><strong>{data.answerLabel}</strong></p>}
     <CitedExplanation message={data.message} citations={data.citations} prefix={prefix}
       onCitation={selectSources && (index => selectSources(turnId, index))} />
-    {data.kind === 'generated' && <p className="tutor-note">{data.synthesis ? 'AI-assisted explanation checked against the cited lesson statements.' :
+    {data.kind === 'generated' && <p className="tutor-note">{data.provenance === 'composition'
+      ? 'AI-generated explanation · restricted evaluation. Check each statement against its cited passage.'
+      : data.synthesis && data.provenance !== 'selection' ? 'AI-assisted explanation checked against the cited lesson statements.' :
       'AI-assisted source selection. The explanation uses reviewed module text.'}</p>}
     {reason && (!selectSources || data.reason !== 'reference-only') && <p className="tutor-note">{reason}</p>}
     {data.translationCoverage !== undefined && data.translationCoverage < data.citations.length &&
@@ -107,9 +110,11 @@ const Answer = memo(function Answer({ data, copy, closeOnNavigate, turnId, selec
     {data.study && <ResultVisual data={data.study} />}
     {data.practice && <Practice data={data.practice} />}
     {math && <section className="tutor-math" aria-label={math.title}>
+      <p className="tutor-math-origin">{hypothetical ? 'Hypothetical example · ' : ''}Verified calculation</p>
       <h4>{math.title}</h4>
       {math.relationship && <p>{math.relationship}</p>}
       <p className="tutor-equation" role="math" aria-label={math.equation}>{math.equation}</p>
+      <p className="tutor-note">Given values{math.output && ' · Find ' + math.output}</p>
       <dl>{math.variables.map(variable => <div key={variable.symbol}>
         <dt>{variable.symbol} · {variable.label}</dt><dd>{formatValue.format(variable.value)} {variable.unit}</dd>
       </div>)}</dl>
@@ -117,8 +122,13 @@ const Answer = memo(function Answer({ data, copy, closeOnNavigate, turnId, selec
         {math.previousStep && <li>{math.previousStep}</li>}
         <li><output>{math.substitution} = <strong>{formatValue.format(math.result)} {math.unit}</strong></output></li>
       </ol>
-      <p className="tutor-note">{math.assumptions}</p>
+      <details className="tutor-note"><summary>Assumptions and units</summary><p>{math.assumptions}</p></details>
     </section>}
+    {data.message.length > 650 && <button type="button" className="tutor-quiet" onClick={event => {
+      const start = event.currentTarget.closest('li')
+      start?.focus({ preventScroll: true })
+      start?.scrollIntoView({ block: 'start' })
+    }}>Back to question</button>}
     {selectSources && data.citations.length > 0 && <button type="button" className="tutor-quiet workspace-source-link"
       onClick={() => selectSources(turnId, 0)}><BookOpen size={15} aria-hidden="true" /> Supporting sources ({data.citations.length})</button>}
     {!selectSources && data.citations.length > 0 && <section className="tutor-sources" aria-label="Sources">
@@ -195,7 +205,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
     setDraft(value)
     setCalculation(undefined)
   }
-  const [language, setLanguage] = useState<TutorLanguage>('en')
+  const [language, setLanguage] = useState<TutorLanguage | 'auto'>('auto')
   const [storedStyle, rememberStyle] = useStoredState<TutorStyle>('immersee.tutor.response-style', 'academic')
   const [specialStyle, selectSpecialStyle] = useState<'formula' | 'practice'>()
   const style = specialStyle ?? (storedStyle === 'beginner' || storedStyle === 'engineering' ? storedStyle : 'academic')
@@ -261,7 +271,11 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
   const formulaSuggestion = current?.formula && !threads.some(item =>
     item.question === 'Explain this formula using the current values.' && sameContext(item.snapshot, context) &&
     item.answer.calculation?.variables.every((variable, index) => variable.value === current.formula?.calculation.values[index]))
-  const followUp = embedded && threads.length > 0 ? [
+  const recent = threads.at(-1)
+  const followUp = !embedded && historyContext && recent && sameContext(recent.snapshot, captureContext(lesson, undefined, undefined, linked)) &&
+    ['reference','calculation','generated'].includes(recent.answer.kind) ?
+    (recent.answer.calculation ? (recent.answer.answerLabel?.startsWith('Illustrative') || !/\d/u.test(recent.question) ? undefined : 'Can you explain the previous step?')
+      : followUpKind(recent.question) ? 'Make it shorter.' : 'Explain more.') : embedded && threads.length > 0 ? [
     current?.equipment && 'How does this component contribute to the operating principle?',
     current?.formula && 'Explain the related formula',
     current?.equipment?.description.includes('eddy-current') && 'Why is this component laminated?',
@@ -351,11 +365,11 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
       explorer ? prior.explorer?.id === payloadContext?.explorer?.id ? prior.explorer?.values : undefined : prior.state : undefined
     const before = priorValues?.length ? { state: priorValues.slice(), cursorTime: explorer || recorded ? undefined : prior?.cursorTime,
       probe: explorer || recorded ? undefined : prior?.probe } : undefined
-    return { ...details, calculation, context: payloadContext, style, language,
+    return { ...details, calculation, context: payloadContext, style,
+      language: language === 'auto' ? detectLanguage(details.question) : language,
       ...(embedded && study !== 'Explain' && { study }),
       ...(embedded && before && { before }),
-      history: !historyContext ? undefined : hybrid ? relatedHistory(threads, payloadContext, details.question)
-        : threads.filter(item => sameContext(item.snapshot, payloadContext)).slice(-2).map(item => item.question.slice(0, 300)) }
+      history: historyContext ? relatedHistory(threads, payloadContext, details.question) : undefined }
   }
 
   async function submit(details: SubmittedQuestion) {
@@ -426,8 +440,8 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
           <label>Explanation style<select value={style} onChange={event => setStyle(event.target.value as TutorStyle)}>
             {Object.entries(tutorStyles).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select></label>
-          <label>Answer language<select value={language} onChange={event => setLanguage(event.target.value as TutorLanguage)}>
-            <option value="en">English</option><option value="fil">Filipino</option><option value="taglish">Taglish</option>
+          <label>Answer language<select value={language} onChange={event => setLanguage(event.target.value as TutorLanguage | 'auto')}>
+            <option value="auto">Match question</option><option value="en">English</option><option value="fil">Filipino</option><option value="taglish">Taglish</option>
           </select></label>
           <p className="tutor-note">Available reviewed translations are shown with their sources.</p>
           <label className="tutor-check"><input type="checkbox" checked={historyContext} onChange={event => sendHistory(event.target.checked)} />
@@ -574,7 +588,7 @@ export default function Tutor({ embedded }: { embedded?: EmbeddedProps }) {
         {followUp && !pending && <button type="button" className="tutor-quiet workspace-follow-up"
           onClick={() => { setQuestion(followUp); input.current?.focus() }}>{followUp}<ChevronRight size={14} aria-hidden="true" /></button>}
         {pending && <div className="tutor-request" role="status"><span>{synthesis && (hybrid ? !referenceOnly : consent) && settings?.generation && !last?.calculation
-          ? 'Checking references and preparing your explanation…' : 'Preparing your answer…'}</span>
+          ? 'Checking references and preparing your explanation…' : last?.calculation ? 'Checking inputs and units…' : 'Looking up supporting passages…'}</span>
           <button type="button" className="tutor-quiet" onClick={() => { request.current?.abort(); announce('Request canceled.') }}>Cancel</button></div>}
         {problem && <div className="tutor-request" role="alert"><p>{problem}</p>
           {last && <button type="button" className="button secondary" onClick={() => void submit(last)}>Retry question</button>}</div>}

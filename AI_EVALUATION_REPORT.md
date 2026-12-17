@@ -1,5 +1,17 @@
 # AI Tutor evaluation
 
+## Phase 11.0 · Offline follow-up for PR #32
+
+[Revised prompt, clause checks and replay results](docs/phase-11-0/OFFLINE_REFINEMENT.md). On the same 13 reconstructable drafts, acceptance rose from 5 to 9. The gains were two Filipino and two Taglish drafts. All 104 altered drafts were rejected. The 72 AI tests passed. Two pre-existing Filipino keyword flags remain in the separate full evaluation. No new inference was run. The live results below still describe the previous implementation.
+
+## Phase 11.0 · Restricted live results for PR #32
+
+[Full trial and case review](docs/phase-11-0/LIVE_EVALUATION.md) · [Separate offline evaluation](docs/phase-11-0/PHASE_11_0_DELIVERY.md)
+
+All 15 authorized requests completed on Workers Free. Five drafts passed verification (4 English, 1 Filipino, 0 Taglish) and 10 returned supported references. All 15 displayed answers had the expected primary evidence. Every accepted draft used supplied fact text verbatim. The trial establishes neither free paraphrasing quality nor independent educational validation. Median round trip was 1.109 s. The provider reported 6,319 input and 2,449 output tokens. The test ledger is exhausted.
+
+Keep production Hybrid. Hold public activation of the restricted writer. Review the clause budget and source formatting before any further evaluation.
+
 ## Phase 9.0 restricted development
 
 [Paired evaluation and limitations](docs/phase-9-0/EVALUATION.md). The 113-case mock comparison and unchanged 69-answer Reference Mode benchmark are software tests. No independent review or live model evaluation was performed in this phase.

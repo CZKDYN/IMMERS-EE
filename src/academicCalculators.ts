@@ -1,6 +1,6 @@
 import { Clock3, Component, Gauge, Percent, Waves, Zap } from 'lucide-react'
 import type { CalculatorTool, Field, Method } from './Calculators'
-import { synchronousSpeed } from './courses/learningMath'
+import { slipPercent, synchronousSpeed } from './courses/learningMath'
 
 const field = (label: string, unit: string, example: string, positive = false): Field =>
   ({ label, unit, example, positive })
@@ -66,7 +66,7 @@ export function academicCalculators(format: (value: number) => string): Calculat
     { name: 'Slip', icon: Gauge, description: 'Find the fractional speed difference in an ideal motoring example.',
       methods: [method('Slip', '%', [field('Synchronous speed', 'rpm', '1500', true), field('Rotor speed', 'rpm', '1440')],
         's = 100 × (nₛ − nᵣ) ÷ nₛ', 'Subtract the rotor speed from the field speed, divide by the field speed, then express the ratio as a percentage.',
-        (ns, nr) => 100 * ((ns - nr) / ns), ([ns, nr]) => nr <= ns ? '' : 'In this motoring model rotor speed is at most synchronous speed.')] },
+        slipPercent, ([ns, nr]) => nr <= ns ? '' : 'In this motoring model rotor speed is at most synchronous speed.')] },
     { name: 'Efficiency', icon: Percent, description: 'Compare useful output power with input power in an abstract energy balance.',
       methods: [method('Efficiency', '%', [field('Input power', 'W', '50', true), field('Useful output power', 'W', '40')],
         'η = 100 × Pₒᵤₜ ÷ Pᵢₙ', 'Divide useful output power by input power over the same steady interval. Multiply the ratio by 100.',

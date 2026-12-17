@@ -79,8 +79,19 @@ const stepHints = [
 ]
 
 export function studyAnswer(input: TutorRequest): TutorAnswer | undefined {
-  const {context,question,study,before} = input
-  if (!context || input.calculation) return
+  const {context,study,before} = input
+  if (input.calculation) return
+  const question = input.question.trim()
+    .replace(/^what happens if i (increase|decrease) /iu,'What if I $1 ')
+    .replace(/^ano (?:ang )?mangyayari kapag tinaasan ko (?:ang|yung) /iu,'What if I increase ')
+    .replace(/^bakit bumababa (?:ang|yung) current[?.!]*$/iu,'Why did the current decrease?')
+    .replace(/^(?:can you )?compare my previous results[?.!]*$/iu,'Compare my readings')
+    .replace(/^why is my waveform different[?.!]*$/iu,'Compare my readings')
+  const needsReading = /^(?:what if i (?:increase|decrease)|compare my readings|why did the current decrease|what changed after|explain what i am currently seeing)/iu.test(question)
+  if (needsReading && !context?.state?.length && !context?.explorer) return noData(input.language === 'en'
+    ? 'Open the simulation and capture its settings first. For a comparison, save a reading before changing one input.'
+    : 'Buksan muna ang simulation. I-save ang unang reading bago baguhin ang isang setting.')
+  if (!context) return
   const current = normalizeContext(context)
   if (!current || (context.laboratory && !current.labId)) return study ? noData('Open a registered lesson or laboratory first.') : undefined
   const {lesson,labId} = current
@@ -122,15 +133,15 @@ export function studyAnswer(input: TutorRequest): TutorAnswer | undefined {
       before:{state:initial, cursorTime:context.cursorTime, probe:context.probe} })
     if (!simulated?.study) return noData('Choose a supported pair of settings.')
     return {...simulated, context:sourceContext(context,[]).context,
-      message:'Hypothetical one-step change to ' + state[index] + ' ' + field.unit + ' (' + field.label + '). Your controls are unchanged.\n\n' + simulated.message}
+      message:(input.language === 'en' ? 'Hypothetical one-step change to ' : 'Halimbawa lang kung magiging ') + state[index] + ' ' + field.unit + ' (' + field.label + '). ' + (input.language === 'en' ? 'Your controls are unchanged.' : 'Hindi nagbago ang settings mo.') + '\n\n' + simulated.message}
   }
   if (/^what if i (increase|decrease)\b/i.test(question)) return noData('Try one supported input at a time using the experiment controls.')
-  if (step !== undefined && (study === 'Guide Me' || /\b(?:objective|hint|laboratory step|lab task|conclusion|observations?)\b/i.test(question)) && objective) {
+  if (step !== undefined && (study === 'Guide Me' || /\b(?:objective|hint|laboratory step|lab task|observe next|conclusion|observations?)\b/i.test(question)) && objective) {
     const observed = step >= 2 && step <= 5 && current.reading ? current.reading + '. ' : ''
     return reply(observed + stepHints[step] + '\n\n' + objective.text + ' [2]\n\n' + theory.text + ' [1]',[theory,objective])
   }
   if (study === 'Guide Me' && objective) return reply(objective.text+' [1]\n\n'+stepHints[2]+'\n\n'+theory.text+' [2]',[objective,theory])
-  const compare = study === 'Compare' || study === 'Experiment' ||
+  const compare = needsReading || study === 'Compare' || study === 'Experiment' ||
     /\b(what changed|compare (?:the )?(?:two |these |my |current |previous )?(?:readings|states|samples|settings)|why (?:did|has) .{0,42}(?:decrease[ds]?|increase[ds]?|change[ds]?|drop|fall|rise)|what if i (?:increase|decrease)|explain (?:my|these|the current) (?:readings|results|outputs)|probe reading|playback state)\b/i.test(question)
   if (!compare && study !== 'Solve') return
   if (useExplorer) {
@@ -169,8 +180,12 @@ export function studyAnswer(input: TutorRequest): TutorAnswer | undefined {
   const change = before ? (changes.join('. ') || 'The two settings match')+'.'+(changes.length>1?' Several inputs changed. Hold the others fixed to isolate one effect.':'')
     : 'This is one observation. Save it before changing one setting.'
   const sources = formula && !labId ? [formula,theory] : [theory]
-  const first = rows.find(r=>r.value!=='—' && r.before && r.before!==r.value) ?? rows[0]
-  const lead = first ? first.label+' = '+first.value+'. ' : ''
+  const askedCurrent = /^why did the current decrease/iu.test(question)
+  const currents = rows.filter(r => /\bcurrent\b/iu.test(r.label) && r.value !== '—')
+  if (askedCurrent && currents.length !== 1) return noData('Select a simulation with one unambiguous current reading and save a comparison point.')
+  const first = askedCurrent ? currents[0] : rows.find(r=>r.value!=='—' && r.before && r.before!==r.value) ?? rows[0]
+  const lead = first ? first.label+' = '+first.value+'. ' + (askedCurrent && first.before ?
+    (input.language === 'en' ? 'Previous reading: ' : 'Dating reading: ') + first.before + '. ' : '') : ''
   const caution = 'Educational model · '+(context.playback ?? 'snapshot')+'. These are illustrative values from the simulation.'
   return reply(lead+change+'\n\n'+sources.map((p,i)=>p.text+' ['+(i+1)+']').join('\n\n')+'\n\n'+caution,
     sources,{rows,change,...waveform(lesson.id,now)})

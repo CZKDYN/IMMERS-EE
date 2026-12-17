@@ -11,7 +11,10 @@ const item = /^(?:[•\-*]|\d+[.)])\s+(.*)$/u
 export function CitedExplanation({ message, citations, prefix, onCitation }: {
   message: string; citations: Citation[]; prefix: string; onCitation?: (index: number) => void
 }) {
+  const term = /^(?:synchronous speed|rotating magnetic field|turns ratio|magnetic flux|power factor|resistive loss|phase angle|slip)$/iu
   function link(text: string, index: number): ReactNode {
+    if (term.test(text)) return <strong key={index}>{text}</strong>
+    if (text.startsWith('**') && text.endsWith('**')) return <strong key={index}>{text.slice(2, -2)}</strong>
     if (text.startsWith('`') && text.endsWith('`') && text.length > 2) return <code key={index}>{text.slice(1, -1)}</code>
     const marker = /^\[(\d+)\]$/u.exec(text)
     const number = Number(marker?.[1])
@@ -25,7 +28,7 @@ export function CitedExplanation({ message, citations, prefix, onCitation }: {
         details.querySelector('summary')?.focus()
       }}>{text}</button>
   }
-  const tokens = (text: string) => text.split(/(\[\d+\]|`[^`\n]{1,200}`)/u).map(link)
+  const tokens = (text: string) => text.split(/(\[\d+\]|`[^`\n]{1,200}`|\*\*[^*[\]\n]{1,90}\*\*|\b(?:synchronous speed|rotating magnetic field|turns ratio|magnetic flux|power factor|resistive loss|phase angle|slip)\b)/iu).map(link)
   const inline = (text: string) => {
     const heading = /^(Supporting theory|Model relationship) · /u.exec(text)
     if (heading) return [<strong key="heading">{heading[1]} · </strong>, ...tokens(text.slice(heading[0].length))]

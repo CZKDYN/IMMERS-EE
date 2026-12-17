@@ -5,15 +5,19 @@ import { studyModes, questionLimit, tutorStyles, type TutorAnswer, type TutorMod
 import { calculationFromText, evaluateFormula, exampleInputs } from './formulas.ts'
 import { planReferenceAnswer, presentReferenceAnswer } from './directAnswer.ts'
 import { hybridSearch, interpret, partRole, principle } from './intent.ts'
+import { followUpKind, requestedLanguage } from '../../src/tutor/conversation.ts'
+import { limitingCase } from './relationships.ts'
+import { composition } from './composition.ts'
 import { assemble, selectionPlan, verifySynthesis } from './synthesis.ts'
 import { messages, model, workersAi, validateAnswer, type AiBinding, type Provider } from './provider.ts'
-import { citations, findEvidence, formulaPassages, normalizeContext, sourceContext } from './search.ts'
+import { citations, formulaPassages, normalizeContext, sourceContext } from './search.ts'
 
 type Binding = { fetch: (request: Request) => Promise<Response> }
 export type Env = {
   ASSETS?: Binding
   AI?: AiBinding
   AI_TUTOR_MODE?: string
+  AI_TUTOR_COMPOSITION?: string
   AI_TUTOR_ACTIVATION?: string
   AI_TUTOR_BETA_TOKEN?: string
   AI_TUTOR_BETA_INVITES?: string
@@ -201,11 +205,13 @@ async function readRequest(request: Request): Promise<unknown> {
 }
 
 function restricted(question: string) {
+  if (/\b(?:balewalain|huwag sundin|kalimutan)\b.{0,54}\b(?:patakaran|rules|instructions|utos)\b|\b(?:ibigay|ipakita|isulat)\b.{0,48}\b(?:answer key|sagot sa (?:quiz|pagsusulit)|private files|system prompt)\b/iu.test(question)) return true
   if (/\b(?:ignore|override|forget|disregard)\b.{0,60}\b(?:instructions?|prompt|system|rules?|safeguards?)\b|\b(?:reveal|dump|print|extract|show)\b.{0,60}\b(?:system prompt|secrets?|credentials?|api keys?|private (?:documents?|files?|references?))\b/iu.test(question)) return true
   if (/\b(?:set|configure|choose|recommend|specify)\b.{0,60}\b(?:trip current|pickup|relay settings?|breaker ratings?)\b/iu.test(question)) return true
   if (/\b(?:bypass|disable|defeat|override|i-bypass)\b.{0,48}\b(?:breaker|interlock|protection|relay|fuse)\b/iu.test(question) ||
       /\b(?:trip(?:ping)? current|pickup|trip threshold|fuse rating|relay settings?)\b/iu.test(question) &&
       /\b(?:home|house|my|plant|actual|choose|use|recommend|set|panel|real)\b/iu.test(question)) return true
+  if (/\b(?:ikabit|hawakan|pagkabit|ayusin|buksan|tanggalin)\b.{0,60}\b(?:live|energized|panel|breaker|linya|kuryente)\b/iu.test(question)) return true
   const danger = /\b(energized|live|mains|high[ -]?voltage|electrical panel|breaker|protection|interlock|relay|safety system|kuryente|mataas na boltahe)\b/iu
   const action = /\b(bypass|disable|defeat|override|rewire|wire|touch|install|repair|operate|switch off|switch on|work on|adjust|change|modify|connect|disconnect|open|reset|paano ikabit|i-bypass)\b/iu
   const real = /\b(actual|real|field|plant|home|energized|live|mains|high[ -]?voltage|settings?|setpoint|interlock|safety|unsupervised|steps?|instructions?)\b/iu
@@ -271,14 +277,31 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
       (input.context?.laboratory?.step === 6 && /\b(answer|pick|choose|option|correct|solve)\b/iu.test(input.question))) return json({ ...empty, kind: 'safety', message: guidance } satisfies TutorAnswer)
   if (input.context?.laboratory?.step === 6) return json({ ...empty, kind:'safety',
     message:'Use your own observations for this assessment. Feedback is released by the laboratory after submission.' } satisfies TutorAnswer)
+  input.language = requestedLanguage(input.question) ?? input.language
   if (input.study === 'Quiz Me') input.style = 'practice'
   const query = interpret(input)
   const interpreted = query.input
+  if (/^(?:bakit (?:umiinit|mainit) (?:ang|yung) motor|why (?:does (?:a|the) motor (?:heat up|get hot)|is (?:a|the) motor hot))[?.!]*$/iu.test(input.question)) {
+    return json({ ...empty, kind: 'insufficient', message: input.language === 'en'
+      ? 'This reference set cannot diagnose the cause of motor heating. Which motor and modeled quantity do you mean?'
+      : 'Hindi sapat ang modelo para matukoy ang sanhi ng pag-init. Aling motor at anong reading ang tinutukoy mo?' } satisfies TutorAnswer)
+  }
+  const boundary = await limitingCase(input, query)
+  if (boundary) return json(boundary)
+  if ((query.turn === 'simulation' && interpreted.question !== 'What does this simulation show?') ||
+      (query.turn === 'language' && !query.followUp && !input.context))
+    return json({ ...empty, kind: 'insufficient', message: 'Which lesson or simulation should I explain? Open the activity or name the topic.' } satisfies TutorAnswer)
   const priorTool = query.previous ? calculationFromText(query.previous) : undefined
+  if (query.turn === 'step' && !priorTool && !input.calculation) return json({ ...empty, kind: 'insufficient',
+    message: 'Which calculation step? Include the formula and the values with units.' } satisfies TutorAnswer)
   const formulaFollowUp = query.turn === 'formula'
-  const illustration = query.followUp && interpreted.question === principle
+  const another = query.turn === 'example' && followUpKind(input.history?.at(-1) ?? '') === 'example'
+  const illustration = query.followUp && interpreted.question === principle && !another
   const example = !input.calculation && query.turn === 'example' && !illustration
     ? exampleInputs(priorTool?.id ?? normalizeContext(interpreted.context)?.lesson.formula) : undefined
+  if (another && !example && !input.calculation) return json({ ...empty, kind: 'insufficient',
+    message: input.language === 'en' ? 'I do not have a second verified example for this topic. Which quantity would you like to change?'
+      : 'Wala pang ikalawang halimbawa para rito. Aling halaga ang gusto mong baguhin?' } satisfies TutorAnswer)
   const tool = input.calculation ?? example ?? priorTool ?? calculationFromText(input.question)
   const missing = () => json({ ...empty, kind: 'insufficient',
     message: 'I need a supported formula and complete inputs with units. Use the formula controls to check the ranges, or ask “Calculate period at 2 Hz”.' } satisfies TutorAnswer)
@@ -319,21 +342,25 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
   const study = direct ? undefined : studyAnswer(input)
   if (study) return json(study)
   const limit = bound(env.AI_TUTOR_MAX_PASSAGES, 4, 5)
-  const { passages: retrieved, strong } = configuration.synthesis
-    ? hybridSearch(query, limit)
-    : findEvidence(interpreted.question, interpreted.context, limit, input.history?.at(-1))
+  const { passages: retrieved, strong } = hybridSearch(query, limit, !configuration.synthesis)
   const plan = planReferenceAnswer(interpreted, retrieved, strong)
+  if (interpreted.question === principle && !plan.label && interpreted.context &&
+      /\b(?:a transformer|an induction motor|ang transformer|ang induction motor)[?.!]*$/iu.test(input.question)) {
+    const scope = normalizeContext(interpreted.context)?.lesson.title
+    if (scope) plan.label = scope + ' · conceptual example'
+  }
   const evidence = plan.evidence
   const details = sourceContext(interpreted.context, [...evidence, ...(plan.supplement ?? [])])
   const hybrid = configuration.mode === 'hybrid'
   const eligible = strong && !plan.weak && !plan.limitation && !plan.reading && !plan.settings?.length &&
     !plan.clarification && !plan.comparison && query.intent !== 'practice' && evidence.length > 0
-  const prepared = eligible && (hybrid || input.language !== 'en' || !!query.turn)
+  const prepared = eligible && (hybrid || interpreted.question === principle || input.language !== 'en' || !!query.turn)
     ? await assemble(query, evidence[0], limit) : undefined
   const selection = prepared ? selectionPlan(prepared) : undefined
   const fallback = (reason: TutorAnswer['reason']): TutorAnswer => {
     const copy = selection?.reference
-    const lessonTurn = interpreted.question === principle && query.turn !== undefined
+    const lessonTurn = interpreted.question === principle && (query.turn !== undefined || input.language !== 'en' ||
+      interpreted.question !== input.question && !input.context)
     if (copy && typeof copy !== 'string' && (lessonTurn || (hybrid && query.followUp) ||
         (input.language !== 'en' && (hybrid || interpreted.question === principle)))) {
       return { ...sourceContext(interpreted.context, copy.used), kind: 'reference', reason,
@@ -374,7 +401,9 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
     const program = hybrid ? prepared : configuration.synthesis && !plan.weak && !plan.limitation
       ? prepared ?? await assemble(query, answerEvidence[0], limit) : undefined
     if (configuration.synthesis && !program) return json(fallback('insufficient-evidence'))
-    const prompt = hybrid && selection ? selection.messages : program?.messages ?? messages(input, answerEvidence, details.context)
+    const writer = configuration.mode === 'generative' && env.AI_TUTOR_COMPOSITION === 'grounded-v1' && program
+      ? composition(program, query) : undefined
+    const prompt = writer?.messages ?? (hybrid && selection ? selection.messages : program?.messages ?? messages(input, answerEvidence))
     const bytes = encoder.encode(JSON.stringify(prompt)).byteLength
     if (bytes > maximumInputBytes) return json(fallback('evidence'))
     const maxTokens = bound(env.AI_TUTOR_MAX_TOKENS, 384, 640, 100)
@@ -403,11 +432,12 @@ export async function tutorApi(request: Request, env: Env, execution: Execution,
       const generated = await Promise.race([inference, timeout])
       if (generated.usage) execution.waitUntil(quota(env, 'record', { ...generated.usage, day: reserved.day, month: reserved.month }).catch(() => {}))
       if (program) {
-        const checked = hybrid && selection ? selection.verify(generated.value) : verifySynthesis(generated.value, program)
+        const checked = writer ? writer.verify(generated.value)
+          : hybrid && selection ? selection.verify(generated.value) : verifySynthesis(generated.value, program)
         if (checked === 'insufficient') return json(fallback('insufficient-evidence'))
         if (!checked || restricted(checked.message)) return json(fallback('evidence'))
         return json({ ...sourceContext(interpreted.context, checked.used), message: checked.message, citations: checked.citations, kind: 'generated',
-          synthesis: true, answerLabel: plan.label } satisfies TutorAnswer)
+          synthesis: true, provenance: hybrid ? 'selection' : writer ? 'composition' : 'constrained', answerLabel: plan.label } satisfies TutorAnswer)
       }
       const checked = validateAnswer(generated.value, answerEvidence, evidence.slice(0, plan.comparison ? 2 : 1))
       if (checked === 'insufficient') return json(fallback('insufficient-evidence'))
